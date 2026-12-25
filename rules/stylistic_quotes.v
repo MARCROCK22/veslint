@@ -166,6 +166,7 @@ fn (c &Checker) squo_is_parenthesised(t &estree.EsTree, tokens &SourceTokens, no
 	next := tokens.after(t.nodes[node].end, false) or { return false }
 	return c.token_is(previous, '(') && previous.end <= t.nodes[node].start
 		&& c.token_is(next, ')') && next.start >= t.nodes[node].end
+		&& !c.un_is_svelte_wrapper_paren(previous.start, t.nodes[node].start, t.nodes[node].end)
 }
 
 // squo_is_top_level_expression_statement ports isTopLevelExpressionStatement: a statement of the

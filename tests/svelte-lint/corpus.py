@@ -71,6 +71,10 @@ def write_project(d, svelte_types):
     os.symlink(svelte_types, os.path.join(d, "node_modules"))
 
 
+# After it, TypeScript 6 overflows its stack ("Maximum call stack size exceeded") in every file ESLint
+# lints in the same process: the project service keeps it open. Its rule's own fixtures compare it.
+OVERFLOWS = {"no-duplicate-imports"}
+
 SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S | re.I)
 # An import or export declaration at the start of a line (not a dynamic `import(…)`).
 MODULE = re.compile(r"^\s*(export\b|import\b(?!\s*[(.]))", re.M)
@@ -95,6 +99,8 @@ def rule_cases():
         rule = os.path.relpath(os.path.dirname(path), folder)
         code = open(path, encoding="utf-8", newline="").read()
         if not os.path.isfile(os.path.join(folder, rule, "expected.txt")) or "</script" in code.lower():
+            continue
+        if rule in OVERFLOWS:
             continue
         yield rule.replace("/", "_"), '<script lang="ts">\n' + code + "\n</script>\n"
 

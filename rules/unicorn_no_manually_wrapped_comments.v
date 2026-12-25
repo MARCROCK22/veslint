@@ -4,7 +4,7 @@ import offsets
 import time
 
 // Port of the `unicorn/no-manually-wrapped-comments` rule of eslint-plugin-unicorn 81.0.2, with its fix
-// and its suggestion.
+// and its suggestion, for JavaScript and for CSS.
 
 const unnmwc_messages = {
 	'no-manually-wrapped-comments': 'Avoid manually wrapping comments.'
@@ -72,6 +72,7 @@ struct UnnmwcFile {
 	comments              []SourceToken
 	has_line_sensitive    bool // a directive that depends on the lines of the file
 	eslint_disabled_lines map[int]bool
+	is_css                bool
 }
 
 // line is the line (from 1) of a byte offset.
@@ -352,8 +353,21 @@ struct UnnmwcLine {
 fn unnmwc_block_lines(f &UnnmwcFile, comment SourceToken) []UnnmwcLine {
 	mut lines := []UnnmwcLine{}
 	mut at := comment.start + 2
-	end := comment.end - 2
-	for line in un_source_lines(f.source[at..end]) {
+	mut end := comment.end - 2
+	if f.is_css {
+		// The comment at the end of a .css file may not have its end.
+		end = at + if comment.end - at > 1 && f.source[..comment.end].ends_with('*/') {
+			comment.end - at - 2
+		} else {
+			uncss_slice_units(f.source[comment.start..comment.end], 2, -2).len
+		}
+	}
+	text_lines := if f.is_css {
+		uncss_source_lines(f.source[at..end])
+	} else {
+		un_source_lines(f.source[at..end])
+	}
+	for line in text_lines {
 		mut content := uncomments_trim_start(line)
 		if content.starts_with('*') {
 			content = uncomments_trim_start(content[1..])
@@ -363,7 +377,7 @@ fn unnmwc_block_lines(f &UnnmwcFile, comment SourceToken) []UnnmwcLine {
 		lines << UnnmwcLine{text, start, start + text.len}
 		at += line.len
 		if at < end {
-			at += un_line_break_len(f.source, at)
+			at += if f.is_css && f.source[at] == `\f` { 1 } else { un_line_break_len(f.source, at) }
 		}
 	}
 	return lines
@@ -465,6 +479,44 @@ fn (mut c Checker) unnmwc_group_problem(f &UnnmwcFile, first_index int, length i
 	]
 }
 
+// uncss_has_line_sensitive: the text has a directive that depends on the lines of the file.
+fn (mut c Checker) uncss_has_line_sensitive(source string) !bool {
+	return unnmwc_has_coverage_directive(source) || uncomments_has_vim_modeline(source)
+		|| c.uncomments_has_cspell_directive(source, true)!
+}
+
+// uncss_no_manually_wrapped_comments is the rule on a .css file, whose comments are all of the kind that
+// can span lines.
+fn (mut f CssFile) uncss_no_manually_wrapped_comments() ! {
+	mut c := f.checker
+	mut disabled := map[int]bool{}
+	for directive in f.directives {
+		if directive.label == 'eslint-disable-line' {
+			disabled[directive.line] = true
+		} else if directive.label == 'eslint-disable-next-line' {
+			disabled[directive.end_line + 1] = true
+		}
+	}
+	comments := f.uncss_comments()
+	file := &UnnmwcFile{
+		source:                f.src
+		starts:                offsets.uncss_line_starts(f.locator.starts)
+		comments:              comments
+		has_line_sensitive:    c.uncss_has_line_sensitive(f.src)!
+		eslint_disabled_lines: disabled
+		is_css:                true
+	}
+	f.uncss_on_root()
+	for comment in comments {
+		if file.line(comment.start) == file.line(comment.end) || !file.is_at_start_of_line(comment) {
+			continue
+		}
+		for finding in c.unnmwc_block_problems(file, comment)! {
+			f.uncss_add(finding)
+		}
+	}
+}
+
 fn (mut c Checker) lint_unicorn_no_manually_wrapped_comments(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
@@ -484,9 +536,7 @@ fn (mut c Checker) lint_unicorn_no_manually_wrapped_comments(root C.vt_node, abs
 		lines:                 un_source_lines(source)
 		starts:                starts
 		comments:              comments
-		has_line_sensitive:    unnmwc_has_coverage_directive(source)
-			|| uncomments_has_vim_modeline(source)
-			|| c.uncomments_has_cspell_directive(source, true)!
+		has_line_sensitive:    c.uncss_has_line_sensitive(source)!
 		eslint_disabled_lines: disabled
 	}
 	mut next := 0

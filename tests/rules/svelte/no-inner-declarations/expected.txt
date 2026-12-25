@@ -1,6 +1,8 @@
 tests/rules/svelte/no-inner-declarations/both/cases.svelte:5:3	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to program root.
 tests/rules/svelte/no-inner-declarations/both/cases.svelte:14:3	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to program root.
 tests/rules/svelte/no-inner-declarations/both/cases.svelte:15:3	svelte/no-inner-declarations	moveDeclToRoot	Move variable declaration to program root.
+tests/rules/svelte/no-inner-declarations/cases.svelte:20:9	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to program root.
+tests/rules/svelte/no-inner-declarations/cases.ts:7:8	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to program root.
 tests/rules/svelte/no-inner-declarations/template/cases.svelte:4:7	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to function body root.
 tests/rules/svelte/no-inner-declarations/template/cases.svelte:5:7	svelte/no-inner-declarations	moveDeclToRoot	Move variable declaration to function body root.
 tests/rules/svelte/no-inner-declarations/template/cases.svelte:12:5	svelte/no-inner-declarations	moveDeclToRoot	Move function declaration to program root.

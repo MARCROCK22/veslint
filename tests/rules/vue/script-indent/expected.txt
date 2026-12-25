@@ -28,5 +28,14 @@ tests/rules/vue/script-indent/options/cases.vue:5:1	vue/script-indent	error	Expe
 tests/rules/vue/script-indent/options/cases.vue:6:1	vue/script-indent	error	Expected indentation of 12 spaces but found 8 spaces.
 tests/rules/vue/script-indent/options/cases.vue:7:1	vue/script-indent	error	Expected indentation of 8 spaces but found 4 spaces.
 tests/rules/vue/script-indent/options/cases.vue:8:1	vue/script-indent	error	Expected indentation of 12 spaces but found 8 spaces.
+tests/rules/vue/script-indent/separators/cases.vue:16:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.
+tests/rules/vue/script-indent/separators/cases.vue:17:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.
+tests/rules/vue/script-indent/separators/cases.vue:18:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.
+tests/rules/vue/script-indent/separators/cases.vue:19:1	vue/script-indent	error	Expected indentation of 0 spaces but found 3 spaces.
+tests/rules/vue/script-indent/separators/cases.vue:20:1	vue/script-indent	error	Expected indentation of 2 spaces but found 3 spaces.
+tests/rules/vue/script-indent/separators/cases.vue:21:1	vue/script-indent	error	Expected indentation of 2 spaces but found 3 spaces.
+tests/rules/vue/script-indent/separators/cases.vue:22:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.
+tests/rules/vue/script-indent/separators/cases.vue:23:1	vue/script-indent	error	Expected indentation of 0 spaces but found 2 spaces.
+tests/rules/vue/script-indent/separators/cases.vue:24:1	vue/script-indent	error	Expected indentation of 4 spaces but found 2 spaces.
 tests/rules/vue/script-indent/tab/cases.vue:4:1	vue/script-indent	error	Expected "\\t" character, but found " " character.
 tests/rules/vue/script-indent/tab/cases.vue:5:1	vue/script-indent	error	Expected indentation of 1 tab but found 2 tabs.

@@ -1,0 +1,1 @@
+[{"varsIgnorePattern":"^(_|p|Removable|reads|Used|T|n)","args":"all","argsIgnorePattern":"^[_ab]$","caughtErrorsIgnorePattern":"^e$","destructuredArrayIgnorePattern":"^(q|r1)","reportUsedIgnorePattern":true}]

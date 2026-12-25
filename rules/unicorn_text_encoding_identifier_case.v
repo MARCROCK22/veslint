@@ -5,7 +5,7 @@ import json2
 import time
 
 // Port of the `unicorn/text-encoding-identifier-case` rule of eslint-plugin-unicorn 81.0.2, with
-// its fix and its suggestion.
+// its fix and its suggestion, for JavaScript and for the `@charset` of CSS.
 
 const uteic_messages = {
 	'text-encoding-identifier/error':      'Prefer `{{replacement}}` over `{{value}}`.'
@@ -272,4 +272,39 @@ fn (mut c Checker) lint_unicorn_text_encoding_identifier_case(root C.vt_node, ab
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_text_encoding_identifier_case is the rule on a .css file, where the encoding has always its dash.
+fn (mut f CssFile) uncss_text_encoding_identifier_case() ! {
+	uteic_options(f.options)!
+	for i, step in f.steps {
+		if step.leaves || step.node.kind != .atrule || unweb_js_lower(step.node.name) != 'charset'
+			|| step.node.first == unsafe { nil } || step.node.first.children.len == 0 {
+			continue
+		}
+		encoding := step.node.first.children[0]
+		if encoding.kind != .string_ {
+			continue
+		}
+		replacement := uteic_replacement(encoding.value, true) or { continue }
+		if replacement == encoding.value {
+			continue
+		}
+		data := {
+			'value':       encoding.value
+			'replacement': replacement
+		}
+		f.at(i, '01Atrule')
+		f.report_node(encoding, Finding{
+			message_id:  'text-encoding-identifier/error'
+			data:        data
+			suggestions: [
+				Suggestion{
+					message_id: 'text-encoding-identifier/suggestion'
+					data:       data
+					fix:        fix_replace_range(encoding.start + 1, encoding.end - 1, replacement)
+				},
+			]
+		})
+	}
 }

@@ -3,7 +3,7 @@ module rules
 import time
 
 // Port of the `unicorn/no-asterisk-prefix-in-documentation-comments` rule of eslint-plugin-unicorn
-// 81.0.2, with its fix.
+// 81.0.2, with its fix, for JavaScript and for CSS.
 
 const unnapdc_messages = {
 	'no-asterisk-prefix-in-documentation-comments': 'Remove asterisk prefixes and shared indentation from this comment.'
@@ -73,11 +73,6 @@ fn unnapdc_remove_prefixes(text string, line_prefix string) string {
 // unnapdc_fixed_text ports getFixedCommentText.
 fn unnapdc_fixed_text(text string, line_prefix string) string {
 	lines := un_source_lines(text)
-	last := lines[lines.len - 1]
-	// Changes to the last line can activate or deactivate a TypeScript suppression directive.
-	if last.contains('@ts-expect-error') || last.contains('@ts-ignore') {
-		return text
-	}
 	// The set of the indentations before an asterisk that are longer than the prefix of the first line;
 	// '' is for a line without one (undefined).
 	mut prefixes := []string{}
@@ -132,6 +127,35 @@ fn unnapdc_fixed_text(text string, line_prefix string) string {
 	return fixed
 }
 
+// uncss_asterisk_finding is the report on a comment whose text the rule looks at, when it has something
+// to fix.
+fn (c &Checker) uncss_asterisk_finding(source string, comment SourceToken) ?Finding {
+	text := source[comment.start..comment.end]
+	line_prefix := source[un_line_start(source, comment.start)..comment.start]
+	if line_prefix.trim_left('\t ') != '' {
+		return none
+	}
+	fixed := unnapdc_fixed_text(text, line_prefix)
+	if fixed == text {
+		return none
+	}
+	return Finding{
+		...c.uncomments_finding(comment, 'no-asterisk-prefix-in-documentation-comments', map[string]string{})
+		has_fix: true
+		fix:     fix_replace_range(comment.start, comment.end, fixed)
+	}
+}
+
+// uncss_no_asterisk_prefix is the rule on a .css file, where it is for every comment.
+fn (mut f CssFile) uncss_no_asterisk_prefix() {
+	f.uncss_on_root()
+	for comment in f.uncss_comments() {
+		if es_has_line_break(f.src[comment.start..comment.end]) {
+			f.uncss_add_comment(f.checker.uncss_asterisk_finding(f.src, comment) or { continue })
+		}
+	}
+}
+
 fn (mut c Checker) lint_unicorn_no_asterisk_prefix_in_documentation_comments(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
@@ -145,20 +169,12 @@ fn (mut c Checker) lint_unicorn_no_asterisk_prefix_in_documentation_comments(roo
 		if uncomments_opening_delimiter(text) != '/**' || !es_has_line_break(text) {
 			continue
 		}
-		line_prefix := source[un_line_start(source, comment.start)..comment.start]
-		if line_prefix.trim_left('\t ') != '' {
+		// Changes to the last line can activate or deactivate a TypeScript suppression directive.
+		last := text[un_line_start(text, text.len)..]
+		if last.contains('@ts-expect-error') || last.contains('@ts-ignore') {
 			continue
 		}
-		fixed := unnapdc_fixed_text(text, line_prefix)
-		if fixed == text {
-			continue
-		}
-		findings << Finding{
-			...c.uncomments_finding(comment, 'no-asterisk-prefix-in-documentation-comments',
-				map[string]string{})
-			has_fix: true
-			fix:     fix_replace_range(comment.start, comment.end, fixed)
-		}
+		findings << c.uncss_asterisk_finding(source, comment) or { continue }
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings

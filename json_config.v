@@ -23,7 +23,7 @@ struct JsonOverride {
 // json_configuration is the configuration of the files of the run in a JSON with a `rules` section:
 // its sections, with those of each element of `overrides` that is for the file merged over them in
 // order, as ESLint merges the objects of its configuration. A .css file has the configuration only when
-// it turns on rules of @eslint/css there, or has their language (json_css_plugin); `others` are files
+// it turns on rules that are for CSS alone there, or has their language (json_css_plugin); `others` are files
 // of directories, of which only the .css ones are looked at, and only when some section is for them.
 fn json_configuration(root json2.Any, path string, files []string, others []FilePath) !LoadedConfig {
 	load_config(path)!
@@ -129,9 +129,9 @@ fn json_config_entry(config map[string]json2.Any, path string) !ConfigEntry {
 		}
 	}
 	linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
-	// A copy: `config` keeps the rules css/*, which are for the .css files (css_config_entry).
+	// A copy: `config` keeps the rules that are for .css files alone (css_config_entry).
 	mut section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map().clone()
-	for key in section.keys().filter(rules.is_css_rule(it)) {
+	for key in section.keys().filter(rules.uncss_is_only_rule(it)) {
 		section.delete(key)
 	}
 	mut all_rules := map[string]json2.Any{}

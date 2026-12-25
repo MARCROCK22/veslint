@@ -266,9 +266,10 @@ const syntaxData = value => {
 const syntaxKeys = ['generic', 'cssWideKeywords', 'units', 'types', 'properties', 'atrules', 'parseContext', 'scope', 'features', 'atrule', 'pseudo', 'node', 'tokenize'];
 // The configuration of a .css file: `css` is the name of the plugin of @eslint/css in it.
 const cssConfig = (config, language) => {
-  const { tolerant, customSyntax } = config.languageOptions ?? {};
+  const { tolerant, customSyntax, templateEngineSyntax } = config.languageOptions ?? {};
   const languageOptions = {};
   if (tolerant !== undefined) languageOptions.tolerant = tolerant;
+  if (templateEngineSyntax) languageOptions.templateEngineSyntax = templateEngineSyntax;
   if (customSyntax) {
     languageOptions.customSyntax = Object.fromEntries(syntaxKeys.filter(key => key in customSyntax).map(key => [key, syntaxData(customSyntax[key])]));
   }
@@ -1334,7 +1335,8 @@ fn linter_severity(value json2.Any) int {
 fn only_rule_config(loaded LoadedConfig, rule string) LoadedConfig {
 	mut configs := []ConfigEntry{cap: loaded.configs.len}
 	for entry in loaded.configs {
-		if (entry.css.plugin != '') != rules.is_css_rule(rule) {
+		css := entry.css.plugin != ''
+		if (css && !rules.uncss_is_rule(rule)) || (!css && rules.uncss_is_only_rule(rule)) {
 			// The configuration of files the rule is not for.
 			configs << ConfigEntry{
 				...entry

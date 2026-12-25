@@ -35,7 +35,7 @@ fn (mut c Checker) lint_no_implicit_globals(root C.vt_node, abs_path string, mut
 		if has_writeable && variable.writeable {
 			continue
 		}
-		if variable.eslint_used {
+		if variable.eslint_exported {
 			continue
 		}
 		for def in variable.defs {

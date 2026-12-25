@@ -292,3 +292,11 @@ class WithComments {
   ;
 }
 export { Basic, Destructuring, Parameters, ParameterOnlyInConstructor, Decorated, Statics, Inheritance, Outer, Expression, Generic, Union, Abstract, Overloaded, ConstructorNested, WithComments };
+class NamedUndefined {
+  constructor(private undefined: any, private other: any) { void this.undefined; void this.other; }
+}
+class WrittenUndefined {
+  constructor(private undefined: any) { this.undefined = 1; }
+  write() { this.undefined = 2; }
+}
+export { NamedUndefined, WrittenUndefined };

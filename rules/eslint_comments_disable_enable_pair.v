@@ -26,19 +26,26 @@ fn (mut c Checker) lint_eslint_comments_disable_enable_pair(root C.vt_node, abs_
 	sw := time.new_stopwatch()
 	allow_whole_file := ec_dep_options(c.rule_options(eslint_comments_disable_enable_pair))!
 	d := c.ec_disabled_area(root)
-	mut findings := []Finding{}
 	// sourceCode.ast.tokens[0]: the first token, comments aside.
 	tokens := c.source_tokens(root).tokens
 	if allow_whole_file && tokens.len == 0 {
-		return findings
+		return []Finding{}
 	}
 	mut first := EcPos{}
 	if allow_whole_file {
 		line, column := c.line_column(offsets.line_starts(c.src), tokens[0].start)
 		first = EcPos{line, column - 1}
 	}
+	stats.checked += d.areas.len
+	findings := uncss_ec_pair_findings(d, allow_whole_file, first)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_ec_pair_findings are the reports on the areas; `first` is where the first token is.
+fn uncss_ec_pair_findings(d EcDisabledArea, allow_whole_file bool, first EcPos) []Finding {
+	mut findings := []Finding{}
 	for area in d.areas {
-		stats.checked++
 		if area.end != none {
 			continue
 		}
@@ -49,12 +56,11 @@ fn (mut c Checker) lint_eslint_comments_disable_enable_pair(root C.vt_node, abs_
 		if id := area.rule_id {
 			findings << ec_finding(loc, if id != '' { 'missingRulePair' } else { 'missingPair' },
 				{
-				'ruleId': id
-			})
+					'ruleId': id
+				})
 		} else {
 			findings << ec_finding(loc, 'missingPair', {})
 		}
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }

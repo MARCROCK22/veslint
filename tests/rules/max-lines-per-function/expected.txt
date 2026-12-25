@@ -1,0 +1,127 @@
+tests/rules/max-lines-per-function/all/cases.ts:2:8	max-lines-per-function	exceed	Function 'comments' has too many lines (9). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:21:2	max-lines-per-function	exceed	Function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:26:5	max-lines-per-function	exceed	Arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:31:11	max-lines-per-function	exceed	Async arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:34:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:38:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:44:3	max-lines-per-function	exceed	Method 'method' has too many lines (7). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:53:3	max-lines-per-function	exceed	Method 'field' has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:59:3	max-lines-per-function	exceed	Static getter 'value' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:64:3	max-lines-per-function	exceed	Constructor has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:77:3	max-lines-per-function	exceed	Method 'a key' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:81:3	max-lines-per-function	exceed	Method has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:86:3	max-lines-per-function	exceed	Getter 'value' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/all/cases.ts:96:3	max-lines-per-function	exceed	Arrow function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:2:8	max-lines-per-function	exceed	Function 'comments' has too many lines (16). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:34:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:38:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:44:3	max-lines-per-function	exceed	Method 'method' has too many lines (8). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:53:3	max-lines-per-function	exceed	Method 'field' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:59:3	max-lines-per-function	exceed	Static getter 'value' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:64:3	max-lines-per-function	exceed	Constructor has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:77:3	max-lines-per-function	exceed	Method 'a key' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:81:3	max-lines-per-function	exceed	Method has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:86:3	max-lines-per-function	exceed	Getter 'value' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/blank/cases.ts:96:3	max-lines-per-function	exceed	Arrow function has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/cases.ts:1:8	max-lines-per-function	exceed	Function 'long' has too many lines (51). Maximum allowed is 50.
+tests/rules/max-lines-per-function/comments/cases.ts:2:8	max-lines-per-function	exceed	Function 'comments' has too many lines (11). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:34:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:38:6	max-lines-per-function	exceed	Function has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:44:3	max-lines-per-function	exceed	Method 'method' has too many lines (8). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:53:3	max-lines-per-function	exceed	Method 'field' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:59:3	max-lines-per-function	exceed	Static getter 'value' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:64:3	max-lines-per-function	exceed	Constructor has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:77:3	max-lines-per-function	exceed	Method 'a key' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:81:3	max-lines-per-function	exceed	Method has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:86:3	max-lines-per-function	exceed	Getter 'value' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/comments/cases.ts:96:3	max-lines-per-function	exceed	Arrow function has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:2:8	max-lines-per-function	exceed	Function 'comments' has too many lines (9). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:21:2	max-lines-per-function	exceed	Function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:26:5	max-lines-per-function	exceed	Arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:31:11	max-lines-per-function	exceed	Async arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:34:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:38:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:44:3	max-lines-per-function	exceed	Method 'method' has too many lines (7). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:53:3	max-lines-per-function	exceed	Method 'field' has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:59:3	max-lines-per-function	exceed	Static getter 'value' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:64:3	max-lines-per-function	exceed	Constructor has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:77:3	max-lines-per-function	exceed	Method 'a key' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:81:3	max-lines-per-function	exceed	Method has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:86:3	max-lines-per-function	exceed	Getter 'value' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/crlf/cases.ts:96:3	max-lines-per-function	exceed	Arrow function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/svelte-plain/cases.svelte:5:23	max-lines-per-function	exceed	Arrow function has too many lines (5). Maximum allowed is 4.
+tests/rules/max-lines-per-function/svelte/cases.svelte:1:17	max-lines-per-function	exceed	Arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/svelte/cases.svelte:8:3	max-lines-per-function	exceed	Function 'run' has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/svelte/cases.svelte:15:23	max-lines-per-function	exceed	Arrow function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/tsx/cases.tsx:1:8	max-lines-per-function	exceed	Function 'Component' has too many lines (12). Maximum allowed is 2.
+tests/rules/max-lines-per-function/tsx/cases.tsx:9:27	max-lines-per-function	exceed	Arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:2:8	max-lines-per-function	exceed	Function 'comments' has too many lines (19). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:34:6	max-lines-per-function	exceed	Function has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:38:6	max-lines-per-function	exceed	Function has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:44:3	max-lines-per-function	exceed	Method 'method' has too many lines (9). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:53:3	max-lines-per-function	exceed	Method 'field' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:59:3	max-lines-per-function	exceed	Static getter 'value' has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:64:3	max-lines-per-function	exceed	Constructor has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:77:3	max-lines-per-function	exceed	Method 'a key' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:81:3	max-lines-per-function	exceed	Method has too many lines (5). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:86:3	max-lines-per-function	exceed	Getter 'value' has too many lines (4). Maximum allowed is 2.
+tests/rules/max-lines-per-function/two/cases.ts:96:3	max-lines-per-function	exceed	Arrow function has too many lines (6). Maximum allowed is 2.
+tests/rules/max-lines-per-function/vue/cases.vue:4:5	max-lines-per-function	exceed	Method 'run' has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/vue/cases.vue:13:16	max-lines-per-function	exceed	Arrow function has too many lines (3). Maximum allowed is 2.
+tests/rules/max-lines-per-function/zero/cases.ts:7:8	max-lines-per-function	exceed	Function 'declared' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:10:16	max-lines-per-function	exceed	Function has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:13:8	max-lines-per-function	exceed	Async generator function 'generated' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:18:8	max-lines-per-function	exceed	Function 'overloaded' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:21:33	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:22:45	max-lines-per-function	exceed	Async arrow function has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:25:41	max-lines-per-function	exceed	Async arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:26:31	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:27:22	max-lines-per-function	exceed	Function 'inner' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:30:24	max-lines-per-function	exceed	Function has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:33:57	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:34:22	max-lines-per-function	exceed	Function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:35:28	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:36:25	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:47:3	max-lines-per-function	exceed	Private method #secret has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:48:3	max-lines-per-function	exceed	Static private method #hidden has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:51:3	max-lines-per-function	exceed	Method 'level' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:52:3	max-lines-per-function	exceed	Static method 'shared' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:59:3	max-lines-per-function	exceed	Method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:60:3	max-lines-per-function	exceed	Method 'template' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:61:3	max-lines-per-function	exceed	Method '42' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:62:3	max-lines-per-function	exceed	Static async method 'async' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:63:13	max-lines-per-function	exceed	Function has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:66:3	max-lines-per-function	exceed	Constructor has too many lines (4). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:70:3	max-lines-per-function	exceed	Getter 'size' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:73:3	max-lines-per-function	exceed	Setter 'size' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:74:3	max-lines-per-function	exceed	Static async method 'load' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:75:3	max-lines-per-function	exceed	Static generator method 'all' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:76:3	max-lines-per-function	exceed	Async generator method 'stream' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:77:3	max-lines-per-function	exceed	Private method #private has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:78:3	max-lines-per-function	exceed	Static private method #privateStatic has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:79:3	max-lines-per-function	exceed	Private getter #x has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:82:3	max-lines-per-function	exceed	Private setter #x has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:83:3	max-lines-per-function	exceed	Method 'quoted name' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:84:3	max-lines-per-function	exceed	Method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:85:3	max-lines-per-function	exceed	Method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:92:3	max-lines-per-function	exceed	Method 'overload' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:97:3	max-lines-per-function	exceed	Method 'decorated' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:98:3	max-lines-per-function	exceed	Static method 'override' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:100:3	max-lines-per-function	exceed	Static method 'constructor' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:103:3	max-lines-per-function	exceed	Method 'method' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:104:3	max-lines-per-function	exceed	Async method 'am' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:105:3	max-lines-per-function	exceed	Generator method 'gen' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:106:3	max-lines-per-function	exceed	Getter 'g' has too many lines (3). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:109:3	max-lines-per-function	exceed	Setter 'g' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:110:3	max-lines-per-function	exceed	Method 'arrow' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:111:3	max-lines-per-function	exceed	Method 'fn' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:112:3	max-lines-per-function	exceed	Method 'named' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:113:3	max-lines-per-function	exceed	Method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:114:3	max-lines-per-function	exceed	Method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:115:3	max-lines-per-function	exceed	Method 'str' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:116:3	max-lines-per-function	exceed	Method '1' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:117:3	max-lines-per-function	exceed	Async generator method has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:119:3	max-lines-per-function	exceed	Async generator method 'with "quotes"' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:120:3	max-lines-per-function	exceed	Method 'constructor' has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:123:11	max-lines-per-function	exceed	Arrow function has too many lines (1). Maximum allowed is 0.
+tests/rules/max-lines-per-function/zero/cases.ts:126:10	max-lines-per-function	exceed	Function 'inside' has too many lines (1). Maximum allowed is 0.

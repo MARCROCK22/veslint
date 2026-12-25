@@ -1,0 +1,10 @@
+import type Unused = require('./named');
+import type OnlyType = require('./named');
+import type InTypeof = require('./named');
+import Value = require('./named');
+import ValueInTypeof = require('./named');
+import UnusedValue = require('./named');
+export type A = OnlyType;
+export type B = typeof InTypeof;
+export type C = Value;
+export type D = typeof ValueInTypeof;

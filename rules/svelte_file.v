@@ -54,6 +54,9 @@ mut:
 	// (svelte_file_tree), built on first use.
 	tokens    &SourceTokens  = unsafe { nil }
 	file_tree &estree.EsTree = unsafe { nil }
+	// The whole document as one tree, with its traversal (cna_file), built on first use.
+	document_tree  &estree.EsTree = unsafe { nil }
+	document_steps []estree.Step
 	// The end of the last statement of the script, and the one svelte-eslint-parser gives it when
 	// comments follow it (svelte_extend_last_statement); -1 without them.
 	last_end     int = -1
@@ -362,12 +365,12 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 	mut seen := map[string]bool{} // whether the report kept is of the template's copy
 	for f in findings {
 		// The svelte/* rules report on the document (svelte_template.v): offsets of the file, but for
-		// the two that are a rule of ESLint's on the lint code; so do @stylistic/indent and
-		// no-restricted-syntax, which run on the document as ESLint does (stylistic_indent.v,
-		// svelte_selectors.v).
+		// the two that are a rule of ESLint's on the lint code; so do @stylistic/indent,
+		// no-restricted-syntax and the rules about names, which run on the document as ESLint does
+		// (stylistic_indent.v, svelte_selectors.v, eslint_names_utils.v).
 		if (f.rule.starts_with(svelte_rule_prefix)
 			&& f.rule !in [svelte_prefer_const, svelte_no_inner_declarations])
-			|| f.rule in [stylistic_indent, no_restricted_syntax] {
+			|| f.rule in [stylistic_indent, no_restricted_syntax] || f.rule in cna_document_rules {
 			out << f
 			continue
 		}
@@ -557,43 +560,6 @@ fn (c &Checker) svelte_binding_assignment(t &estree.EsTree, node int) bool {
 	return c.svelte.doc.lint_to_file(t.nodes[right].start, false) < 0
 }
 
-// svelte_function_shape_rules are the rules that check what a function looks like (its
-// parameters, its parentheses): the lint code's functions of {#each}, let:, {:then}, {:catch} and
-// {#snippet} are not functions for ESLint (their parameters belong to a Svelte block), so their
-// reports on those functions' heads are not ESLint's. The rules that look at the scopes (unused or
-// shadowed variables) keep theirs, as ESLint's scopes have those parameters.
-const svelte_function_shape_rules = [prefer_readonly_parameter_types,
-	stylistic_space_before_function_paren, stylistic_function_paren_newline]
-
-// svelte_drop_wrapper_function_findings drops what svelte_function_shape_rules report in the
-// head (from its start to its body) of a function of the template part that is a wrapper.
-fn (mut c Checker) svelte_drop_wrapper_function_findings(root C.vt_node, findings []Finding) []Finding {
-	if !findings.any(it.rule in svelte_function_shape_rules) {
-		return findings
-	}
-	doc := c.svelte.doc
-	mut heads := [][2]int{}
-	for f in c.nodes_of_kinds(root, ['arrow_function', 'function_declaration'], []) {
-		start := node_start(f)
-		if start < doc.lint_start || doc.lint_to_file(start, false) >= 0 {
-			continue
-		}
-		body := node_field(f, 'body') or { continue }
-		heads << [start, node_start(body)]!
-	}
-	return findings.filter(fn [heads] (f Finding) bool {
-		if f.rule !in svelte_function_shape_rules {
-			return true
-		}
-		for h in heads {
-			if f.stmt.start_byte >= h[0] && f.stmt.start_byte < h[1] {
-				return false
-			}
-		}
-		return true
-	})
-}
-
 // svelte_wrapper_parameter: the name is a parameter of a function of the lint code that is a
 // wrapper (of {#each}, let:, {:then}, {:catch} or {#snippet}): for ESLint its parent is the Svelte
 // block, not a function.
@@ -603,10 +569,19 @@ fn (c &Checker) svelte_wrapper_parameter(name C.vt_node) bool {
 	}
 	mut node := node_parent(name) or { return false }
 	for node_kind(node) !in ['arrow_function', 'function_declaration'] {
+		if node_kind(node) in svelte_other_functions {
+			return false
+		}
 		node = node_parent(node) or { return false }
 	}
 	return c.svelte.doc.lint_to_file(node_start(node), false) < 0
 }
+
+// svelte_other_functions are the functions and signatures that are never a wrapper.
+const svelte_other_functions = ['function_expression', 'generator_function',
+	'generator_function_declaration', 'method_definition', 'method_signature',
+	'abstract_method_signature', 'function_signature', 'function_type', 'constructor_type',
+	'call_signature', 'construct_signature']
 
 // svelte_source_tokens are the tokens and comments svelte-eslint-parser gives ESLint for the file
 // (the script's, the markup's and the template expressions'), at their offsets of the file, which
@@ -804,6 +779,9 @@ fn (mut c Checker) comment_places(root C.vt_node) []Ident {
 	if c.is_svelte() {
 		return c.svelte_source_tokens().comments.map(c.position_range(it.start, it.end))
 	}
+	if c.is_vue() && c.vue.doc.script.combined {
+		return c.source_tokens(root).comments.map(c.position_range(it.start, it.end))
+	}
 	return c.nodes_of_kind(root, c'comment').map(position_of(it))
 }
 
@@ -816,6 +794,13 @@ fn (c &Checker) file_offset(offset int, end bool) int {
 	}
 	at := c.svelte.doc.lint_to_file(offset, end)
 	return if at < 0 { offset } else { at }
+}
+
+// file_has tells whether the character at a byte offset of the tree is in the file, not in the wrapper of
+// a block or a tag of a .svelte file's template.
+fn (c &Checker) file_has(offset int) bool {
+	return !c.is_svelte() || offset < c.svelte.doc.lint_start
+		|| c.svelte.doc.lint_to_file(offset, false) >= 0
 }
 
 // svelte_tree_in_file_order is the lint tree with the statements of its Program in the order ESLint's

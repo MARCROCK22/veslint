@@ -25,7 +25,13 @@ struct NshOptions {
 }
 
 fn nsh_options(options []json2.Any) !NshOptions {
-	o := option_object(no_shadow, options, ['allow', 'builtinGlobals', 'hoist',
+	return nsh_options_of(no_shadow, options)
+}
+
+// nsh_options_of reads the options of this rule or of ESLint's (no_shadow_core.v), which has the same
+// ones.
+fn nsh_options_of(rule string, options []json2.Any) !NshOptions {
+	o := option_object(rule, options, ['allow', 'builtinGlobals', 'hoist',
 		'ignoreFunctionTypeParameterNameValueShadow', 'ignoreOnInitialization', 'ignoreTypeValueShadow'])!
 	return NshOptions{
 		allow:                                            o.string_list('allow')!
@@ -153,7 +159,8 @@ fn (c &Checker) nsh_shadowed(tree &ScopeTree, scope int, v int, o NshOptions, de
 	if nsh_is_on_initializer(variable, shadowed_variable) {
 		return -1
 	}
-	if o.ignore_on_initialization && nsh_is_init_pattern(tree, variable, shadowed_variable) {
+	if o.ignore_on_initialization
+		&& nsh_is_init_pattern(tree, variable, shadowed_variable, false) {
 		return -1
 	}
 	if o.hoist != 'all' && c.nsh_is_in_tdz(variable, shadowed_variable, o) {
@@ -388,8 +395,8 @@ fn nsh_is_estree_call(n C.vt_node) bool {
 
 // nsh_is_init_pattern ports isInitPatternNode: the variable is in a function or arrow expression
 // (a method is a function expression too) defined in the scope of the shadowed variable, inside a
-// call that is in the shadowed variable's initializer.
-fn nsh_is_init_pattern(tree &ScopeTree, variable ScopeVariable, shadowed ScopeVariable) bool {
+// call that is in the shadowed variable's initializer. ESLint's own rule (`with_new`) takes a `new` too.
+fn nsh_is_init_pattern(tree &ScopeTree, variable ScopeVariable, shadowed ScopeVariable, with_new bool) bool {
 	if shadowed.defs.len == 0 {
 		return false
 	}
@@ -413,7 +420,7 @@ fn nsh_is_init_pattern(tree &ScopeTree, variable ScopeVariable, shadowed ScopeVa
 	if node_kind(function) != 'method_definition' {
 		node = node_parent(function) or { return false }
 	}
-	for !nsh_is_estree_call(node) {
+	for !nsh_is_estree_call(node) && !(with_new && node_kind(node) == 'new_expression') {
 		node = node_parent(node) or { return false }
 	}
 	return in_initializer(shadowed.defs[0].name, node_end(node))
@@ -431,7 +438,9 @@ fn (c &Checker) nsh_is_in_tdz(variable ScopeVariable, shadowed ScopeVariable, o 
 		return false
 	}
 	outer := node_kind(shadowed.defs[0].node)
+	// The name of a `{#snippet}` is defined by a SvelteSnippetBlock: its `function` is only in the lint code.
 	is_function := outer in ['function_declaration', 'generator_function_declaration']
+		&& c.file_has(node_start(shadowed.defs[0].node))
 	is_type := outer in ['interface_declaration', 'type_alias_declaration']
 	return match o.hoist {
 		'functions' { !is_function }

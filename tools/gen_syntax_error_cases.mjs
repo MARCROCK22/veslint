@@ -18,6 +18,35 @@ const version = name => JSON.parse(fs.readFileSync(path.join(modules, name, 'pac
 const ts = [
   // TypeScript's parser: an error reported once what follows was read comes after the errors inside.
   'let a = ;', 'f("x', 'f(a "x', 'let = 1; const', 'class A { x: }', 'if (a { b }', 'a = `${b', 'function f( { }', '1_; 0x;', 'export type = { a: 1 }', 'let é = 1; let 😀 = 2;', '/* é😀 */ let a = ;',
+  // `await` as a name: in a module, TypeScript 6's parser parses again the statements it stands in
+  // outside of a type, a declaration without a value or a function.
+  'type await = 1; export {};', 'type a<await> = await; export {};', 'interface await {} export {};', 'interface a<await> { b: await } export {};', 'interface a { await: 1; b(await: 1): void } export {};',
+  'interface a extends await {} export {};', 'enum await {} export {};', 'enum a { await } export {};', 'enum a { b = await } export {};', 'namespace await {} export {};',
+  'namespace a.await {} export {};', 'namespace a { let await; } export {};', 'class await {} export {};', 'class a<await> {} export {};', 'class a extends await {} export {};',
+  'class a { await; b(await) {} } export {};', 'class a { [await]; } export {};', 'function await() {} export {};', 'function a(await) {} export {};', 'function a<await>(b: await) {} export {};',
+  'function a(b = await) {} export {};', 'let await; export {};', 'let a: await; export {};', 'let a: (await: 1) => 1; export {};', 'let a = b as await; export {};',
+  'let a = b<await>(); export {};', 'let a = await; export {};', 'let a = { await }; export {};', 'let a = { await: 1 }; export {};', 'let a = b.await; export {};',
+  'let { await: a } = b; export {};', 'let a = (await) => 1; export {};', 'let a = await => 1; export {};', 'let a = function await() {}; export {};', 'let a = class await {}; export {};',
+  'declare let await: 1; export {};', 'declare function await(): 1; export {};', 'declare class await {} export {};', 'declare namespace await {} export {};',
+  'declare enum await {} export {};', 'declare namespace a { let await: 1; } export {};', 'await: for (;;) {} export {};', 'for (;;) { break await; } export {};',
+  'try {} catch (await) {} export {};', '@await class a {} export {};', 'type a = typeof await; export {};', 'let a: typeof await; export {};', 'let a: b.await; export {};',
+  'let a: await is 1; export {};', 'abstract class a { abstract b: await } export {};', 'await; export {};', 'var await; export {};', '(await); export {};',
+  'type a = 1; let await; export {};', 'type await = 1; let a = await; export {};', 'import await from "a";', 'import * as await from "a";', 'import { await } from "a";',
+  'import { a as await } from "a";', 'import type await from "a";', 'import await = require("a");', 'import await = a.b; export {};', 'export { await };',
+  'export { a as await };', 'export type await = 1;', 'export interface await {}', 'export class await {}', 'export function await() {}', 'export default class await {}',
+  'export default function await() {}', 'export default await;', 'export type { await };', 'export = await;', 'export as namespace await;', 'export let await;',
+  'export enum await {}', 'export namespace await {}', 'type await = 1;', 'interface await {}', 'let await;',
+  'let a = await => await; export {};', 'let a = () => await; export {};', 'let a = (await) => await; export {};', 'let a = (b = await) => b; export {};',
+  'let a = { [await]: 1 }; export {};', 'let a: { [await]: 1 }; export {};', 'type a = { [await]: 1 }; export {};', 'class a implements await {} export {};',
+  'let a = { await() {} }; export {};', 'let a = b satisfies await; export {};', 'let a = <await>b; export {};', 'function a() { await; } export {};', 'function a() { let await; } export {};',
+  'let a = { b() { await; } }; export {};', 'class a { b = await; } export {};', 'class a { b: await; } export {};', 'class a { [await]() {} } export {};',
+  'class a { get [await]() { return 1; } } export {};', 'class a { static { let await; } } export {};', 'namespace a { await; } export {};', 'new b<await>(); export {};',
+  'b<await>`a`; export {};', 'let a = b<await>; export {};', 'declare let a: await; export {};', 'let a = await as 1; export {};', 'f(await); export {};',
+  'let a = { [await (b)]: 1 }; export {};', 'class a { [await (b)] = 1; } export {};', 'let a = await (b); export {};', 'let a = await [b]; export {};',
+  'let a = await + b; export {};', 'await\nf(); export {};', 'let a = (await) => 1, b = await (c); export {};', 'let a: typeof await.b; export {};', 'function a(b: await, [await]: c) {} export {};',
+  '@a.await class b {} export {};', 'class a extends b<await> {} export {};', 'let a = b => await; export {};', 'let a = (b) => { await; }; export {};',
+  'let a = async (await) => 1; export {};', 'for (let await of a) {} export {};', 'for (await of a) {} export {};', 'for (let await = 1;;) {} export {};',
+  'if (a) { let await; } export {};', 'if (await) {} export {};', 'export default (await) => 1;', 'export default { [await]: 1 };',
   // `reference` directives, which TypeScript 7.1 reads otherwise.
   '/// <reference/>', '/// <reference />', '// a\n\n  /// <Reference a="b" />\n', '/* é */ /// <reference a="b"/> c', '/// <reference a="b">', '/// <reference a types="b" />', '/// <reference\u00a0types="b"/>', '/// <reference types />', "/// <reference PATH = 'b' />", '/// <reference types="b" /> /// <reference />', '/// <reference no-default-lib="true"/>', '/// <reference no-default-lib="false"/>', '/// <reference.a b />', '/// <references />', '// <reference />', '/// <reference/>\n/// <reference />', 'let a;\n/// <reference />', '/// <reference />\nlet a = ;',
   // check-syntax-errors.ts

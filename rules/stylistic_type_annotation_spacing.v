@@ -135,7 +135,8 @@ fn stas_rules(t &estree.EsTree, options StasOptions, node int) StasSpacing {
 			if t.typ(identifier_parent) == .variable_declarator {
 				return options.variable
 			}
-			if t.typ(identifier_parent) in stas_function_or_function_types {
+			if t.typ(identifier_parent) in stas_function_or_function_types
+				&& identifier_parent !in t.wrapper_functions {
 				return options.parameter
 			}
 		}

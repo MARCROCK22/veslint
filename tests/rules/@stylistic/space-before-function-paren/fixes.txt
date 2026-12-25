@@ -226,3 +226,10 @@ tests/rules/@stylistic/space-before-function-paren/never/cases.ts:85:24	@stylist
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:87:96	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.	fix	2266	2267		end	87	97
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:88:70	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.	fix	2366	2367		end	88	71
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:89:42	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.	fix	2420	2421		end	89	43
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:3:20	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	115	115	 	end	3	21
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:26	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	300	300	 	end	7	27
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:55	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	329	329	 	end	7	56
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:81	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	355	355	 	end	7	82
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:95	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	369	369	 	end	7	96
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:8:59	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	484	484	 	end	8	60
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:9:45	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	583	583	 	end	9	46

@@ -1,5 +1,6 @@
 module rules
 
+import css { Place }
 import offsets
 import time
 
@@ -18,8 +19,7 @@ fn (mut c Checker) lint_unicorn_no_abusive_eslint_disable(root C.vt_node, abs_pa
 		stats.checked++
 		comment := directive.comment
 		_, value, _ := parse_directive(c.unb_comment_value(comment)) or { continue }
-		// ESLint ignores empty entries and empty quoted strings in a comma-separated rule list.
-		if value.split(',').any(js_trim(it) !in ['', "''", '""']) {
+		if uncss_directive_names_rules(value) {
 			continue
 		}
 		line, _ := c.line_column(lines, comment.start)
@@ -36,4 +36,23 @@ fn (mut c Checker) lint_unicorn_no_abusive_eslint_disable(root C.vt_node, abs_pa
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_directive_names_rules: the directive has some rule in its list; ESLint ignores empty entries and
+// empty quoted strings there.
+fn uncss_directive_names_rules(value string) bool {
+	return value.split(',').any(js_trim(it) !in ['', "''", '""'])
+}
+
+// uncss_no_abusive_eslint_disable is the rule on a .css file.
+fn (mut f CssFile) uncss_no_abusive_eslint_disable() {
+	f.uncss_on_root()
+	for directive in f.directives {
+		if directive.label == 'eslint-enable' || uncss_directive_names_rules(directive.value) {
+			continue
+		}
+		f.report(Finding{
+			message_id: 'no-abusive-eslint-disable'
+		}, directive.start, Place{directive.line, -1}, Place{directive.end_line, directive.end_column})
+	}
 }

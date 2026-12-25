@@ -1,0 +1,1 @@
+["^(?!foo)[^x]*$",{"ignoreDestructuring":true,"properties":true,"classFields":true,"onlyDeclarations":false}]

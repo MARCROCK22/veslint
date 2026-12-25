@@ -78,3 +78,13 @@ function multi() {
   return [m2, k, j];
 }
 declare var amb: number;
+function bodies(value: any) {
+  for (;;) var a = 1;
+  for (var b = 1; ; ) var c = 1
+  for (;;) var d
+  for (const e of []) var f = e;
+  while (value) var g;
+  do var h; while (value)
+  if (value) var i; else var j = 1;
+  label: var k;
+}

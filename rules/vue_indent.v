@@ -1115,8 +1115,8 @@ fn (x &VindCtx) indent_text(t int) string {
 		if b == `\n` || b == `\r` {
 			break
 		}
+		// U+2028 or U+2029, whose last byte this is.
 		if (b == 0xa8 || b == 0xa9) && i >= 2 && src[i - 1] == 0x80 && src[i - 2] == 0xe2 {
-			i -= 2
 			break
 		}
 		i--

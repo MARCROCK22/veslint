@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """check.py VESLINT DIRECTORY: the projects of tests/css-lint with veslint (css_files.v, rules/css_file.v),
 which must give what ESLint gives (pinned by pin.sh) and, in notices.txt, what it tells it does not
-lint. Prints a line `ok     …` or `FAIL   …` for each check. It needs bun and build/upstream/css-deps, which
-resolve the configurations; DIRECTORY, which is empty, is for the files it writes."""
+lint. Prints a line `ok     …` or `FAIL   …` for each check. It needs bun, build/eval,
+build/upstream/css-deps and build/upstream/plugins-new, which resolve the configurations; DIRECTORY, which is
+empty, is for the files it writes."""
 import difflib
 import json
 import os
@@ -61,15 +62,20 @@ def code_of(lines):
     return 1 if any(not line.endswith('\twarning') for line in lines) else 0
 
 
+def ended(code, stderr):
+    """The exit code, with what veslint said when it did not lint."""
+    return code if code in (0, 1) else f'{code}: {stderr.strip()}'
+
+
 # Each project as `eslint .` and `veslint .` lint it: the problems, their order, positions, fixes and
 # suggestions.
 told = json.loads(read('notices.json'))
-for project in ['issue', 'languages', 'nested', 'directives', 'errors', 'options', 'json']:
+for project in ['issue', 'languages', 'nested', 'directives', 'errors', 'options', 'json', 'shared', 'other']:
     expected = read(project, 'expected.txt').split('\n')[:-1]
     args = ['--config', 'rules.json'] if project == 'json' else []
     stdout, stderr, code = run([*args, '--fixes', '.'], os.path.join(here, project))
     check(f"CSS files: ESLint's problems in tests/css-lint/{project} ({len(expected)} lines)",
-          (expected, in_order(stdout)), (told.get(project, []), notices(stderr)), (code_of(expected), code))
+          (expected, in_order(stdout)), (told.get(project, []), notices(stderr)), (code_of(expected), ended(code, stderr)))
 
 # Files given by name.
 lines = []
@@ -91,18 +97,19 @@ check('CSS files: --print-config, and linting with what it prints',
       (run(['--config', 'eslint.config.mjs', *files], folder), run(['--config', saved, *files], folder)))
 
 # --fix writes the files eslint --fix writes and tells what is left.
-copy = os.path.join(work, 'fix')
-os.makedirs(copy)
-originals = sorted(name for name in os.listdir(os.path.join(here, 'fix')) if name.endswith('.css'))
-for name in originals:
-    shutil.copy(os.path.join(here, 'fix', name), copy)
-stdout, stderr, code = run(['--config', os.path.join(here, 'fix', 'eslint.config.mjs'), '--fix', '--fixes', '.'], copy)
-left = read('fix', 'fixed', 'expected.txt').split('\n')[:-1]
-pairs = [(left, in_order(stdout)), (code_of(left), code)]
-for name in originals:
-    with open(os.path.join(copy, name), encoding='utf-8', newline='') as f:
-        pairs.append((read('fix', 'fixed', name), f.read()))
-check('CSS files: --fix leaves the files and the problems eslint --fix leaves', *pairs)
+for project in ['fix', 'fix-shared']:
+    copy = os.path.join(work, project)
+    os.makedirs(copy)
+    originals = sorted(name for name in os.listdir(os.path.join(here, project)) if name.endswith('.css'))
+    for name in originals:
+        shutil.copy(os.path.join(here, project, name), copy)
+    stdout, stderr, code = run(['--config', os.path.join(here, project, 'eslint.config.mjs'), '--fix', '--fixes', '.'], copy)
+    left = read(project, 'fixed', 'expected.txt').split('\n')[:-1]
+    pairs = [(left, in_order(stdout)), (code_of(left), ended(code, stderr))]
+    for name in originals:
+        with open(os.path.join(copy, name), encoding='utf-8', newline='') as f:
+            pairs.append((read(project, 'fixed', name), f.read()))
+    check(f'CSS files: --fix leaves the files and the problems eslint --fix leaves in tests/css-lint/{project}', *pairs)
 
 # --rule runs a rule of @eslint/css on the .css files, and any other on the rest.
 json_dir = os.path.join(here, 'json')
@@ -114,6 +121,35 @@ check('CSS files: --rule', (['a.css:1:16\tcss/no-important\tunexpectedImportant\
       (True, other[2] == 2 and 'a.css: no-debugger is not a rule for CSS files' in other[1]),
       (['a.ts:1:1\tno-debugger\tunexpected\tUnexpected \'debugger\' statement.'], [line for line in in_order(folder[0]) if 'css/no-important' not in line]),
       (1, len(in_order(own[0]))))
+
+# One that is for .css files and for the others runs on both; in a directory, on the .css files that the
+# configuration lints as CSS, also where it is off.
+mixed = os.path.join(work, 'mixed')
+os.makedirs(mixed)
+for name, text in {'a.css': 'a { width: 1.0px }\n', 'a.ts': 'export const a = 1.0;\n', 'tsconfig.json': '{ "files": ["a.ts"] }\n'}.items():
+    with open(os.path.join(mixed, name), 'w') as f:
+        f.write(text)
+fraction = '\tunicorn/no-zero-fractions\tzero-fraction\tDon\'t use a zero fraction in the number.'
+by_name = run(['--rule', 'unicorn/no-zero-fractions', '--no-config-lookup', 'a.css', 'a.ts'], mixed)
+in_folder = run(['--rule', 'unicorn/no-zero-fractions', '--no-config-lookup', '.'], mixed)
+in_project = run(['--rule', 'unicorn/no-zero-fractions', '.'], os.path.join(here, 'other'))
+only_css = run(['--rule', 'unicorn/indent', '--no-config-lookup', 'a.css'], mixed)
+not_css = run(['--rule', 'unicorn/indent', '--no-config-lookup', 'a.ts'], mixed)
+check('CSS files: --rule with a rule of another plugin', ([f'a.css:1:13{fraction}', f'a.ts:1:19{fraction}'], in_order(by_name[0])),
+      ([f'a.ts:1:19{fraction}'], in_order(in_folder[0])), ([f'a.css:1:13{fraction}', f'sub/b.css:1:13{fraction}'], in_order(in_project[0])), ([[], 0], [in_order(only_css[0]), only_css[2]]),
+      (True, not_css[2] == 2 and 'a.ts: unicorn/indent is not a rule for TypeScript files' in not_css[1]))
+
+# A JSON configuration with such rules: the .css files have them where it turns on a rule that is for
+# CSS alone, or says their language.
+answers = []
+for config in [{'rules': {'unicorn/no-zero-fractions': 'error'}},
+               {'rules': {'unicorn/no-zero-fractions': 'error', 'unicorn/no-loss-of-precision': 'error'}},
+               {'rules': {'unicorn/no-zero-fractions': 'error'}, 'overrides': [{'files': ['*.css'], 'language': 'css/css'}]}]:
+    with open(os.path.join(mixed, 'rules.json'), 'w') as f:
+        json.dump(config, f)
+    answers.append(in_order(run(['--config', 'rules.json', '.'], mixed)[0]))
+both = [f'a.css:1:13{fraction}', f'a.ts:1:19{fraction}']
+check('CSS files: rules of other plugins in a JSON configuration', (both[1:], answers[0]), (both, answers[1]), (both, answers[2]))
 
 # With a configuration above, the rule has the options of it, whatever name the plugin has there.
 stdout, _, _ = run(['--rule', 'css/relative-font-units', '--fixes', '.'], os.path.join(here, 'languages'))

@@ -1,0 +1,1 @@
+[{"patterns": {"no": "yes", "upper": {"suggest": "lower", "caseSensitive": false}, "suggested": {"suggest": "replaced", "fix": false}, "flagged": {"suggest": "flagged", "message": "Not `{{match}}`, `{{suggest}}`."}, "bad": {"suggest": "\u0000", "message": "No `{{match}}`."}}}]

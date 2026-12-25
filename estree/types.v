@@ -88,6 +88,10 @@ pub mut:
 	// index: the ones that give the parameters of a block ({#each}, {#snippet}…) their scope. The code
 	// in them is in the code path around the block.
 	wrapper_functions map[int]bool
+	// css: the tree is the one of a .css file (rules/css_selectors.v), which only selectors read. Its
+	// nodes have no `range` and no `parent`, the columns of their `loc` count from 1, with an `offset`,
+	// and none is of a class (`:statement`).
+	css bool
 }
 
 const no_foreign_props = []ForeignProp{}

@@ -138,6 +138,23 @@ pub fn (s &ScriptInfo) synthetic_to_file(offset int, end bool) int {
 	return offset + offset
 }
 
+// comment_end is where a comment of the scripts, [start, end) of the file, ends for
+// vue-eslint-parser. With a <script setup> next to a <script> the code it parses is made of pieces
+// without the whitespace at their ends (CodeBlocks.append), so a `//` comment that ends one ends
+// without it too: `// c </script>`.
+pub fn (s &ScriptInfo) comment_end(start int, end int) int {
+	if !s.combined {
+		return end
+	}
+	for b in s.remap {
+		block_end := b.gen_end + b.delta
+		if !b.define && b.gen_start + b.delta <= start && start < block_end && block_end < end {
+			return block_end
+		}
+	}
+	return end
+}
+
 // error_loc is the line and (0-based) column vue-eslint-parser gives a parsing error of the script
 // parser at `unit`, a UTF-16 offset of ScriptInfo.code (fixErrorLocation): the offset of the file
 // of the code block it is in, else twice the offset (getFixOffset adds the offset itself when no
@@ -660,6 +677,13 @@ fn (mut c ExprContext) parse_combined(setup int, other int) {
 	s.remap = final.remap
 	s.split_punctuators = final.split
 	s.codes << s.code
+	for mut comment in s.comments {
+		end := s.comment_end(comment.start, comment.end)
+		if end < comment.end {
+			comment.value = c.doc.src[comment.start + 2..end]
+			comment.end = end
+		}
+	}
 	// The Program starts at the remapped start of the code, or at an earlier statement, and
 	// ends with its last statement.
 	start0 := s.synthetic_to_file(0, false)

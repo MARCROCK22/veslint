@@ -1,0 +1,25 @@
+a { }
+b {}
+c {
+}
+d {	 }
+e { /* comment */ }
+f { ; }
+g { color: red }
+@media print { }
+@media print {
+
+}
+@font-face { }
+@layer base { }
+@supports (display: grid) { h { } }
+i { & j { } color: red; & k {
+	} }
+@media screen { l { } /* x */ }
+/* { } */
+m::before { content: "{ }" }
+@unknown foo { }
+n { /* */ }
+o { --empty: { }; --x: { } }
+@page { @top-left { } }
+p { } q { }

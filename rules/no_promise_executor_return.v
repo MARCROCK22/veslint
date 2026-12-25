@@ -126,8 +126,8 @@ fn (mut c Checker) npe_is_executor(root C.vt_node, f C.vt_node) bool {
 	if node_kind(call) != 'new_expression' {
 		return false
 	}
-	callee := node_field(call, 'constructor') or { return false }
-	return node_kind(callee) == 'identifier' && c.text(callee) == 'Promise'
+	callee := unwrap_parens(node_field(call, 'constructor') or { return false })
+	return node_kind(callee) == 'identifier' && c.identifier_name(callee) == 'Promise'
 		&& c.es_is_global_reference(root, callee)
 }
 

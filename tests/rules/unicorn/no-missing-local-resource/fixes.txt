@@ -69,6 +69,42 @@ tests/rules/unicorn/no-missing-local-resource/cases.ts:136:27	unicorn/no-missing
 tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:2:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md`.	fix	51	62	../guide.md	end	2	21
 tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:4:3	unicorn/no-missing-local-resource	missing	Resource `../missing.md` does not exist.	end	4	16
 tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:7:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md`.	fix	144	155	../guide.md	end	7	21
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:1:10	unicorn/no-missing-local-resource	missing	Resource `./missing.css` does not exist.	end	1	23
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:2:13	unicorn/no-missing-local-resource	missing	Resource `./missing.css` does not exist.	end	2	26
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:4:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	fix	85	96	./cases.css	end	4	21
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:5:14	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	fix	112	123	./cases.css	end	5	25
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:8:21	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	8	34
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:8:42	unicorn/no-missing-local-resource	missing	Resource `missing.png?x#y` does not exist.	end	8	57
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:8:68	unicorn/no-missing-local-resource	missing	Resource `missing.png` does not exist.	end	8	79
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:9:28	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	9	41
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:9:48	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `cases.css`.	fix	433	442	cases.css	end	9	57
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:9:67	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `options/cases.css`.	fix	452	469	options/cases.css	end	9	84
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:10:39	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	end	10	59
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:10:83	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `%63ases.css?x`.	fix	586	599	%63ases.css?x	end	10	96
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:10:104	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	end	10	126
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:10:167	unicorn/no-missing-local-resource	missing	Resource `./cases.css/` does not exist.	end	10	179
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:11:47	unicorn/no-missing-local-resource	missing	Resource `é😀.png` does not exist.	end	11	54
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:11:79	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	11	92
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:12:66	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	12	79
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:13:42	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `options/cases.css`.	end	13	67
+tests/rules/unicorn/no-missing-local-resource/css/cases.css:13:157	unicorn/no-missing-local-resource	missing	Resource `ignored/x.png` does not exist.	end	13	170
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:1:10	unicorn/no-missing-local-resource	missing	Resource `./missing.css` does not exist.	end	1	23
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:2:13	unicorn/no-missing-local-resource	missing	Resource `./missing.css` does not exist.	end	2	26
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:4:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	fix	85	96	./cases.css	end	4	21
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:5:14	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	fix	112	123	./cases.css	end	5	25
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:6:10	unicorn/no-missing-local-resource	missing	Resource `../css/cases.css` does not exist.	end	6	26
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:9:48	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `cases.css`.	fix	433	442	cases.css	end	9	57
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:9:67	unicorn/no-missing-local-resource	missing	Resource `OPTIONS/cases.css` does not exist.	end	9	84
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:39	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	end	10	59
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:83	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `%63ases.css?x`.	fix	586	599	%63ases.css?x	end	10	96
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:104	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.css`.	end	10	126
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:134	unicorn/no-missing-local-resource	missing	Resource `./options` does not exist.	end	10	143
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:150	unicorn/no-missing-local-resource	missing	Resource `./options/` does not exist.	end	10	160
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:167	unicorn/no-missing-local-resource	missing	Resource `./cases.css/` does not exist.	end	10	179
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:10:186	unicorn/no-missing-local-resource	missing	Resource `./options/.` does not exist.	end	10	197
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:11:47	unicorn/no-missing-local-resource	missing	Resource `é😀.png` does not exist.	end	11	54
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:13:17	unicorn/no-missing-local-resource	missing	Resource `options\\cases.css` does not exist.	end	13	40
+tests/rules/unicorn/no-missing-local-resource/css/options/cases.css:13:42	unicorn/no-missing-local-resource	missing	Resource `options\\CASES.css` does not exist.	end	13	67
 tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:3:10	unicorn/no-missing-local-resource	missing	Resource `./missing-b.png` does not exist.	end	3	25
 tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:5:10	unicorn/no-missing-local-resource	missing	Resource `./generated` does not exist.	end	5	21
 tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:6:10	unicorn/no-missing-local-resource	missing	Resource `./generated/` does not exist.	end	6	22

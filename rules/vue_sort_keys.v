@@ -11,10 +11,6 @@ import time
 // of `ignoreChildrenOf` options (`model`) and the children of `ignoreGrandchildrenOf` options
 // (`computed`, `directives`, `inject`, `props`, `watch`) are not checked.
 
-const vue_sort_keys_messages = {
-	'sortKeys': "Expected object keys to be in {{natural}}{{insensitive}}{{order}}ending order. '{{thisName}}' should be before '{{prevName}}'."
-}
-
 struct VskOptions {
 	order                       string
 	ignore_children_of          []string
@@ -168,21 +164,7 @@ fn (mut c Checker) lint_vue_sort_keys(root C.vt_node, abs_path string, mut stats
 		prev_node := stack[ti].prev_node
 		mut blank := stack[ti].prev_blank_line
 		if prev_node >= 0 && !blank {
-			mut ends := [t.nodes[prev_node].end]
-			mut starts := []int{}
-			for token in tokens.inside(t.nodes[prev_node].end, t.nodes[node].start, true) {
-				starts << token.start
-				ends << token.end
-			}
-			starts << t.nodes[node].start
-			for k, start in starts {
-				start_line, _ := t.line_column(start)
-				end_line, _ := t.line_column(ends[k])
-				if start_line - end_line > 1 {
-					blank = true
-					break
-				}
-			}
+			blank = c.skeys_blank_line_between(t, tokens, prev_node, node)
 		}
 		stack[ti].prev_node = node
 		mut has_name := false

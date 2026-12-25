@@ -17,4 +17,8 @@
 		nestedVar;
 	}
 	instance();
+	label: function labelled() {}
+	const arrow = () => {
+		label: function labelled() {}
+	};
 </script>

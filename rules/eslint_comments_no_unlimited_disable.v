@@ -13,9 +13,17 @@ const ec_nud_messages = {
 
 fn (mut c Checker) lint_eslint_comments_no_unlimited_disable(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
+	directives := c.ec_directive_comments(root, [])
+	stats.checked += directives.len
+	findings := uncss_ec_unlimited_findings(directives)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_ec_unlimited_findings are the reports on some directives.
+fn uncss_ec_unlimited_findings(directives []EcDirective) []Finding {
 	mut findings := []Finding{}
-	for directive in c.ec_directive_comments(root, []) {
-		stats.checked++
+	for directive in directives {
 		if directive.kind !in ['eslint-disable', 'eslint-disable-line', 'eslint-disable-next-line'] {
 			continue
 		}
@@ -25,6 +33,5 @@ fn (mut c Checker) lint_eslint_comments_no_unlimited_disable(root C.vt_node, abs
 			})
 		}
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }

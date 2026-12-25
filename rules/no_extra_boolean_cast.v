@@ -184,7 +184,8 @@ fn (mut c Checker) nebc_is_parenthesized(root C.vt_node, n C.vt_node) bool {
 	tokens := c.source_tokens(root)
 	before := tokens.before(node_start(n), false) or { return false }
 	after := tokens.after(c.es_end(n), false) or { return false }
-	if c.src[before.start..before.end] != '(' || c.src[after.start..after.end] != ')' {
+	if c.src[before.start..before.end] != '(' || c.src[after.start..after.end] != ')'
+		|| c.un_is_svelte_wrapper_paren(before.start, node_start(n), c.es_end(n)) {
 		return false
 	}
 	parent := nebc_estree_parent(n) or { return true }

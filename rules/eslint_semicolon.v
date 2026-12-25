@@ -97,7 +97,8 @@ fn (mut c Checker) eslint_needs_preceding_semicolon(n C.vt_node, start int) bool
 					&& node_kind(node_parent(outer) or { outer }) != 'export_statement'
 			}
 			'object' {
-				true
+				// The attributes of an import or an export are part of the declaration.
+				!is_import_attributes(owner)
 			}
 			else {
 				false

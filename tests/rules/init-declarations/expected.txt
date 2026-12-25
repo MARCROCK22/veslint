@@ -1,0 +1,56 @@
+tests/rules/init-declarations/cases.ts:1:5	init-declarations	initialized	Variable 'a' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:2:5	init-declarations	initialized	Variable 'b' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:2:15	init-declarations	initialized	Variable 'd' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:6:5	init-declarations	initialized	Variable 'h' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:7:22	init-declarations	initialized	Variable 'j' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:11:38	init-declarations	initialized	Variable 'q' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:15:41	init-declarations	initialized	Variable 'x1' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:16:21	init-declarations	initialized	Variable 'y' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:16:39	init-declarations	initialized	Variable 'ñ' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:16:65	init-declarations	initialized	Variable 'bb' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:17:23	init-declarations	initialized	Variable 'inner' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:17:41	init-declarations	initialized	Variable 'outer' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:20:69	init-declarations	initialized	Variable 'after' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:23:25	init-declarations	initialized	Variable 'after' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:24:18	init-declarations	initialized	Variable 'inner' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:25:12	init-declarations	initialized	Variable 'exported' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:28:14	init-declarations	initialized	Variable 'blockScoped' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:29:36	init-declarations	initialized	Variable 'inCase' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:30:35	init-declarations	initialized	Variable 'inStatic' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:33:13	init-declarations	initialized	Variable 'commented' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:34:5	init-declarations	initialized	Variable 'multiline' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:37:33	init-declarations	initialized	Variable 'deep' should be initialized on declaration.
+tests/rules/init-declarations/cases.ts:39:86	init-declarations	initialized	Variable 'x3' should be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:2:8	init-declarations	notInitialized	Variable 'c' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:7:5	init-declarations	notInitialized	Variable 'i' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:12:26	init-declarations	notInitialized	Variable 's' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:13:27	init-declarations	notInitialized	Variable 'u' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:16:28	init-declarations	notInitialized	Variable 'z' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:16:54	init-declarations	notInitialized	Variable 'aa' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:20:80	init-declarations	notInitialized	Variable 'afterInit' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:26:12	init-declarations	notInitialized	Variable 'exportedInit' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:37:5	init-declarations	notInitialized	Variable 'fnValue' should not be initialized on declaration.
+tests/rules/init-declarations/never-loops/cases.ts:38:5	init-declarations	notInitialized	Variable 'undef' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:2:8	init-declarations	notInitialized	Variable 'c' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:7:5	init-declarations	notInitialized	Variable 'i' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:11:10	init-declarations	notInitialized	Variable 'o' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:11:17	init-declarations	notInitialized	Variable 'p' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:12:10	init-declarations	notInitialized	Variable 'r' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:12:26	init-declarations	notInitialized	Variable 's' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:13:27	init-declarations	notInitialized	Variable 'u' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:14:10	init-declarations	notInitialized	Variable 'v' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:15:10	init-declarations	notInitialized	Variable 'w' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:16:28	init-declarations	notInitialized	Variable 'z' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:16:54	init-declarations	notInitialized	Variable 'aa' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:20:80	init-declarations	notInitialized	Variable 'afterInit' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:26:12	init-declarations	notInitialized	Variable 'exportedInit' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:37:5	init-declarations	notInitialized	Variable 'fnValue' should not be initialized on declaration.
+tests/rules/init-declarations/never/cases.ts:38:5	init-declarations	notInitialized	Variable 'undef' should not be initialized on declaration.
+tests/rules/init-declarations/svelte-never/cases.svelte:3:7	init-declarations	notInitialized	Variable 'state' should not be initialized on declaration.
+tests/rules/init-declarations/svelte-never/cases.svelte:6:41	init-declarations	notInitialized	Variable 'other' should not be initialized on declaration.
+tests/rules/init-declarations/svelte/cases.svelte:2:7	init-declarations	initialized	Variable 'outer' should be initialized on declaration.
+tests/rules/init-declarations/svelte/cases.svelte:6:14	init-declarations	initialized	Variable 'prop' should be initialized on declaration.
+tests/rules/init-declarations/svelte/cases.svelte:9:7	init-declarations	initialized	Variable 'inner' should be initialized on declaration.
+tests/rules/init-declarations/svelte/cases.svelte:12:30	init-declarations	initialized	Variable 'local' should be initialized on declaration.
+tests/rules/init-declarations/vue/cases.vue:2:12	init-declarations	initialized	Variable 'outer' should be initialized on declaration.
+tests/rules/init-declarations/vue/cases.vue:5:5	init-declarations	initialized	Variable 'inner' should be initialized on declaration.

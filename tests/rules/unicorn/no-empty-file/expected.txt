@@ -3,6 +3,12 @@ tests/rules/unicorn/no-empty-file/allow-comments-shebang/cases.ts:1:1	unicorn/no
 tests/rules/unicorn/no-empty-file/allow-comments-statement/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
 tests/rules/unicorn/no-empty-file/bom/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
 tests/rules/unicorn/no-empty-file/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/allow-comments-disabled/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/blank/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/comment/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/config/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
+tests/rules/unicorn/no-empty-file/css/unclosed/cases.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
 tests/rules/unicorn/no-empty-file/empty/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
 tests/rules/unicorn/no-empty-file/reference-block/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.
 tests/rules/unicorn/no-empty-file/reference-late/cases.ts:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.

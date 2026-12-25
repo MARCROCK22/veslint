@@ -1,0 +1,28 @@
+@media (min-width: 600px) and (max-width: 500px) { a { color: red } }
+@media (min-width: 500px) and (max-width: 600px) { a { color: red } }
+@media (width > 600px) and (width < 500px) { a { color: red } }
+@media (600px < width < 500px) { a { color: red } }
+@media (width: 1px) and (width: 2px) { a { color: red } }
+@media screen and (min-width: 1px) and (max-width: 0px), print and (min-height: 10em) and (max-height: 5em) { a { color: red } }
+@media (min-width: 600px) and (min-width: 500px) { a { color: red } }
+@media (min-width: 600PX) and (max-width: 5e2px) { a { color: red } }
+@media (min-width: 60em) and (max-width: 500px) { a { color: red } }
+@media (min-width: 600px) { @media (max-width: 500px) { a { color: red } } }
+@media (orientation: portrait) and (orientation: landscape) { a { color: red } }
+@media (hover: hover) and (hover: none) { a { color: red } }
+@media (min-width: 600px) or (max-width: 500px) { a { color: red } }
+@media not ((min-width: 600px) and (max-width: 500px)) { a { color: red } }
+@media (min-resolution: 2dppx) and (max-resolution: 1dppx) { a { color: red } }
+@media (min-aspect-ratio: 16/9) and (max-aspect-ratio: 4/3) { a { color: red } }
+@media (width: 1px) and (width > 1px) { a { color: red } }
+@media (color) and (color: 0) { a { color: red } }
+@container (min-width: 600px) and (max-width: 500px) { a { color: red } }
+@container name (width > 600px) and (width < 500px) { a { color: red } }
+@container (inline-size > 600px) and (inline-size < 500px) { a { color: red } }
+@supports (min-width: 600px) and (max-width: 500px) { a { color: red } }
+@media (width >= calc(1px + 1px)) and (width < 0px) { a { color: red } }
+@import "a.css" (min-width: 600px) and (max-width: 500px);
+@custom-media --x (color);
+/* é😀 */ @media (min-width: 600px) and (max-width: 599.99px) { a { color: red } }
+@media (width >= 1px) and (width <= 1px) { a { color: red } }
+@media (width > 1px) and (width <= 1px) { a { color: red } }

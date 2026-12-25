@@ -1,5 +1,6 @@
 module rules
 
+import css { Place }
 import importx
 import json2
 import os
@@ -295,6 +296,39 @@ fn ix_package_finding(message_id string, data map[string]string) Finding {
 	}
 }
 
+// uncss_read_package_dirs adds the dependencies of the package.json of each `packageDir`; with one that
+// is not there, or is not read, it gives the report of it.
+fn (o &IxNoExtraneousDependencies) uncss_read_package_dirs(mut resolver importx.Resolver, mut dependencies IxDependencies) []Finding {
+	mut findings := []Finding{}
+	for dir in if o.broken_dirs { []string{} } else { o.package_dirs } {
+		path := importx.join(importx.resolve(os.getwd(), dir), 'package.json')
+		if found := resolver.strict_package(path) {
+			dependencies.add(found.data)
+		} else if o.package_dirs.len == 1 {
+			if !os.exists(path) {
+				findings << ix_package_finding('pkgNotFound', {})
+			} else {
+				findings << ix_package_finding('pkgUnparsable', {
+					'error': v8_json_error(os.read_file(path) or { '' })
+				})
+			}
+		}
+	}
+	return findings
+}
+
+// uncss_no_extraneous_dependencies is the rule on a .css file, which imports nothing the plugin knows of:
+// all it says is that there is no package.json where the option says.
+fn (mut f CssFile) uncss_no_extraneous_dependencies() ! {
+	o := ix_no_extraneous_dependencies_options(f.options)!
+	mut modules := f.checker.ix_modules_of(f.path) or { return }
+	mut dependencies := IxDependencies{}
+	f.uncss_created()
+	for finding in o.uncss_read_package_dirs(mut modules.resolver, mut dependencies) {
+		f.report(finding, 0, Place{0, 0}, Place{0, 0})
+	}
+}
+
 fn (mut c Checker) lint_import_x_no_extraneous_dependencies(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	o := ix_no_extraneous_dependencies_options(c.rule_options(import_x_no_extraneous_dependencies))!
@@ -306,22 +340,8 @@ fn (mut c Checker) lint_import_x_no_extraneous_dependencies(root C.vt_node, abs_
 	if found := own {
 		dependencies.add(found.data)
 	}
-	mut failed := o.broken_dirs
-	for dir in if failed { []string{} } else { o.package_dirs } {
-		path := importx.join(importx.resolve(os.getwd(), dir), 'package.json')
-		if found := modules.resolver.strict_package(path) {
-			dependencies.add(found.data)
-		} else if o.package_dirs.len == 1 {
-			failed = true
-			if !os.exists(path) {
-				findings << ix_package_finding('pkgNotFound', {})
-			} else {
-				findings << ix_package_finding('pkgUnparsable', {
-					'error': v8_json_error(os.read_file(path) or { '' })
-				})
-			}
-		}
-	}
+	findings << o.uncss_read_package_dirs(mut modules.resolver, mut dependencies)
+	failed := o.broken_dirs || findings.len > 0
 	has_package := modules.resolver.package_directory(abs_path) != none
 	if own == none && o.package_dirs.len == 0 && !has_package {
 		return findings

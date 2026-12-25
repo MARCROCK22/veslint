@@ -19,11 +19,11 @@ export default [
   },
   // A rule veslint does not have: whether a directive without rules is unused there cannot be
   // known, so the file of this folder has none.
-  { files: ['other/**'], rules: { 'no-debugger': 'error', 'no-console': 'warn' } },
+  { files: ['other/**'], rules: { 'no-debugger': 'error', 'no-extra-semi': 'warn' } },
   // The directive comments that name those rules, one of veslint's that is off, and others.
   {
     files: ['neighbours/**'],
-    rules: { 'no-debugger': 'error', 'no-console': 'warn', 'no-alert': 'off', '@typescript-eslint/await-thenable': 'off' },
+    rules: { 'no-debugger': 'error', 'no-extra-semi': 'warn', 'no-multi-spaces': 'off', '@typescript-eslint/await-thenable': 'off' },
   },
   {
     files: ['strict/**/*.ts'],

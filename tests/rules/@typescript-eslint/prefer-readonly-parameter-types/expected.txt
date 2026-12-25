@@ -401,3 +401,7 @@ tests/rules/@typescript-eslint/prefer-readonly-parameter-types/no-properties-no-
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/no-properties-no-inferred/cases.ts:146:10	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/no-properties-no-inferred/cases.ts:147:23	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/no-properties-no-inferred/cases.ts:149:13	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/svelte/cases.svelte:3:21	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/svelte/cases.svelte:6:38	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/svelte/cases.svelte:6:72	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/svelte/cases.svelte:7:46	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.

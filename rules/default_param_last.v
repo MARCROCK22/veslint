@@ -16,7 +16,8 @@ fn (mut c Checker) lint_default_param_last(root C.vt_node, abs_path string, mut 
 	t := c.es_tree(root, abs_path) or { return findings }
 	mut checked := 0
 	for i, node in t.nodes {
-		if node.typ !in [.arrow_function_expression, .function_declaration, .function_expression] {
+		if node.typ !in [.arrow_function_expression, .function_declaration, .function_expression]
+			|| i in t.wrapper_functions {
 			continue
 		}
 		checked++

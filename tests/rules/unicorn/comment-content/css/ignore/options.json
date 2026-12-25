@@ -1,0 +1,1 @@
+[{"ignore": ["the api", {"regexp": "URL", "flags": "i"}]}]

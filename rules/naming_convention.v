@@ -1018,6 +1018,11 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				}
 			}
 			'interface_declaration', 'type_alias_declaration' {
+				if c.svelte_wrapper_statement(node) {
+					// A type parameter of the `generics` attribute of a .svelte file: its parent is the
+					// attribute, no TSTypeParameterDeclaration.
+					continue
+				}
 				id := node_field(node, 'name') or { continue }
 				scope := tree.get_scope(node)
 				name := c.identifier_name(id)

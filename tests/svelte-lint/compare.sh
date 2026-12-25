@@ -67,10 +67,11 @@ for ((k = 0; k < ${#alone[@]}; k += 100)); do
 	jobs_files+=("${batch[*]/%//src/*.svelte}")
 done
 # Every rule veslint has: the directories of tests/rules with an expected.txt (not eslint-plugin-svelte's nor
-# @eslint/css's).
+# @eslint/css's, nor the ones of unicorn that are only for CSS, which ESLint refuses here).
 python3 - > "$WORK/rules.json" <<'PY'
 import json, os
 rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d and not d.startswith(('tests/rules/svelte/', 'tests/rules/css/')))
+rules = [r for r in rules if r not in ('unicorn/indent', 'unicorn/no-loss-of-precision')]
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY

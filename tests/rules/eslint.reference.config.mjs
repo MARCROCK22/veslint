@@ -47,9 +47,6 @@ const ported = fs
   .map(file => path.dirname(file))
   .sort();
 
-const withCss = ported
-  .filter(rule => rule.startsWith('css/'))
-  .map(rule => ({ files: [`**/rules/${rule}/**/cases.css`], plugins, language: 'css/css', rules: { [rule]: 'error' } }));
 // The rules of @eslint-community/eslint-plugin-eslint-comments and unicorn/no-abusive-eslint-disable report
 // the directive comments themselves (an unused `eslint-enable`, a duplicate `eslint-disable`…): ESLint's own
 // reports of unused directives are off on their fixtures, as in the RuleTester of the plugins' tests, and
@@ -58,6 +55,11 @@ const linterOptionsOf = rule =>
   rule.startsWith('@eslint-community/eslint-comments/') || rule === 'unicorn/no-abusive-eslint-disable'
     ? { linterOptions: { reportUnusedDisableDirectives: 'off' } }
     : {};
+
+// The rules of @eslint/css, and the ones of other plugins with fixtures for CSS.
+const withCss = ported
+  .filter(rule => rule.startsWith('css/') || fs.readdirSync(path.join(import.meta.dirname, rule), { recursive: true }).some(file => path.basename(file) === 'cases.css'))
+  .map(rule => ({ files: [`**/rules/${rule}/**/cases.css`], plugins, language: 'css/css', rules: { [rule]: 'error' }, ...linterOptionsOf(rule) }));
 
 const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rule => [
   {

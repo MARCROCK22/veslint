@@ -1,0 +1,1 @@
+[{"newIsCapExceptionPattern":"^foo\\..","capIsNewExceptionPattern":"^(?:foo|\\p{Lu}[a-z]+$)"}]

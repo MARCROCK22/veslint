@@ -28,3 +28,13 @@ tests/rules/no-var/cases.ts:75:3	no-var	unexpectedVar	Unexpected var, use let or
 tests/rules/no-var/cases.ts:76:8	no-var	unexpectedVar	Unexpected var, use let or const instead.
 tests/rules/no-var/cases.ts:77:8	no-var	unexpectedVar	Unexpected var, use let or const instead.
 tests/rules/no-var/cases.ts:80:1	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:82:12	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:83:8	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:83:23	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:84:12	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:85:23	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:86:17	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:87:6	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:88:14	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:88:26	no-var	unexpectedVar	Unexpected var, use let or const instead.
+tests/rules/no-var/cases.ts:89:10	no-var	unexpectedVar	Unexpected var, use let or const instead.

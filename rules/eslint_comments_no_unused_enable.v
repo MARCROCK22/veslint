@@ -15,11 +15,17 @@ const ec_nue_messages = {
 fn (mut c Checker) lint_eslint_comments_no_unused_enable(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	d := c.ec_disabled_area(root)
+	stats.checked += d.unused_enable_directives.len
+	findings := uncss_ec_unused_findings(d)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_ec_unused_findings are the reports on the directives that enable what is not disabled.
+fn uncss_ec_unused_findings(d EcDisabledArea) []Finding {
 	mut findings := []Finding{}
 	for item in d.unused_enable_directives {
-		stats.checked++
 		findings << ec_rule_comment_finding(d, item, 'unusedRule', 'unused')
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }

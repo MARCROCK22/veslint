@@ -1,5 +1,6 @@
 module rules
 
+import css { Place }
 import importx
 import json2
 import os
@@ -408,4 +409,15 @@ fn (mut c Checker) unfnc_problem(abs_path string, opts UnfncOptions, mut ignore 
 				lower_extension))
 		}
 	}
+}
+
+// uncss_filename_case is the rule on a .css file, where the column of its report is 0.
+fn (mut f CssFile) uncss_filename_case() ! {
+	mut c := f.checker
+	opts := unfnc_options(f.options)!
+	mut ignore := c.unc_option_regexps(opts.options, 'ignore')!
+	roots := c.unfnc_roots(opts.options)!
+	finding := c.unfnc_problem(f.path, opts, mut ignore, roots) or { return }
+	f.uncss_on_root()
+	f.report(finding, 0, Place{1, 0}, Place{1, 0})
 }

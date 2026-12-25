@@ -36,11 +36,34 @@ veslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every
 veslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v137	turns on @rule-tester/use-every-a, a rule of the test file
+# The octal literals `0123`, `071` and `-012`, which typescript-eslint's parser rejects.
+eslint	no-magic-numbers/r0/v23	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/v23	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-magic-numbers/r0/i9	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/i9	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-magic-numbers/r0/i25	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/i25	typescript-eslint's parser: Octal literals are not allowed.
+# typescript-eslint's parser makes directives of the strings at the start of a static block, and of a
+# program or a function in ECMAScript 3 too.
+eslint	no-unused-expressions/r0/i33	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i33	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i34	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i34	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i36	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i36	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i37	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i37	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i38	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i38	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i39	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i39	typescript-eslint's parser makes a directive of the string, which the rule skips
 # ESLint's core tests are JavaScript linted as TypeScript with typescript-eslint's parser, whose
 # scope manager adds the variables of TypeScript's lib: `globals: {Boolean: "off"}` does not remove
 # the global `Boolean` it declares, so `Boolean()` still references a builtin.
 eslint	no-constant-condition/v153	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
 veslint	no-constant-condition/v153	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
+eslint	no-array-constructor/r0/v11	typescript-eslint's lib declares `Array`, which `globals: {Array: "off"}` does not remove
+veslint	no-array-constructor/r0/v11	typescript-eslint's lib declares `Array`, which `globals: {Array: "off"}` does not remove
 veslint	no-setter-return/v100	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
 eslint	no-setter-return/v100	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
 veslint	no-setter-return/v101	typescript-eslint's lib declares `Object`, which `/* globals Object:off */` does not remove
@@ -412,13 +435,10 @@ veslint	dot-notation/i29	typescript-eslint's parser: Decimals with leading zeros
 # C9: an initializer in `declare var` is a syntax error for typescript-eslint's parser.
 eslint	no-var/r0/i30	typescript-eslint's parser: Initializers are not permitted in ambient contexts.
 veslint	no-var/r0/i30	typescript-eslint's parser: Initializers are not permitted in ambient contexts.
-# These cases turn on a rule the test file defines (custom/use-x, rule-to-test/strict for a disable
-# comment) or a core rule veslint does not port (no-undef-init, one-var).
+# These cases turn on a rule the test file defines (custom/use-x), or disable one with the name
+# RuleTester gives it (rule-to-test/strict).
 eslint	prefer-const/i32	turns on custom/use-x, a rule of the test file
 eslint	prefer-const/i33	turns on custom/use-x, a rule of the test file
-veslint	prefer-const/i49	turns on no-undef-init, which veslint does not port
-veslint	no-var/r0/i66	turns on one-var, which veslint does not port
-veslint	no-var/r0/i67	turns on one-var, which veslint does not port
 eslint	strict/v13	disables rule-to-test/strict, the name RuleTester gives the rule
 veslint	strict/v13	disables rule-to-test/strict, the name RuleTester gives the rule
 # typescript-eslint's scope manager does not read ecmaFeatures.impliedStrict, nor wraps a CommonJS
@@ -1323,14 +1343,6 @@ veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export
 # @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
 # typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
 eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
-# eslint-plugin-react: these cases of jsx-no-undef also turn on ESLint core's no-undef in a comment,
-# which veslint does not port (its own line is the same as ESLint's).
-veslint	react/jsx-no-undef/v5	turns on no-undef, which veslint does not port
-veslint	react/jsx-no-undef/i0	turns on no-undef, which veslint does not port
-veslint	react/jsx-no-undef/i1	turns on no-undef, which veslint does not port
-veslint	react/jsx-no-undef/i2	turns on no-undef, which veslint does not port
-veslint	react/jsx-no-undef/i3	turns on no-undef, which veslint does not port
-veslint	react/jsx-no-undef/i5	turns on no-undef, which veslint does not port
 # @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
 # TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
 eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
@@ -1349,10 +1361,6 @@ eslint	jsx-one-expression-per-line/i137	the expected output takes several passes
 veslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
 eslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
 veslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
-# unicorn/prefer-smaller-scope: a type or a type parameter named `await` in a module, which TypeScript 7.1's parser
-# reads again with `await` an await expression and rejects, and typescript-eslint's TypeScript 6 parser accepts.
-veslint	prefer-smaller-scope/r1/i17	TypeScript 7.1 rejects a type named `await` in a module
-veslint	prefer-smaller-scope/r1/i18	TypeScript 7.1 rejects a type parameter named `await` in a module
 # unicorn/no-invalid-boolean-attribute-value: a `file.js` case whose element has its type only in a JSDoc comment.
 eslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
@@ -1444,11 +1452,29 @@ veslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTo
 # unicorn/prefer-includes: TypeScript 7.1's lib.esnext.iterator.d.ts has `IteratorObject.includes`, TypeScript 6's does not.
 veslint	prefer-includes/r10/v5	the union of an array and an iterator has `includes` with TypeScript 7.1's lib, so the rule reports `some`
 
-# unicorn/prefer-await: a parameter named `await` in a script, which TypeScript 7.1's parser reads as an await expression
-# without its operand and typescript-eslint's TypeScript 6 parser accepts.
-veslint	prefer-await/r5/i4	TypeScript 7.1 rejects a parameter named `await`
 # unicorn/filename-case: a file whose name has a line break, which the list of the files of the harness cannot say.
 veslint	filename-case/r3/i64	the name of the file has a line break
+# ESLint core's no-unused-vars: `custom/use-every-a` is a rule of its test file, and the octal literal
+# `00` is one that typescript-eslint's parser rejects.
+eslint	no-unused-vars/v74	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v74	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v75	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v75	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v76	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v76	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v142	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v142	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/i272	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i272	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i273	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i273	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i274	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i274	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i275	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i275	typescript-eslint's parser: Octal literals are not allowed.
+# In ECMAScript 5 a block is no scope for eslint-scope, but it is one for typescript-eslint's.
+eslint	no-use-before-define/r0/i9	the function of a block is not the one called outside, in typescript-eslint's scopes
+veslint	no-use-before-define/r0/i9	the function of a block is not the one called outside, in typescript-eslint's scopes
 # unicorn/no-unsafe-buffer-conversion: the cases that declare their own `interface Buffer` in the default project, where the
 # fixtures have @types/node (unicorn's repository gives its tests none): the declaration adds to Node's Buffer, a Uint8Array.
 eslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
@@ -1457,3 +1483,54 @@ eslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one 
 veslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/v52	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one of @types/node, which the fixtures have
+# ESLint's max-classes-per-file, accessor-pairs and no-await-in-loop: a disable comment with the name RuleTester gives the
+# rule, globals that typescript-eslint's lib declares again, and an initializer its parser rejects.
+eslint	max-classes-per-file/v3	disables rule-to-test/max-classes-per-file, the name RuleTester gives the rule
+veslint	max-classes-per-file/v3	disables rule-to-test/max-classes-per-file, the name RuleTester gives the rule
+eslint	accessor-pairs/r0/v77	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
+veslint	accessor-pairs/r0/v77	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
+eslint	accessor-pairs/r0/v78	typescript-eslint's lib declares `Object`, which `/* globals Object:off */` does not remove
+veslint	accessor-pairs/r0/v78	typescript-eslint's lib declares `Object`, which `/* globals Object:off */` does not remove
+eslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `globals: {Object: "off"}` does not remove
+veslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `globals: {Object: "off"}` does not remove
+eslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+veslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+# no-eval and no-undef of ESLint core: typescript-eslint's parser does not give ecmaFeatures.impliedStrict to its scope
+# manager, which reads a 'use strict' directive in ECMAScript 3 too, and whose lib declares Intl with any ecmaVersion.
+eslint	no-eval/v21	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-eval/v21	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-eval/i39	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-eval/i39	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-undef/i5	typescript-eslint's lib declares the global, which `off` or the ecmaVersion does not remove
+veslint	no-undef/i5	typescript-eslint's lib declares the global, which `off` or the ecmaVersion does not remove
+# id-denylist of ESLint: names that are no globals with espree and `ecmaVersion: 5`. typescript-eslint's parser declares the
+# values of the tsconfig's `lib` in the global scope, and the rule leaves the references to globals alone.
+eslint	id-denylist/i81	a `globals Number: off` comment does not remove the Number of the tsconfig's `lib`
+eslint	id-denylist/i82	Map is a global of the tsconfig's `lib`
+veslint	id-denylist/i81	a `globals Number: off` comment does not remove the Number of the tsconfig's `lib`
+veslint	id-denylist/i82	Map is a global of the tsconfig's `lib`
+# new-cap: String is a global of the tsconfig's `lib` for typescript-eslint's parser, whatever `languageOptions.globals` says.
+eslint	new-cap/i39	String is a global of the tsconfig's `lib`, also with `globals: { String: 'off' }`
+veslint	new-cap/i39	String is a global of the tsconfig's `lib`, also with `globals: { String: 'off' }`
+# capitalized-comments and no-inline-comments: directive comments that suppress nothing, which ESLint reports as unused
+# directives (reportUnusedDisableDirectives), and HTML-like comments, which only a script in JavaScript has.
+eslint	capitalized-comments/v31	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v31	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v32	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v32	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v34	ESLint reports the unused eslint-enable directive of the case
+veslint	capitalized-comments/v34	ESLint reports the unused eslint-enable directive of the case
+eslint	capitalized-comments/v81	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v81	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v82	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v82	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v84	ESLint reports the unused eslint-enable directive of the case
+veslint	capitalized-comments/v84	ESLint reports the unused eslint-enable directive of the case
+eslint	capitalized-comments/i63	TypeScript has no HTML-like comments: `<!--` is a syntax error
+veslint	capitalized-comments/i63	TypeScript has no HTML-like comments: `<!--` is a syntax error
+eslint	capitalized-comments/i64	TypeScript has no HTML-like comments: `<!--` is a syntax error
+veslint	capitalized-comments/i64	TypeScript has no HTML-like comments: `<!--` is a syntax error
+eslint	no-inline-comments/v3	ESLint reports the unused eslint-disable directive of the case
+veslint	no-inline-comments/v3	ESLint reports the unused eslint-disable directive of the case
+eslint	no-inline-comments/v4	ESLint reports the unused eslint-disable directive of the case
+veslint	no-inline-comments/v4	ESLint reports the unused eslint-disable directive of the case

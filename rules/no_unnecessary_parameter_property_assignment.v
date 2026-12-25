@@ -232,5 +232,5 @@ fn (c &Checker) nuppa_is_parameter_property(parameter C.vt_node, name string) bo
 		return false
 	}
 	pattern := node_field(parameter, 'pattern') or { return false }
-	return node_kind(pattern) == 'identifier' && c.identifier_name(pattern) == name
+	return node_kind(pattern) in ['identifier', 'undefined'] && c.identifier_name(pattern) == name
 }

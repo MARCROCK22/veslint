@@ -6,3 +6,9 @@ tests/rules/vars-on-top/cases.ts:27:3	vars-on-top	top	All 'var' declarations mus
 tests/rules/vars-on-top/cases.ts:35:5	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
 tests/rules/vars-on-top/cases.ts:44:3	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
 tests/rules/vars-on-top/cases.ts:49:3	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/cases.ts:53:12	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/cases.ts:54:8	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/cases.ts:54:23	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/cases.ts:55:12	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/cases.ts:56:17	vars-on-top	top	All 'var' declarations must be at the top of the function scope.
+tests/rules/vars-on-top/vue-two-scripts/cases.vue:9:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.

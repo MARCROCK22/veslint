@@ -123,3 +123,8 @@ tests/rules/@stylistic/max-statements-per-line/two/cases.ts:46:30	@stylistic/max
 tests/rules/@stylistic/max-statements-per-line/two/cases.ts:47:22	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 2.
 tests/rules/@stylistic/max-statements-per-line/two/cases.ts:49:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.
 tests/rules/@stylistic/max-statements-per-line/two/cases.ts:51:32	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.
+tests/rules/@stylistic/max-statements-per-line/vue-separators/cases.vue:6:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.
+tests/rules/@stylistic/max-statements-per-line/vue-separators/cases.vue:10:39	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.
+tests/rules/@stylistic/max-statements-per-line/vue-separators/cases.vue:14:16	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 1.
+tests/rules/@stylistic/max-statements-per-line/vue-separators/cases.vue:15:7	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.
+tests/rules/@stylistic/max-statements-per-line/vue-separators/cases.vue:16:5	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.

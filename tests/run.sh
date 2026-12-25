@@ -194,7 +194,7 @@ phase "exact outputs of the identifier modes"
 # fixes.txt: its exact output with --fixes (each line with the fix, the suggestions and the end).
 extra_args=()
 lint_cases() { # rule files...
-	local rule=$1 key group_key='' status=0 f
+	local rule=$1 key group_key='' status=0 f css group_css=''
 	local out=${rule//\//__} # a file name for the rule
 	shift
 	local group=()
@@ -211,6 +211,8 @@ lint_cases() { # rule files...
 			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
 			[[ $options != ', ]' ]] || options=']' # an options.json without any: []
+			# A rule that is not for CSS alone lints a .css file where the configuration has its language.
+			[[ -n $group_css ]] && linter+='"language": "css/css", '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi
@@ -224,9 +226,12 @@ lint_cases() { # rule files...
 	for f in "$@"; do
 		key=$(dirname "$f")/options.json
 		[[ -f $key ]] || key=''
-		if [[ $key != "$group_key" ]]; then
+		css=''
+		[[ $f == *.css ]] && css=1
+		if [[ $key != "$group_key" || $css != "$group_css" ]]; then
 			run_group
 			group_key=$key
+			group_css=$css
 		fi
 		group+=("$f")
 	done
@@ -1345,14 +1350,14 @@ fi
 
 # CSS files (css_files.v, rules/css_file.v): the projects of tests/css-lint give what ESLint gives with
 # @eslint/css, as pinned by tests/css-lint/pin.sh; their configurations need its packages.
-if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/eval/spider-byte/node_modules ]]; then
+if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/upstream/plugins-new/node_modules && -d build/eval/spider-byte/node_modules ]]; then
 	mkdir -p "$TMP/css-lint"
 	code=0
 	python3 tests/css-lint/check.py ./veslint "$TMP/css-lint" > "$TMP/css-lint.log" 2>&1 || code=$?
 	report "$TMP/css-lint.log"
 	[[ $code -eq 0 ]] || ko "CSS files: tests/css-lint/check.py (code $code)"
 else
-	echo "skip   CSS files with their configurations: they need bun and build/upstream/css-deps (tests/oracles/setup.sh)"
+	echo "skip   CSS files with their configurations: they need bun, build/upstream/css-deps and build/upstream/plugins-new (tests/oracles/setup.sh)"
 fi
 
 # The React Compiler's own test cases, with every rule of the compiler (tests/react-compiler-lint): what
@@ -1366,14 +1371,14 @@ else
 fi
 
 phase "directives, --fix, configurations and the command line"
-# `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of
-# other plugins), with every rule of tests/rules and its default options.
+# `eslint --print-config`: numeric severities, a rule veslint does not have turned off and
+# rules of other plugins), with every rule of tests/rules and its default options.
 mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 [[ $seyfert_skipped -eq 0 ]] || mapfile -t all_cases < <(printf '%s\n' "${all_cases[@]}" | grep -v '^tests/rules/seyfert/')
 cat > "$TMP/all.json" << 'JSON'
 {"rules": {
   "@typescript-eslint/no-floating-promises": [2], "@typescript-eslint/await-thenable": [2],
-  "require-await": [0], "@typescript-eslint/require-await": [2],
+  "indent": [0, 4], "@typescript-eslint/require-await": [2],
   "@typescript-eslint/return-await": [2, "in-try-catch"], "@typescript-eslint/no-misused-promises": [2],
   "@typescript-eslint/no-unsafe-argument": [2], "@typescript-eslint/no-unsafe-assignment": [2],
   "@typescript-eslint/no-unsafe-call": [2], "@typescript-eslint/no-unsafe-member-access": [2, {"allowOptionalChaining": false}],
@@ -1409,11 +1414,14 @@ alone_args() {
 		echo --rule "$1" --no-config-lookup
 	fi
 }
-# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule of
-# @eslint/css and the others for the rest.
+# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule that
+# runs on them (its directory has fixtures of CSS), and only those for one that is for CSS alone.
 alone_cases() {
-	case $1 in
-		css/*) printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+	local kinds
+	kinds=$(find "tests/rules/$1" -name 'cases.*' | sed 's/.*\.//' | sort -u | tr '\n' ' ')
+	case $kinds in
+		'css ') printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+		*css*) printf '%s\n' "${all_cases[@]}" ;;
 		*) printf '%s\n' "${all_cases[@]}" | grep -v '\.css$' ;;
 	esac
 }
@@ -1525,7 +1533,7 @@ expect_usage_error "--config rejects unknown options" \
 printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allowAny": "yes"}]}}' > "$TMP/type.json"
 expect_usage_error "--config rejects an option of the wrong type" \
 	'Value "yes" should be boolean.' --config "$TMP/type.json" app.ts
-printf '{"rules": {"require-await": "error", "semi": ["error", "always"], "quotes": "error", "await-thenable": "error", "no-floating-promises": "error"}}' > "$TMP/core.json"
+printf '{"rules": {"indent": "error", "semi": ["error", "always"], "quotes": "error", "await-thenable": "error", "no-floating-promises": "error"}}' > "$TMP/core.json"
 expect_usage_error "--config: a name without its plugin is a rule of ESLint core, not one of veslint" \
 	"does not enable any veslint rule" --config "$TMP/core.json" app.ts
 # What ESLint does not take in a configuration (tests/config-errors): the error is

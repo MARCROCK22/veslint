@@ -904,10 +904,10 @@ fn test_rule_options_are_validated_like_eslint() {
 					value: value
 				}]
 			}
-			// The rules of @eslint/css are for the files of its language.
+			// The rules of @eslint/css, and some others, are only for the files of its language.
 			apply_inline_rules(mut result, LintConfig{
 				css: CssOptions{
-					plugin: if is_css_rule(id) { 'css' } else { '' }
+					plugin: if uncss_is_only_rule(id) { 'css' } else { '' }
 				}
 			})
 			inline := if result.problems.len == 0 { '' } else { result.problems[0].text }

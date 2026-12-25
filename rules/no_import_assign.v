@@ -43,7 +43,7 @@ fn (mut c Checker) lint_no_import_assign(root C.vt_node, abs_path string, mut st
 						stmt:       position_of(nia_write_node(id))
 						message_id: message_id
 						data:       {
-							'name': c.text(id)
+							'name': c.identifier_name(id)
 						}
 					}
 				}

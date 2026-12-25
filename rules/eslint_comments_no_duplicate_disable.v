@@ -15,12 +15,18 @@ const ec_ndd_messages = {
 fn (mut c Checker) lint_eslint_comments_no_duplicate_disable(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	d := c.ec_disabled_area(root)
+	stats.checked += d.duplicate_disable_directives.len
+	findings := uncss_ec_duplicate_findings(d)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_ec_duplicate_findings are the reports on the directives that disable what already is.
+fn uncss_ec_duplicate_findings(d EcDisabledArea) []Finding {
 	mut findings := []Finding{}
 	for item in d.duplicate_disable_directives {
-		stats.checked++
 		findings << ec_rule_comment_finding(d, item, 'duplicateRule', 'duplicate')
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }
 

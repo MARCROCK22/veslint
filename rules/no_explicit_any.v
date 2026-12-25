@@ -190,6 +190,7 @@ fn nea_is_valid_function(t &estree.EsTree, node int) bool {
 		.function_expression, .ts_call_signature_declaration, .ts_constructor_type,
 		.ts_construct_signature_declaration, .ts_declare_function, .ts_empty_body_function_expression,
 		.ts_function_type, .ts_method_signature]
+		&& node !in t.wrapper_functions
 }
 
 // nea_is_rest_element_in_function ports isNodeRestElementInFunction.

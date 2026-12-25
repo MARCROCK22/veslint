@@ -1,0 +1,271 @@
+tests/rules/new-cap/bom/cases.svelte:1:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	1	48
+tests/rules/new-cap/calls-only/cases.ts:5:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	2
+tests/rules/new-cap/calls-only/cases.ts:5:6	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	9
+tests/rules/new-cap/calls-only/cases.ts:5:17	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	20
+tests/rules/new-cap/calls-only/cases.ts:5:28	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	33
+tests/rules/new-cap/calls-only/cases.ts:5:42	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	47
+tests/rules/new-cap/calls-only/cases.ts:5:83	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	86
+tests/rules/new-cap/calls-only/cases.ts:5:95	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	98
+tests/rules/new-cap/calls-only/cases.ts:5:102	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	105
+tests/rules/new-cap/calls-only/cases.ts:5:116	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	119
+tests/rules/new-cap/calls-only/cases.ts:5:131	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	134
+tests/rules/new-cap/calls-only/cases.ts:5:144	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	147
+tests/rules/new-cap/calls-only/cases.ts:5:152	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	155
+tests/rules/new-cap/calls-only/cases.ts:5:171	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	174
+tests/rules/new-cap/calls-only/cases.ts:6:7	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	9
+tests/rules/new-cap/calls-only/cases.ts:6:13	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	14
+tests/rules/new-cap/calls-only/cases.ts:6:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	20
+tests/rules/new-cap/calls-only/cases.ts:6:47	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	50
+tests/rules/new-cap/calls-only/cases.ts:6:83	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	86
+tests/rules/new-cap/calls-only/cases.ts:6:97	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	100
+tests/rules/new-cap/calls-only/cases.ts:7:119	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	122
+tests/rules/new-cap/calls-only/cases.ts:7:126	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	133
+tests/rules/new-cap/calls-only/cases.ts:8:71	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	76
+tests/rules/new-cap/calls-only/cases.ts:8:86	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	91
+tests/rules/new-cap/calls-only/cases.ts:8:103	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	108
+tests/rules/new-cap/calls-only/cases.ts:8:164	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	169
+tests/rules/new-cap/calls-only/cases.ts:8:178	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	184
+tests/rules/new-cap/calls-only/cases.ts:8:204	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	209
+tests/rules/new-cap/calls-only/cases.ts:8:236	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	241
+tests/rules/new-cap/calls-only/cases.ts:9:143	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	146
+tests/rules/new-cap/calls-only/cases.ts:9:150	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	153
+tests/rules/new-cap/calls-only/cases.ts:9:166	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	169
+tests/rules/new-cap/calls-only/cases.ts:10:72	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	77
+tests/rules/new-cap/calls-only/cases.ts:10:87	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	90
+tests/rules/new-cap/calls-only/cases.ts:10:106	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	111
+tests/rules/new-cap/calls-only/cases.ts:10:128	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	131
+tests/rules/new-cap/calls-only/cases.ts:11:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	29
+tests/rules/new-cap/calls-only/cases.ts:11:49	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	54
+tests/rules/new-cap/calls-only/cases.ts:11:79	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	85
+tests/rules/new-cap/calls-only/cases.ts:12:2	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	11
+tests/rules/new-cap/calls-only/cases.ts:12:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	38
+tests/rules/new-cap/calls-only/cases.ts:12:52	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	55
+tests/rules/new-cap/calls-only/cases.ts:12:64	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	70
+tests/rules/new-cap/calls-only/cases.ts:12:81	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	87
+tests/rules/new-cap/calls-only/cases.ts:12:113	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	119
+tests/rules/new-cap/calls-only/cases.ts:14:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	26
+tests/rules/new-cap/calls-only/cases.ts:14:62	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	65
+tests/rules/new-cap/calls-only/cases.ts:15:41	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	44
+tests/rules/new-cap/calls-only/cases.ts:15:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	48
+tests/rules/new-cap/calls-only/cases.ts:18:10	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	18	13
+tests/rules/new-cap/cases.ts:2:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	6
+tests/rules/new-cap/cases.ts:2:27	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	30
+tests/rules/new-cap/cases.ts:2:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	62
+tests/rules/new-cap/cases.ts:2:75	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	80
+tests/rules/new-cap/cases.ts:2:107	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	110
+tests/rules/new-cap/cases.ts:2:121	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	124
+tests/rules/new-cap/cases.ts:3:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	7
+tests/rules/new-cap/cases.ts:3:54	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	56
+tests/rules/new-cap/cases.ts:3:74	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	75
+tests/rules/new-cap/cases.ts:3:95	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	98
+tests/rules/new-cap/cases.ts:4:10	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	13
+tests/rules/new-cap/cases.ts:4:40	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	43
+tests/rules/new-cap/cases.ts:4:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	60
+tests/rules/new-cap/cases.ts:5:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	2
+tests/rules/new-cap/cases.ts:5:6	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	9
+tests/rules/new-cap/cases.ts:5:17	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	20
+tests/rules/new-cap/cases.ts:5:28	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	33
+tests/rules/new-cap/cases.ts:5:42	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	47
+tests/rules/new-cap/cases.ts:5:83	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	86
+tests/rules/new-cap/cases.ts:5:95	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	98
+tests/rules/new-cap/cases.ts:5:102	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	105
+tests/rules/new-cap/cases.ts:5:116	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	119
+tests/rules/new-cap/cases.ts:5:131	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	134
+tests/rules/new-cap/cases.ts:5:144	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	147
+tests/rules/new-cap/cases.ts:5:152	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	155
+tests/rules/new-cap/cases.ts:5:171	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	174
+tests/rules/new-cap/cases.ts:6:7	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	9
+tests/rules/new-cap/cases.ts:6:13	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	14
+tests/rules/new-cap/cases.ts:6:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	20
+tests/rules/new-cap/cases.ts:6:47	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	50
+tests/rules/new-cap/cases.ts:6:83	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	86
+tests/rules/new-cap/cases.ts:6:97	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	100
+tests/rules/new-cap/cases.ts:7:119	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	122
+tests/rules/new-cap/cases.ts:7:126	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	133
+tests/rules/new-cap/cases.ts:8:71	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	76
+tests/rules/new-cap/cases.ts:8:86	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	91
+tests/rules/new-cap/cases.ts:8:103	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	108
+tests/rules/new-cap/cases.ts:8:164	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	169
+tests/rules/new-cap/cases.ts:8:178	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	184
+tests/rules/new-cap/cases.ts:8:204	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	209
+tests/rules/new-cap/cases.ts:8:236	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	241
+tests/rules/new-cap/cases.ts:9:143	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	146
+tests/rules/new-cap/cases.ts:9:150	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	153
+tests/rules/new-cap/cases.ts:9:166	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	169
+tests/rules/new-cap/cases.ts:10:72	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	77
+tests/rules/new-cap/cases.ts:10:87	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	90
+tests/rules/new-cap/cases.ts:10:106	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	111
+tests/rules/new-cap/cases.ts:10:128	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	131
+tests/rules/new-cap/cases.ts:11:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	29
+tests/rules/new-cap/cases.ts:11:49	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	54
+tests/rules/new-cap/cases.ts:11:79	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	85
+tests/rules/new-cap/cases.ts:12:2	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	11
+tests/rules/new-cap/cases.ts:12:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	38
+tests/rules/new-cap/cases.ts:12:52	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	55
+tests/rules/new-cap/cases.ts:12:64	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	70
+tests/rules/new-cap/cases.ts:12:81	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	87
+tests/rules/new-cap/cases.ts:12:113	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	119
+tests/rules/new-cap/cases.ts:14:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	26
+tests/rules/new-cap/cases.ts:14:62	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	65
+tests/rules/new-cap/cases.ts:14:79	new-cap	lower	A constructor name should not start with a lowercase letter.	end	14	82
+tests/rules/new-cap/cases.ts:15:41	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	44
+tests/rules/new-cap/cases.ts:15:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	48
+tests/rules/new-cap/cases.ts:15:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	15	56
+tests/rules/new-cap/cases.ts:17:120	new-cap	lower	A constructor name should not start with a lowercase letter.	end	17	124
+tests/rules/new-cap/cases.ts:18:10	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	18	13
+tests/rules/new-cap/exceptions/cases.ts:2:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	62
+tests/rules/new-cap/exceptions/cases.ts:2:75	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	80
+tests/rules/new-cap/exceptions/cases.ts:3:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	7
+tests/rules/new-cap/exceptions/cases.ts:3:54	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	56
+tests/rules/new-cap/exceptions/cases.ts:4:10	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	13
+tests/rules/new-cap/exceptions/cases.ts:4:40	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	43
+tests/rules/new-cap/exceptions/cases.ts:4:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	60
+tests/rules/new-cap/exceptions/cases.ts:5:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	2
+tests/rules/new-cap/exceptions/cases.ts:6:7	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	9
+tests/rules/new-cap/exceptions/cases.ts:6:13	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	14
+tests/rules/new-cap/exceptions/cases.ts:6:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	20
+tests/rules/new-cap/exceptions/cases.ts:7:119	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	122
+tests/rules/new-cap/exceptions/cases.ts:7:126	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	133
+tests/rules/new-cap/exceptions/cases.ts:8:71	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	76
+tests/rules/new-cap/exceptions/cases.ts:8:86	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	91
+tests/rules/new-cap/exceptions/cases.ts:8:103	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	108
+tests/rules/new-cap/exceptions/cases.ts:8:164	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	169
+tests/rules/new-cap/exceptions/cases.ts:8:178	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	184
+tests/rules/new-cap/exceptions/cases.ts:8:204	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	209
+tests/rules/new-cap/exceptions/cases.ts:8:236	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	241
+tests/rules/new-cap/exceptions/cases.ts:9:143	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	146
+tests/rules/new-cap/exceptions/cases.ts:9:150	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	153
+tests/rules/new-cap/exceptions/cases.ts:9:166	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	169
+tests/rules/new-cap/exceptions/cases.ts:10:72	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	77
+tests/rules/new-cap/exceptions/cases.ts:10:87	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	90
+tests/rules/new-cap/exceptions/cases.ts:10:106	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	111
+tests/rules/new-cap/exceptions/cases.ts:10:128	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	131
+tests/rules/new-cap/exceptions/cases.ts:11:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	29
+tests/rules/new-cap/exceptions/cases.ts:11:49	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	54
+tests/rules/new-cap/exceptions/cases.ts:11:79	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	85
+tests/rules/new-cap/exceptions/cases.ts:12:2	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	11
+tests/rules/new-cap/exceptions/cases.ts:12:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	38
+tests/rules/new-cap/exceptions/cases.ts:12:64	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	70
+tests/rules/new-cap/exceptions/cases.ts:12:81	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	87
+tests/rules/new-cap/exceptions/cases.ts:12:113	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	119
+tests/rules/new-cap/exceptions/cases.ts:14:79	new-cap	lower	A constructor name should not start with a lowercase letter.	end	14	82
+tests/rules/new-cap/exceptions/cases.ts:15:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	15	56
+tests/rules/new-cap/exceptions/cases.ts:17:120	new-cap	lower	A constructor name should not start with a lowercase letter.	end	17	124
+tests/rules/new-cap/jsx/cases.tsx:2:19	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	2	22
+tests/rules/new-cap/jsx/cases.tsx:2:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	2	36
+tests/rules/new-cap/jsx/cases.tsx:2:47	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	50
+tests/rules/new-cap/jsx/cases.tsx:2:55	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	2	64
+tests/rules/new-cap/jsx/cases.tsx:2:78	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	81
+tests/rules/new-cap/new-only/cases.ts:2:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	6
+tests/rules/new-cap/new-only/cases.ts:2:27	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	30
+tests/rules/new-cap/new-only/cases.ts:2:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	62
+tests/rules/new-cap/new-only/cases.ts:2:75	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	80
+tests/rules/new-cap/new-only/cases.ts:2:107	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	110
+tests/rules/new-cap/new-only/cases.ts:2:121	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	124
+tests/rules/new-cap/new-only/cases.ts:3:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	7
+tests/rules/new-cap/new-only/cases.ts:3:54	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	56
+tests/rules/new-cap/new-only/cases.ts:3:74	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	75
+tests/rules/new-cap/new-only/cases.ts:3:95	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	98
+tests/rules/new-cap/new-only/cases.ts:4:10	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	13
+tests/rules/new-cap/new-only/cases.ts:4:40	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	43
+tests/rules/new-cap/new-only/cases.ts:4:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	60
+tests/rules/new-cap/new-only/cases.ts:14:79	new-cap	lower	A constructor name should not start with a lowercase letter.	end	14	82
+tests/rules/new-cap/new-only/cases.ts:15:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	15	56
+tests/rules/new-cap/new-only/cases.ts:17:120	new-cap	lower	A constructor name should not start with a lowercase letter.	end	17	124
+tests/rules/new-cap/no-properties/cases.ts:2:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	6
+tests/rules/new-cap/no-properties/cases.ts:3:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	7
+tests/rules/new-cap/no-properties/cases.ts:3:54	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	56
+tests/rules/new-cap/no-properties/cases.ts:3:74	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	75
+tests/rules/new-cap/no-properties/cases.ts:5:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	2
+tests/rules/new-cap/no-properties/cases.ts:5:6	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	9
+tests/rules/new-cap/no-properties/cases.ts:5:102	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	105
+tests/rules/new-cap/no-properties/cases.ts:5:152	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	155
+tests/rules/new-cap/no-properties/cases.ts:6:7	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	9
+tests/rules/new-cap/no-properties/cases.ts:6:13	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	14
+tests/rules/new-cap/no-properties/cases.ts:6:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	20
+tests/rules/new-cap/no-properties/cases.ts:7:119	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	122
+tests/rules/new-cap/no-properties/cases.ts:7:126	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	133
+tests/rules/new-cap/no-properties/cases.ts:9:150	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	153
+tests/rules/new-cap/no-properties/cases.ts:10:72	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	77
+tests/rules/new-cap/no-properties/cases.ts:11:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	29
+tests/rules/new-cap/no-properties/cases.ts:11:49	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	54
+tests/rules/new-cap/no-properties/cases.ts:12:2	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	11
+tests/rules/new-cap/no-properties/cases.ts:12:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	38
+tests/rules/new-cap/no-properties/cases.ts:12:52	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	55
+tests/rules/new-cap/no-properties/cases.ts:12:81	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	87
+tests/rules/new-cap/no-properties/cases.ts:14:23	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	26
+tests/rules/new-cap/no-properties/cases.ts:15:41	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	44
+tests/rules/new-cap/no-properties/cases.ts:15:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	48
+tests/rules/new-cap/no-properties/cases.ts:15:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	15	56
+tests/rules/new-cap/no-properties/cases.ts:18:10	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	18	13
+tests/rules/new-cap/patterns/cases.ts:2:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	6
+tests/rules/new-cap/patterns/cases.ts:2:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	62
+tests/rules/new-cap/patterns/cases.ts:2:75	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	80
+tests/rules/new-cap/patterns/cases.ts:3:5	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	7
+tests/rules/new-cap/patterns/cases.ts:3:54	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	56
+tests/rules/new-cap/patterns/cases.ts:3:74	new-cap	lower	A constructor name should not start with a lowercase letter.	end	3	75
+tests/rules/new-cap/patterns/cases.ts:4:10	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	13
+tests/rules/new-cap/patterns/cases.ts:4:40	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	43
+tests/rules/new-cap/patterns/cases.ts:4:57	new-cap	lower	A constructor name should not start with a lowercase letter.	end	4	60
+tests/rules/new-cap/patterns/cases.ts:5:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	5	2
+tests/rules/new-cap/patterns/cases.ts:6:13	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	14
+tests/rules/new-cap/patterns/cases.ts:6:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	20
+tests/rules/new-cap/patterns/cases.ts:6:83	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	86
+tests/rules/new-cap/patterns/cases.ts:6:97	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	6	100
+tests/rules/new-cap/patterns/cases.ts:8:71	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	76
+tests/rules/new-cap/patterns/cases.ts:8:86	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	91
+tests/rules/new-cap/patterns/cases.ts:8:103	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	108
+tests/rules/new-cap/patterns/cases.ts:8:204	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	209
+tests/rules/new-cap/patterns/cases.ts:8:236	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	241
+tests/rules/new-cap/patterns/cases.ts:9:150	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	9	153
+tests/rules/new-cap/patterns/cases.ts:10:87	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	90
+tests/rules/new-cap/patterns/cases.ts:10:106	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	111
+tests/rules/new-cap/patterns/cases.ts:10:128	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	10	131
+tests/rules/new-cap/patterns/cases.ts:11:79	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	85
+tests/rules/new-cap/patterns/cases.ts:12:113	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	119
+tests/rules/new-cap/patterns/cases.ts:14:62	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	65
+tests/rules/new-cap/patterns/cases.ts:14:79	new-cap	lower	A constructor name should not start with a lowercase letter.	end	14	82
+tests/rules/new-cap/patterns/cases.ts:15:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	15	56
+tests/rules/new-cap/patterns/cases.ts:17:120	new-cap	lower	A constructor name should not start with a lowercase letter.	end	17	124
+tests/rules/new-cap/svelte-crlf/cases.svelte:1:137	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	1	140
+tests/rules/new-cap/svelte-crlf/cases.svelte:7:72	new-cap	lower	A constructor name should not start with a lowercase letter.	end	7	75
+tests/rules/new-cap/svelte-crlf/cases.svelte:12:66	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	69
+tests/rules/new-cap/svelte-crlf/cases.svelte:20:62	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	20	65
+tests/rules/new-cap/svelte-template-first/cases.svelte:1:137	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	1	140
+tests/rules/new-cap/svelte-template-first/cases.svelte:7:72	new-cap	lower	A constructor name should not start with a lowercase letter.	end	7	75
+tests/rules/new-cap/svelte-template-first/cases.svelte:12:66	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	69
+tests/rules/new-cap/svelte-template-first/cases.svelte:20:62	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	20	65
+tests/rules/new-cap/svelte-template-only/cases.svelte:1:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	1	48
+tests/rules/new-cap/svelte/cases.svelte:3:2	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	3	5
+tests/rules/new-cap/svelte/cases.svelte:3:9	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	3	15
+tests/rules/new-cap/svelte/cases.svelte:7:28	new-cap	lower	A constructor name should not start with a lowercase letter.	end	7	31
+tests/rules/new-cap/svelte/cases.svelte:7:48	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	52
+tests/rules/new-cap/svelte/cases.svelte:8:18	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	21
+tests/rules/new-cap/svelte/cases.svelte:8:42	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	8	46
+tests/rules/new-cap/svelte/cases.svelte:11:37	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	40
+tests/rules/new-cap/svelte/cases.svelte:11:49	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	55
+tests/rules/new-cap/svelte/cases.svelte:11:64	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	67
+tests/rules/new-cap/svelte/cases.svelte:11:75	new-cap	lower	A constructor name should not start with a lowercase letter.	end	11	78
+tests/rules/new-cap/svelte/cases.svelte:11:92	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	11	98
+tests/rules/new-cap/svelte/cases.svelte:12:33	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	36
+tests/rules/new-cap/svelte/cases.svelte:12:45	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	49
+tests/rules/new-cap/svelte/cases.svelte:12:68	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	71
+tests/rules/new-cap/svelte/cases.svelte:12:75	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	12	80
+tests/rules/new-cap/svelte/cases.svelte:13:13	new-cap	lower	A constructor name should not start with a lowercase letter.	end	13	20
+tests/rules/new-cap/svelte/cases.svelte:13:35	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	13	40
+tests/rules/new-cap/svelte/cases.svelte:13:60	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	13	67
+tests/rules/new-cap/svelte/cases.svelte:14:29	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	14	35
+tests/rules/new-cap/svelte/cases.svelte:15:10	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	15	13
+tests/rules/new-cap/svelte/cases.svelte:16:14	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	16	17
+tests/rules/new-cap/svelte/cases.svelte:17:8	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	17	12
+tests/rules/new-cap/svelte/cases.svelte:18:6	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	18	9
+tests/rules/new-cap/svelte/cases.svelte:19:15	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	19	18
+tests/rules/new-cap/svelte/cases.svelte:19:34	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	19	40
+tests/rules/new-cap/vue-crlf/cases.vue:8:71	new-cap	lower	A constructor name should not start with a lowercase letter.	end	8	74
+tests/rules/new-cap/vue-template-first/cases.vue:8:71	new-cap	lower	A constructor name should not start with a lowercase letter.	end	8	74
+tests/rules/new-cap/vue/cases.vue:2:39	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	2	42
+tests/rules/new-cap/vue/cases.vue:2:53	new-cap	lower	A constructor name should not start with a lowercase letter.	end	2	56
+tests/rules/new-cap/vue/cases.vue:7:1	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	4
+tests/rules/new-cap/vue/cases.vue:7:12	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	15
+tests/rules/new-cap/vue/cases.vue:7:27	new-cap	lower	A constructor name should not start with a lowercase letter.	end	7	30
+tests/rules/new-cap/vue/cases.vue:7:39	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	7	42

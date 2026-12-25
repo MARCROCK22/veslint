@@ -1,10 +1,11 @@
 module rules
 
+import css
 import estree
 import time
 
 // Port of the `unicorn/prefer-literal-ascii` rule of eslint-plugin-unicorn 81.0.2, with its fix, for
-// JavaScript strings and templates (its CSS, JSON and SOML handlers are for other languages).
+// JavaScript strings and templates and for CSS (its JSON and SOML handlers are for other languages).
 
 const untxla_messages = {
 	'prefer-literal-ascii': 'Prefer literal printable ASCII characters over escape sequences.'
@@ -121,6 +122,142 @@ fn untxla_replace_escapes(text string, quote u8) (string, bool) {
 		index = escape.end
 	}
 	return fixed.bytestr(), can_fix
+}
+
+// uncss_replace_escapes ports replaceCssEscapes: `quote` is the one of a string, 0 for a name.
+fn uncss_replace_escapes(text string, quote u8) string {
+	mut fixed := []u8{cap: text.len}
+	mut index := 0
+	for index < text.len {
+		if text[index] != `\\` {
+			fixed << text[index]
+			index++
+			continue
+		}
+		if untext_at(text, index + 1) == `\\` {
+			fixed << `\\`
+			fixed << `\\`
+			index += 2
+			continue
+		}
+		mut end := index + 1
+		mut value := 0
+		for end < text.len && end < index + 7 && text[end].is_hex_digit() {
+			value = value * 16 + wu_hex_value(text[end])
+			end++
+		}
+		if end == index + 1 || value < 0x20 || value > 0x7e {
+			fixed << `\\`
+			index++
+			continue
+		}
+		// The white space that ends the escape.
+		if end + 1 < text.len && text[end] == `\r` && text[end + 1] == `\n` {
+			end += 2
+		} else if end < text.len && text[end] in [`\t`, `\n`, `\f`, `\r`, ` `] {
+			end++
+		}
+		character := u8(value)
+		if character == `\\` || (quote != 0 && character == quote) {
+			fixed << `\\`
+		}
+		fixed << character
+		index = end
+	}
+	return fixed.bytestr()
+}
+
+// uncss_is_same_tokens ports isSameCssTokens.
+fn uncss_is_same_tokens(original string, fixed string) bool {
+	before := css.tokenize(original)
+	after := css.tokenize(fixed)
+	if before.len != after.len {
+		return false
+	}
+	for i, token in before {
+		if token.typ != after[i].typ
+			|| css.decode_ident(original[token.start..token.end]) != css.decode_ident(fixed[after[i].start..after[i].end]) {
+			return false
+		}
+	}
+	return true
+}
+
+// uncss_dimension_number ports getCssDimensionNumericText: the number of a dimension, as it is written.
+fn uncss_dimension_number(text string) string {
+	value := css.parse_value(text) or { return '' }
+	return if value.children.len > 0 { value.children[0].value } else { '' }
+}
+
+// uncss_keeps_token tells whether the token, a string or a name, is the same one with its escapes
+// replaced.
+fn (f &CssFile) uncss_keeps_token(tokens []css.TextToken, index int, fixed string) bool {
+	token := tokens[index]
+	original := f.src[token.start..token.end]
+	if token.typ == .string {
+		return css.decode_string(original) == css.decode_string(fixed)
+	}
+	if token.typ == .hash {
+		name := css.tokenize(fixed[1..])
+		if name.len == 0 || name[0].typ != .ident {
+			return false
+		}
+	}
+	from := if index > 0 { tokens[index - 1].start } else { token.start }
+	to := if index + 1 < tokens.len { tokens[index + 1].end } else { token.end }
+	if !uncss_is_same_tokens(f.src[from..to], f.src[from..token.start] + fixed + f.src[token.end..to]) {
+		return false
+	}
+	return token.typ != .dimension
+		|| uncss_dimension_number(original) == uncss_dimension_number(fixed)
+}
+
+// uncss_prefer_literal_ascii is the rule on a .css file: its strings and its names, but those in a URL
+// and the @charset the file starts with.
+fn (mut f CssFile) uncss_prefer_literal_ascii() {
+	if !f.src.contains_u8(`\\`) {
+		return
+	}
+	f.uncss_on_root()
+	tokens := f.uncss_tokens()
+	has_charset := tokens.len > 0 && tokens[0].typ == .at_keyword && tokens[0].start == 0
+		&& css.decode_ident(f.src[..tokens[0].end]) == '@charset'
+	mut url_depth := 0
+	for index, token in tokens {
+		if url_depth > 0 {
+			if token.typ in [.function, .left_paren] {
+				url_depth++
+			} else if token.typ == .right_paren {
+				url_depth--
+			}
+			continue
+		}
+		if token.typ !in [.string, .ident, .hash, .at_keyword, .function, .dimension] {
+			continue
+		}
+		original := f.src[token.start..token.end]
+		if token.typ == .function
+			&& unweb_js_lower(css.decode_ident(original[..original.len - 1])) == 'url' {
+			url_depth = 1
+			continue
+		}
+		if !original.contains_u8(`\\`)
+			|| (has_charset && (index == 0 || (index == 2 && token.typ == .string))) {
+			continue
+		}
+		fixed := uncss_replace_escapes(original, if token.typ == .string {
+			original[0]
+		} else {
+			u8(0)
+		})
+		if fixed != original && f.uncss_keeps_token(tokens, index, fixed) {
+			f.uncss_report_indexes(token.start, token.end, Finding{
+				message_id: 'prefer-literal-ascii'
+				has_fix:    true
+				fix:        fix_replace_range(token.start, token.end, fixed)
+			})
+		}
+	}
 }
 
 fn (mut c Checker) lint_unicorn_prefer_literal_ascii(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

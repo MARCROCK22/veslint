@@ -1,0 +1,22 @@
+a { margin-top: 1px; margin: 0; }
+b { margin: 0; margin-top: 1px; }
+c { padding-left: 1px; color: red; padding: 0; }
+d { background-color: red; background: blue; }
+e { background-color: red !important; background: blue; }
+f { background-color: red; background: blue !important; }
+g { background-color: red !important; background: blue !important; }
+h { border-top-width: 1px; border: 0; }
+i { border-top-width: 1px; border-width: 0; border-top: 0; }
+j { font-size: 1px; font: inherit; line-height: 1; font: 1px a; }
+k { MARGIN-TOP: 1px; Margin: 0; m\61rgin-top: 1px; margin: 0; }
+l { -webkit-transition-delay: 1s; -webkit-transition: a; transition-delay: 1s; -webkit-transition: a; transition: b; }
+m { margin-top: 1px; & n { margin: 0; } margin: 0; }
+@media print { o { margin-top: 1px; } o { margin: 0; } }
+@font-face { font-weight: 1; font: a; }
+@page { margin-top: 1px; margin: 0; @top-left { margin-top: 1px; margin: 0; } }
+@keyframes p { to { margin-top: 1px; margin: 0; } }
+q { grid-row-start: 1; grid-area: a; inset-inline-start: 0; inset: 0; margin-inline: 0; margin: 0; }
+r { --margin-top: 1px; --margin: 0; all: unset; margin-top: 1px; all: unset; }
+s { margin-top: 1px; margin-left: 1px; margin: 0; margin: 1px; }
+t { margin-top: 1px; margin: var(--a); margin-top: 1px }
+@supports (margin: 0) { u { flex-grow: 1; flex: 1; gap: 1px; row-gap: 1px; gap: 1px; } }

@@ -170,7 +170,8 @@ fn nudt_implementation_owner(t &estree.EsTree, node int) ?int {
 		parent = t.nodes[parent].parent
 	}
 	if parent < 0 || t.typ(parent) !in [.arrow_function_expression, .function_declaration,
-		.function_expression, .variable_declarator] {
+		.function_expression, .variable_declarator]
+		|| parent in t.wrapper_functions {
 		return none
 	}
 	return parent

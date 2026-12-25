@@ -1,0 +1,953 @@
+tests/rules/one-var/bom/cases.svelte:3:26	one-var	split	Split 'let' declarations into multiple statements.	fix	202	203	; let	end	3	35
+tests/rules/one-var/by-kind-other/cases.ts:1:1	one-var	split	Split 'const' declarations into multiple statements.	fix	26	27	; declare const	end	1	36
+tests/rules/one-var/by-kind-other/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.	fix	44	49	, 	end	2	21
+tests/rules/one-var/by-kind-other/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.	fix	55	60	, 	end	2	28
+tests/rules/one-var/by-kind-other/cases.ts:2:29	one-var	combine	Combine this with the previous 'var' statement.	fix	62	67	, 	end	2	46
+tests/rules/one-var/by-kind-other/cases.ts:3:11	one-var	combine	Combine this with the previous 'let' statement.	fix	90	95	, 	end	3	21
+tests/rules/one-var/by-kind-other/cases.ts:3:22	one-var	combine	Combine this with the previous 'let' statement.	fix	101	106	, 	end	3	28
+tests/rules/one-var/by-kind-other/cases.ts:3:29	one-var	combine	Combine this with the previous 'let' statement.	fix	108	113	, 	end	3	42
+tests/rules/one-var/by-kind-other/cases.ts:4:14	one-var	split	Split 'const' declarations into multiple statements.	fix	148	149	; const	end	4	33
+tests/rules/one-var/by-kind-other/cases.ts:7:1	one-var	combine	Combine this with the previous 'let' statement.	end	7	6
+tests/rules/one-var/by-kind-other/cases.ts:8:1	one-var	combine	Combine this with the previous 'let' statement.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/by-kind-other/cases.ts:9:74	one-var	combine	Combine this with the previous 'var' statement.	fix	267	272	, 	end	9	115
+tests/rules/one-var/by-kind-other/cases.ts:10:26	one-var	split	Split 'const' declarations into multiple statements.	fix	359	360	; const	end	10	58
+tests/rules/one-var/by-kind-other/cases.ts:10:73	one-var	split	Split 'const' declarations into multiple statements.	fix	408	409	; const	end	10	113
+tests/rules/one-var/by-kind-other/cases.ts:11:1	one-var	combine	Combine this with the previous 'let' statement.	end	11	24
+tests/rules/one-var/by-kind-other/cases.ts:11:25	one-var	combine	Combine this with the previous 'let' statement.	fix	446	459	,  	end	11	60
+tests/rules/one-var/by-kind-other/cases.ts:11:61	one-var	combine	Combine this with the previous 'let' statement.	end	11	76
+tests/rules/one-var/by-kind-other/cases.ts:11:77	one-var	combine	Combine this with the previous 'let' statement.	end	11	100
+tests/rules/one-var/by-kind-other/cases.ts:13:1	one-var	combine	Combine this with the previous 'var' statement.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/by-kind-other/cases.ts:14:8	one-var	combine	Combine this with the previous 'let' statement.	end	14	19
+tests/rules/one-var/by-kind-other/cases.ts:14:27	one-var	combine	Combine this with the previous 'let' statement.	end	14	50
+tests/rules/one-var/by-kind-other/cases.ts:14:58	one-var	split	Split 'const' declarations into multiple statements.	fix	691	692	; export const	end	14	79
+tests/rules/one-var/by-kind-other/cases.ts:14:87	one-var	combine	Combine this with the previous 'let' statement.	end	14	122
+tests/rules/one-var/by-kind-other/cases.ts:15:1	one-var	combine	Combine this with the previous 'let' statement.	end	22	5
+tests/rules/one-var/by-kind-other/cases.ts:23:72	one-var	combine	Combine this with the previous 'var' statement.	fix	955	960	, 	end	23	82
+tests/rules/one-var/by-kind-other/cases.ts:23:90	one-var	combine	Combine this with the previous 'let' statement.	fix	973	978	, 	end	23	96
+tests/rules/one-var/by-kind-other/cases.ts:24:63	one-var	combine	Combine this with the previous 'let' statement.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/by-kind-other/cases.ts:24:75	one-var	split	Split 'const' declarations into multiple statements.	fix	1123	1124	; const	end	24	96
+tests/rules/one-var/by-kind-other/cases.ts:27:45	one-var	combine	Combine this with the previous 'let' statement.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/by-kind-other/cases.ts:28:30	one-var	combine	Combine this with the previous 'let' statement.	end	28	37
+tests/rules/one-var/by-kind-other/cases.ts:28:66	one-var	combine	Combine this with the previous 'let' statement.	end	28	85
+tests/rules/one-var/by-kind-other/cases.ts:29:11	one-var	combine	Combine this with the previous 'let' statement.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/by-kind-other/cases.ts:29:29	one-var	combine	Combine this with the previous 'let' statement.	fix	1569	1574	, 	end	29	40
+tests/rules/one-var/by-kind-other/cases.ts:29:51	one-var	combine	Combine this with the previous 'let' statement.	end	29	58
+tests/rules/one-var/by-kind-other/cases.ts:31:42	one-var	combine	Combine this with the previous 'let' statement.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/by-kind-other/cases.ts:31:68	one-var	combine	Combine this with the previous 'let' statement.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/by-kind-other/cases.ts:32:27	one-var	combine	Combine this with the previous 'var' statement.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/by-kind-other/cases.ts:32:44	one-var	combine	Combine this with the previous 'let' statement.	fix	1792	1797	, 	end	32	54
+tests/rules/one-var/by-kind-other/cases.ts:32:55	one-var	split	Split 'const' declarations into multiple statements.	fix	1816	1817	; const	end	32	74
+tests/rules/one-var/by-kind-other/cases.ts:32:84	one-var	combine	Combine this with the previous 'let' statement.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/by-kind-other/cases.ts:32:138	one-var	combine	Combine this with the previous 'var' statement.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/by-kind-other/cases.ts:32:152	one-var	combine	Combine this with the previous 'let' statement.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/by-kind-other/cases.ts:32:180	one-var	combine	Combine this with the previous 'let' statement.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/by-kind-other/cases.ts:33:68	one-var	combine	Combine this with the previous 'var' statement.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/by-kind-other/cases.ts:33:110	one-var	combine	Combine this with the previous 'var' statement.	fix	2081	2086	, 	end	33	120
+tests/rules/one-var/by-kind-other/cases.ts:34:17	one-var	combine	Combine this with the previous 'using' statement.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/by-kind-other/cases.ts:34:79	one-var	split	Split 'await using' declarations into multiple statements.	fix	2196	2197	; await using	end	34	107
+tests/rules/one-var/by-kind-other/cases.ts:35:21	one-var	split	Split 'await using' declarations into multiple statements.	fix	2260	2261	; await using	end	35	48
+tests/rules/one-var/by-kind-other/cases.ts:36:1	one-var	combine	Combine this with the previous 'using' statement.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/by-kind-other/cases.ts:37:1	one-var	split	Split 'const' declarations into multiple statements.	fix	2326	2327	; const	end	37	32
+tests/rules/one-var/by-kind-other/cases.ts:37:51	one-var	combine	Combine this with the previous 'let' statement.	end	37	70
+tests/rules/one-var/by-kind-other/cases.ts:37:71	one-var	combine	Combine this with the previous 'let' statement.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/by-kind-other/cases.ts:37:85	one-var	combine	Combine this with the previous 'let' statement.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/by-kind-other/cases.ts:38:2	one-var	combine	Combine this with the previous 'let' statement.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/by-kind-other/cases.ts:38:11	one-var	combine	Combine this with the previous 'let' statement.	end	38	17
+tests/rules/one-var/by-kind-other/cases.ts:39:14	one-var	combine	Combine this with the previous 'let' statement.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/by-kind-other/cases.ts:39:35	one-var	combine	Combine this with the previous 'let' statement.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/by-kind-other/cases.ts:40:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/by-kind-other/cases.ts:40:23	one-var	combine	Combine this with the previous 'let' statement.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/by-kind-other/cases.ts:41:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/by-kind-other/cases.ts:41:60	one-var	combine	Combine this with the previous 'let' statement.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/by-kind-other/cases.ts:42:15	one-var	combine	Combine this with the previous 'let' statement.	end	42	21
+tests/rules/one-var/by-kind-other/cases.ts:42:22	one-var	combine	Combine this with the previous 'let' statement.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/by-kind-other/cases.ts:42:29	one-var	split	Split 'const' declarations into multiple statements.	end	42	48
+tests/rules/one-var/by-kind-other/cases.ts:42:56	one-var	combine	Combine this with the previous 'var' statement.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/by-kind-other/cases.ts:42:74	one-var	combine	Combine this with the previous 'let' statement.	end	42	80
+tests/rules/one-var/by-kind-other/cases.ts:42:88	one-var	combine	Combine this with the previous 'let' statement.	end	42	97
+tests/rules/one-var/by-kind-other/cases.ts:43:23	one-var	combine	Combine this with the previous 'let' statement.	end	43	37
+tests/rules/one-var/by-kind-other/cases.ts:43:38	one-var	combine	Combine this with the previous 'let' statement.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/by-kind-other/cases.ts:44:34	one-var	combine	Combine this with the previous 'var' statement.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/by-kind-other/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/by-kind-other/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/by-kind/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.	fix	44	49	, 	end	2	21
+tests/rules/one-var/by-kind/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.	fix	55	60	, 	end	2	28
+tests/rules/one-var/by-kind/cases.ts:2:29	one-var	combine	Combine this with the previous 'var' statement.	fix	62	67	, 	end	2	46
+tests/rules/one-var/by-kind/cases.ts:3:1	one-var	split	Split 'let' declarations into multiple statements.	fix	87	88	; let	end	3	10
+tests/rules/one-var/by-kind/cases.ts:3:29	one-var	split	Split 'let' declarations into multiple statements.	fix	119	120	; let	end	3	42
+tests/rules/one-var/by-kind/cases.ts:4:14	one-var	combine	Combine this with the previous 'const' statement.	fix	135	142	, 	end	4	33
+tests/rules/one-var/by-kind/cases.ts:5:1	one-var	combine	Combine this with the previous 'const' statement.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/by-kind/cases.ts:6:1	one-var	combine	Combine this with the previous 'const' statement.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/by-kind/cases.ts:8:1	one-var	split	Split 'let' declarations into multiple statements.	fix	192	193	; let	end	8	9
+tests/rules/one-var/by-kind/cases.ts:10:73	one-var	combine	Combine this with the previous 'const' statement.	fix	381	388	, 	end	10	113
+tests/rules/one-var/by-kind/cases.ts:11:25	one-var	split	Split 'let' declarations into multiple statements.	fix	470	471	; declare let	end	11	60
+tests/rules/one-var/by-kind/cases.ts:12:1	one-var	combine	Combine this with the previous 'var' statement.	end	12	36
+tests/rules/one-var/by-kind/cases.ts:12:37	one-var	combine	Combine this with the previous 'var' statement.	end	12	52
+tests/rules/one-var/by-kind/cases.ts:12:53	one-var	combine	Combine this with the previous 'var' statement.	end	12	75
+tests/rules/one-var/by-kind/cases.ts:13:1	one-var	combine	Combine this with the previous 'var' statement.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/by-kind/cases.ts:14:27	one-var	split	Split 'let' declarations into multiple statements.	fix	658	667	; export let bc = 3; export let	end	14	50
+tests/rules/one-var/by-kind/cases.ts:14:87	one-var	split	Split 'let' declarations into multiple statements.	fix	730	731	; export declare let	end	14	122
+tests/rules/one-var/by-kind/cases.ts:15:1	one-var	split	Split 'let' declarations into multiple statements.	fix	754	882	; let cb = 2; let cc = 3;\n\tlet cd = 4;\n\t// a comment\n\tlet ce; /* a comment */ let cf; // at the end\n\tlet cg /* before */; let ch; let /* tight */ci\n\t; let cj; let ck\n\t;\n\tlet 	end	22	5
+tests/rules/one-var/by-kind/cases.ts:23:1	one-var	combine	Combine this with the previous 'var' statement.	end	23	151
+tests/rules/one-var/by-kind/cases.ts:23:72	one-var	combine	Combine this with the previous 'var' statement.	fix	955	960	, 	end	23	82
+tests/rules/one-var/by-kind/cases.ts:23:110	one-var	combine	Combine this with the previous 'const' statement.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/by-kind/cases.ts:24:6	one-var	combine	Combine this with the previous 'var' statement.	end	24	24
+tests/rules/one-var/by-kind/cases.ts:24:43	one-var	combine	Combine this with the previous 'var' statement.	end	24	50
+tests/rules/one-var/by-kind/cases.ts:26:6	one-var	combine	Combine this with the previous 'var' statement.	end	26	12
+tests/rules/one-var/by-kind/cases.ts:26:21	one-var	combine	Combine this with the previous 'var' statement.	end	26	28
+tests/rules/one-var/by-kind/cases.ts:26:36	one-var	combine	Combine this with the previous 'var' statement.	end	26	42
+tests/rules/one-var/by-kind/cases.ts:27:8	one-var	combine	Combine this with the previous 'var' statement.	end	27	19
+tests/rules/one-var/by-kind/cases.ts:27:29	one-var	combine	Combine this with the previous 'var' statement.	end	27	36
+tests/rules/one-var/by-kind/cases.ts:27:60	one-var	combine	Combine this with the previous 'var' statement.	end	27	79
+tests/rules/one-var/by-kind/cases.ts:27:90	one-var	combine	Combine this with the previous 'var' statement.	end	27	101
+tests/rules/one-var/by-kind/cases.ts:28:38	one-var	combine	Combine this with the previous 'var' statement.	end	28	49
+tests/rules/one-var/by-kind/cases.ts:28:66	one-var	split	Split 'let' declarations into multiple statements.	fix	1503	1504	; let	end	28	85
+tests/rules/one-var/by-kind/cases.ts:29:41	one-var	combine	Combine this with the previous 'var' statement.	end	29	48
+tests/rules/one-var/by-kind/cases.ts:30:36	one-var	combine	Combine this with the previous 'const' statement.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/by-kind/cases.ts:31:18	one-var	combine	Combine this with the previous 'var' statement.	end	31	25
+tests/rules/one-var/by-kind/cases.ts:31:88	one-var	combine	Combine this with the previous 'var' statement.	end	31	95
+tests/rules/one-var/by-kind/cases.ts:32:27	one-var	combine	Combine this with the previous 'var' statement.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/by-kind/cases.ts:32:34	one-var	split	Split 'let' declarations into multiple statements.	fix	1789	1790	; let	end	32	43
+tests/rules/one-var/by-kind/cases.ts:32:138	one-var	combine	Combine this with the previous 'var' statement.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/by-kind/cases.ts:32:200	one-var	split	Split 'let' declarations into multiple statements.	fix	1955	1956	; let	end	32	209
+tests/rules/one-var/by-kind/cases.ts:33:33	one-var	combine	Combine this with the previous 'var' statement.	end	33	39
+tests/rules/one-var/by-kind/cases.ts:33:68	one-var	combine	Combine this with the previous 'var' statement.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/by-kind/cases.ts:33:77	one-var	combine	Combine this with the previous 'var' statement.	end	33	87
+tests/rules/one-var/by-kind/cases.ts:33:110	one-var	combine	Combine this with the previous 'var' statement.	fix	2081	2086	, 	end	33	120
+tests/rules/one-var/by-kind/cases.ts:37:33	one-var	combine	Combine this with the previous 'const' statement.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/by-kind/cases.ts:37:51	one-var	split	Split 'let' declarations into multiple statements.	fix	2370	2371	; let	end	37	70
+tests/rules/one-var/by-kind/cases.ts:40:23	one-var	split	Split 'let' declarations into multiple statements.	fix	2492	2493	; let	end	40	34
+tests/rules/one-var/by-kind/cases.ts:41:1	one-var	split	Split 'let' declarations into multiple statements.	fix	2520	2539	; let qq: string = 'a'; let	end	41	59
+tests/rules/one-var/by-kind/cases.ts:41:60	one-var	split	Split 'let' declarations into multiple statements.	fix	2579	2604	; let qt = x<string, number>; let	end	41	104
+tests/rules/one-var/by-kind/cases.ts:42:49	one-var	combine	Combine this with the previous 'var' statement.	end	42	55
+tests/rules/one-var/by-kind/cases.ts:42:56	one-var	combine	Combine this with the previous 'var' statement.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/by-kind/cases.ts:42:88	one-var	split	Split 'let' declarations into multiple statements.	end	42	97
+tests/rules/one-var/by-kind/cases.ts:43:38	one-var	split	Split 'let' declarations into multiple statements.	end	43	63
+tests/rules/one-var/by-kind/cases.ts:43:81	one-var	combine	Combine this with the previous 'const' statement.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/by-kind/cases.ts:44:18	one-var	combine	Combine this with the previous 'var' statement.	end	44	33
+tests/rules/one-var/by-kind/cases.ts:44:34	one-var	combine	Combine this with the previous 'var' statement.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/by-kind/cases.ts:45:12	one-var	combine	Combine this with the previous 'var' statement.	end	45	19
+tests/rules/one-var/by-kind/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/by-kind/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.	fix	44	49	, 	end	2	21
+tests/rules/one-var/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.	fix	55	60	, 	end	2	28
+tests/rules/one-var/cases.ts:2:29	one-var	combine	Combine this with the previous 'var' statement.	fix	62	67	, 	end	2	46
+tests/rules/one-var/cases.ts:3:11	one-var	combine	Combine this with the previous 'let' statement.	fix	90	95	, 	end	3	21
+tests/rules/one-var/cases.ts:3:22	one-var	combine	Combine this with the previous 'let' statement.	fix	101	106	, 	end	3	28
+tests/rules/one-var/cases.ts:3:29	one-var	combine	Combine this with the previous 'let' statement.	fix	108	113	, 	end	3	42
+tests/rules/one-var/cases.ts:4:1	one-var	combine	Combine this with the previous 'const' statement.	end	4	13
+tests/rules/one-var/cases.ts:4:14	one-var	combine	Combine this with the previous 'const' statement.	fix	135	142	, 	end	4	33
+tests/rules/one-var/cases.ts:5:1	one-var	combine	Combine this with the previous 'const' statement.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/cases.ts:6:1	one-var	combine	Combine this with the previous 'const' statement.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/cases.ts:7:1	one-var	combine	Combine this with the previous 'let' statement.	end	7	6
+tests/rules/one-var/cases.ts:8:1	one-var	combine	Combine this with the previous 'let' statement.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/cases.ts:10:59	one-var	combine	Combine this with the previous 'const' statement.	fix	367	374	, 	end	10	72
+tests/rules/one-var/cases.ts:10:73	one-var	combine	Combine this with the previous 'const' statement.	fix	381	388	, 	end	10	113
+tests/rules/one-var/cases.ts:11:1	one-var	combine	Combine this with the previous 'let' statement.	end	11	24
+tests/rules/one-var/cases.ts:11:25	one-var	combine	Combine this with the previous 'let' statement.	fix	446	459	,  	end	11	60
+tests/rules/one-var/cases.ts:11:61	one-var	combine	Combine this with the previous 'let' statement.	end	11	76
+tests/rules/one-var/cases.ts:11:77	one-var	combine	Combine this with the previous 'let' statement.	end	11	100
+tests/rules/one-var/cases.ts:12:1	one-var	combine	Combine this with the previous 'var' statement.	end	12	36
+tests/rules/one-var/cases.ts:12:37	one-var	combine	Combine this with the previous 'var' statement.	end	12	52
+tests/rules/one-var/cases.ts:12:53	one-var	combine	Combine this with the previous 'var' statement.	end	12	75
+tests/rules/one-var/cases.ts:13:1	one-var	combine	Combine this with the previous 'var' statement.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/cases.ts:14:8	one-var	combine	Combine this with the previous 'let' statement.	end	14	19
+tests/rules/one-var/cases.ts:14:27	one-var	combine	Combine this with the previous 'let' statement.	end	14	50
+tests/rules/one-var/cases.ts:14:58	one-var	combine	Combine this with the previous 'const' statement.	end	14	79
+tests/rules/one-var/cases.ts:14:87	one-var	combine	Combine this with the previous 'let' statement.	end	14	122
+tests/rules/one-var/cases.ts:15:1	one-var	combine	Combine this with the previous 'let' statement.	end	22	5
+tests/rules/one-var/cases.ts:23:1	one-var	combine	Combine this with the previous 'var' statement.	end	23	151
+tests/rules/one-var/cases.ts:23:72	one-var	combine	Combine this with the previous 'var' statement.	fix	955	960	, 	end	23	82
+tests/rules/one-var/cases.ts:23:90	one-var	combine	Combine this with the previous 'let' statement.	fix	973	978	, 	end	23	96
+tests/rules/one-var/cases.ts:23:110	one-var	combine	Combine this with the previous 'const' statement.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/cases.ts:24:6	one-var	combine	Combine this with the previous 'var' statement.	end	24	24
+tests/rules/one-var/cases.ts:24:43	one-var	combine	Combine this with the previous 'var' statement.	end	24	50
+tests/rules/one-var/cases.ts:24:63	one-var	combine	Combine this with the previous 'let' statement.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/cases.ts:26:6	one-var	combine	Combine this with the previous 'var' statement.	end	26	12
+tests/rules/one-var/cases.ts:26:21	one-var	combine	Combine this with the previous 'var' statement.	end	26	28
+tests/rules/one-var/cases.ts:26:36	one-var	combine	Combine this with the previous 'var' statement.	end	26	42
+tests/rules/one-var/cases.ts:27:8	one-var	combine	Combine this with the previous 'var' statement.	end	27	19
+tests/rules/one-var/cases.ts:27:29	one-var	combine	Combine this with the previous 'var' statement.	end	27	36
+tests/rules/one-var/cases.ts:27:45	one-var	combine	Combine this with the previous 'let' statement.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/cases.ts:27:60	one-var	combine	Combine this with the previous 'var' statement.	end	27	79
+tests/rules/one-var/cases.ts:27:90	one-var	combine	Combine this with the previous 'var' statement.	end	27	101
+tests/rules/one-var/cases.ts:28:30	one-var	combine	Combine this with the previous 'let' statement.	end	28	37
+tests/rules/one-var/cases.ts:28:38	one-var	combine	Combine this with the previous 'var' statement.	end	28	49
+tests/rules/one-var/cases.ts:28:66	one-var	combine	Combine this with the previous 'let' statement.	end	28	85
+tests/rules/one-var/cases.ts:28:100	one-var	combine	Combine this with the previous 'const' statement.	end	28	113
+tests/rules/one-var/cases.ts:29:11	one-var	combine	Combine this with the previous 'let' statement.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/cases.ts:29:29	one-var	combine	Combine this with the previous 'let' statement.	fix	1569	1574	, 	end	29	40
+tests/rules/one-var/cases.ts:29:41	one-var	combine	Combine this with the previous 'var' statement.	end	29	48
+tests/rules/one-var/cases.ts:29:51	one-var	combine	Combine this with the previous 'let' statement.	end	29	58
+tests/rules/one-var/cases.ts:30:22	one-var	combine	Combine this with the previous 'const' statement.	end	30	35
+tests/rules/one-var/cases.ts:30:36	one-var	combine	Combine this with the previous 'const' statement.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/cases.ts:31:18	one-var	combine	Combine this with the previous 'var' statement.	end	31	25
+tests/rules/one-var/cases.ts:31:42	one-var	combine	Combine this with the previous 'let' statement.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/cases.ts:31:68	one-var	combine	Combine this with the previous 'let' statement.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/cases.ts:31:88	one-var	combine	Combine this with the previous 'var' statement.	end	31	95
+tests/rules/one-var/cases.ts:32:27	one-var	combine	Combine this with the previous 'var' statement.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/cases.ts:32:44	one-var	combine	Combine this with the previous 'let' statement.	fix	1792	1797	, 	end	32	54
+tests/rules/one-var/cases.ts:32:84	one-var	combine	Combine this with the previous 'let' statement.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/cases.ts:32:138	one-var	combine	Combine this with the previous 'var' statement.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/cases.ts:32:152	one-var	combine	Combine this with the previous 'let' statement.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/cases.ts:32:180	one-var	combine	Combine this with the previous 'let' statement.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/cases.ts:33:33	one-var	combine	Combine this with the previous 'var' statement.	end	33	39
+tests/rules/one-var/cases.ts:33:68	one-var	combine	Combine this with the previous 'var' statement.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/cases.ts:33:77	one-var	combine	Combine this with the previous 'var' statement.	end	33	87
+tests/rules/one-var/cases.ts:33:110	one-var	combine	Combine this with the previous 'var' statement.	fix	2081	2086	, 	end	33	120
+tests/rules/one-var/cases.ts:34:17	one-var	combine	Combine this with the previous 'using' statement.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/cases.ts:34:59	one-var	combine	Combine this with the previous 'await using' statement.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/cases.ts:34:79	one-var	combine	Combine this with the previous 'await using' statement.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/cases.ts:34:108	one-var	combine	Combine this with the previous 'using' statement.	end	34	121
+tests/rules/one-var/cases.ts:35:21	one-var	combine	Combine this with the previous 'await using' statement.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/cases.ts:36:1	one-var	combine	Combine this with the previous 'using' statement.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/cases.ts:37:1	one-var	combine	Combine this with the previous 'const' statement.	end	37	32
+tests/rules/one-var/cases.ts:37:33	one-var	combine	Combine this with the previous 'const' statement.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/cases.ts:37:51	one-var	combine	Combine this with the previous 'let' statement.	end	37	70
+tests/rules/one-var/cases.ts:37:71	one-var	combine	Combine this with the previous 'let' statement.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/cases.ts:37:85	one-var	combine	Combine this with the previous 'let' statement.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/cases.ts:38:2	one-var	combine	Combine this with the previous 'let' statement.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/cases.ts:38:11	one-var	combine	Combine this with the previous 'let' statement.	end	38	17
+tests/rules/one-var/cases.ts:39:14	one-var	combine	Combine this with the previous 'let' statement.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/cases.ts:39:35	one-var	combine	Combine this with the previous 'let' statement.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/cases.ts:40:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/cases.ts:40:23	one-var	combine	Combine this with the previous 'let' statement.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/cases.ts:41:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/cases.ts:41:60	one-var	combine	Combine this with the previous 'let' statement.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/cases.ts:42:15	one-var	combine	Combine this with the previous 'let' statement.	end	42	21
+tests/rules/one-var/cases.ts:42:22	one-var	combine	Combine this with the previous 'let' statement.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/cases.ts:42:29	one-var	combine	Combine this with the previous 'const' statement.	end	42	48
+tests/rules/one-var/cases.ts:42:49	one-var	combine	Combine this with the previous 'var' statement.	end	42	55
+tests/rules/one-var/cases.ts:42:56	one-var	combine	Combine this with the previous 'var' statement.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/cases.ts:42:74	one-var	combine	Combine this with the previous 'let' statement.	end	42	80
+tests/rules/one-var/cases.ts:42:88	one-var	combine	Combine this with the previous 'let' statement.	end	42	97
+tests/rules/one-var/cases.ts:43:23	one-var	combine	Combine this with the previous 'let' statement.	end	43	37
+tests/rules/one-var/cases.ts:43:38	one-var	combine	Combine this with the previous 'let' statement.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/cases.ts:43:64	one-var	combine	Combine this with the previous 'const' statement.	end	43	80
+tests/rules/one-var/cases.ts:43:81	one-var	combine	Combine this with the previous 'const' statement.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/cases.ts:44:18	one-var	combine	Combine this with the previous 'var' statement.	end	44	33
+tests/rules/one-var/cases.ts:44:34	one-var	combine	Combine this with the previous 'var' statement.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/cases.ts:45:12	one-var	combine	Combine this with the previous 'var' statement.	end	45	19
+tests/rules/one-var/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/consecutive/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.	fix	44	49	, 	end	2	21
+tests/rules/one-var/consecutive/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.	fix	55	60	, 	end	2	28
+tests/rules/one-var/consecutive/cases.ts:2:29	one-var	combine	Combine this with the previous 'var' statement.	fix	62	67	, 	end	2	46
+tests/rules/one-var/consecutive/cases.ts:3:11	one-var	combine	Combine this with the previous 'let' statement.	fix	90	95	, 	end	3	21
+tests/rules/one-var/consecutive/cases.ts:3:22	one-var	combine	Combine this with the previous 'let' statement.	fix	101	106	, 	end	3	28
+tests/rules/one-var/consecutive/cases.ts:3:29	one-var	combine	Combine this with the previous 'let' statement.	fix	108	113	, 	end	3	42
+tests/rules/one-var/consecutive/cases.ts:4:14	one-var	combine	Combine this with the previous 'const' statement.	fix	135	142	, 	end	4	33
+tests/rules/one-var/consecutive/cases.ts:5:1	one-var	combine	Combine this with the previous 'const' statement.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/consecutive/cases.ts:6:1	one-var	combine	Combine this with the previous 'const' statement.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/consecutive/cases.ts:8:1	one-var	combine	Combine this with the previous 'let' statement.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/consecutive/cases.ts:9:74	one-var	combine	Combine this with the previous 'var' statement.	fix	267	272	, 	end	9	115
+tests/rules/one-var/consecutive/cases.ts:10:73	one-var	combine	Combine this with the previous 'const' statement.	fix	381	388	, 	end	10	113
+tests/rules/one-var/consecutive/cases.ts:11:25	one-var	combine	Combine this with the previous 'let' statement.	fix	446	459	,  	end	11	60
+tests/rules/one-var/consecutive/cases.ts:13:1	one-var	combine	Combine this with the previous 'var' statement.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/consecutive/cases.ts:23:72	one-var	combine	Combine this with the previous 'var' statement.	fix	955	960	, 	end	23	82
+tests/rules/one-var/consecutive/cases.ts:23:90	one-var	combine	Combine this with the previous 'let' statement.	fix	973	978	, 	end	23	96
+tests/rules/one-var/consecutive/cases.ts:23:110	one-var	combine	Combine this with the previous 'const' statement.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/consecutive/cases.ts:24:63	one-var	combine	Combine this with the previous 'let' statement.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/consecutive/cases.ts:27:45	one-var	combine	Combine this with the previous 'let' statement.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/consecutive/cases.ts:29:11	one-var	combine	Combine this with the previous 'let' statement.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/consecutive/cases.ts:29:29	one-var	combine	Combine this with the previous 'let' statement.	fix	1569	1574	, 	end	29	40
+tests/rules/one-var/consecutive/cases.ts:30:36	one-var	combine	Combine this with the previous 'const' statement.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/consecutive/cases.ts:31:42	one-var	combine	Combine this with the previous 'let' statement.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/consecutive/cases.ts:31:68	one-var	combine	Combine this with the previous 'let' statement.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/consecutive/cases.ts:32:27	one-var	combine	Combine this with the previous 'var' statement.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/consecutive/cases.ts:32:44	one-var	combine	Combine this with the previous 'let' statement.	fix	1792	1797	, 	end	32	54
+tests/rules/one-var/consecutive/cases.ts:32:84	one-var	combine	Combine this with the previous 'let' statement.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/consecutive/cases.ts:32:138	one-var	combine	Combine this with the previous 'var' statement.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/consecutive/cases.ts:32:152	one-var	combine	Combine this with the previous 'let' statement.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/consecutive/cases.ts:32:180	one-var	combine	Combine this with the previous 'let' statement.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/consecutive/cases.ts:33:68	one-var	combine	Combine this with the previous 'var' statement.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/consecutive/cases.ts:33:110	one-var	combine	Combine this with the previous 'var' statement.	fix	2081	2086	, 	end	33	120
+tests/rules/one-var/consecutive/cases.ts:34:17	one-var	combine	Combine this with the previous 'using' statement.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/consecutive/cases.ts:34:59	one-var	combine	Combine this with the previous 'await using' statement.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/consecutive/cases.ts:34:79	one-var	combine	Combine this with the previous 'await using' statement.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/consecutive/cases.ts:35:21	one-var	combine	Combine this with the previous 'await using' statement.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/consecutive/cases.ts:36:1	one-var	combine	Combine this with the previous 'using' statement.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/consecutive/cases.ts:37:33	one-var	combine	Combine this with the previous 'const' statement.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/consecutive/cases.ts:37:71	one-var	combine	Combine this with the previous 'let' statement.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/consecutive/cases.ts:37:85	one-var	combine	Combine this with the previous 'let' statement.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/consecutive/cases.ts:38:2	one-var	combine	Combine this with the previous 'let' statement.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/consecutive/cases.ts:39:14	one-var	combine	Combine this with the previous 'let' statement.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/consecutive/cases.ts:39:35	one-var	combine	Combine this with the previous 'let' statement.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/consecutive/cases.ts:40:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/consecutive/cases.ts:40:23	one-var	combine	Combine this with the previous 'let' statement.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/consecutive/cases.ts:41:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/consecutive/cases.ts:41:60	one-var	combine	Combine this with the previous 'let' statement.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/consecutive/cases.ts:42:22	one-var	combine	Combine this with the previous 'let' statement.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/consecutive/cases.ts:42:56	one-var	combine	Combine this with the previous 'var' statement.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/consecutive/cases.ts:43:38	one-var	combine	Combine this with the previous 'let' statement.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/consecutive/cases.ts:43:81	one-var	combine	Combine this with the previous 'const' statement.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/consecutive/cases.ts:44:34	one-var	combine	Combine this with the previous 'var' statement.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/consecutive/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/consecutive/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/crlf/cases.ts:1:1	one-var	split	Split 'var' declarations into multiple statements.	fix	5	9	;\r\n\tvar 	end	2	4
+tests/rules/one-var/crlf/cases.ts:3:1	one-var	split	Split 'var' declarations into multiple statements.	fix	18	27	; // a\r\n\tvar 	end	4	4
+tests/rules/one-var/initialized-always/cases.ts:1:1	one-var	splitUninitialized	Split uninitialized 'const' declarations into multiple statements.	fix	26	27	; declare const	end	1	36
+tests/rules/one-var/initialized-always/cases.ts:2:1	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	41	42	; var	end	2	10
+tests/rules/one-var/initialized-always/cases.ts:2:29	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	62	67	, 	end	2	46
+tests/rules/one-var/initialized-always/cases.ts:3:1	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	87	88	; let	end	3	10
+tests/rules/one-var/initialized-always/cases.ts:3:29	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/initialized-always/cases.ts:3:29	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	119	120	; let	end	3	42
+tests/rules/one-var/initialized-always/cases.ts:4:14	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	135	142	, 	end	4	33
+tests/rules/one-var/initialized-always/cases.ts:5:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/initialized-always/cases.ts:6:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/initialized-always/cases.ts:8:1	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	192	193	; let	end	8	9
+tests/rules/one-var/initialized-always/cases.ts:10:59	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	367	374	, 	end	10	72
+tests/rules/one-var/initialized-always/cases.ts:10:73	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	381	388	, 	end	10	113
+tests/rules/one-var/initialized-always/cases.ts:11:25	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	470	471	; declare let	end	11	60
+tests/rules/one-var/initialized-always/cases.ts:12:1	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	546	547	; declare var	end	12	36
+tests/rules/one-var/initialized-always/cases.ts:14:8	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	14	19
+tests/rules/one-var/initialized-always/cases.ts:14:27	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	14	50
+tests/rules/one-var/initialized-always/cases.ts:14:27	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	658	667	; export let bc = 3; export let	end	14	50
+tests/rules/one-var/initialized-always/cases.ts:14:58	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	14	79
+tests/rules/one-var/initialized-always/cases.ts:14:87	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	730	731	; export declare let	end	14	122
+tests/rules/one-var/initialized-always/cases.ts:15:1	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	22	5
+tests/rules/one-var/initialized-always/cases.ts:15:1	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	754	882	; let cb = 2; let cc = 3;\n\tlet cd = 4;\n\t// a comment\n\tlet ce; /* a comment */ let cf; // at the end\n\tlet cg /* before */; let ch; let /* tight */ci\n\t; let cj; let ck\n\t;\n\tlet 	end	22	5
+tests/rules/one-var/initialized-always/cases.ts:23:1	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	23	151
+tests/rules/one-var/initialized-always/cases.ts:23:110	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/initialized-always/cases.ts:23:139	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	1029	1030	; var	end	23	148
+tests/rules/one-var/initialized-always/cases.ts:24:6	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	24	24
+tests/rules/one-var/initialized-always/cases.ts:24:63	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/initialized-always/cases.ts:27:8	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	end	27	19
+tests/rules/one-var/initialized-always/cases.ts:27:60	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	27	79
+tests/rules/one-var/initialized-always/cases.ts:27:90	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	end	27	101
+tests/rules/one-var/initialized-always/cases.ts:28:38	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	1471	1472	; var	end	28	49
+tests/rules/one-var/initialized-always/cases.ts:28:100	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	28	113
+tests/rules/one-var/initialized-always/cases.ts:30:22	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	30	35
+tests/rules/one-var/initialized-always/cases.ts:30:36	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/initialized-always/cases.ts:32:34	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	1789	1790	; let	end	32	43
+tests/rules/one-var/initialized-always/cases.ts:32:104	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	1863	1864	; var	end	32	117
+tests/rules/one-var/initialized-always/cases.ts:32:200	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	1955	1956	; let	end	32	209
+tests/rules/one-var/initialized-always/cases.ts:34:17	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/initialized-always/cases.ts:34:59	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/initialized-always/cases.ts:34:79	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/initialized-always/cases.ts:34:108	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	end	34	121
+tests/rules/one-var/initialized-always/cases.ts:35:21	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/initialized-always/cases.ts:36:1	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/initialized-always/cases.ts:37:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	37	32
+tests/rules/one-var/initialized-always/cases.ts:37:33	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/initialized-always/cases.ts:37:51	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	37	70
+tests/rules/one-var/initialized-always/cases.ts:37:51	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	2370	2371	; let	end	37	70
+tests/rules/one-var/initialized-always/cases.ts:37:71	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/initialized-always/cases.ts:40:23	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	2492	2493	; let	end	40	34
+tests/rules/one-var/initialized-always/cases.ts:41:1	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/initialized-always/cases.ts:41:1	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	2520	2539	; let qq: string = 'a'; let	end	41	59
+tests/rules/one-var/initialized-always/cases.ts:41:60	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/initialized-always/cases.ts:41:60	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	fix	2579	2604	; let qt = x<string, number>; let	end	41	104
+tests/rules/one-var/initialized-always/cases.ts:42:29	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	42	48
+tests/rules/one-var/initialized-always/cases.ts:42:56	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/initialized-always/cases.ts:42:88	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	end	42	97
+tests/rules/one-var/initialized-always/cases.ts:43:38	one-var	splitUninitialized	Split uninitialized 'let' declarations into multiple statements.	end	43	63
+tests/rules/one-var/initialized-always/cases.ts:44:34	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	end	44	61
+tests/rules/one-var/initialized-always/cases.ts:46:1	one-var	splitUninitialized	Split uninitialized 'var' declarations into multiple statements.	fix	2902	2903	; var	end	46	11
+tests/rules/one-var/initialized-consecutive/cases.ts:2:22	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	55	60	, 	end	2	28
+tests/rules/one-var/initialized-consecutive/cases.ts:3:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	101	106	, 	end	3	28
+tests/rules/one-var/initialized-consecutive/cases.ts:3:29	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/initialized-consecutive/cases.ts:4:14	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	135	142	, 	end	4	33
+tests/rules/one-var/initialized-consecutive/cases.ts:5:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/initialized-consecutive/cases.ts:6:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/initialized-consecutive/cases.ts:7:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	7	6
+tests/rules/one-var/initialized-consecutive/cases.ts:8:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/initialized-consecutive/cases.ts:9:74	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	267	272	, 	end	9	115
+tests/rules/one-var/initialized-consecutive/cases.ts:10:73	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	381	388	, 	end	10	113
+tests/rules/one-var/initialized-consecutive/cases.ts:11:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	24
+tests/rules/one-var/initialized-consecutive/cases.ts:11:25	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	446	459	,  	end	11	60
+tests/rules/one-var/initialized-consecutive/cases.ts:11:61	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	76
+tests/rules/one-var/initialized-consecutive/cases.ts:11:77	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	100
+tests/rules/one-var/initialized-consecutive/cases.ts:12:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	36
+tests/rules/one-var/initialized-consecutive/cases.ts:12:37	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	52
+tests/rules/one-var/initialized-consecutive/cases.ts:12:53	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	75
+tests/rules/one-var/initialized-consecutive/cases.ts:13:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/initialized-consecutive/cases.ts:14:27	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	50
+tests/rules/one-var/initialized-consecutive/cases.ts:14:87	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	122
+tests/rules/one-var/initialized-consecutive/cases.ts:15:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	22	5
+tests/rules/one-var/initialized-consecutive/cases.ts:23:90	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	973	978	, 	end	23	96
+tests/rules/one-var/initialized-consecutive/cases.ts:23:110	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/initialized-consecutive/cases.ts:24:43	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	24	50
+tests/rules/one-var/initialized-consecutive/cases.ts:24:63	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/initialized-consecutive/cases.ts:26:21	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	26	28
+tests/rules/one-var/initialized-consecutive/cases.ts:27:8	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	19
+tests/rules/one-var/initialized-consecutive/cases.ts:27:29	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	36
+tests/rules/one-var/initialized-consecutive/cases.ts:27:45	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/initialized-consecutive/cases.ts:27:90	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	101
+tests/rules/one-var/initialized-consecutive/cases.ts:28:30	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	28	37
+tests/rules/one-var/initialized-consecutive/cases.ts:28:38	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	28	49
+tests/rules/one-var/initialized-consecutive/cases.ts:29:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/initialized-consecutive/cases.ts:29:41	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	29	48
+tests/rules/one-var/initialized-consecutive/cases.ts:29:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	29	58
+tests/rules/one-var/initialized-consecutive/cases.ts:30:36	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/initialized-consecutive/cases.ts:31:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	25
+tests/rules/one-var/initialized-consecutive/cases.ts:31:42	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/initialized-consecutive/cases.ts:31:68	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/initialized-consecutive/cases.ts:31:88	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	95
+tests/rules/one-var/initialized-consecutive/cases.ts:32:27	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/initialized-consecutive/cases.ts:32:84	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/initialized-consecutive/cases.ts:32:138	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/initialized-consecutive/cases.ts:32:152	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/initialized-consecutive/cases.ts:32:180	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/initialized-consecutive/cases.ts:33:33	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	33	39
+tests/rules/one-var/initialized-consecutive/cases.ts:33:68	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/initialized-consecutive/cases.ts:34:17	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/initialized-consecutive/cases.ts:34:59	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/initialized-consecutive/cases.ts:34:79	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/initialized-consecutive/cases.ts:35:21	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/initialized-consecutive/cases.ts:36:1	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/initialized-consecutive/cases.ts:37:33	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/initialized-consecutive/cases.ts:37:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	37	70
+tests/rules/one-var/initialized-consecutive/cases.ts:37:71	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/initialized-consecutive/cases.ts:37:85	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/initialized-consecutive/cases.ts:38:2	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/initialized-consecutive/cases.ts:38:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	38	17
+tests/rules/one-var/initialized-consecutive/cases.ts:39:14	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/initialized-consecutive/cases.ts:39:35	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/initialized-consecutive/cases.ts:40:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/initialized-consecutive/cases.ts:40:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/initialized-consecutive/cases.ts:41:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/initialized-consecutive/cases.ts:41:60	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/initialized-consecutive/cases.ts:41:60	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/initialized-consecutive/cases.ts:42:15	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	21
+tests/rules/one-var/initialized-consecutive/cases.ts:42:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/initialized-consecutive/cases.ts:42:49	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	42	55
+tests/rules/one-var/initialized-consecutive/cases.ts:42:74	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	80
+tests/rules/one-var/initialized-consecutive/cases.ts:42:88	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	97
+tests/rules/one-var/initialized-consecutive/cases.ts:43:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	43	37
+tests/rules/one-var/initialized-consecutive/cases.ts:43:38	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/initialized-consecutive/cases.ts:43:64	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	end	43	80
+tests/rules/one-var/initialized-consecutive/cases.ts:43:81	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/initialized-consecutive/cases.ts:44:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	44	33
+tests/rules/one-var/initialized-consecutive/cases.ts:44:34	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/initialized-consecutive/cases.ts:45:12	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	45	19
+tests/rules/one-var/initialized-consecutive/cases.ts:45:20	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/initialized-consecutive/cases.ts:46:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/initialized-never/cases.ts:2:22	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	55	60	, 	end	2	28
+tests/rules/one-var/initialized-never/cases.ts:2:29	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	73	74	; var	end	2	46
+tests/rules/one-var/initialized-never/cases.ts:3:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	101	106	, 	end	3	28
+tests/rules/one-var/initialized-never/cases.ts:3:29	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/initialized-never/cases.ts:3:29	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	119	120	; let	end	3	42
+tests/rules/one-var/initialized-never/cases.ts:4:14	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	148	149	; const	end	4	33
+tests/rules/one-var/initialized-never/cases.ts:7:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	7	6
+tests/rules/one-var/initialized-never/cases.ts:8:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/initialized-never/cases.ts:9:23	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	238	239	; var	end	9	51
+tests/rules/one-var/initialized-never/cases.ts:9:74	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	289	290	; var	end	9	115
+tests/rules/one-var/initialized-never/cases.ts:10:26	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	359	360	; const	end	10	58
+tests/rules/one-var/initialized-never/cases.ts:10:73	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	408	409	; const	end	10	113
+tests/rules/one-var/initialized-never/cases.ts:11:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	24
+tests/rules/one-var/initialized-never/cases.ts:11:25	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	446	459	,  	end	11	60
+tests/rules/one-var/initialized-never/cases.ts:11:61	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	76
+tests/rules/one-var/initialized-never/cases.ts:11:77	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	100
+tests/rules/one-var/initialized-never/cases.ts:12:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	36
+tests/rules/one-var/initialized-never/cases.ts:12:37	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	52
+tests/rules/one-var/initialized-never/cases.ts:12:53	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	75
+tests/rules/one-var/initialized-never/cases.ts:13:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/initialized-never/cases.ts:14:27	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	50
+tests/rules/one-var/initialized-never/cases.ts:14:27	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	658	667	; export let bc = 3; export let	end	14	50
+tests/rules/one-var/initialized-never/cases.ts:14:58	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	691	692	; export const	end	14	79
+tests/rules/one-var/initialized-never/cases.ts:14:87	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	122
+tests/rules/one-var/initialized-never/cases.ts:15:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	22	5
+tests/rules/one-var/initialized-never/cases.ts:15:1	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	754	882	; let cb = 2; let cc = 3;\n\tlet cd = 4;\n\t// a comment\n\tlet ce; /* a comment */ let cf; // at the end\n\tlet cg /* before */; let ch; let /* tight */ci\n\t; let cj; let ck\n\t;\n\tlet 	end	22	5
+tests/rules/one-var/initialized-never/cases.ts:23:1	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	901	1010	; var db = { a, b }; var dc = (1, 2); var dd = function () { var a; var b = 1; let c; let d; const e = 1; const f = 2; }; var	end	23	151
+tests/rules/one-var/initialized-never/cases.ts:23:90	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	973	978	, 	end	23	96
+tests/rules/one-var/initialized-never/cases.ts:24:43	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	24	50
+tests/rules/one-var/initialized-never/cases.ts:24:75	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	1123	1124	; const	end	24	96
+tests/rules/one-var/initialized-never/cases.ts:26:21	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	26	28
+tests/rules/one-var/initialized-never/cases.ts:27:8	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	19
+tests/rules/one-var/initialized-never/cases.ts:27:29	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	36
+tests/rules/one-var/initialized-never/cases.ts:27:45	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/initialized-never/cases.ts:27:60	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	end	27	79
+tests/rules/one-var/initialized-never/cases.ts:27:90	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	101
+tests/rules/one-var/initialized-never/cases.ts:28:30	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	28	37
+tests/rules/one-var/initialized-never/cases.ts:28:38	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	28	49
+tests/rules/one-var/initialized-never/cases.ts:28:66	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	1503	1504	; let	end	28	85
+tests/rules/one-var/initialized-never/cases.ts:29:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/initialized-never/cases.ts:29:41	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	29	48
+tests/rules/one-var/initialized-never/cases.ts:29:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	29	58
+tests/rules/one-var/initialized-never/cases.ts:31:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	25
+tests/rules/one-var/initialized-never/cases.ts:31:42	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/initialized-never/cases.ts:31:68	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/initialized-never/cases.ts:31:88	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	95
+tests/rules/one-var/initialized-never/cases.ts:32:27	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/initialized-never/cases.ts:32:55	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	1816	1817	; const	end	32	74
+tests/rules/one-var/initialized-never/cases.ts:32:84	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/initialized-never/cases.ts:32:104	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	1863	1864	; var	end	32	117
+tests/rules/one-var/initialized-never/cases.ts:32:138	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/initialized-never/cases.ts:32:152	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/initialized-never/cases.ts:32:180	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/initialized-never/cases.ts:33:33	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	33	39
+tests/rules/one-var/initialized-never/cases.ts:33:68	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/initialized-never/cases.ts:34:17	one-var	splitInitialized	Split initialized 'using' declarations into multiple statements.	fix	2127	2128	; using	end	34	38
+tests/rules/one-var/initialized-never/cases.ts:34:79	one-var	splitInitialized	Split initialized 'await using' declarations into multiple statements.	fix	2196	2197	; await using	end	34	107
+tests/rules/one-var/initialized-never/cases.ts:35:21	one-var	splitInitialized	Split initialized 'await using' declarations into multiple statements.	fix	2260	2261	; await using	end	35	48
+tests/rules/one-var/initialized-never/cases.ts:35:49	one-var	splitInitialized	Split initialized 'using' declarations into multiple statements.	fix	2282	2283	; using	end	35	70
+tests/rules/one-var/initialized-never/cases.ts:37:1	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	2326	2327	; const	end	37	32
+tests/rules/one-var/initialized-never/cases.ts:37:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	37	70
+tests/rules/one-var/initialized-never/cases.ts:37:51	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2370	2371	; let	end	37	70
+tests/rules/one-var/initialized-never/cases.ts:37:85	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/initialized-never/cases.ts:38:2	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/initialized-never/cases.ts:38:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	38	17
+tests/rules/one-var/initialized-never/cases.ts:39:14	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/initialized-never/cases.ts:39:35	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/initialized-never/cases.ts:40:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/initialized-never/cases.ts:40:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/initialized-never/cases.ts:41:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/initialized-never/cases.ts:41:1	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2520	2539	; let qq: string = 'a'; let	end	41	59
+tests/rules/one-var/initialized-never/cases.ts:41:60	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/initialized-never/cases.ts:41:60	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2579	2604	; let qt = x<string, number>; let	end	41	104
+tests/rules/one-var/initialized-never/cases.ts:42:15	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	21
+tests/rules/one-var/initialized-never/cases.ts:42:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/initialized-never/cases.ts:42:29	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	end	42	48
+tests/rules/one-var/initialized-never/cases.ts:42:49	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	42	55
+tests/rules/one-var/initialized-never/cases.ts:42:74	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	80
+tests/rules/one-var/initialized-never/cases.ts:42:88	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	97
+tests/rules/one-var/initialized-never/cases.ts:43:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	43	37
+tests/rules/one-var/initialized-never/cases.ts:43:38	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/initialized-never/cases.ts:43:64	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	end	43	80
+tests/rules/one-var/initialized-never/cases.ts:43:81	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/initialized-never/cases.ts:44:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	44	33
+tests/rules/one-var/initialized-never/cases.ts:44:34	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/initialized-never/cases.ts:45:12	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	45	19
+tests/rules/one-var/initialized-never/cases.ts:45:20	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/initialized-never/cases.ts:46:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/jsx/cases.tsx:1:14	one-var	combine	Combine this with the previous 'const' statement.	fix	11	18	, 	end	1	26
+tests/rules/one-var/jsx/cases.tsx:2:1	one-var	combine	Combine this with the previous 'const' statement.	fix	24	31	,\n	end	2	82
+tests/rules/one-var/jsx/cases.tsx:2:32	one-var	combine	Combine this with the previous 'let' statement.	fix	55	60	, 	end	2	38
+tests/rules/one-var/jsx/cases.tsx:2:65	one-var	combine	Combine this with the previous 'var' statement.	fix	88	93	, 	end	2	71
+tests/rules/one-var/never/cases.ts:1:1	one-var	split	Split 'const' declarations into multiple statements.	fix	26	27	; declare const	end	1	36
+tests/rules/one-var/never/cases.ts:2:1	one-var	split	Split 'var' declarations into multiple statements.	fix	41	42	; var	end	2	10
+tests/rules/one-var/never/cases.ts:2:29	one-var	split	Split 'var' declarations into multiple statements.	fix	73	74	; var	end	2	46
+tests/rules/one-var/never/cases.ts:3:1	one-var	split	Split 'let' declarations into multiple statements.	fix	87	88	; let	end	3	10
+tests/rules/one-var/never/cases.ts:3:29	one-var	split	Split 'let' declarations into multiple statements.	fix	119	120	; let	end	3	42
+tests/rules/one-var/never/cases.ts:4:14	one-var	split	Split 'const' declarations into multiple statements.	fix	148	149	; const	end	4	33
+tests/rules/one-var/never/cases.ts:8:1	one-var	split	Split 'let' declarations into multiple statements.	fix	192	193	; let	end	8	9
+tests/rules/one-var/never/cases.ts:9:23	one-var	split	Split 'var' declarations into multiple statements.	fix	238	239	; var	end	9	51
+tests/rules/one-var/never/cases.ts:9:74	one-var	split	Split 'var' declarations into multiple statements.	fix	289	290	; var	end	9	115
+tests/rules/one-var/never/cases.ts:10:26	one-var	split	Split 'const' declarations into multiple statements.	fix	359	360	; const	end	10	58
+tests/rules/one-var/never/cases.ts:10:73	one-var	split	Split 'const' declarations into multiple statements.	fix	408	409	; const	end	10	113
+tests/rules/one-var/never/cases.ts:11:25	one-var	split	Split 'let' declarations into multiple statements.	fix	470	471	; declare let	end	11	60
+tests/rules/one-var/never/cases.ts:12:1	one-var	split	Split 'var' declarations into multiple statements.	fix	546	547	; declare var	end	12	36
+tests/rules/one-var/never/cases.ts:14:27	one-var	split	Split 'let' declarations into multiple statements.	fix	658	667	; export let bc = 3; export let	end	14	50
+tests/rules/one-var/never/cases.ts:14:58	one-var	split	Split 'const' declarations into multiple statements.	fix	691	692	; export const	end	14	79
+tests/rules/one-var/never/cases.ts:14:87	one-var	split	Split 'let' declarations into multiple statements.	fix	730	731	; export declare let	end	14	122
+tests/rules/one-var/never/cases.ts:15:1	one-var	split	Split 'let' declarations into multiple statements.	fix	754	882	; let cb = 2; let cc = 3;\n\tlet cd = 4;\n\t// a comment\n\tlet ce; /* a comment */ let cf; // at the end\n\tlet cg /* before */; let ch; let /* tight */ci\n\t; let cj; let ck\n\t;\n\tlet 	end	22	5
+tests/rules/one-var/never/cases.ts:23:1	one-var	split	Split 'var' declarations into multiple statements.	fix	901	1010	; var db = { a, b }; var dc = (1, 2); var dd = function () { var a; var b = 1; let c; let d; const e = 1; const f = 2; }; var	end	23	151
+tests/rules/one-var/never/cases.ts:23:139	one-var	split	Split 'var' declarations into multiple statements.	fix	1029	1030	; var	end	23	148
+tests/rules/one-var/never/cases.ts:24:75	one-var	split	Split 'const' declarations into multiple statements.	fix	1123	1124	; const	end	24	96
+tests/rules/one-var/never/cases.ts:27:8	one-var	split	Split 'var' declarations into multiple statements.	end	27	19
+tests/rules/one-var/never/cases.ts:27:60	one-var	split	Split 'var' declarations into multiple statements.	end	27	79
+tests/rules/one-var/never/cases.ts:27:90	one-var	split	Split 'var' declarations into multiple statements.	end	27	101
+tests/rules/one-var/never/cases.ts:28:38	one-var	split	Split 'var' declarations into multiple statements.	fix	1471	1472	; var	end	28	49
+tests/rules/one-var/never/cases.ts:28:66	one-var	split	Split 'let' declarations into multiple statements.	fix	1503	1504	; let	end	28	85
+tests/rules/one-var/never/cases.ts:32:34	one-var	split	Split 'let' declarations into multiple statements.	fix	1789	1790	; let	end	32	43
+tests/rules/one-var/never/cases.ts:32:55	one-var	split	Split 'const' declarations into multiple statements.	fix	1816	1817	; const	end	32	74
+tests/rules/one-var/never/cases.ts:32:104	one-var	split	Split 'var' declarations into multiple statements.	fix	1863	1864	; var	end	32	117
+tests/rules/one-var/never/cases.ts:32:200	one-var	split	Split 'let' declarations into multiple statements.	fix	1955	1956	; let	end	32	209
+tests/rules/one-var/never/cases.ts:34:17	one-var	split	Split 'using' declarations into multiple statements.	fix	2127	2128	; using	end	34	38
+tests/rules/one-var/never/cases.ts:34:79	one-var	split	Split 'await using' declarations into multiple statements.	fix	2196	2197	; await using	end	34	107
+tests/rules/one-var/never/cases.ts:35:21	one-var	split	Split 'await using' declarations into multiple statements.	fix	2260	2261	; await using	end	35	48
+tests/rules/one-var/never/cases.ts:35:49	one-var	split	Split 'using' declarations into multiple statements.	fix	2282	2283	; using	end	35	70
+tests/rules/one-var/never/cases.ts:37:1	one-var	split	Split 'const' declarations into multiple statements.	fix	2326	2327	; const	end	37	32
+tests/rules/one-var/never/cases.ts:37:51	one-var	split	Split 'let' declarations into multiple statements.	fix	2370	2371	; let	end	37	70
+tests/rules/one-var/never/cases.ts:40:23	one-var	split	Split 'let' declarations into multiple statements.	fix	2492	2493	; let	end	40	34
+tests/rules/one-var/never/cases.ts:41:1	one-var	split	Split 'let' declarations into multiple statements.	fix	2520	2539	; let qq: string = 'a'; let	end	41	59
+tests/rules/one-var/never/cases.ts:41:60	one-var	split	Split 'let' declarations into multiple statements.	fix	2579	2604	; let qt = x<string, number>; let	end	41	104
+tests/rules/one-var/never/cases.ts:42:29	one-var	split	Split 'const' declarations into multiple statements.	end	42	48
+tests/rules/one-var/never/cases.ts:42:88	one-var	split	Split 'let' declarations into multiple statements.	end	42	97
+tests/rules/one-var/never/cases.ts:43:38	one-var	split	Split 'let' declarations into multiple statements.	end	43	63
+tests/rules/one-var/never/cases.ts:44:34	one-var	split	Split 'var' declarations into multiple statements.	end	44	61
+tests/rules/one-var/never/cases.ts:46:1	one-var	split	Split 'var' declarations into multiple statements.	fix	2902	2903	; var	end	46	11
+tests/rules/one-var/only-initialized-consecutive/cases.ts:4:14	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	135	142	, 	end	4	33
+tests/rules/one-var/only-initialized-consecutive/cases.ts:5:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/only-initialized-consecutive/cases.ts:6:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/only-initialized-consecutive/cases.ts:9:74	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	267	272	, 	end	9	115
+tests/rules/one-var/only-initialized-consecutive/cases.ts:10:73	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	381	388	, 	end	10	113
+tests/rules/one-var/only-initialized-consecutive/cases.ts:23:110	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/only-initialized-consecutive/cases.ts:24:63	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/only-initialized-consecutive/cases.ts:30:36	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/only-initialized-consecutive/cases.ts:34:17	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/only-initialized-consecutive/cases.ts:34:59	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/only-initialized-consecutive/cases.ts:34:79	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/only-initialized-consecutive/cases.ts:35:21	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/only-initialized-consecutive/cases.ts:36:1	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/only-initialized-consecutive/cases.ts:37:33	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/only-initialized-consecutive/cases.ts:37:71	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/only-initialized-consecutive/cases.ts:41:60	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/only-initialized/cases.ts:2:29	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	62	67	, 	end	2	46
+tests/rules/one-var/only-initialized/cases.ts:3:29	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/only-initialized/cases.ts:4:14	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	135	142	, 	end	4	33
+tests/rules/one-var/only-initialized/cases.ts:5:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/only-initialized/cases.ts:6:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/only-initialized/cases.ts:10:59	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	367	374	, 	end	10	72
+tests/rules/one-var/only-initialized/cases.ts:10:73	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	381	388	, 	end	10	113
+tests/rules/one-var/only-initialized/cases.ts:14:8	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	14	19
+tests/rules/one-var/only-initialized/cases.ts:14:27	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	14	50
+tests/rules/one-var/only-initialized/cases.ts:14:58	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	14	79
+tests/rules/one-var/only-initialized/cases.ts:15:1	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	22	5
+tests/rules/one-var/only-initialized/cases.ts:23:1	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	23	151
+tests/rules/one-var/only-initialized/cases.ts:23:110	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/only-initialized/cases.ts:24:6	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	24	24
+tests/rules/one-var/only-initialized/cases.ts:24:63	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/only-initialized/cases.ts:27:60	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	end	27	79
+tests/rules/one-var/only-initialized/cases.ts:28:100	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	28	113
+tests/rules/one-var/only-initialized/cases.ts:30:22	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	30	35
+tests/rules/one-var/only-initialized/cases.ts:30:36	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/only-initialized/cases.ts:34:17	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/only-initialized/cases.ts:34:59	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/only-initialized/cases.ts:34:79	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/only-initialized/cases.ts:34:108	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	end	34	121
+tests/rules/one-var/only-initialized/cases.ts:35:21	one-var	combineInitialized	Combine this with the previous 'await using' statement with initialized variables.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/only-initialized/cases.ts:36:1	one-var	combineInitialized	Combine this with the previous 'using' statement with initialized variables.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/only-initialized/cases.ts:37:1	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	37	32
+tests/rules/one-var/only-initialized/cases.ts:37:33	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/only-initialized/cases.ts:37:51	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	end	37	70
+tests/rules/one-var/only-initialized/cases.ts:37:71	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/only-initialized/cases.ts:41:1	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/only-initialized/cases.ts:41:60	one-var	combineInitialized	Combine this with the previous 'let' statement with initialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/only-initialized/cases.ts:42:29	one-var	combineInitialized	Combine this with the previous 'const' statement with initialized variables.	end	42	48
+tests/rules/one-var/only-initialized/cases.ts:42:56	one-var	combineInitialized	Combine this with the previous 'var' statement with initialized variables.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/only-uninitialized-always/cases.ts:2:22	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	55	60	, 	end	2	28
+tests/rules/one-var/only-uninitialized-always/cases.ts:3:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	101	106	, 	end	3	28
+tests/rules/one-var/only-uninitialized-always/cases.ts:3:29	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/only-uninitialized-always/cases.ts:7:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	7	6
+tests/rules/one-var/only-uninitialized-always/cases.ts:8:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/only-uninitialized-always/cases.ts:11:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	24
+tests/rules/one-var/only-uninitialized-always/cases.ts:11:25	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	446	459	,  	end	11	60
+tests/rules/one-var/only-uninitialized-always/cases.ts:11:61	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	76
+tests/rules/one-var/only-uninitialized-always/cases.ts:11:77	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	11	100
+tests/rules/one-var/only-uninitialized-always/cases.ts:12:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	36
+tests/rules/one-var/only-uninitialized-always/cases.ts:12:37	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	52
+tests/rules/one-var/only-uninitialized-always/cases.ts:12:53	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	12	75
+tests/rules/one-var/only-uninitialized-always/cases.ts:13:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/only-uninitialized-always/cases.ts:14:27	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	50
+tests/rules/one-var/only-uninitialized-always/cases.ts:14:87	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	14	122
+tests/rules/one-var/only-uninitialized-always/cases.ts:15:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	22	5
+tests/rules/one-var/only-uninitialized-always/cases.ts:23:90	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	973	978	, 	end	23	96
+tests/rules/one-var/only-uninitialized-always/cases.ts:24:43	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	24	50
+tests/rules/one-var/only-uninitialized-always/cases.ts:26:21	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	26	28
+tests/rules/one-var/only-uninitialized-always/cases.ts:27:8	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	19
+tests/rules/one-var/only-uninitialized-always/cases.ts:27:29	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	36
+tests/rules/one-var/only-uninitialized-always/cases.ts:27:45	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/only-uninitialized-always/cases.ts:27:90	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	27	101
+tests/rules/one-var/only-uninitialized-always/cases.ts:28:30	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	28	37
+tests/rules/one-var/only-uninitialized-always/cases.ts:28:38	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	28	49
+tests/rules/one-var/only-uninitialized-always/cases.ts:29:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/only-uninitialized-always/cases.ts:29:41	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	29	48
+tests/rules/one-var/only-uninitialized-always/cases.ts:29:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	29	58
+tests/rules/one-var/only-uninitialized-always/cases.ts:31:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	25
+tests/rules/one-var/only-uninitialized-always/cases.ts:31:42	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/only-uninitialized-always/cases.ts:31:68	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/only-uninitialized-always/cases.ts:31:88	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	31	95
+tests/rules/one-var/only-uninitialized-always/cases.ts:32:27	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/only-uninitialized-always/cases.ts:32:84	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/only-uninitialized-always/cases.ts:32:138	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/only-uninitialized-always/cases.ts:32:152	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/only-uninitialized-always/cases.ts:32:180	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/only-uninitialized-always/cases.ts:33:33	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	33	39
+tests/rules/one-var/only-uninitialized-always/cases.ts:33:68	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/only-uninitialized-always/cases.ts:37:51	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	37	70
+tests/rules/one-var/only-uninitialized-always/cases.ts:37:85	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/only-uninitialized-always/cases.ts:38:2	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/only-uninitialized-always/cases.ts:38:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	38	17
+tests/rules/one-var/only-uninitialized-always/cases.ts:39:14	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/only-uninitialized-always/cases.ts:39:35	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/only-uninitialized-always/cases.ts:40:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/only-uninitialized-always/cases.ts:40:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/only-uninitialized-always/cases.ts:41:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/only-uninitialized-always/cases.ts:41:60	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/only-uninitialized-always/cases.ts:42:15	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	21
+tests/rules/one-var/only-uninitialized-always/cases.ts:42:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/only-uninitialized-always/cases.ts:42:49	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	42	55
+tests/rules/one-var/only-uninitialized-always/cases.ts:42:74	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	80
+tests/rules/one-var/only-uninitialized-always/cases.ts:42:88	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	42	97
+tests/rules/one-var/only-uninitialized-always/cases.ts:43:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	end	43	37
+tests/rules/one-var/only-uninitialized-always/cases.ts:43:38	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/only-uninitialized-always/cases.ts:43:64	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	end	43	80
+tests/rules/one-var/only-uninitialized-always/cases.ts:43:81	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/only-uninitialized-always/cases.ts:44:18	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	44	33
+tests/rules/one-var/only-uninitialized-always/cases.ts:44:34	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/only-uninitialized-always/cases.ts:45:12	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	end	45	19
+tests/rules/one-var/only-uninitialized-always/cases.ts:45:20	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/only-uninitialized-always/cases.ts:46:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/only-uninitialized/cases.ts:3:29	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/only-uninitialized/cases.ts:8:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/only-uninitialized/cases.ts:11:25	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	446	459	,  	end	11	60
+tests/rules/one-var/only-uninitialized/cases.ts:13:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/only-uninitialized/cases.ts:23:90	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	973	978	, 	end	23	96
+tests/rules/one-var/only-uninitialized/cases.ts:27:45	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/only-uninitialized/cases.ts:29:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/only-uninitialized/cases.ts:31:42	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/only-uninitialized/cases.ts:31:68	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/only-uninitialized/cases.ts:32:27	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/only-uninitialized/cases.ts:32:84	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/only-uninitialized/cases.ts:32:138	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/only-uninitialized/cases.ts:32:152	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/only-uninitialized/cases.ts:32:180	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/only-uninitialized/cases.ts:33:68	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/only-uninitialized/cases.ts:38:2	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/only-uninitialized/cases.ts:39:14	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/only-uninitialized/cases.ts:39:35	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/only-uninitialized/cases.ts:40:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/only-uninitialized/cases.ts:40:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/only-uninitialized/cases.ts:41:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/only-uninitialized/cases.ts:41:60	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/only-uninitialized/cases.ts:42:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/only-uninitialized/cases.ts:43:38	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/only-uninitialized/cases.ts:43:81	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/only-uninitialized/cases.ts:44:34	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/only-uninitialized/cases.ts:45:20	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/only-uninitialized/cases.ts:46:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/separate-requires-never/cases.ts:1:1	one-var	split	Split 'const' declarations into multiple statements.	fix	26	27	; declare const	end	1	36
+tests/rules/one-var/separate-requires-never/cases.ts:2:1	one-var	split	Split 'var' declarations into multiple statements.	fix	41	42	; var	end	2	10
+tests/rules/one-var/separate-requires-never/cases.ts:2:29	one-var	split	Split 'var' declarations into multiple statements.	fix	73	74	; var	end	2	46
+tests/rules/one-var/separate-requires-never/cases.ts:4:14	one-var	split	Split 'const' declarations into multiple statements.	fix	148	149	; const	end	4	33
+tests/rules/one-var/separate-requires-never/cases.ts:9:23	one-var	split	Split 'var' declarations into multiple statements.	fix	238	239	; var	end	9	51
+tests/rules/one-var/separate-requires-never/cases.ts:9:74	one-var	split	Split 'var' declarations into multiple statements.	fix	289	290	; var	end	9	115
+tests/rules/one-var/separate-requires-never/cases.ts:10:26	one-var	split	Split 'const' declarations into multiple statements.	fix	359	360	; const	end	10	58
+tests/rules/one-var/separate-requires-never/cases.ts:10:73	one-var	split	Split 'const' declarations into multiple statements.	fix	408	409	; const	end	10	113
+tests/rules/one-var/separate-requires-never/cases.ts:12:1	one-var	split	Split 'var' declarations into multiple statements.	fix	546	547	; declare var	end	12	36
+tests/rules/one-var/separate-requires-never/cases.ts:14:58	one-var	split	Split 'const' declarations into multiple statements.	fix	691	692	; export const	end	14	79
+tests/rules/one-var/separate-requires-never/cases.ts:23:1	one-var	split	Split 'var' declarations into multiple statements.	fix	901	1010	; var db = { a, b }; var dc = (1, 2); var dd = function () { var a; var b = 1; let c; let d; const e = 1; const f = 2; }; var	end	23	151
+tests/rules/one-var/separate-requires-never/cases.ts:23:139	one-var	split	Split 'var' declarations into multiple statements.	fix	1029	1030	; var	end	23	148
+tests/rules/one-var/separate-requires-never/cases.ts:24:75	one-var	split	Split 'const' declarations into multiple statements.	fix	1123	1124	; const	end	24	96
+tests/rules/one-var/separate-requires-never/cases.ts:27:8	one-var	split	Split 'var' declarations into multiple statements.	end	27	19
+tests/rules/one-var/separate-requires-never/cases.ts:27:60	one-var	split	Split 'var' declarations into multiple statements.	end	27	79
+tests/rules/one-var/separate-requires-never/cases.ts:27:90	one-var	split	Split 'var' declarations into multiple statements.	end	27	101
+tests/rules/one-var/separate-requires-never/cases.ts:28:38	one-var	split	Split 'var' declarations into multiple statements.	fix	1471	1472	; var	end	28	49
+tests/rules/one-var/separate-requires-never/cases.ts:32:55	one-var	split	Split 'const' declarations into multiple statements.	fix	1816	1817	; const	end	32	74
+tests/rules/one-var/separate-requires-never/cases.ts:32:104	one-var	split	Split 'var' declarations into multiple statements.	fix	1863	1864	; var	end	32	117
+tests/rules/one-var/separate-requires-never/cases.ts:37:1	one-var	split	Split 'const' declarations into multiple statements.	fix	2326	2327	; const	end	37	32
+tests/rules/one-var/separate-requires-never/cases.ts:42:29	one-var	split	Split 'const' declarations into multiple statements.	end	42	48
+tests/rules/one-var/separate-requires-never/cases.ts:44:34	one-var	split	Split 'var' declarations into multiple statements.	end	44	61
+tests/rules/one-var/separate-requires-never/cases.ts:46:1	one-var	split	Split 'var' declarations into multiple statements.	fix	2902	2903	; var	end	46	11
+tests/rules/one-var/separate-requires/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.	fix	44	49	, 	end	2	21
+tests/rules/one-var/separate-requires/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.	fix	55	60	, 	end	2	28
+tests/rules/one-var/separate-requires/cases.ts:2:29	one-var	combine	Combine this with the previous 'var' statement.	fix	62	67	, 	end	2	46
+tests/rules/one-var/separate-requires/cases.ts:3:11	one-var	combine	Combine this with the previous 'let' statement.	fix	90	95	, 	end	3	21
+tests/rules/one-var/separate-requires/cases.ts:3:22	one-var	combine	Combine this with the previous 'let' statement.	fix	101	106	, 	end	3	28
+tests/rules/one-var/separate-requires/cases.ts:3:29	one-var	combine	Combine this with the previous 'let' statement.	fix	108	113	, 	end	3	42
+tests/rules/one-var/separate-requires/cases.ts:4:1	one-var	combine	Combine this with the previous 'const' statement.	end	4	13
+tests/rules/one-var/separate-requires/cases.ts:4:14	one-var	combine	Combine this with the previous 'const' statement.	fix	135	142	, 	end	4	33
+tests/rules/one-var/separate-requires/cases.ts:5:1	one-var	combine	Combine this with the previous 'const' statement.	fix	155	162	,\n	end	5	12
+tests/rules/one-var/separate-requires/cases.ts:6:1	one-var	combine	Combine this with the previous 'const' statement.	fix	168	174	,\n	end	6	12
+tests/rules/one-var/separate-requires/cases.ts:8:1	one-var	combine	Combine this with the previous 'let' statement.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/separate-requires/cases.ts:9:23	one-var	splitRequires	Split requires to be separated into a single block.	end	9	51
+tests/rules/one-var/separate-requires/cases.ts:9:23	one-var	combine	Combine this with the previous 'var' statement.	fix	216	221	, 	end	9	51
+tests/rules/one-var/separate-requires/cases.ts:9:52	one-var	combine	Combine this with the previous 'var' statement.	fix	245	250	, 	end	9	73
+tests/rules/one-var/separate-requires/cases.ts:9:74	one-var	combine	Combine this with the previous 'var' statement.	fix	267	272	, 	end	9	115
+tests/rules/one-var/separate-requires/cases.ts:10:26	one-var	splitRequires	Split requires to be separated into a single block.	end	10	58
+tests/rules/one-var/separate-requires/cases.ts:10:26	one-var	combine	Combine this with the previous 'const' statement.	fix	334	341	, 	end	10	58
+tests/rules/one-var/separate-requires/cases.ts:10:59	one-var	combine	Combine this with the previous 'const' statement.	fix	367	374	, 	end	10	72
+tests/rules/one-var/separate-requires/cases.ts:10:73	one-var	combine	Combine this with the previous 'const' statement.	fix	381	388	, 	end	10	113
+tests/rules/one-var/separate-requires/cases.ts:11:25	one-var	combine	Combine this with the previous 'let' statement.	fix	446	459	,  	end	11	60
+tests/rules/one-var/separate-requires/cases.ts:12:1	one-var	combine	Combine this with the previous 'var' statement.	end	12	36
+tests/rules/one-var/separate-requires/cases.ts:12:37	one-var	combine	Combine this with the previous 'var' statement.	end	12	52
+tests/rules/one-var/separate-requires/cases.ts:12:53	one-var	combine	Combine this with the previous 'var' statement.	end	12	75
+tests/rules/one-var/separate-requires/cases.ts:13:1	one-var	combine	Combine this with the previous 'var' statement.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/separate-requires/cases.ts:14:58	one-var	combine	Combine this with the previous 'const' statement.	end	14	79
+tests/rules/one-var/separate-requires/cases.ts:23:1	one-var	combine	Combine this with the previous 'var' statement.	end	23	151
+tests/rules/one-var/separate-requires/cases.ts:23:72	one-var	combine	Combine this with the previous 'var' statement.	fix	955	960	, 	end	23	82
+tests/rules/one-var/separate-requires/cases.ts:23:90	one-var	combine	Combine this with the previous 'let' statement.	fix	973	978	, 	end	23	96
+tests/rules/one-var/separate-requires/cases.ts:23:110	one-var	combine	Combine this with the previous 'const' statement.	fix	993	1000	, 	end	23	122
+tests/rules/one-var/separate-requires/cases.ts:24:6	one-var	combine	Combine this with the previous 'var' statement.	end	24	24
+tests/rules/one-var/separate-requires/cases.ts:24:43	one-var	combine	Combine this with the previous 'var' statement.	end	24	50
+tests/rules/one-var/separate-requires/cases.ts:24:63	one-var	combine	Combine this with the previous 'let' statement.	fix	1097	1102	, 	end	24	74
+tests/rules/one-var/separate-requires/cases.ts:26:6	one-var	combine	Combine this with the previous 'var' statement.	end	26	12
+tests/rules/one-var/separate-requires/cases.ts:26:21	one-var	combine	Combine this with the previous 'var' statement.	end	26	28
+tests/rules/one-var/separate-requires/cases.ts:26:36	one-var	combine	Combine this with the previous 'var' statement.	end	26	42
+tests/rules/one-var/separate-requires/cases.ts:27:8	one-var	combine	Combine this with the previous 'var' statement.	end	27	19
+tests/rules/one-var/separate-requires/cases.ts:27:29	one-var	combine	Combine this with the previous 'var' statement.	end	27	36
+tests/rules/one-var/separate-requires/cases.ts:27:45	one-var	combine	Combine this with the previous 'let' statement.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/separate-requires/cases.ts:27:60	one-var	combine	Combine this with the previous 'var' statement.	end	27	79
+tests/rules/one-var/separate-requires/cases.ts:27:90	one-var	combine	Combine this with the previous 'var' statement.	end	27	101
+tests/rules/one-var/separate-requires/cases.ts:28:38	one-var	combine	Combine this with the previous 'var' statement.	end	28	49
+tests/rules/one-var/separate-requires/cases.ts:28:100	one-var	combine	Combine this with the previous 'const' statement.	end	28	113
+tests/rules/one-var/separate-requires/cases.ts:29:11	one-var	combine	Combine this with the previous 'let' statement.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/separate-requires/cases.ts:29:29	one-var	combine	Combine this with the previous 'let' statement.	fix	1569	1574	, 	end	29	40
+tests/rules/one-var/separate-requires/cases.ts:29:41	one-var	combine	Combine this with the previous 'var' statement.	end	29	48
+tests/rules/one-var/separate-requires/cases.ts:30:22	one-var	combine	Combine this with the previous 'const' statement.	end	30	35
+tests/rules/one-var/separate-requires/cases.ts:30:36	one-var	combine	Combine this with the previous 'const' statement.	fix	1636	1643	, 	end	30	49
+tests/rules/one-var/separate-requires/cases.ts:31:18	one-var	combine	Combine this with the previous 'var' statement.	end	31	25
+tests/rules/one-var/separate-requires/cases.ts:31:42	one-var	combine	Combine this with the previous 'let' statement.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/separate-requires/cases.ts:31:68	one-var	combine	Combine this with the previous 'let' statement.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/separate-requires/cases.ts:31:88	one-var	combine	Combine this with the previous 'var' statement.	end	31	95
+tests/rules/one-var/separate-requires/cases.ts:32:27	one-var	combine	Combine this with the previous 'var' statement.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/separate-requires/cases.ts:32:44	one-var	combine	Combine this with the previous 'let' statement.	fix	1792	1797	, 	end	32	54
+tests/rules/one-var/separate-requires/cases.ts:32:84	one-var	combine	Combine this with the previous 'let' statement.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/separate-requires/cases.ts:32:138	one-var	combine	Combine this with the previous 'var' statement.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/separate-requires/cases.ts:32:152	one-var	combine	Combine this with the previous 'let' statement.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/separate-requires/cases.ts:32:180	one-var	combine	Combine this with the previous 'let' statement.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/separate-requires/cases.ts:33:33	one-var	combine	Combine this with the previous 'var' statement.	end	33	39
+tests/rules/one-var/separate-requires/cases.ts:33:68	one-var	combine	Combine this with the previous 'var' statement.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/separate-requires/cases.ts:33:77	one-var	combine	Combine this with the previous 'var' statement.	end	33	87
+tests/rules/one-var/separate-requires/cases.ts:33:110	one-var	combine	Combine this with the previous 'var' statement.	fix	2081	2086	, 	end	33	120
+tests/rules/one-var/separate-requires/cases.ts:37:1	one-var	combine	Combine this with the previous 'const' statement.	end	37	32
+tests/rules/one-var/separate-requires/cases.ts:37:33	one-var	combine	Combine this with the previous 'const' statement.	fix	2336	2343	, 	end	37	50
+tests/rules/one-var/separate-requires/cases.ts:37:71	one-var	combine	Combine this with the previous 'let' statement.	fix	2374	2379	, 	end	37	84
+tests/rules/one-var/separate-requires/cases.ts:37:85	one-var	combine	Combine this with the previous 'let' statement.	fix	2388	2393	, 	end	38	2
+tests/rules/one-var/separate-requires/cases.ts:38:2	one-var	combine	Combine this with the previous 'let' statement.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/separate-requires/cases.ts:39:14	one-var	combine	Combine this with the previous 'let' statement.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/separate-requires/cases.ts:39:35	one-var	combine	Combine this with the previous 'let' statement.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/separate-requires/cases.ts:40:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/separate-requires/cases.ts:40:23	one-var	combine	Combine this with the previous 'let' statement.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/separate-requires/cases.ts:41:1	one-var	combine	Combine this with the previous 'let' statement.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/separate-requires/cases.ts:41:60	one-var	combine	Combine this with the previous 'let' statement.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/separate-requires/cases.ts:42:22	one-var	combine	Combine this with the previous 'let' statement.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/separate-requires/cases.ts:42:29	one-var	combine	Combine this with the previous 'const' statement.	end	42	48
+tests/rules/one-var/separate-requires/cases.ts:42:49	one-var	combine	Combine this with the previous 'var' statement.	end	42	55
+tests/rules/one-var/separate-requires/cases.ts:42:56	one-var	combine	Combine this with the previous 'var' statement.	fix	2662	2667	, 	end	42	66
+tests/rules/one-var/separate-requires/cases.ts:43:38	one-var	combine	Combine this with the previous 'let' statement.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/separate-requires/cases.ts:43:64	one-var	combine	Combine this with the previous 'const' statement.	end	43	80
+tests/rules/one-var/separate-requires/cases.ts:43:81	one-var	combine	Combine this with the previous 'const' statement.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/separate-requires/cases.ts:44:18	one-var	combine	Combine this with the previous 'var' statement.	end	44	33
+tests/rules/one-var/separate-requires/cases.ts:44:34	one-var	combine	Combine this with the previous 'var' statement.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/separate-requires/cases.ts:45:12	one-var	combine	Combine this with the previous 'var' statement.	end	45	19
+tests/rules/one-var/separate-requires/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/separate-requires/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/separators/cases.ts:11:23	one-var	split	Split 'let' declarations into multiple statements.	fix	170	173	; \tlet 	end	12	6
+tests/rules/one-var/separators/cases.ts:18:1	one-var	split	Split 'let' declarations into multiple statements.	fix	282	293	; /* in */ let 	end	19	8
+tests/rules/one-var/svelte-consecutive/cases.svelte:2:15	one-var	combine	Combine this with the previous 'const' statement.	fix	38	45	, 	end	2	34
+tests/rules/one-var/svelte-consecutive/cases.svelte:4:2	one-var	combine	Combine this with the previous 'let' statement.	fix	80	86	,\n\t	end	4	11
+tests/rules/one-var/svelte-consecutive/cases.svelte:9:9	one-var	combine	Combine this with the previous 'let' statement.	fix	150	155	, 	end	9	15
+tests/rules/one-var/svelte-consecutive/cases.svelte:10:2	one-var	combine	Combine this with the previous 'let' statement.	fix	157	163	,\n\t	end	11	5
+tests/rules/one-var/svelte-consecutive/cases.svelte:13:24	one-var	combine	Combine this with the previous 'let' statement.	fix	218	223	, 	end	13	30
+tests/rules/one-var/svelte-consecutive/cases.svelte:16:27	one-var	combine	Combine this with the previous 'let' statement.	fix	274	279	, 	end	16	36
+tests/rules/one-var/svelte-consecutive/cases.svelte:16:73	one-var	combine	Combine this with the previous 'const' statement.	fix	320	327	, 	end	16	92
+tests/rules/one-var/svelte-consecutive/cases.svelte:17:74	one-var	combine	Combine this with the previous 'var' statement.	fix	422	427	, 	end	17	83
+tests/rules/one-var/svelte-consecutive/cases.svelte:18:42	one-var	combine	Combine this with the previous 'let' statement.	fix	486	491	, 	end	18	48
+tests/rules/one-var/svelte-consecutive/cases.svelte:19:22	one-var	combine	Combine this with the previous 'let' statement.	fix	530	535	, 	end	19	31
+tests/rules/one-var/svelte-crlf/cases.svelte:1:77	one-var	split	Split 'let' declarations into multiple statements.	fix	82	83	; let	end	1	88
+tests/rules/one-var/svelte-crlf/cases.svelte:7:2	one-var	split	Split 'const' declarations into multiple statements.	end	7	57
+tests/rules/one-var/svelte-crlf/cases.svelte:7:87	one-var	split	Split 'let' declarations into multiple statements.	end	7	98
+tests/rules/one-var/svelte-crlf/cases.svelte:8:9	one-var	split	Split 'let' declarations into multiple statements.	end	8	61
+tests/rules/one-var/svelte-first-always/cases.svelte:7:58	one-var	combine	Combine this with the previous 'const' statement.	fix	494	501	, 	end	7	78
+tests/rules/one-var/svelte-first-always/cases.svelte:7:87	one-var	combine	Combine this with the previous 'let' statement.	fix	523	528	, 	end	7	98
+tests/rules/one-var/svelte-first-always/cases.svelte:8:9	one-var	combine	Combine this with the previous 'let' statement.	end	8	61
+tests/rules/one-var/svelte-first-always/cases.svelte:9:63	one-var	combine	Combine this with the previous 'var' statement.	fix	658	663	, 	end	9	70
+tests/rules/one-var/svelte-first-always/cases.svelte:17:2	one-var	combine	Combine this with the previous 'const' statement.	end	17	37
+tests/rules/one-var/svelte-first-always/cases.svelte:17:38	one-var	combine	Combine this with the previous 'const' statement.	fix	968	975	, 	end	17	58
+tests/rules/one-var/svelte-first-always/cases.svelte:17:59	one-var	combine	Combine this with the previous 'const' statement.	fix	989	996	, 	end	17	80
+tests/rules/one-var/svelte-first-always/cases.svelte:20:53	one-var	combine	Combine this with the previous 'var' statement.	fix	1074	1079	, 	end	20	79
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:7:58	one-var	combine	Combine this with the previous 'const' statement.	fix	500	507	, 	end	7	78
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:7:87	one-var	combine	Combine this with the previous 'let' statement.	fix	529	534	, 	end	7	98
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:9:63	one-var	combine	Combine this with the previous 'var' statement.	fix	666	671	, 	end	9	70
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:17:38	one-var	combine	Combine this with the previous 'const' statement.	fix	984	991	, 	end	17	58
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:17:59	one-var	combine	Combine this with the previous 'const' statement.	fix	1005	1012	, 	end	17	80
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:20:53	one-var	combine	Combine this with the previous 'var' statement.	fix	1093	1098	, 	end	20	79
+tests/rules/one-var/svelte-never/cases.svelte:2:15	one-var	split	Split 'const' declarations into multiple statements.	end	2	34
+tests/rules/one-var/svelte-never/cases.svelte:4:2	one-var	split	Split 'let' declarations into multiple statements.	end	4	11
+tests/rules/one-var/svelte-never/cases.svelte:8:2	one-var	split	Split 'const' declarations into multiple statements.	end	8	21
+tests/rules/one-var/svelte-never/cases.svelte:10:2	one-var	split	Split 'let' declarations into multiple statements.	end	11	5
+tests/rules/one-var/svelte-never/cases.svelte:12:9	one-var	split	Split 'let' declarations into multiple statements.	end	12	22
+tests/rules/one-var/svelte-never/cases.svelte:13:31	one-var	split	Split 'var' declarations into multiple statements.	fix	232	233	; var	end	13	40
+tests/rules/one-var/svelte-never/cases.svelte:16:27	one-var	split	Split 'let' declarations into multiple statements.	fix	281	282	; let	end	16	36
+tests/rules/one-var/svelte-never/cases.svelte:16:73	one-var	split	Split 'const' declarations into multiple statements.	fix	333	334	; const	end	16	92
+tests/rules/one-var/svelte-never/cases.svelte:17:74	one-var	split	Split 'var' declarations into multiple statements.	fix	429	430	; var	end	17	83
+tests/rules/one-var/svelte-never/cases.svelte:19:22	one-var	split	Split 'let' declarations into multiple statements.	fix	537	538	; let	end	19	31
+tests/rules/one-var/svelte-template-first/cases.svelte:1:77	one-var	split	Split 'let' declarations into multiple statements.	fix	82	83	; let	end	1	88
+tests/rules/one-var/svelte-template-first/cases.svelte:7:2	one-var	split	Split 'const' declarations into multiple statements.	end	7	57
+tests/rules/one-var/svelte-template-first/cases.svelte:7:87	one-var	split	Split 'let' declarations into multiple statements.	end	7	98
+tests/rules/one-var/svelte-template-first/cases.svelte:8:9	one-var	split	Split 'let' declarations into multiple statements.	end	8	61
+tests/rules/one-var/svelte-template-only/cases.svelte:3:26	one-var	split	Split 'let' declarations into multiple statements.	fix	202	203	; let	end	3	35
+tests/rules/one-var/svelte/cases.svelte:2:15	one-var	combine	Combine this with the previous 'const' statement.	fix	38	45	, 	end	2	34
+tests/rules/one-var/svelte/cases.svelte:3:16	one-var	combine	Combine this with the previous 'let' statement.	end	3	22
+tests/rules/one-var/svelte/cases.svelte:4:2	one-var	combine	Combine this with the previous 'let' statement.	fix	80	86	,\n\t	end	4	11
+tests/rules/one-var/svelte/cases.svelte:8:2	one-var	combine	Combine this with the previous 'const' statement.	end	8	21
+tests/rules/one-var/svelte/cases.svelte:9:2	one-var	combine	Combine this with the previous 'let' statement.	end	9	8
+tests/rules/one-var/svelte/cases.svelte:9:9	one-var	combine	Combine this with the previous 'let' statement.	fix	150	155	, 	end	9	15
+tests/rules/one-var/svelte/cases.svelte:10:2	one-var	combine	Combine this with the previous 'let' statement.	fix	157	163	,\n\t	end	11	5
+tests/rules/one-var/svelte/cases.svelte:12:9	one-var	combine	Combine this with the previous 'let' statement.	end	12	22
+tests/rules/one-var/svelte/cases.svelte:13:24	one-var	combine	Combine this with the previous 'let' statement.	fix	218	223	, 	end	13	30
+tests/rules/one-var/svelte/cases.svelte:16:27	one-var	combine	Combine this with the previous 'let' statement.	fix	274	279	, 	end	16	36
+tests/rules/one-var/svelte/cases.svelte:16:73	one-var	combine	Combine this with the previous 'const' statement.	fix	320	327	, 	end	16	92
+tests/rules/one-var/svelte/cases.svelte:17:74	one-var	combine	Combine this with the previous 'var' statement.	fix	422	427	, 	end	17	83
+tests/rules/one-var/svelte/cases.svelte:18:42	one-var	combine	Combine this with the previous 'let' statement.	fix	486	491	, 	end	18	48
+tests/rules/one-var/svelte/cases.svelte:19:22	one-var	combine	Combine this with the previous 'let' statement.	fix	530	535	, 	end	19	31
+tests/rules/one-var/uninitialized-consecutive/cases.ts:2:29	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	73	74	; var	end	2	46
+tests/rules/one-var/uninitialized-consecutive/cases.ts:3:29	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	108	113	, 	end	3	42
+tests/rules/one-var/uninitialized-consecutive/cases.ts:3:29	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	119	120	; let	end	3	42
+tests/rules/one-var/uninitialized-consecutive/cases.ts:4:14	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	148	149	; const	end	4	33
+tests/rules/one-var/uninitialized-consecutive/cases.ts:8:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	186	190	,\n	end	8	9
+tests/rules/one-var/uninitialized-consecutive/cases.ts:9:23	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	238	239	; var	end	9	51
+tests/rules/one-var/uninitialized-consecutive/cases.ts:9:74	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	289	290	; var	end	9	115
+tests/rules/one-var/uninitialized-consecutive/cases.ts:10:26	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	359	360	; const	end	10	58
+tests/rules/one-var/uninitialized-consecutive/cases.ts:10:73	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	408	409	; const	end	10	113
+tests/rules/one-var/uninitialized-consecutive/cases.ts:11:25	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	446	459	,  	end	11	60
+tests/rules/one-var/uninitialized-consecutive/cases.ts:13:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	598	610	,\n 	end	13	23
+tests/rules/one-var/uninitialized-consecutive/cases.ts:14:27	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	658	667	; export let bc = 3; export let	end	14	50
+tests/rules/one-var/uninitialized-consecutive/cases.ts:14:58	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	691	692	; export const	end	14	79
+tests/rules/one-var/uninitialized-consecutive/cases.ts:15:1	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	754	882	; let cb = 2; let cc = 3;\n\tlet cd = 4;\n\t// a comment\n\tlet ce; /* a comment */ let cf; // at the end\n\tlet cg /* before */; let ch; let /* tight */ci\n\t; let cj; let ck\n\t;\n\tlet 	end	22	5
+tests/rules/one-var/uninitialized-consecutive/cases.ts:23:1	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	901	1010	; var db = { a, b }; var dc = (1, 2); var dd = function () { var a; var b = 1; let c; let d; const e = 1; const f = 2; }; var	end	23	151
+tests/rules/one-var/uninitialized-consecutive/cases.ts:23:90	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	973	978	, 	end	23	96
+tests/rules/one-var/uninitialized-consecutive/cases.ts:24:75	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	1123	1124	; const	end	24	96
+tests/rules/one-var/uninitialized-consecutive/cases.ts:27:45	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1369	1374	, 	end	27	52
+tests/rules/one-var/uninitialized-consecutive/cases.ts:27:60	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	end	27	79
+tests/rules/one-var/uninitialized-consecutive/cases.ts:28:66	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	1503	1504	; let	end	28	85
+tests/rules/one-var/uninitialized-consecutive/cases.ts:29:11	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1551	1556	, 	end	29	18
+tests/rules/one-var/uninitialized-consecutive/cases.ts:31:42	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1693	1698	, 	end	31	49
+tests/rules/one-var/uninitialized-consecutive/cases.ts:31:68	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1719	1724	, 	end	31	75
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:27	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1775	1780	, 	end	32	33
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:55	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	1816	1817	; const	end	32	74
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:84	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1832	1837	, 	end	32	90
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:104	one-var	splitInitialized	Split initialized 'var' declarations into multiple statements.	fix	1863	1864	; var	end	32	117
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:138	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	1886	1891	, 	end	32	144
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:152	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1900	1905	, 	end	32	158
+tests/rules/one-var/uninitialized-consecutive/cases.ts:32:180	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	1928	1933	, 	end	32	186
+tests/rules/one-var/uninitialized-consecutive/cases.ts:33:68	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2039	2044	, 	end	33	74
+tests/rules/one-var/uninitialized-consecutive/cases.ts:34:17	one-var	splitInitialized	Split initialized 'using' declarations into multiple statements.	fix	2127	2128	; using	end	34	38
+tests/rules/one-var/uninitialized-consecutive/cases.ts:34:79	one-var	splitInitialized	Split initialized 'await using' declarations into multiple statements.	fix	2196	2197	; await using	end	34	107
+tests/rules/one-var/uninitialized-consecutive/cases.ts:35:21	one-var	splitInitialized	Split initialized 'await using' declarations into multiple statements.	fix	2260	2261	; await using	end	35	48
+tests/rules/one-var/uninitialized-consecutive/cases.ts:35:49	one-var	splitInitialized	Split initialized 'using' declarations into multiple statements.	fix	2282	2283	; using	end	35	70
+tests/rules/one-var/uninitialized-consecutive/cases.ts:37:1	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	fix	2326	2327	; const	end	37	32
+tests/rules/one-var/uninitialized-consecutive/cases.ts:37:51	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2370	2371	; let	end	37	70
+tests/rules/one-var/uninitialized-consecutive/cases.ts:38:2	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2397	2401	,	end	38	9
+tests/rules/one-var/uninitialized-consecutive/cases.ts:39:14	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2413	2430	,\n/* before */ 	end	39	34
+tests/rules/one-var/uninitialized-consecutive/cases.ts:39:35	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2446	2451	, 	end	39	41
+tests/rules/one-var/uninitialized-consecutive/cases.ts:40:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2454	2467	, // after\n	end	40	8
+tests/rules/one-var/uninitialized-consecutive/cases.ts:40:23	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2470	2489	, /* between */ 	end	40	34
+tests/rules/one-var/uninitialized-consecutive/cases.ts:41:1	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2496	2508	, // end\n	end	41	59
+tests/rules/one-var/uninitialized-consecutive/cases.ts:41:1	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2520	2539	; let qq: string = 'a'; let	end	41	59
+tests/rules/one-var/uninitialized-consecutive/cases.ts:41:60	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2562	2567	, 	end	41	104
+tests/rules/one-var/uninitialized-consecutive/cases.ts:41:60	one-var	splitInitialized	Split initialized 'let' declarations into multiple statements.	fix	2579	2604	; let qt = x<string, number>; let	end	41	104
+tests/rules/one-var/uninitialized-consecutive/cases.ts:42:22	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2628	2633	, 	end	42	28
+tests/rules/one-var/uninitialized-consecutive/cases.ts:42:29	one-var	splitInitialized	Split initialized 'const' declarations into multiple statements.	end	42	48
+tests/rules/one-var/uninitialized-consecutive/cases.ts:43:38	one-var	combineUninitialized	Combine this with the previous 'let' statement with uninitialized variables.	fix	2743	2748	, 	end	43	63
+tests/rules/one-var/uninitialized-consecutive/cases.ts:43:81	one-var	combineUninitialized	Combine this with the previous 'const' statement with uninitialized variables.	fix	2786	2793	, 	end	43	97
+tests/rules/one-var/uninitialized-consecutive/cases.ts:44:34	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2838	2843	, 	end	44	61
+tests/rules/one-var/uninitialized-consecutive/cases.ts:45:20	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2887	2892	, 	end	45	26
+tests/rules/one-var/uninitialized-consecutive/cases.ts:46:1	one-var	combineUninitialized	Combine this with the previous 'var' statement with uninitialized variables.	fix	2895	2899	,\n	end	46	11
+tests/rules/one-var/using/cases.ts:34:17	one-var	combine	Combine this with the previous 'using' statement.	fix	2113	2120	, 	end	34	38
+tests/rules/one-var/using/cases.ts:34:59	one-var	combine	Combine this with the previous 'await using' statement.	fix	2155	2168	,  	end	34	78
+tests/rules/one-var/using/cases.ts:34:79	one-var	combine	Combine this with the previous 'await using' statement.	fix	2175	2188	,  	end	34	107
+tests/rules/one-var/using/cases.ts:34:108	one-var	combine	Combine this with the previous 'using' statement.	end	34	121
+tests/rules/one-var/using/cases.ts:35:21	one-var	combine	Combine this with the previous 'await using' statement.	fix	2240	2253	,  	end	35	48
+tests/rules/one-var/using/cases.ts:36:1	one-var	combine	Combine this with the previous 'using' statement.	fix	2290	2297	,\n	end	36	14
+tests/rules/one-var/vue-consecutive/cases.vue:2:14	one-var	combine	Combine this with the previous 'const' statement.	fix	30	37	, 	end	2	33
+tests/rules/one-var/vue-consecutive/cases.vue:4:34	one-var	combine	Combine this with the previous 'var' statement.	fix	90	95	, 	end	4	43
+tests/rules/one-var/vue-consecutive/cases.vue:9:8	one-var	combine	Combine this with the previous 'let' statement.	fix	168	173	, 	end	9	14
+tests/rules/one-var/vue-crlf/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.	fix	250	251	; const	end	8	56
+tests/rules/one-var/vue-crlf/cases.vue:8:86	one-var	split	Split 'let' declarations into multiple statements.	fix	317	318	; let	end	8	97
+tests/rules/one-var/vue-first-always/cases.vue:8:57	one-var	combine	Combine this with the previous 'const' statement.	fix	273	280	, 	end	8	77
+tests/rules/one-var/vue-first-always/cases.vue:8:86	one-var	combine	Combine this with the previous 'let' statement.	fix	302	307	, 	end	8	97
+tests/rules/one-var/vue-first-always/cases.vue:9:62	one-var	combine	Combine this with the previous 'var' statement.	fix	375	380	, 	end	9	69
+tests/rules/one-var/vue-first-always/cases.vue:16:1	one-var	combine	Combine this with the previous 'const' statement.	end	16	36
+tests/rules/one-var/vue-first-always/cases.vue:16:37	one-var	combine	Combine this with the previous 'const' statement.	fix	600	607	, 	end	16	57
+tests/rules/one-var/vue-first-always/cases.vue:16:58	one-var	combine	Combine this with the previous 'const' statement.	fix	621	628	, 	end	16	79
+tests/rules/one-var/vue-first-consecutive/cases.vue:8:57	one-var	combine	Combine this with the previous 'const' statement.	fix	280	287	, 	end	8	77
+tests/rules/one-var/vue-first-consecutive/cases.vue:8:86	one-var	combine	Combine this with the previous 'let' statement.	fix	309	314	, 	end	8	97
+tests/rules/one-var/vue-first-consecutive/cases.vue:9:62	one-var	combine	Combine this with the previous 'var' statement.	fix	383	388	, 	end	9	69
+tests/rules/one-var/vue-first-consecutive/cases.vue:16:37	one-var	combine	Combine this with the previous 'const' statement.	fix	615	622	, 	end	16	57
+tests/rules/one-var/vue-first-consecutive/cases.vue:16:58	one-var	combine	Combine this with the previous 'const' statement.	fix	636	643	, 	end	16	79
+tests/rules/one-var/vue-never/cases.vue:2:14	one-var	split	Split 'const' declarations into multiple statements.	fix	43	44	; const	end	2	33
+tests/rules/one-var/vue-never/cases.vue:4:34	one-var	split	Split 'var' declarations into multiple statements.	fix	97	98	; var	end	4	43
+tests/rules/one-var/vue-never/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.	fix	154	155	; const	end	8	20
+tests/rules/one-var/vue-separators/cases.vue:10:24	one-var	split	Split 'let' declarations into multiple statements.	fix	230	231	; let	end	10	38
+tests/rules/one-var/vue-separators/cases.vue:13:1	one-var	split	Split 'let' declarations into multiple statements.	fix	342	353	; /* in */ let 	end	13	23
+tests/rules/one-var/vue-template-first/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.	fix	243	244	; const	end	8	56
+tests/rules/one-var/vue-template-first/cases.vue:8:86	one-var	split	Split 'let' declarations into multiple statements.	fix	310	311	; let	end	8	97
+tests/rules/one-var/vue/cases.vue:2:14	one-var	combine	Combine this with the previous 'const' statement.	fix	30	37	, 	end	2	33
+tests/rules/one-var/vue/cases.vue:4:34	one-var	combine	Combine this with the previous 'var' statement.	fix	90	95	, 	end	4	43
+tests/rules/one-var/vue/cases.vue:8:1	one-var	combine	Combine this with the previous 'const' statement.	end	8	20
+tests/rules/one-var/vue/cases.vue:9:1	one-var	combine	Combine this with the previous 'let' statement.	end	9	7
+tests/rules/one-var/vue/cases.vue:9:8	one-var	combine	Combine this with the previous 'let' statement.	fix	168	173	, 	end	9	14

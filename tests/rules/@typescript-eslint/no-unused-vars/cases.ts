@@ -187,3 +187,6 @@ const \u0061bc = 1;
 function \u{62}cd(\u0065f: number) {}
 
 export {};
+// A parameter property is used, whatever its name.
+export class NamedUndefined { constructor(private undefined: any, readonly other: any) {} }
+export class PlainUndefined { constructor(undefined: any) {} }

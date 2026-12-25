@@ -227,6 +227,12 @@ tests/rules/@typescript-eslint/no-shadow/ignore-on-initialization/cases.ts:160:9
 tests/rules/@typescript-eslint/no-shadow/ignore-on-initialization/cases.ts:165:16	@typescript-eslint/no-shadow	noShadow	'outer' is already declared in the upper scope on line 2 column 7.
 tests/rules/@typescript-eslint/no-shadow/ignore-on-initialization/cases.ts:166:13	@typescript-eslint/no-shadow	noShadow	'Space' is already declared in the upper scope on line 164 column 11.
 tests/rules/@typescript-eslint/no-shadow/ignore-on-initialization/cases.ts:175:9	@typescript-eslint/no-shadow	noShadow	'allowed' is already declared in the upper scope on line 173 column 7.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:4:38	@typescript-eslint/no-shadow	noShadow	'Named' is already declared in the upper scope on line 1 column 13.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:5:42	@typescript-eslint/no-shadow	noShadow	'Star' is already declared in the upper scope on line 3 column 13.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:5:55	@typescript-eslint/no-shadow	noShadow	'Named' is already declared in the upper scope on line 1 column 13.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:5:72	@typescript-eslint/no-shadow	noShadow	'Value' is already declared in the upper scope on line 2 column 8.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:8:9	@typescript-eslint/no-shadow	noShadow	'Value' is already declared in the upper scope on line 2 column 8.
+tests/rules/@typescript-eslint/no-shadow/import-type-require/cases.ts:9:8	@typescript-eslint/no-shadow	noShadow	'Star' is already declared in the upper scope on line 3 column 13.
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:4:9	@typescript-eslint/no-shadow	noShadow	'outer' is already declared in the upper scope on line 2 column 7.
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:8:9	@typescript-eslint/no-shadow	noShadow	'outer' is already declared in the upper scope on line 2 column 7.
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:13:10	@typescript-eslint/no-shadow	noShadow	'outer' is already declared in the upper scope on line 2 column 7.
@@ -272,3 +278,6 @@ tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:175:9	@typescript-e
 tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:3:22	@typescript-eslint/no-shadow	noShadow	'value' is already declared in the upper scope on line 2 column 14.
 tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:4:23	@typescript-eslint/no-shadow	noShadow	'value' is already declared in the upper scope on line 2 column 14.
 tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:5:11	@typescript-eslint/no-shadow	noShadow	'other' is already declared in the upper scope on line 4 column 31.
+tests/rules/@typescript-eslint/no-shadow/svelte-snippets/cases.svelte:2:27	@typescript-eslint/no-shadow	noShadow	'later' is already declared in the upper scope on line 3 column 12.
+tests/rules/@typescript-eslint/no-shadow/svelte-snippets/cases.svelte:6:41	@typescript-eslint/no-shadow	noShadow	'row' is already declared in the upper scope on line 6 column 11.
+tests/rules/@typescript-eslint/no-shadow/svelte-snippets/cases.svelte:10:17	@typescript-eslint/no-shadow	noShadow	'inner' is already declared in the upper scope on line 9 column 13.

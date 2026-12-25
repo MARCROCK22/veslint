@@ -330,12 +330,21 @@ fn (c &Checker) es_declaration_position(n C.vt_node) Ident {
 	mut end := c.es_end(n)
 	if end > node_start(n) && c.src[end - 1] == `;` {
 		if parent := node_parent(n) {
-			if node_kind(parent) == 'for_statement' {
+			if es_is_in_for_head(parent, n) {
 				end = c.tokens.last_end(end - 1)
 			}
 		}
 	}
 	return c.position_range(node_start(n), end)
+}
+
+// es_is_in_for_head: the declaration is in the head of a `for (;;)`, not its body (`for (;;) var a;`).
+fn es_is_in_for_head(parent C.vt_node, n C.vt_node) bool {
+	if node_kind(parent) != 'for_statement' {
+		return false
+	}
+	body := node_field(parent, 'body') or { return true }
+	return node_key(body) != node_key(n)
 }
 
 // is_import_attributes: an `object` that is the `{ type: 'json' }` of an import or an export, a list of
@@ -574,7 +583,9 @@ fn (mut c Checker) es_is_parenthesised(n C.vt_node) bool {
 	tokens := c.source_tokens(n)
 	before := tokens.before(node_start(n), false) or { return false }
 	after := tokens.after(c.es_end(n), false) or { return false }
-	return src_view(c.src, before.start, before.end) == '(' && src_view(c.src, after.start, after.end) == ')'
+	return src_view(c.src, before.start, before.end) == '('
+		&& src_view(c.src, after.start, after.end) == ')'
+		&& !c.un_is_svelte_wrapper_paren(before.start, node_start(n), c.es_end(n))
 }
 
 // es_for_head_position ports typescript-eslint's getForStatementHeadLoc: from the start of the
@@ -744,6 +755,7 @@ fn (mut c Checker) es_is_parenthesised_twice(n C.vt_node) bool {
 	outer_after := tokens.after(after.end, false) or { return false }
 	return src_view(c.src, outer_before.start, outer_before.end) == '('
 		&& src_view(c.src, outer_after.start, outer_after.end) == ')'
+		&& !c.un_is_svelte_wrapper_paren(outer_before.start, before.start, after.end)
 }
 
 // es_precedence ports getPrecedence of ESLint's ast-utils for the ESTree node of `n`: 20 for the

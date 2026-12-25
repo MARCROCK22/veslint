@@ -49,6 +49,8 @@ tests/rules/@typescript-eslint/no-misused-promises/cases.ts:125:17	@typescript-e
 tests/rules/@typescript-eslint/no-misused-promises/cases.ts:126:17	@typescript-eslint/no-misused-promises	spread	Expected a non-Promise value to be spread in an object.
 tests/rules/@typescript-eslint/no-misused-promises/cases.ts:145:20	@typescript-eslint/no-misused-promises	conditional	Expected non-Promise value in a boolean conditional.
 tests/rules/@typescript-eslint/no-misused-promises/cases.ts:146:20	@typescript-eslint/no-misused-promises	conditional	Expected non-Promise value in a boolean conditional.
+tests/rules/@typescript-eslint/no-misused-promises/cases.ts:151:3	@typescript-eslint/no-misused-promises	voidReturnInheritedMethod	Promise-returning method provided where a void return was expected by extended/implemented type 'VoidMembers'.
+tests/rules/@typescript-eslint/no-misused-promises/cases.ts:152:3	@typescript-eslint/no-misused-promises	voidReturnInheritedMethod	Promise-returning method provided where a void return was expected by extended/implemented type 'VoidMembers'.
 tests/rules/@typescript-eslint/no-misused-promises/checker-calls/cases.ts:18:9	@typescript-eslint/no-misused-promises	conditional	Expected non-Promise value in a boolean conditional.
 tests/rules/@typescript-eslint/no-misused-promises/checker-calls/cases.ts:23:5	@typescript-eslint/no-misused-promises	conditional	Expected non-Promise value in a boolean conditional.
 tests/rules/@typescript-eslint/no-misused-promises/checker-calls/cases.ts:30:13	@typescript-eslint/no-misused-promises	voidReturnArgument	Promise returned in function argument where a void return was expected.

@@ -1,0 +1,31 @@
+.fooBar { color: red; }
+.foo_bar#foo_Baz.foo-bar { color: red; }
+#fooBar, .\66oo { --foo_bar: 1px; --fooBar: var(--foo_bar, var(--Foo)); color: var(--foo_bar); }
+@keyframes foo_bar { to { color: red; } }
+@keyframes "foo_bar" { to { color: red; } }
+@-webkit-keyframes FooBar { to { color: red; } }
+@layer foo_bar, base.foo_baz, fooBar;
+@layer foo_bar { a { animation-name: foo_bar, none, "foo_baz"; animation: foo_bar 1s; } }
+@layer { a { container-name: foo_bar and; container: foo_bar foo_baz / inline-size; } }
+@container foo_bar (width > 1px) { a { color: red; } }
+@container not (width > 1px) { a { color: red; } }
+@container style(--foo_bar: 1) { a { color: red; } }
+@property --foo_bar { syntax: "*"; inherits: false; }
+@custom-media --foo_bar (color);
+@media (--foo_bar) { a { width: calc(1px + var(--foo_bar)); } }
+@media (--foo_bar) and (--fooBar) { a { width: 1px; } }
+@font-face { font-family: foo_bar; }
+@counter-style foo_bar { system: cyclic; }
+@page foo_bar { margin: 0; }
+@supports (--foo_bar: 1) { a { -webkit-animation-name: Foo_bar; } }
+foo_bar { color: foo_bar; grid-area: foo_bar; }
+a:is(.foo_bar, :not(#foo_baz)) { color: red; }
+a { --é😀: 1; --x: { --foo_bar: 1; .foo_bar: 1 }; --y: --foo_bar; }
+.é😀_a .b_\31 { color: --foo_bar; }
+a { & .foo_bar { color: red; } }
+[foo_bar="foo_bar"] { color: red; }
+@scope (.foo_bar) to (.foo_baz) { a { color: red; } }
+@container --foo_bar (width > 1px) { a { container-name: --foo_bar; } }
+@position-try --foo_bar { top: 0; }
+@font-palette-values --foo_bar { font-family: a; }
+a { anchor-name: --foo_bar; position-try: --foo_bar; view-transition-name: foo_bar; }

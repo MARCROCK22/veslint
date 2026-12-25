@@ -5,6 +5,8 @@ tests/rules/no-import-assign/cases.ts:13:1	no-import-assign	readonlyMember	The m
 tests/rules/no-import-assign/cases.ts:15:1	no-import-assign	readonlyMember	The members of 'path' are read-only.	end	15	16
 tests/rules/no-import-assign/cases.ts:16:1	no-import-assign	readonlyMember	The members of 'path' are read-only.	end	16	24
 tests/rules/no-import-assign/cases.ts:18:1	no-import-assign	readonlyMember	The members of 'path' are read-only.	end	18	24
+tests/rules/no-import-assign/cases.ts:23:1	no-import-assign	readonly	'fs' is read-only.	end	23	22
+tests/rules/no-import-assign/cases.ts:24:1	no-import-assign	readonlyMember	The members of 'path' are read-only.	end	24	29
 tests/rules/no-import-assign/import-require/cases.ts:11:1	no-import-assign	readonly	'sep' is read-only.	end	11	10
 tests/rules/no-import-assign/svelte/cases.svelte:10:12	no-import-assign	readonly	'a' is read-only.	end	10	13
 tests/rules/no-import-assign/svelte/cases.svelte:10:15	no-import-assign	readonly	'renamed' is read-only.	end	10	22

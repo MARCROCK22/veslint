@@ -4,9 +4,10 @@
 #   - <project>/expected.txt: ESLint's problems for `eslint .` in it, as `veslint --fixes` lines;
 #   - names.txt: the same for the files given by name in names.args, where a file that ESLint does not
 #     lint has its warning;
-#   - fix/fixed: the files of fix/ after `eslint --fix .`, and in expected.txt what is left.
+#   - fix/fixed: the files of fix/ after `eslint --fix .`, and in expected.txt what is left; and the
+#     same in fix-shared/.
 # Run it after changing them, and check the differences: veslint must give the same. It needs
-# build/upstream/css-deps and build/eval (tests/oracles/setup.sh).
+# build/upstream/css-deps, build/upstream/plugins-new and build/eval (tests/oracles/setup.sh).
 set -uo pipefail
 cd "$(dirname "$0")"
 DIR=$(pwd)
@@ -26,7 +27,7 @@ eslint_lines() {
 	fi
 	python3 "$ROOT/tests/eslint_lines.py" fixes < "$TMP/eslint.json" | LC_ALL=C sort -s -t: -k1,1
 }
-for project in issue languages nested directives errors options json; do
+for project in issue languages nested directives errors options json shared other; do
 	(cd "$project" && eslint_lines .) > "$TMP/lines"
 	mv "$TMP/lines" "$project/expected.txt"
 	echo "$project: $(wc -l < "$project/expected.txt") lines"
@@ -37,9 +38,11 @@ while read -r project files; do
 	(cd "$project" && eslint_lines --config eslint.config.mjs $files | sed "s|^|$project: |") >> names.txt
 done < names.args
 echo "names: $(wc -l < names.txt) lines"
-mkdir -p fix/fixed "$TMP/fix"
-cp fix/*.css "$TMP/fix/"
-(cd "$TMP/fix" && eslint_lines --config "$DIR/fix/eslint.config.mjs" --fix .) > fix/fixed/expected.txt
-cp "$TMP"/fix/*.css fix/fixed/
-echo "fix: $(wc -l < fix/fixed/expected.txt) lines"
+for project in fix fix-shared; do
+	mkdir -p "$project/fixed" "$TMP/$project"
+	cp "$project"/*.css "$TMP/$project/"
+	(cd "$TMP/$project" && eslint_lines --config "$DIR/$project/eslint.config.mjs" --fix .) > "$project/fixed/expected.txt"
+	cp "$TMP/$project"/*.css "$project/fixed/"
+	echo "$project: $(wc -l < "$project/fixed/expected.txt") lines"
+done
 exit $failed

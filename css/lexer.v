@@ -507,3 +507,9 @@ pub fn (mut l Lexer) match_atrule_descriptor(atrule string, descriptor string, v
 	definition := l.build(.comma, 'd', atrule.to_lower() + ' ' + name, known.descriptors[name])!
 	return l.match_definition(definition, Operand{ node: value }, false)!
 }
+
+// uncss_matches is `!lexer.match(syntax, text).error`: a text is of a syntax.
+pub fn (mut l Lexer) uncss_matches(syntax string, text string) !bool {
+	definition := l.build(.type_, 'u', syntax, syntax)!
+	return l.match_definition(definition, Operand{ text: text }, false)!.error == .no_error
+}

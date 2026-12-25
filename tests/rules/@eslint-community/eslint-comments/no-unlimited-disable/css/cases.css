@@ -1,0 +1,38 @@
+/* eslint-disable */
+a { color: red; }
+/* eslint-enable */
+/* eslint-disable css/no-important */
+b { color: red; }
+/* eslint-disable css/no-important, css/no-empty-blocks */
+/* eslint-enable */
+/* eslint-enable css/no-important */
+c { color: red; } /* eslint-disable-line */
+d { color: red; } /* eslint-disable-line css/no-important, css/no-important */
+/* eslint-disable-next-line */
+e { color: red; }
+/* eslint-disable-next-line css/no-important -- a reason */
+f { color: red; }
+/* eslint-disable css/no-empty-blocks -- a reason */
+/* eslint-disable css/use-layers -- */
+	/* eslint-disable-next-line css/no-empty-blocks */
+	g { color: red; }
+/* eslint-enable css/no-empty-blocks, unicorn/no-empty-file */
+/* eslint css/no-important: "off" */
+/* eslint css/use-layers: "off" -- a reason */
+/* eslint-env browser */
+/* global a */
+/* globals b */
+/* exported c */
+/* eslint-disable unicorn/no-empty-file,
+   css/no-empty-blocks
+   -- a reason over
+   some lines */
+h { color: red; } /* eslint-disable-line css/no-empty-blocks */
+/* é😀 */ i { color: red; } /* eslint-disable-line css/no-important */ /* eslint-disable-line */
+/*eslint-disable-next-line css/no-important*/
+j { color: red; /* eslint-disable-line css/no-important */ }
+/* eslint-disable css/use-baseline */
+/* eslint-enable css/use-baseline */
+/* eslint-disable css/use-baseline */
+/* not a directive: eslint-disable */
+/* stylelint-disable */

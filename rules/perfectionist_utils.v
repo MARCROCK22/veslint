@@ -4,6 +4,7 @@ import estree
 import json2
 import jsregexp
 import math
+import offsets
 import treesitter { Ident }
 
 // The shared engine of eslint-plugin-perfectionist 5.14.0 (utils/), which its sorting rules use:
@@ -56,6 +57,7 @@ struct PfContext {
 	rule     string
 	options  []json2.Any
 	settings map[string]json2.Any
+	lines    offsets.LineStarts // sourceCode.lines of a .vue file, where `loc` counts others
 mut:
 	checker             &Checker
 	disabled_lines_done bool
@@ -72,6 +74,7 @@ fn (mut c Checker) pf_context(t &estree.EsTree, rule string) &PfContext {
 		rule:     rule
 		options:  c.rule_options(rule)
 		settings: c.settings
+		lines:    if c.is_vue() { offsets.line_starts(c.src) } else { offsets.LineStarts{} }
 	}
 }
 
@@ -924,6 +927,14 @@ fn (ctx &PfContext) pf_lines_between(left int, right int) int {
 
 // line_text is `sourceCode.lines[index]`: the text of a line (from 0), without its terminator.
 fn (ctx &PfContext) line_text(index int) string {
+	if ctx.checker.is_vue() {
+		start := ctx.lines.start_of(index)
+		if start < 0 {
+			return ''
+		}
+		next := ctx.lines.start_of(index + 1)
+		return ctx.src[start..if next < 0 { ctx.src.len } else { next }]
+	}
 	starts := ctx.t.line_starts
 	if starts.len == 0 {
 		return if index == 0 { ctx.src } else { '' }

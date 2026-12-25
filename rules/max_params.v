@@ -51,7 +51,8 @@ fn (mut c Checker) lint_max_params(root C.vt_node, abs_path string, mut stats St
 	mut checked := 0
 	for i, node in t.nodes {
 		if node.typ !in [.arrow_function_expression, .function_declaration, .function_expression,
-			.ts_declare_function, .ts_function_type] {
+			.ts_declare_function, .ts_function_type]
+			|| i in t.wrapper_functions {
 			continue
 		}
 		checked++

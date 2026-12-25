@@ -648,6 +648,52 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
+		core_complexity { cplx_options(options)! }
+		max_classes_per_file { mcpf_options(options)! }
+		core_max_depth { mxd_options(options)! }
+		max_lines { mxl_options(options)! }
+		max_lines_per_function { mxlf_options(options)! }
+		max_nested_callbacks { mxnc_options(options)! }
+		max_statements { mxs_options(options)! }
+		accessor_pairs { acp_options(options)! }
+		core_default_case { dfc_options(options)! }
+		no_bitwise { nbw_options(options)! }
+		no_console { nocs_options(options)! }
+		no_eval { neval_options(options)! }
+		no_multi_assign { nmas_options(options)! }
+		no_param_reassign { npr_options(options)! }
+		no_plusplus { npp_options(options)! }
+		no_undef { nundef_options(options)! }
+		no_unneeded_ternary { nunt_options(options)! }
+		no_void { nvoid_options(options)! }
+		require_unicode_regexp { rur_options(options)! }
+		camelcase { ccase_options(camelcase, options)! }
+		id_match { idm_options(id_match, options)! }
+		id_denylist { idd_options(options)! }
+		id_length { idl_options(options)! }
+		no_underscore_dangle { nudg_options(options)! }
+		new_cap { ncap_options(options)! }
+		func_style { fsty_options(options)! }
+		no_inline_comments { nilc_options(options)! }
+		capitalized_comments { capc_options(options)! }
+		sort_imports { simp_options(options)! }
+		sort_keys { skeys_options(options)! }
+		one_var { ovar_options(options)! }
+		no_duplicate_imports { ndimp_options(options)! }
+		core_class_methods_use_this { cecmut_options(options)! }
+		core_consistent_return { cecr_options(options)! }
+		core_init_declarations { ceid_options(options)! }
+		core_max_params { cemp_options(options)! }
+		core_no_empty_function { cenef_options(options)! }
+		core_no_magic_numbers { cenmag_options(options)! }
+		core_no_redeclare { cenr_options(options)! }
+		core_no_shadow { censh_options(options)! }
+		core_no_unused_expressions { cenuex_options(options)! }
+		core_no_use_before_define { cenubd_options(options)! }
+		core_prefer_destructuring { cepd_options(options)! }
+		core_prefer_promise_reject_errors { ceppre_options(options)! }
+		core_no_unused_vars { cenuv_options(options)! }
+		unicorn_indent { uncss_indent_check_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

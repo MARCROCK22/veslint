@@ -14,3 +14,6 @@ tests/rules/@typescript-eslint/default-param-last/cases.ts:11:58	@typescript-esl
 tests/rules/@typescript-eslint/default-param-last/cases.ts:12:5	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.
 tests/rules/@typescript-eslint/default-param-last/cases.ts:16:15	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.
 tests/rules/@typescript-eslint/default-param-last/cases.ts:23:3	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.
+tests/rules/@typescript-eslint/default-param-last/svelte-snippets/cases.svelte:6:21	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.
+tests/rules/@typescript-eslint/default-param-last/svelte-snippets/cases.svelte:6:47	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.
+tests/rules/@typescript-eslint/default-param-last/svelte-snippets/cases.svelte:14:58	@typescript-eslint/default-param-last	shouldBeLast	Default parameters should be last.

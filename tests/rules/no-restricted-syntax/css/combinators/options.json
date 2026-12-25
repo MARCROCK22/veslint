@@ -1,0 +1,1 @@
+["Rule:has(PseudoClassSelector)", "TypeSelector + Combinator", "Declaration ~ Declaration", "Block.children", "Rule.prelude", "Selector > :nth-child(2)", "Selector > :last-child", ":not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)", "Function[children.length>2]", "Atrule > *.block", "StyleSheet > :first-child", "Atrule:exit"]

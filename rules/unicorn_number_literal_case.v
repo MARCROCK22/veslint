@@ -4,7 +4,7 @@ import json2
 import time
 
 // Port of the `unicorn/number-literal-case` rule of eslint-plugin-unicorn 81.0.2, with its option and
-// its fix, for JavaScript numbers (its CSS, JSON, SOML, TOML and YAML handlers are for other
+// its fix, for JavaScript numbers and for CSS (its JSON, SOML, TOML and YAML handlers are for other
 // languages).
 
 const untxnl_messages = {
@@ -60,4 +60,27 @@ fn (mut c Checker) lint_unicorn_number_literal_case(root C.vt_node, abs_path str
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_number_literal_case is the rule on a .css file, whose only letter in a number is the one of an
+// exponent: the option does nothing there.
+fn (mut f CssFile) uncss_number_literal_case() ! {
+	untxnl_options(f.options)!
+	for i, step in f.steps {
+		if step.leaves || !uncss_is_numeric(step.node) || !f.text(step.node).contains('E') {
+			continue
+		}
+		f.at(i, '01' + step.node.kind.type_name())
+		for number in f.uncss_numbers(step.node) {
+			end := number.start + number.raw.len
+			fixed := number.raw.to_lower_ascii()
+			if fixed != number.raw {
+				f.uncss_report_indexes(number.start, end, Finding{
+					message_id: 'number-literal-case'
+					has_fix:    true
+					fix:        fix_replace_range(number.start, end, fixed)
+				})
+			}
+		}
+	}
 }

@@ -1,6 +1,6 @@
 {
   "name": "@marcrock22/veslint",
-  "version": "0.53.0",
+  "version": "0.54.0",
   "description": "A TypeScript linter in V that talks to TypeScript 7 (tsc --api) directly: the rules of ESLint, typescript-eslint, unicorn, @stylistic, regexp, import-x, React, jsx-a11y, Vue, Svelte and more, with the same results.",
   "bin": {
     "veslint": "bin/veslint.js"
@@ -10,13 +10,13 @@
     "schema.json"
   ],
   "optionalDependencies": {
-    "@marcrock22/veslint-darwin-arm64": "0.53.0",
-    "@marcrock22/veslint-darwin-x64": "0.53.0",
-    "@marcrock22/veslint-linux-arm64": "0.53.0",
-    "@marcrock22/veslint-linux-arm64-musl": "0.53.0",
-    "@marcrock22/veslint-linux-x64": "0.53.0",
-    "@marcrock22/veslint-linux-x64-musl": "0.53.0",
-    "@marcrock22/veslint-win32-x64": "0.53.0"
+    "@marcrock22/veslint-darwin-arm64": "0.54.0",
+    "@marcrock22/veslint-darwin-x64": "0.54.0",
+    "@marcrock22/veslint-linux-arm64": "0.54.0",
+    "@marcrock22/veslint-linux-arm64-musl": "0.54.0",
+    "@marcrock22/veslint-linux-x64": "0.54.0",
+    "@marcrock22/veslint-linux-x64-musl": "0.54.0",
+    "@marcrock22/veslint-win32-x64": "0.54.0"
   },
   "keywords": [
     "typescript",

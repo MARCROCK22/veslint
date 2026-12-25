@@ -271,3 +271,8 @@ tests/rules/@stylistic/function-paren-newline/never/cases.ts:72:10	@stylistic/fu
 tests/rules/@stylistic/function-paren-newline/never/cases.ts:73:1	@stylistic/function-paren-newline	unexpectedBefore	Unexpected newline before ')'.	fix	1153	1154		end	73	2
 tests/rules/@stylistic/function-paren-newline/never/cases.ts:76:21	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	1237	1239		end	76	22
 tests/rules/@stylistic/function-paren-newline/never/cases.ts:82:13	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	1314	1317		end	82	14
+tests/rules/@stylistic/function-paren-newline/svelte/cases.svelte:3:20	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	132	137		end	3	21
+tests/rules/@stylistic/function-paren-newline/svelte/cases.svelte:9:27	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	290	293		end	9	28
+tests/rules/@stylistic/function-paren-newline/svelte/cases.svelte:10:39	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	330	333		end	10	40
+tests/rules/@stylistic/function-paren-newline/svelte/cases.svelte:12:36	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	394	397		end	12	37
+tests/rules/@stylistic/function-paren-newline/svelte/cases.svelte:13:18	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	413	416		end	13	19

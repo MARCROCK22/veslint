@@ -1,5 +1,6 @@
 module rules
 
+import css { Node }
 import globs
 import importx
 import json2
@@ -7,8 +8,8 @@ import os
 import time
 
 // Port of the `unicorn/no-missing-local-resource` rule of eslint-plugin-unicorn 81.0.2, with its fix and
-// its option (`ignore`), for `new URL(path, import.meta.url)`. The listeners for HTML, CSS and Markdown
-// have no use here.
+// its option (`ignore`), for `new URL(path, import.meta.url)` and for CSS. The listeners for HTML and
+// Markdown have no use here.
 
 const unnmlr_messages = {
 	'missing':        'Resource `{{resource}}` does not exist.'
@@ -269,13 +270,128 @@ fn unnmlr_result(resource_path string, document_directory string, project_direct
 	}
 }
 
+// UncssResources looks for the resources of a file.
+struct UncssResources {
+	ignore             []string
+	document_directory string
+mut:
+	project_directory string
+}
+
+// UncssResourceProblem is what getResourceProblem reports, when `found`: the problem without its place,
+// and the part of the text it is on, -1 when the value is not written as it is.
+struct UncssResourceProblem {
+	found   bool
+	start   int = -1
+	end     int = -1
+	finding Finding
+}
+
+fn uncss_resources(ignore []string, path string) UncssResources {
+	return UncssResources{
+		ignore:             ignore
+		document_directory: importx.dirname(importx.resolve(os.getwd(), path))
+	}
+}
+
+// problem ports getResourceProblem, for a value without character references; `value_start` is where it is
+// in the text, -1 when it is not written as it is.
+fn (mut r UncssResources) problem(value string, value_start int) !UncssResourceProblem {
+	start, end := unnmlr_trim(value)
+	resource := value[start..end]
+	local := unnmlr_local_resource(resource) or { return UncssResourceProblem{} }
+	if r.project_directory == '' {
+		r.project_directory = unnmlr_project_directory(r.document_directory)
+	}
+	checked, result := unnmlr_result(local.path, r.document_directory, r.project_directory, r.ignore)!
+	if !checked || (result.exists && result.corrected_path == '') {
+		return UncssResourceProblem{}
+	}
+	has_range := value_start >= 0
+	from := if has_range { value_start + start } else { -1 }
+	to := if has_range { from + resource.len } else { -1 }
+	if !result.exists {
+		return UncssResourceProblem{
+			found:   true
+			start:   from
+			end:     to
+			finding: Finding{
+				message_id: 'missing'
+				data:       {
+					'resource': resource
+				}
+			}
+		}
+	}
+	corrected := if local.is_normalized {
+		result.corrected_path
+	} else {
+		unnmlr_corrected_path(local.raw_path, result.corrected_path)
+	} + local.suffix
+	can_fix := has_range && !local.is_normalized
+		&& !unnmlr_changes_length(local.raw_path, result.corrected_path)
+	return UncssResourceProblem{
+		found:   true
+		start:   from
+		end:     to
+		finding: Finding{
+			message_id: 'incorrect-case'
+			data:       {
+				'resource': corrected
+			}
+			has_fix:    can_fix
+			fix:        if can_fix { fix_replace_range(from, to, corrected) } else { Fix{} }
+		}
+	}
+}
+
+// uncss_value_start ports getCssValueRange: where the value of a string or a `url()` is in the text, -1
+// when it is not written as it is.
+fn (f &CssFile) uncss_value_start(node &Node) int {
+	mut at := node.start
+	if node.kind == .url {
+		at += (f.text(node).index('(') or { return -1 }) + 1
+	}
+	for at < node.end && f.src[at] <= 32 {
+		at++
+	}
+	if at < node.end && f.src[at] in [`"`, `'`] {
+		end := at + 1 + node.value.len
+		if end >= node.end || f.src[end] != f.src[at] {
+			return -1
+		}
+		at++
+	}
+	return if f.src[at..node.end].starts_with(node.value) { at } else { -1 }
+}
+
+// uncss_no_missing_local_resource is the rule on a .css file.
+fn (mut f CssFile) uncss_no_missing_local_resource() ! {
+	mut resources := uncss_resources(unnmlr_options(f.options)!, f.path)
+	for url in f.uncss_urls() {
+		node := url.node
+		if f.language.template_keys.any(node.value.contains(it)) {
+			continue
+		}
+		problem := resources.problem(node.value, f.uncss_value_start(node))!
+		if !problem.found {
+			continue
+		}
+		f.at(url.step, url.selector)
+		if problem.start < 0 {
+			f.report_node(node, problem.finding)
+		} else {
+			f.uncss_report_indexes(problem.start, problem.end, problem.finding)
+		}
+	}
+}
+
 fn (mut c Checker) lint_unicorn_no_missing_local_resource(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	ignore := unnmlr_options(c.rule_options(unicorn_no_missing_local_resource))!
 	t := c.es_tree(root, abs_path) or { return findings }
-	document_directory := importx.dirname(importx.resolve(os.getwd(), abs_path))
-	mut project_directory := ''
+	mut resources := uncss_resources(ignore, abs_path)
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .new_expression {
 			continue
@@ -290,51 +406,25 @@ fn (mut c Checker) lint_unicorn_no_missing_local_resource(root C.vt_node, abs_pa
 		if value.contains_any('\t\n\r') {
 			continue
 		}
-		start, end := unnmlr_trim(value)
-		resource := value[start..end]
-		local := unnmlr_local_resource(resource) or { continue }
-		if project_directory == '' {
-			project_directory = unnmlr_project_directory(document_directory)
-		}
-		checked, result := unnmlr_result(local.path, document_directory, project_directory, ignore)!
-		if !checked || (result.exists && result.corrected_path == '') {
-			continue
-		}
 		// The place of the value in the string, when it is written as it is.
 		text := c.un_text(t, resource_node)
 		has_range := text.len >= 2 && text[1..text.len - 1] == value
-		value_start := t.nodes[resource_node].start + 1 + start
-		mut finding := Finding{
-			stmt:       if has_range {
-				c.position_range(value_start, value_start + resource.len)
-			} else {
-				c.es_tree_position(t, resource_node)
-			}
-			text_loc:   has_range
-			message_id: 'missing'
-			data:       {
-				'resource': resource
-			}
-		}
-		if result.exists {
-			corrected := if local.is_normalized {
-				result.corrected_path
-			} else {
-				unnmlr_corrected_path(local.raw_path, result.corrected_path)
-			} + local.suffix
-			can_fix := has_range && !local.is_normalized
-				&& !unnmlr_changes_length(local.raw_path, result.corrected_path)
-			finding = Finding{
-				...finding
-				message_id: 'incorrect-case'
-				data:       {
-					'resource': corrected
+		problem := resources.problem(value, if has_range {
+			t.nodes[resource_node].start + 1
+		} else {
+			-1
+		})!
+		if problem.found {
+			findings << Finding{
+				...problem.finding
+				stmt:     if has_range {
+					c.position_range(problem.start, problem.end)
+				} else {
+					c.es_tree_position(t, resource_node)
 				}
-				has_fix:    can_fix
-				fix:        fix_replace_range(value_start, value_start + resource.len, corrected)
+				text_loc: has_range
 			}
 		}
-		findings << finding
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings

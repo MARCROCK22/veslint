@@ -13,6 +13,7 @@
 # CROSS_PART=K/N compares only the K-th of N parts of the fixtures (whole rule directories), for
 # several machines at the same time; veslint lints them all in every part, as one program.
 # CROSS_ONLY=REGEX: only the fixtures whose path has it, for a few of them after a change.
+# CROSS_RULES=REGEX: only the rules whose name has it, on all the fixtures: a few minutes for new ones.
 # CROSS_DIFF=FILE: the differences are written there too, the lines cross.known.txt is made of.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -25,12 +26,21 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mapfile -t cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | grep -E "${CROSS_ONLY:-.}" | sort)
 python3 - > "$TMP/rules.json" <<'PY'
-import json, os
+import json, os, re
 # The directory of a rule is the one with an expected.txt, and its path is the rule's id.
 rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files)
+rules = [r for r in rules if re.search(os.environ.get('CROSS_RULES', ''), r)]
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY
+# When none of the rules is for CSS (one with a fixture of it is), the stylesheets are not linted.
+if ! python3 - "$TMP/rules.json" <<'PY'; then
+import json, os, sys
+rules = json.load(open(sys.argv[1], encoding='utf-8'))['rules']
+sys.exit(not any('cases.css' in files for r in rules for _, _, files in os.walk(f'tests/rules/{r}')))
+PY
+	mapfile -t cases < <(printf '%s\n' "${cases[@]}" | grep -v '/cases\.css$')
+fi
 # ESLint's lines of a rule directory are kept in build/eslint-cache/cross under the key of its files,
 # the rules that run (rules.json), this configuration and the versions of ESLint and its plugins
 # (tests/rules/eslint_cache.mjs): ESLint lints only the cases of the directories without them.
@@ -112,7 +122,7 @@ fi
 node tests/rules/eslint_cache.mjs store "$CROSS_CACHE" .txt "$TMP/eslint.linted" "$TMP/plan.linted" || exit 2
 sort "$TMP/eslint.cached" "$TMP/eslint.linted" > "$TMP/eslint.txt"
 python3 - "$TMP" <<'PY'
-import collections, sys
+import collections, os, re, sys
 tmp = sys.argv[1]
 def read(name):
     out = []
@@ -126,13 +136,19 @@ def path_of(finding):
     return finding[0].rsplit(':', 2)[0]
 part = set(open(f'{tmp}/part.txt', encoding='utf-8').read().splitlines())
 eslint, veslint = read('eslint.txt'), [f for f in read('veslint.txt') if path_of(f) in part]
+is_run = re.compile(os.environ.get('CROSS_RULES', '')).search
 with open(f'{tmp}/known.txt', 'w', encoding='utf-8') as out:
     for line in open('tests/rules/cross.known.txt', encoding='utf-8'):
         # A line with `#` says why the ones after it are there.
         if line.startswith('#'):
             continue
-        kind, place = line.split('\t')[:2]
-        if (place if kind == 'not compared' else place.rsplit(':', 2)[0]) in part:
+        kind, place, rules = line.split('\t')[:3]
+        if kind == 'not compared' and rules not in ('eslint', 'crash'):
+            run = ', '.join(rule for rule in rules.split(', ') if is_run(rule))
+            line = line.replace(f'\t{rules}\t', f'\t{run}\t', 1)
+        else:
+            run = rules in ('eslint', 'crash') or is_run(rules)
+        if run and (place if kind == 'not compared' else place.rsplit(':', 2)[0]) in part:
             out.write(line)
 skipped = {path_of(f): f for f in eslint if f[1] in ('eslint', 'crash') and f[2] == 'fatal'}
 # A rule that threw on a file (its message says which): the file is compared without it.

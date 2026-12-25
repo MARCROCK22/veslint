@@ -631,7 +631,8 @@ fn (mut c Checker) is_parenthesized(e EsNode) bool {
 	tokens := c.source_tokens(e.node)
 	left := tokens.before(node_start(e.node), false) or { return false }
 	right := tokens.after(node_end(e.node), false) or { return false }
-	if !c.token_is(left, '(') || !c.token_is(right, ')') {
+	if !c.token_is(left, '(') || !c.token_is(right, ')')
+		|| c.un_is_svelte_wrapper_paren(left.start, node_start(e.node), node_end(e.node)) {
 		return false
 	}
 	if syntax_paren := c.parent_syntax_paren(e, parent) {

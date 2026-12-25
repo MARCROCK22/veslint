@@ -28,3 +28,13 @@ tests/rules/no-var/cases.ts:75:3	no-var	unexpectedVar	Unexpected var, use let or
 tests/rules/no-var/cases.ts:76:8	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	76	13
 tests/rules/no-var/cases.ts:77:8	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	77	17
 tests/rules/no-var/cases.ts:80:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	fix	1438	1462	declare let amb: number;	end	80	25
+tests/rules/no-var/cases.ts:82:12	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	82	22
+tests/rules/no-var/cases.ts:83:8	no-var	unexpectedVar	Unexpected var, use let or const instead.	fix	1522	1531	let b = 1	end	83	17
+tests/rules/no-var/cases.ts:83:23	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	83	32
+tests/rules/no-var/cases.ts:84:12	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	84	17
+tests/rules/no-var/cases.ts:85:23	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	85	33
+tests/rules/no-var/cases.ts:86:17	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	86	23
+tests/rules/no-var/cases.ts:87:6	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	87	12
+tests/rules/no-var/cases.ts:88:14	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	88	20
+tests/rules/no-var/cases.ts:88:26	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	88	36
+tests/rules/no-var/cases.ts:89:10	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	89	16

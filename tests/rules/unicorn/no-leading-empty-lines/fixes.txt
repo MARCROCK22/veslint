@@ -3,6 +3,11 @@ tests/rules/unicorn/no-leading-empty-lines/cases.ts:1:1	unicorn/no-leading-empty
 tests/rules/unicorn/no-leading-empty-lines/comment/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
 tests/rules/unicorn/no-leading-empty-lines/cr/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	3		end	3	1
 tests/rules/unicorn/no-leading-empty-lines/crlf/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	7		end	4	1
+tests/rules/unicorn/no-leading-empty-lines/css/blank/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	5		end	3	1
+tests/rules/unicorn/no-leading-empty-lines/css/bom/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
+tests/rules/unicorn/no-leading-empty-lines/css/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
+tests/rules/unicorn/no-leading-empty-lines/css/empty/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
+tests/rules/unicorn/no-leading-empty-lines/css/spaces/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	7		end	3	1
 tests/rules/unicorn/no-leading-empty-lines/empty/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
 tests/rules/unicorn/no-leading-empty-lines/mixed/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	4		end	4	1
 tests/rules/unicorn/no-leading-empty-lines/nbsp/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	1		end	2	1

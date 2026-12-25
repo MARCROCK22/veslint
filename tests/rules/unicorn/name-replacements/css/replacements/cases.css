@@ -1,0 +1,17 @@
+.btn, .btn-err, .btnErr, .errCb, .err_cb { color: red; }
+#e, #err, #error { --btn: 1px; --btnBg: 1px; --e: 1px; color: var(--btn, var(--err)); }
+@keyframes btn { to { color: red; } }
+@keyframes "err" { to { color: red; } }
+@layer btn, err.cb, props;
+@layer btn { a { animation-name: btn, none, "err"; } }
+a { container-name: btn; container: btn err / inline-size; }
+@container btn (width > 1px) { a { color: red; } }
+@property --btn { syntax: "*"; inherits: false; }
+@custom-media --btn (color);
+@media (--btn) { a { width: 1px; } }
+.prev-btn-arr, .dev-env, .src-dir, .ctx-el, .nav__btn--err, .Btn, .BTN { color: red; }
+.b\74n { --x: { --btn: 1 }; --y: var(--btn) btn; }
+btn { color: btn; }
+.é-btn😀 { color: red; }
+[btn="btn"] { color: red; }
+.i, .j, .num, .str, .val, .var, .tmp, .temp, .params, .args, .opts { color: red; }

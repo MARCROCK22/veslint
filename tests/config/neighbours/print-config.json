@@ -12,11 +12,10 @@
     "no-debugger": [
       2
     ],
-    "no-console": [
-      1,
-      {}
+    "no-extra-semi": [
+      1
     ],
-    "no-alert": [
+    "no-multi-spaces": [
       0
     ]
   },

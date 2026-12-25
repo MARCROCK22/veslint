@@ -1,0 +1,1 @@
+[{"replacements": {"\\bapi\\b": "A.P.I.", "[Tt]eh": "the", "\\bcss\\b": false, "\\bcolou?r\\b": {"replacement": "hue", "caseSensitive": false}}}]

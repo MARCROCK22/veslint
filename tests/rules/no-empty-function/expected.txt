@@ -1,0 +1,800 @@
+tests/rules/no-empty-function/allow-accessors/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-accessors/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-accessors/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-accessors/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-accessors/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-accessors/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-accessors/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-accessors/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-accessors/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-accessors/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-arrow-functions/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-async/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-async/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-async/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-async/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-async/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-async/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-async/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-async/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-async/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-async/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-async/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-async/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-async/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-async/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-async/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-async/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-async/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-async/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-async/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-async/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-async/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-async/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-async/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-async/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-async/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-async/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-async/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-async/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-async/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-async/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-async/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-async/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-async/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-async/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-async/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-async/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-async/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-async/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-async/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-async/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-async/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-async/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-async/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-async/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-async/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-async/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-async/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-async/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-async/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-async/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-async/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-constructors/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-constructors/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-constructors/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-constructors/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-constructors/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-constructors/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-decorated/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-decorated/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-decorated/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-decorated/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-decorated/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-decorated/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-decorated/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-decorated/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-decorated/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-decorated/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-functions/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-functions/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-functions/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-functions/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-functions/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-functions/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-functions/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-functions/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-functions/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-functions/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-functions/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-functions/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-functions/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-functions/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-functions/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-functions/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-functions/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-functions/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-functions/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-functions/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-functions/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-functions/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-functions/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-functions/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-functions/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-functions/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-functions/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-functions/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-functions/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-functions/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-functions/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-functions/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-functions/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-functions/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-functions/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-functions/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-functions/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-functions/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-functions/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-functions/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-functions/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-generators/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-generators/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-generators/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-generators/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-generators/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-generators/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-generators/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-generators/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-generators/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-generators/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-generators/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-generators/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-generators/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-generators/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-generators/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-generators/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-generators/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-generators/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-generators/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-generators/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-generators/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-generators/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-generators/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-generators/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-generators/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-generators/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-generators/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-generators/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-generators/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-generators/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-generators/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-generators/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-generators/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-generators/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-generators/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-generators/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-generators/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-generators/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-generators/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-generators/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-generators/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-generators/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-methods/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-methods/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-methods/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-methods/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-methods/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-methods/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-methods/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-methods/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-methods/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-methods/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-methods/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-methods/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-methods/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-methods/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-methods/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-methods/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-methods/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-methods/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-methods/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-methods/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-methods/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-methods/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-methods/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-methods/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-methods/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-methods/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-methods/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-override/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-override/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-override/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-override/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-override/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-override/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-override/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-override/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-override/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-override/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-override/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-override/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-override/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-override/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-override/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-override/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-override/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-override/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-override/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-override/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-override/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-override/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-override/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-override/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-override/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-override/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-override/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-override/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-override/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-override/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-override/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-override/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-override/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-override/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-override/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-override/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-override/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-override/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-override/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-override/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-override/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-override/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-override/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-override/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-override/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-override/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-override/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-override/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-private/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-private/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-private/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-private/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-private/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-private/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-private/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-private/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-private/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-private/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-private/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-private/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-private/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-private/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-private/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-private/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-private/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-private/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-private/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-private/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-private/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-private/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-private/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-private/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-private/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-private/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-private/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-private/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-private/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-private/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-private/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-private/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-private/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-private/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-private/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-private/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-private/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-private/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-private/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-private/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-private/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-private/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-private/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-private/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-private/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-private/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-private/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-private/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-private/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-private/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:5:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/allow-protected/cases.ts:6:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/allow-protected/cases.ts:7:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/allow-protected/cases.ts:8:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/allow-protected/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/allow-protected/cases.ts:10:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/allow-protected/cases.ts:11:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/allow-protected/cases.ts:12:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/allow-protected/cases.ts:13:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-protected/cases.ts:14:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/allow-protected/cases.ts:15:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-protected/cases.ts:16:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/allow-protected/cases.ts:17:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-protected/cases.ts:18:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/allow-protected/cases.ts:19:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/allow-protected/cases.ts:20:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/allow-protected/cases.ts:23:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/allow-protected/cases.ts:24:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-protected/cases.ts:26:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/allow-protected/cases.ts:38:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/allow-protected/cases.ts:39:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/allow-protected/cases.ts:40:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/allow-protected/cases.ts:41:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/allow-protected/cases.ts:42:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/allow-protected/cases.ts:43:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/allow-protected/cases.ts:45:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-protected/cases.ts:46:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:49:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/allow-protected/cases.ts:50:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:62:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-protected/cases.ts:63:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/allow-protected/cases.ts:64:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-protected/cases.ts:69:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/allow-protected/cases.ts:70:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-protected/cases.ts:72:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:75:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/allow-protected/cases.ts:76:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/allow-protected/cases.ts:81:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/allow-protected/cases.ts:84:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-protected/cases.ts:85:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:85:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/allow-protected/cases.ts:85:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/allow-protected/cases.ts:86:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/allow-protected/cases.ts:87:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:87:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/allow-protected/cases.ts:87:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:87:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:88:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/allow-protected/cases.ts:89:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/allow-protected/cases.ts:90:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:93:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/allow-protected/cases.ts:95:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/allow-protected/cases.ts:96:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/allow-protected/cases.ts:97:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:4:16	no-empty-function	unexpected	Unexpected empty function 'foo'.
+tests/rules/no-empty-function/cases.ts:5:22	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/cases.ts:6:28	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:7:17	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:8:17	no-empty-function	unexpected	Unexpected empty generator function 'foo'.
+tests/rules/no-empty-function/cases.ts:9:23	no-empty-function	unexpected	Unexpected empty generator function.
+tests/rules/no-empty-function/cases.ts:10:29	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:11:18	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:12:16	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:13:23	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:14:22	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:15:29	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:16:19	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:17:17	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:18:24	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:19:23	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:20:30	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:21:22	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:22:20	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:23:27	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:24:26	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:25:33	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:26:27	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:27:25	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:28:32	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:29:31	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:30:38	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:31:24	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:32:30	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:33:30	no-empty-function	unexpected	Unexpected empty async method 'method'.
+tests/rules/no-empty-function/cases.ts:34:19	no-empty-function	unexpected	Unexpected empty async function 'a'.
+tests/rules/no-empty-function/cases.ts:35:31	no-empty-function	unexpected	Unexpected empty async function.
+tests/rules/no-empty-function/cases.ts:36:25	no-empty-function	unexpected	Unexpected empty async method 'bar'.
+tests/rules/no-empty-function/cases.ts:37:25	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/cases.ts:39:23	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/cases.ts:41:17	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:45:8	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:48:17	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:49:37	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/cases.ts:50:43	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:51:32	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:52:30	no-empty-function	unexpected	Unexpected empty generator function 'foo'.
+tests/rules/no-empty-function/cases.ts:53:38	no-empty-function	unexpected	Unexpected empty generator function.
+tests/rules/no-empty-function/cases.ts:54:44	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:55:33	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:56:30	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:57:25	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:58:27	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:59:37	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:60:32	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:61:34	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:62:37	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:63:44	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:64:39	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:65:41	no-empty-function	unexpected	Unexpected empty static method 'foo'.
+tests/rules/no-empty-function/cases.ts:66:30	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:67:38	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:68:36	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:69:49	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:70:34	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:71:31	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:72:37	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:73:32	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:74:34	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:75:38	no-empty-function	unexpected	Unexpected empty generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:76:45	no-empty-function	unexpected	Unexpected empty static generator method 'foo'.
+tests/rules/no-empty-function/cases.ts:77:32	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:78:28	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:79:35	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:80:36	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:81:43	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:82:41	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:83:48	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:84:49	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:85:56	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:86:47	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:87:54	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:88:55	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:89:62	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:90:37	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:91:33	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:92:40	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:93:41	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:94:48	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:95:46	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:96:53	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:97:54	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:98:61	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:99:52	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:100:59	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:101:60	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:102:67	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:103:38	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:104:33	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:105:35	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:106:45	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:107:41	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:108:43	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:109:43	no-empty-function	unexpected	Unexpected empty async method 'method'.
+tests/rules/no-empty-function/cases.ts:110:32	no-empty-function	unexpected	Unexpected empty async function 'a'.
+tests/rules/no-empty-function/cases.ts:111:43	no-empty-function	unexpected	Unexpected empty async function.
+tests/rules/no-empty-function/cases.ts:112:36	no-empty-function	unexpected	Unexpected empty async method 'foo'.
+tests/rules/no-empty-function/cases.ts:113:49	no-empty-function	unexpected	Unexpected empty async method 'foo'.
+tests/rules/no-empty-function/cases.ts:114:55	no-empty-function	unexpected	Unexpected empty async method 'foo'.
+tests/rules/no-empty-function/cases.ts:115:40	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/cases.ts:116:33	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:117:41	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:118:35	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:119:43	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:120:30	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:121:38	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:122:41	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:123:48	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:124:49	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:125:56	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:126:46	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:127:53	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:128:54	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:129:61	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:130:49	no-empty-function	unexpected	Unexpected empty async method 'foo'.
+tests/rules/no-empty-function/cases.ts:131:49	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:132:47	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:133:54	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:134:55	no-empty-function	unexpected	Unexpected empty getter 'foo'.
+tests/rules/no-empty-function/cases.ts:135:62	no-empty-function	unexpected	Unexpected empty static getter 'foo'.
+tests/rules/no-empty-function/cases.ts:136:52	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:137:59	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:138:60	no-empty-function	unexpected	Unexpected empty setter 'foo'.
+tests/rules/no-empty-function/cases.ts:139:67	no-empty-function	unexpected	Unexpected empty static setter 'foo'.
+tests/rules/no-empty-function/cases.ts:140:55	no-empty-function	unexpected	Unexpected empty async method 'foo'.
+tests/rules/no-empty-function/cases.ts:141:49	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:142:36	no-empty-function	unexpected	Unexpected empty method 'foo'.
+tests/rules/no-empty-function/cases.ts:152:11	no-empty-function	unexpected	Unexpected empty private method #priv.
+tests/rules/no-empty-function/cases.ts:153:19	no-empty-function	unexpected	Unexpected empty static private method #spriv.
+tests/rules/no-empty-function/cases.ts:154:23	no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
+tests/rules/no-empty-function/cases.ts:155:12	no-empty-function	unexpected	Unexpected empty method '#str'.
+tests/rules/no-empty-function/cases.ts:156:23	no-empty-function	unexpected	Unexpected empty method.
+tests/rules/no-empty-function/cases.ts:157:18	no-empty-function	unexpected	Unexpected empty method 'computed'.
+tests/rules/no-empty-function/cases.ts:158:11	no-empty-function	unexpected	Unexpected empty method '16'.
+tests/rules/no-empty-function/cases.ts:159:9	no-empty-function	unexpected	Unexpected empty method '10'.
+tests/rules/no-empty-function/cases.ts:160:17	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/cases.ts:161:16	no-empty-function	unexpected	Unexpected empty method '😀'.
+tests/rules/no-empty-function/cases.ts:162:24	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/cases.ts:163:31	no-empty-function	unexpected	Unexpected empty method 'acc2'.
+tests/rules/no-empty-function/cases.ts:164:28	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/cases.ts:165:30	no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
+tests/rules/no-empty-function/cases.ts:166:22	no-empty-function	unexpected	Unexpected empty private method #privField.
+tests/rules/no-empty-function/cases.ts:167:20	no-empty-function	unexpected	Unexpected empty method 'decorated'.
+tests/rules/no-empty-function/cases.ts:170:16	no-empty-function	unexpected	Unexpected empty method 'decorated2'.
+tests/rules/no-empty-function/cases.ts:171:21	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/cases.ts:173:24	no-empty-function	unexpected	Unexpected empty method 'overload'.
+tests/rules/no-empty-function/cases.ts:185:11	no-empty-function	unexpected	Unexpected empty getter 'a'.
+tests/rules/no-empty-function/cases.ts:186:12	no-empty-function	unexpected	Unexpected empty setter 'a'.
+tests/rules/no-empty-function/cases.ts:187:14	no-empty-function	unexpected	Unexpected empty async generator method 'b'.
+tests/rules/no-empty-function/cases.ts:188:25	no-empty-function	unexpected	Unexpected empty async generator method 'c'.
+tests/rules/no-empty-function/cases.ts:189:11	no-empty-function	unexpected	Unexpected empty method 'd e'.
+tests/rules/no-empty-function/cases.ts:190:14	no-empty-function	unexpected	Unexpected empty method 'tmpl'.
+tests/rules/no-empty-function/cases.ts:192:28	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/cases.ts:193:35	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:196:20	no-empty-function	unexpected	Unexpected empty function 'inner'.
+tests/rules/no-empty-function/cases.ts:197:16	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:209:27	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:210:24	no-empty-function	unexpected	Unexpected empty static method 'constructor'.
+tests/rules/no-empty-function/cases.ts:211:19	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:216:12	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/cases.ts:217:17	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/cases.ts:219:30	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/cases.ts:222:18	no-empty-function	unexpected	Unexpected empty generator method 'constructor'.
+tests/rules/no-empty-function/cases.ts:223:21	no-empty-function	unexpected	Unexpected empty getter 'constructor'.
+tests/rules/no-empty-function/cases.ts:228:26	no-empty-function	unexpected	Unexpected empty getter 'deco'.
+tests/rules/no-empty-function/cases.ts:231:39	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:232:40	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:232:58	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/cases.ts:232:64	no-empty-function	unexpected	Unexpected empty constructor.
+tests/rules/no-empty-function/cases.ts:233:37	no-empty-function	unexpected	Unexpected empty method 'field'.
+tests/rules/no-empty-function/cases.ts:233:69	no-empty-function	unexpected	Unexpected empty method 'over'.
+tests/rules/no-empty-function/cases.ts:233:99	no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/no-empty-function/cases.ts:233:122	no-empty-function	unexpected	Unexpected empty async generator method 'both'.
+tests/rules/no-empty-function/cases.ts:233:143	no-empty-function	unexpected	Unexpected empty generator method 'generator'.
+tests/rules/no-empty-function/cases.ts:233:169	no-empty-function	unexpected	Unexpected empty generator method 'generator2'.
+tests/rules/no-empty-function/cases.ts:234:26	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:234:62	no-empty-function	unexpected	Unexpected empty function.
+tests/rules/no-empty-function/cases.ts:234:73	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:234:86	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:235:49	no-empty-function	unexpected	Unexpected empty async generator function 'named'.
+tests/rules/no-empty-function/cases.ts:236:45	no-empty-function	unexpected	Unexpected empty function 'inSpace'.
+tests/rules/no-empty-function/cases.ts:237:27	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:240:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:241:48	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/cases.ts:242:29	no-empty-function	unexpected	Unexpected empty function 'inLabel'.
+tests/rules/no-empty-function/cases.ts:243:59	no-empty-function	unexpected	Unexpected empty function 'inBlock'.
+tests/rules/no-empty-function/cases.ts:244:23	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:2:27	no-empty-function	unexpected	Unexpected empty function 'outer'.
+tests/rules/no-empty-function/svelte/cases.svelte:5:25	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:7:17	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:9:26	no-empty-function	unexpected	Unexpected empty method 'method'.
+tests/rules/no-empty-function/svelte/cases.svelte:13:38	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:13:68	no-empty-function	unexpected	Unexpected empty function 'named'.
+tests/rules/no-empty-function/svelte/cases.svelte:13:93	no-empty-function	unexpected	Unexpected empty async arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:15:37	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:17:31	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/svelte/cases.svelte:18:33	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/vue/cases.vue:2:33	no-empty-function	unexpected	Unexpected empty method 'a'.
+tests/rules/no-empty-function/vue/cases.vue:2:46	no-empty-function	unexpected	Unexpected empty method 'b'.
+tests/rules/no-empty-function/vue/cases.vue:2:60	no-empty-function	unexpected	Unexpected empty async method 'c'.
+tests/rules/no-empty-function/vue/cases.vue:5:20	no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/no-empty-function/vue/cases.vue:6:18	no-empty-function	unexpected	Unexpected empty function 'named'.

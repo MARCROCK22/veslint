@@ -1,5 +1,6 @@
 module rules
 
+import css { Node }
 import estree
 import json2
 import treesitter { Ident }
@@ -7,8 +8,8 @@ import time
 
 // Port of the `unicorn/relative-url-style` rule of eslint-plugin-unicorn 81.0.2, option `never`
 // (the default) or `always`, with its fix and suggestion: the JavaScript listeners (`new URL()`,
-// `URL.canParse()`, `URL.parse()` and the attributes of native JSX elements); its CSS, HTML and
-// Markdown listeners do not apply to TypeScript. Whether `./` can be added or removed runs the
+// `URL.canParse()`, `URL.parse()` and the attributes of native JSX elements) and the CSS ones; its HTML
+// and Markdown listeners do not apply to TypeScript. Whether `./` can be added or removed runs the
 // URL Standard (rules/whatwg_url.v); a URL with a domain that needs UTS #46 (non-ASCII, or a
 // label that starts with `xn--`), which that file does not port, is taken as unsafe.
 
@@ -137,6 +138,98 @@ fn (c &Checker) rus_html_attribute_problems(ctx RusContext, name string, raw str
 		out << finding
 	}
 	return out
+}
+
+const uncss_image_set_functions = ['image-set', '-webkit-image-set']
+
+// uncss_is_resource_url ports isCssResourceUrl: the node is in no prelude, or it is what an @import asks
+// for.
+fn uncss_is_resource_url(node &Node) bool {
+	mut ancestor := node.parent
+	for ancestor != unsafe { nil } {
+		if ancestor.kind == .atrule_prelude {
+			return uncss_normalized_ident(ancestor.parent.name) == 'import'
+				&& ancestor.children.len > 0 && ancestor.children[0] == node
+		}
+		ancestor = ancestor.parent
+	}
+	return true
+}
+
+// uncss_import_string is the string an at-rule imports.
+fn uncss_import_string(node &Node) ?&Node {
+	if uncss_normalized_ident(node.name) != 'import' || node.first == unsafe { nil }
+		|| node.first.children.len == 0 {
+		return none
+	}
+	source := node.first.children[0]
+	return if source.kind == .string_ { source } else { none }
+}
+
+// uncss_is_resource_string: the string is a URL in an image-set().
+fn uncss_is_resource_string(node &Node) bool {
+	return css_is(node.parent, .function)
+		&& uncss_normalized_ident(node.parent.name) in uncss_image_set_functions
+		&& uncss_is_resource_url(node)
+}
+
+// UncssUrl is a node with the URL of a resource, and the listener that finds it.
+struct UncssUrl {
+	node     &Node
+	step     int
+	selector string
+}
+
+// uncss_urls are the URLs of the resources the file asks for: what @import does, the images of an
+// image-set() and the `url()`.
+fn (f &CssFile) uncss_urls() []UncssUrl {
+	mut urls := []UncssUrl{}
+	for i, step in f.steps {
+		if step.leaves {
+			continue
+		}
+		node := step.node
+		if node.kind == .atrule {
+			if source := uncss_import_string(node) {
+				urls << UncssUrl{source, i, '01Atrule'}
+			}
+		} else if node.kind == .url {
+			if uncss_is_resource_url(node) {
+				urls << UncssUrl{node, i, '01Url'}
+			}
+		} else if node.kind == .string_ && uncss_is_resource_string(node) {
+			urls << UncssUrl{node, i, '01String'}
+		}
+	}
+	return urls
+}
+
+// uncss_url_start is where the text of a `url()` starts: after /^url\([\t\n\f\r ]*["']?/i.
+fn (f &CssFile) uncss_url_start(node &Node) int {
+	mut at := node.start + 'url('.len
+	for at < f.src.len && rus_is_html_whitespace(f.src[at]) {
+		at++
+	}
+	return if at < f.src.len && f.src[at] in [`"`, `'`] { at + 1 } else { at }
+}
+
+// uncss_relative_url_style is the rule on a .css file.
+fn (mut f CssFile) uncss_relative_url_style() ! {
+	ctx := RusContext{
+		style: rus_options(f.options)!
+	}
+	for url in f.uncss_urls() {
+		node := url.node
+		if f.language.template_openers.any(node.value.contains(it)) {
+			continue
+		}
+		start := if node.kind == .url { f.uncss_url_start(node) } else { node.start + 1 }
+		finding := f.checker.rus_url_problem(ctx, Ident{}, node.value, start, rus_test_url_bases) or {
+			continue
+		}
+		f.at(url.step, url.selector)
+		f.report_node(node, finding)
+	}
 }
 
 fn (mut c Checker) lint_unicorn_relative_url_style(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

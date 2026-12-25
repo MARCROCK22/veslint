@@ -66,7 +66,7 @@ fn (mut c Checker) lint_no_inferrable_types(root C.vt_node, abs_path string, mut
 				list := node_parent(node) or { continue }
 				function := node_parent(list) or { continue }
 				if node_kind(list) != 'formal_parameters'
-					|| node_kind(function) !in nit_function_kinds {
+					|| node_kind(function) !in nit_function_kinds || c.svelte_wrapper_parameter(node) {
 					continue
 				}
 				checked++
