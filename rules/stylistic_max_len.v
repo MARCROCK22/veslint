@@ -78,13 +78,13 @@ fn (mut c Checker) lint_stylistic_max_len(root C.vt_node, abs_path string, mut s
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	o := smxl_options(c.rule_options(stylistic_max_len))!
-	t := c.es_tree(root, abs_path) or { return findings }
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
 	stats.checked++
 	src := c.file_text()
 	x := SmxlCtx{
 		c:       c
 		t:       t
-		tokens:  c.un_tokens(t)
+		tokens:  tokens
 		options: o
 		src:     src
 		lines:   slay_lines(src)

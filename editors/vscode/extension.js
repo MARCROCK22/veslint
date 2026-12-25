@@ -10,7 +10,7 @@
 // kept until a configuration file changes (lib/configCache.js).
 const vscode = require('vscode');
 const path = require('node:path');
-const { runVeslint, findConfig, isTypeScriptPath } = require('./lib/runner');
+const { runVeslint, findConfig, isTypeScriptPath, isCssPath } = require('./lib/runner');
 const { ConfigCache } = require('./lib/configCache');
 const { VeslintServer, ServerError } = require('./lib/server');
 const { isFileNote, parseOutput, parseStderr, ruleDocumentation, disableNextLineRules } = require('./lib/parse');
@@ -21,6 +21,7 @@ const selector = [
   { language: 'typescriptreact', scheme: 'file' },
   { language: 'vue', scheme: 'file' },
   { language: 'svelte', scheme: 'file' },
+  { language: 'css', scheme: 'file' },
 ];
 const fixAllKind = vscode.CodeActionKind.SourceFixAll.append('veslint');
 // `veslint.severity`: `auto` (null) shows each problem with its level, the others force one.
@@ -191,9 +192,10 @@ function toDiagnostic(document, problem, severity) {
   return diagnostic;
 }
 
-/** Whether a file is one veslint lints here: TypeScript, on disk, and not turned off. */
+/** Whether a file is one veslint lints here: TypeScript or CSS, on disk, and not turned off. */
 function lintable(document) {
-  return document.uri.scheme === 'file' && isTypeScriptPath(document.uri.fsPath) && settings(document.uri).enable;
+  const file = document.uri.fsPath;
+  return document.uri.scheme === 'file' && (isTypeScriptPath(file) || isCssPath(file)) && settings(document.uri).enable;
 }
 
 /** The changes on disk of a folder that its server has not been told yet. */
@@ -207,7 +209,8 @@ function changesOf(folder) {
 }
 
 function noteChange(uri, kind) {
-  if (uri.scheme !== 'file') return;
+  // The server reads a CSS file from disk for each lint without its text: nothing to tell it.
+  if (uri.scheme !== 'file' || isCssPath(uri.fsPath)) return;
   const pending = changesOf(folderOf(uri));
   if (kind === 'reset') pending.reset = true;
   else pending[kind].add(uri.fsPath);
@@ -222,9 +225,11 @@ function visible(document) {
  * A file of a folder changed (typed, saved, or written on disk by another program): the other
  * open files of the folder may use its types, so they are linted again after it, those on screen
  * now and the others when they are shown. Several changes in a row are taken together. `except`
- * is the path of the file that changed, which its own lint covers.
+ * is the path of the file that changed, which its own lint covers. A CSS file has no types: no file
+ * depends on it, nor it on another.
  */
 function lintDependents(folder, except) {
+  if (except && isCssPath(except)) return;
   let pending = dependents.get(folder);
   if (!pending) {
     pending = { except: new Set(), timer: undefined };
@@ -235,7 +240,7 @@ function lintDependents(folder, except) {
   pending.timer = setTimeout(() => {
     dependents.delete(folder);
     for (const document of vscode.workspace.textDocuments) {
-      if (document.isClosed || !lintable(document) || folderOf(document.uri) !== folder) continue;
+      if (document.isClosed || !lintable(document) || isCssPath(document.uri.fsPath) || folderOf(document.uri) !== folder) continue;
       if (pending.except.has(document.uri.fsPath) || settings(document.uri).run === 'manual') continue;
       if (visible(document)) lint(document);
       else stale.add(document.uri.toString());
@@ -525,7 +530,9 @@ const codeActions = {
             action.edit.insert(document.uri, new vscode.Position(lineNumber - 1, previous.end), `, ${problem.rule}`);
           }
         } else {
-          action.edit.insert(document.uri, line.range.start, `${indent}// eslint-disable-next-line ${problem.rule}\n`);
+          const directive = `eslint-disable-next-line ${problem.rule}`;
+          const comment = isCssPath(document.uri.fsPath) ? `/* ${directive} */` : `// ${directive}`;
+          action.edit.insert(document.uri, line.range.start, `${indent}${comment}\n`);
         }
         action.diagnostics = [diagnostic];
         actions.push(action);

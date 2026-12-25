@@ -2,10 +2,10 @@ module rules
 
 import jsregexp
 import offsets
-import treesitter { Ident, node_end, node_start }
+import treesitter { Ident }
 
 // The shared code of the rules of @eslint-community/eslint-plugin-eslint-comments 4.8.1
-// (lib/internal/*.js), as they run in ESLint 10.15.0:
+// (lib/internal/*.js), as they run in ESLint 10.17.0:
 //   - getDisabledArea (lib/internal/disabled-area.js) takes the directives of
 //     sourceCode.getDisableDirectives() (DisabledAreaForLanguagePlugin, since ESLint's SourceCode
 //     has it): ESLint's own reading of the comments (ec_disabled_area);
@@ -46,14 +46,14 @@ struct EcLoc {
 fn (mut c Checker) ec_comments(root C.vt_node) []EcComment {
 	lines := offsets.line_starts(c.src)
 	mut out := []EcComment{}
-	for node in c.nodes_of_kind(root, c'comment') {
-		text := c.text(node)
+	for comment in c.comment_places(root) {
+		text := c.src[comment.start_byte..comment.end_byte]
 		is_line := text.starts_with('//')
 		if !is_line && (text.len < 4 || !text.starts_with('/*') || !text.ends_with('*/')) {
 			continue
 		}
-		start := node_start(node)
-		end := node_end(node)
+		start := comment.start_byte
+		end := comment.end_byte
 		line, column := c.line_column(lines, start)
 		end_line, end_column := c.line_column(lines, end)
 		out << EcComment{
@@ -514,7 +514,7 @@ fn ec_split_rule_ids(value string) []string {
 }
 
 // ec_disabled_area ports getDisabledArea: the directives of sourceCode.getDisableDirectives() of
-// ESLint 10.15.0 (getInlineConfigNodes with ConfigCommentParser#parseDirective: the justification
+// ESLint 10.17.0 (getInlineConfigNodes with ConfigCommentParser#parseDirective: the justification
 // after the first ` -- ` left out; a line comment only for `eslint-disable-line` and
 // `eslint-disable-next-line`; an `eslint-disable-line` on more than one line is not a directive),
 // whatever rules they name.

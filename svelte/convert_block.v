@@ -493,13 +493,12 @@ fn (mut c Conv) convert_snippet(ch int, parent int) int {
 // nest_snippet_block is nestSnippetBlock with buildSnippetParamTypes.
 fn (mut c Conv) nest_snippet_block(cn CNode, close_paren int, sb int, kind Area, parent int) {
 	id := c.ca.exprs[cn.expression]
-	id_start := id.start
+	id_start, _ := c.node_range(cn.expression)
 	// Typings of the unannotated plain params of a snippet that is a child of a component.
 	mut types := []ParamType{}
 	pn := c.doc.nodes[parent]
 	if c.is_ts() && pn.typ == .element && pn.kind == 'component' {
-		props := "import('svelte').ComponentProps<typeof ${c.element_name_of(parent)}>"
-		snippet_type := "('${id.name}' extends infer KEY?KEY extends keyof ${props}?NonNullable<${props}[KEY]>:any:any)"
+		snippet_type := "(${c.component_props_type(parent)} extends infer MEMBER?(MEMBER extends unknown?'${id.name}' extends keyof MEMBER?NonNullable<MEMBER['${id.name}']>:never:never) extends infer SNIPPET?[SNIPPET] extends [never]?any:SNIPPET:never:never)"
 		for k, p in cn.parameters {
 			pe := c.ca.exprs[p]
 			if pe.ann_start >= 0 || pe.raw == 'AssignmentPattern' || pe.raw == 'RestElement' {

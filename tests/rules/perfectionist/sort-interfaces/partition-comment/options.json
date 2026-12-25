@@ -1,0 +1,1 @@
+[{"partitionByComment": ["^Part", {"pattern": "^section", "flags": "i"}]}]

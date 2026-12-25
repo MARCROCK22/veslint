@@ -35,7 +35,7 @@ function g(check: (x: unknown) => x is number) {
 }
 const z8 = list.map(callback, undefined);
 
-// eslint-plugin-unicorn 79.0.0: parameters named after the receiver (pluralize's singular).
+// eslint-plugin-unicorn 81.0.2: parameters named after the receiver (pluralize's singular).
 declare function fn(x: unknown, y?: unknown, z?: unknown): boolean;
 declare const items: string[];
 declare const ITEMS: string[];

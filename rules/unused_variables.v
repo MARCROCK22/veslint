@@ -2,7 +2,7 @@ module rules
 
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds }
 
-// Port of typescript-eslint 8.72.2's util/collectUnusedVariables.js (the analysis of the
+// Port of typescript-eslint 8.77.0's util/collectUnusedVariables.js (the analysis of the
 // `no-unused-vars` rule), which the `unused` modifier of `naming-convention` uses: the variables
 // of a file that nothing uses, on the scope tree (scope.v).
 
@@ -198,7 +198,7 @@ fn (c &Checker) unused_parameter_identifiers(n C.vt_node, mut out []C.vt_node) {
 	}
 }
 
-// unused_is_exported ports isExported and isMergeableExported of typescript-eslint 8.72.2: a
+// unused_is_exported ports isExported and isMergeableExported of typescript-eslint 8.77.0: a
 // definition that is not a parameter, in an `export`, but a type alias or an interface of a
 // variable that is a value too (isMergedTypeDeclaration). isMergeableExported only looks at the
 // first exported mergeable declaration, which isExported has looked at already.
@@ -231,7 +231,7 @@ fn unused_is_merged_type_declaration(variable ScopeVariable, node C.vt_node) boo
 }
 
 // unused_is_type_only_reference ports isTypeOnlyReference (util/isTypeOnlyReference.ts of
-// typescript-eslint 8.72.2): the reference is in a type query or a type predicate, or it is not a
+// typescript-eslint 8.77.0): the reference is in a type query or a type predicate, or it is not a
 // value reference of a variable declared by a VariableDeclarator.
 fn unused_is_type_only_reference(variable ScopeVariable, reference ScopeReference) bool {
 	id := reference.identifier

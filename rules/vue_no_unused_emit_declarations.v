@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-unused-emit-declarations` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-unused-emit-declarations` rule of eslint-plugin-vue 10.14.0 (no options):
 // an event the `emits` of a Vue object or defineEmits declares that no call emits (`this.$emit`,
 // `emit`/`context.emit` of a setup's context or of defineEmits' variable, `$emit` and that
 // variable in the template; `update:x` of a defineModel kept in a variable). Passing the emit

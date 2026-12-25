@@ -4,7 +4,7 @@ import estree
 import offsets
 import treesitter
 
-// Helpers of lib/utils (eslint-plugin-vue 10.12.1) for the script rules of the VR6 batch (prefix
+// Helpers of lib/utils (eslint-plugin-vue 10.14.0) for the script rules of the VR6 batch (prefix
 // `vx6_`), which the shared vue_*.v files do not have.
 
 // vx6_line_start_index is the start of the line of `offset` as ESLint's lines break the text

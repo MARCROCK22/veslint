@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { children, has_child_kind, named_children, node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `naming-convention` rule of typescript-eslint 8.72.2 (naming-convention.js and
+// Port of the `naming-convention` rule of typescript-eslint 8.77.0 (naming-convention.js and
 // naming-convention-utils), with its options. The options given replace the default ones.
 
 const nc_messages = {
@@ -804,6 +804,11 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 		[]string{}) {
 		kind := node_kind(node)
 		parent_kind := if parent := node_parent(node) { node_kind(parent) } else { '' }
+		if kind in ['function_declaration', 'arrow_function'] && c.svelte_wrapper_statement(node) {
+			// The name and the parameters of a block of a .svelte file's template ({#snippet}, {#each}…)
+			// are of no function.
+			continue
+		}
 		match kind {
 			'function_declaration', 'generator_function_declaration', 'function_signature',
 			'function_expression', 'generator_function' {

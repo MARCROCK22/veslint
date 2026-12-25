@@ -17,3 +17,6 @@ tests/rules/unicorn/prefer-date-now/cases.ts:39:22	unicorn/prefer-date-now	prefe
 tests/rules/unicorn/prefer-date-now/cases.ts:40:22	unicorn/prefer-date-now	prefer-date-now-over-number-data-object	Prefer `Date.now()` over `Number(new Date())`.	end	40	48
 tests/rules/unicorn/prefer-date-now/cases.ts:41:23	unicorn/prefer-date-now	prefer-date	Prefer `Date.now()` over `new Date()`.	end	41	40
 tests/rules/unicorn/prefer-date-now/cases.ts:41:60	unicorn/prefer-date-now	prefer-date	Prefer `Date.now()` over `new Date()`.	fix	1196	1206	Date.now()	end	41	70
+tests/rules/unicorn/prefer-date-now/cases.ts:44:45	unicorn/prefer-date-now	prefer-date-now-over-methods	Prefer `Date.now()` over `Date#getTime()`.	fix	1304	1326	 Date.now()	end	44	52
+tests/rules/unicorn/prefer-date-now/cases.ts:45:41	unicorn/prefer-date-now	prefer-date-now-over-methods	Prefer `Date.now()` over `Date#valueOf()`.	fix	1355	1379	 Date.now()	end	45	48
+tests/rules/unicorn/prefer-date-now/cases.ts:46:40	unicorn/prefer-date-now	prefer-date-now-over-methods	Prefer `Date.now()` over `Date#getTime()`.	fix	1409	1431	 Date.now()	end	46	47

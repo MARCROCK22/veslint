@@ -5,7 +5,7 @@ import time
 import tsgo
 import treesitter { Ident, has_child_kind, named_children, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `prefer-readonly-parameter-types` rule of typescript-eslint 8.72.2, with its
+// Port of the `prefer-readonly-parameter-types` rule of typescript-eslint 8.77.0, with its
 // options.
 
 const prpt_messages = {
@@ -156,6 +156,10 @@ fn (c &Checker) prpt_place(report C.vt_node) Ident {
 		if node_kind(parent) in ['required_parameter', 'optional_parameter'] {
 			if _ := node_field(parent, 'value') {
 				return c.position_range(node_start(report), c.es_end(parent))
+			}
+			if node_kind(report) == 'rest_pattern' {
+				// A RestElement has the range of the parameter, with its decorators.
+				return c.position_range(node_start(parent), c.es_binding_end(report))
 			}
 		}
 	}

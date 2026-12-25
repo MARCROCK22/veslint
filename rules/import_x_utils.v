@@ -5,7 +5,7 @@ import globs
 import jsregexp
 import treesitter { Ident }
 
-// What the rules of eslint-plugin-import-x 4.20.1 share (src/utils), on the ESTree (prefix ix_).
+// What the rules of eslint-plugin-import-x 4.20.4 share (src/utils), on the ESTree (prefix ix_).
 
 // ix_source_type ports sourceType(context): the sourceType of the parser options or, without it, of
 // the language options.

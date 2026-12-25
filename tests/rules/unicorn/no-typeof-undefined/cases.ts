@@ -56,3 +56,18 @@ function v4() {
   return typeof /* keep
   */ a === 'undefined' && true;
 }
+
+// 81.0.2: what is only declared may not exist; an overloaded function does.
+declare function feature81(): void;
+declare class Declared81 {}
+declare enum Enum81 { Available }
+declare namespace Namespace81 { function start(): void; }
+function overloaded81(): void;
+function overloaded81() {}
+class Class81 {}
+typeof feature81 === 'undefined';
+typeof Declared81 === 'undefined';
+typeof Enum81 === 'undefined';
+typeof Namespace81 === 'undefined';
+typeof overloaded81 === 'undefined';
+typeof Class81 === 'undefined';

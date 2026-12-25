@@ -1,4 +1,4 @@
-{"rule": "vue/max-len", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/max-len.test.ts"],
+{"rule": "vue/max-len", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/max-len.test.ts"],
 "messages": {"max":"This line has a length of {{lineLength}}. Maximum allowed is {{maxLength}}.","maxComment":"This line has a comment length of {{lineLength}}. Maximum allowed is {{maxCommentLength}}."},
 "cases": [
 {"id":"max-len/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2017,"sourceType":"module"},"sfc":true,"script":"none"},

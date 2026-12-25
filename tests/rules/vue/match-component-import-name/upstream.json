@@ -1,4 +1,4 @@
-{"rule": "vue/match-component-import-name", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/match-component-import-name.test.ts"],
+{"rule": "vue/match-component-import-name", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/match-component-import-name.test.ts"],
 "messages": {"unexpected":"Component alias {{importedName}} should be one of: {{expectedName}}."},
 "cases": [
 {"id":"match-component-import-name/v0","kind":"valid","code":"\n      <script> export default { components: { ValidImport } } </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

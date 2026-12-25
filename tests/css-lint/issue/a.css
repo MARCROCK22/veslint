@@ -1,0 +1,19 @@
+.a {
+    widht: 10px;
+    display: flexx;
+}
+
+@medai print {
+    .b {
+        color: red;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+    from {
+        opacity: 1;
+    }
+}

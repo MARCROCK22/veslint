@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Differential test of esquery/ (the V port of esquery 1.7.0 and of ESLint 10.15.0's dispatch of
+# Differential test of esquery/ (the V port of esquery 1.7.0 and of ESLint 10.17.0's dispatch of
 # selectors) against esquery and ESLint themselves, on the ESTree of a code corpus (a third of the
 # fixtures of tests/rules and some sources of build/eval):
 # - match: for every selector (the strings of ESLint's tests of no-restricted-syntax, esquery and
@@ -22,7 +22,8 @@ JOBS=${JOBS:-$(nproc)}
 mkdir -p "$OUT"
 {
 	find tests/rules -name 'cases.ts' -o -name 'cases.tsx' | LC_ALL=C sort | awk 'NR % 3 == 1'
-	find build/eval/*/src -name '*.ts' -o -name '*.tsx' 2> /dev/null | LC_ALL=C sort | awk 'NR % 400 == 1'
+	# The projects of build/eval, those that are there.
+	{ find build/eval/*/src -name '*.ts' -o -name '*.tsx' 2> /dev/null || true; } | LC_ALL=C sort | awk 'NR % 400 == 1'
 } > "$OUT/files.txt"
 node tests/esquery/selectors.mjs "$OUT"
 "$V" -prod -cc gcc -o "$OUT/esq_dump" tests/esquery/main.v

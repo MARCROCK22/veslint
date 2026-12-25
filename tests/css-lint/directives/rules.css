@@ -1,0 +1,21 @@
+/* eslint css/no-important: "error", css/relative-font-units: "error" */
+/* eslint css/no-important: "off" */
+/* eslint css/selector-complexity: "error" */
+/* eslint css/use-layers: ["error", { "nope": true }] */
+/* eslint css/no-duplicate-imports: ["error", 1] */
+/* eslint css/no-invalid-properties: 3 */
+/* eslint css/unknown: "error" */
+/* eslint unknown/rule: "error", no-undef: "error", nope: 1 */
+/* eslint @typescript-eslint/no-explicit-any: "error" */
+/* eslint css/use-baseline: ["off", { "available": 1 }] */
+/* eslint css/no-unmatchable-selectors: [2], css/prefer-logical-properties: ["warn", { "allowUnits": ["vh"] }] */
+/* eslint css/font-family-fallbacks: 2,, */
+/* eslint */
+/* eslint-env browser */
+/* global x */
+/* exported y */
+/* globals z: writable */
+@import "a.css"; @import "a.css";
+a { font-size: 1em; font-size: 1px; color: red !important; }
+a:nth-child(0) { height: 1vh; width: 1vw; left: 0; font-family: x; }
+@layer x { a { color: red; } }

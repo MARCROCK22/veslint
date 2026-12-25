@@ -150,7 +150,7 @@ fn (mut c Checker) lint_stylistic_list_style(root C.vt_node, abs_path string, mu
 		options: options
 	}
 	for step in t.steps() {
-		if step.leave {
+		if step.leave || c.svelte_wrapper_function(t, step.node) {
 			continue
 		}
 		node := step.node
@@ -440,7 +440,7 @@ fn (c &Checker) sls_check_empty_wrap(ctx SlsCtx, left SourceToken, right SourceT
 
 // sls_line_indent ports getLineIndent: the spaces and tabs at the start of the line of a token.
 fn (c &Checker) sls_line_indent(t &estree.EsTree, token SourceToken) string {
-	line, _ := t.line_column(token.start)
+	line, _ := t.line_column(c.file_offset(token.start, false))
 	start := t.line_starts[line - 1]
 	mut end := start
 	for end < c.src.len && c.src[end] in [` `, `\t`] {

@@ -7,7 +7,7 @@ import tsgo { TypeResponse }
 
 // Port of the `svelte/@typescript-eslint/no-unnecessary-condition` rule of eslint-plugin-svelte
 // 3.24.1 (src/rules/@typescript-eslint/no-unnecessary-condition.ts): an older version of
-// typescript-eslint's rule (veslint's no_unnecessary_condition.v ports 8.72.2's, whose checks
+// typescript-eslint's rule (veslint's no_unnecessary_condition.v ports 8.77.0's, whose checks
 // differ) that leaves alone the conditions of the template and of `$:` statements that use a
 // `let` or `var` of the component's top level, with its helpers of src/utils/ts-utils. It has no
 // `conditions`: like upstream it also runs on the other files ESLint lints with the plugin.

@@ -192,6 +192,7 @@ pub fn (c &Client) worker_client(worker int) !&Client {
 		virtual_dirs: c.virtual_dirs.clone()
 		virtual_fs:   c.virtual_fs
 		no_helpers:   c.no_helpers
+		project_ids:  c.project_ids.clone()
 	}
 }
 

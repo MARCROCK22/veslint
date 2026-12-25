@@ -57,7 +57,7 @@ const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf', 'if
 // (each one `\tValue <JSON> <message>.\n`), or '' when the options fit the schema.
 pub fn rule_options_problems(name string, options []json2.Any) string {
 	schema_name := vue_wrap_schema_name(name)
-	text := rule_option_schemas[schema_name] or { return '' }
+	text := rule_options_schema(schema_name) or { return '' }
 	schema := json2.decode[json2.Any](compiled_schema_text(text)) or { return '' }
 	return schema_problem_lines(schema, schema_fill_defaults(schema, json2.Any(options_over_meta_defaults(schema_name,
 		options))))

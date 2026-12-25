@@ -4,7 +4,7 @@ import estree
 import importx
 import time
 
-// Port of the `import-x/export` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/export` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_export_messages = {
 	'noNamed':      "No named exports found in module '{{module}}'."
@@ -26,6 +26,9 @@ mut:
 	value []int
 	types []int
 	stars []IxStarExport
+	// Namespaces that only declare types. They merge with a value, but not with the alias of a namespace
+	// (`export * as X`), which is an import.
+	type_only_namespaces []int
 }
 
 fn ix_add_node(mut nodes []int, node int) {
@@ -239,11 +242,22 @@ fn (mut c Checker) lint_import_x_export(root C.vt_node, abs_path string, mut sta
 			}
 			.export_named_declaration {
 				declaration := prm_child(t, node, .declaration)
-				if declaration < 0 || (t.typ(declaration) == .ts_module_declaration
-					&& ix_is_type_only_namespace(t, declaration)) {
+				if declaration < 0 {
 					continue
 				}
 				scope := ix_export_scope(t, node)
+				if t.typ(declaration) == .ts_module_declaration
+					&& ix_is_type_only_namespace(t, declaration) {
+					id := prm_child(t, declaration, .id)
+					name := ix_namespace_name(t, id)
+					mut exports := e.named(if t.typ(id) == .ts_qualified_name {
+						name.all_before('/')
+					} else {
+						name
+					}, scope)
+					ix_add_node(mut exports.type_only_namespaces, id)
+					continue
+				}
 				if t.typ(declaration) == .variable_declaration {
 					for declarator in t.list(declaration, .declarations) or { []int{} } {
 						for id in ix_pattern_names(t, prm_child(t, declarator, .id)) {
@@ -261,7 +275,9 @@ fn (mut c Checker) lint_import_x_export(root C.vt_node, abs_path string, mut sta
 			}
 			else {
 				exported := prm_child(t, node, .exported)
-				if exported >= 0 && prm_name(t, exported) != '' {
+				if exported >= 0 {
+					// Even with `export type`, the name is the alias of a namespace: it is a value.
+					e.add(ix_value(t, exported), exported, ix_export_scope(t, node), false)
 					continue
 				}
 				source := ix_source_value(t, node)
@@ -319,7 +335,8 @@ fn (mut c Checker) lint_import_x_export(root C.vt_node, abs_path string, mut sta
 fn (e &IxExports) repeated(mut exports IxNamedExports, name string) []int {
 	t := e.t
 	mut out := []int{}
-	if exports.stars.len + exports.value.len + exports.types.len <= 1 {
+	if exports.stars.len + exports.value.len + exports.types.len +
+		exports.type_only_namespaces.len <= 1 {
 		return out
 	}
 	for mut star in exports.stars {
@@ -333,6 +350,12 @@ fn (e &IxExports) repeated(mut exports IxNamedExports, name string) []int {
 		}
 		if kind.answer == .found && kind.kind != .value {
 			ix_add_node(mut exports.types, star.node)
+		}
+	}
+	if exports.value.any(t.typ(it) != .export_all_declaration
+		&& e.parent_type(it) == .export_all_declaration) {
+		for node in exports.type_only_namespaces {
+			ix_add_node(mut exports.value, node)
 		}
 	}
 	// A class or an enum of the file is also a type, which collides with one an `export *` brings in.

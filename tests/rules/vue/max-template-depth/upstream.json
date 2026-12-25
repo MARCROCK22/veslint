@@ -1,4 +1,4 @@
-{"rule": "vue/max-template-depth", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/max-template-depth.test.ts"],
+{"rule": "vue/max-template-depth", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/max-template-depth.test.ts"],
 "messages": {"templateTooDeep":"Element is nested too deeply (depth of {{depth}}, maximum allowed is {{limit}})."},
 "cases": [
 {"id":"max-template-depth/v0","kind":"valid","code":"\n      <template>\n      <main-container>\n        <child-component>\n          <div />\n        </child-component>\n      </main-container>\n      </template>\n      ","options":[{"maxDepth":3}],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

@@ -1,4 +1,4 @@
-{"rule": "vue/dot-notation", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/dot-notation.test.ts"],
+{"rule": "vue/dot-notation", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/dot-notation.test.ts"],
 "messages": {"useDot":"[{{key}}] is better written in dot notation.","useBrackets":".{{key}} is a syntax error."},
 "cases": [
 {"id":"dot-notation/v0","kind":"valid","code":"<template><div :attr=\"foo.bar\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

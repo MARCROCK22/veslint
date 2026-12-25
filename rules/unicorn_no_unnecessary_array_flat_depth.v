@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/no-unnecessary-array-flat-depth` rule of eslint-plugin-unicorn 79.0.0 (it
+// Port of the `unicorn/no-unnecessary-array-flat-depth` rule of eslint-plugin-unicorn 81.0.2 (it
 // has no options), with its fix.
 
 const unuafd_messages = {

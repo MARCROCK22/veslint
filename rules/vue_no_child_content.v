@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-child-content` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-child-content` rule of eslint-plugin-vue 10.14.0 (option
 // `additionalDirectives`: directive names besides `html` and `text`): the child content (children
 // and HTML comments, unless all blank text) of an element with an end tag and one of those
 // directives, with a suggestion that removes it.
@@ -79,9 +79,9 @@ fn (mut c Checker) lint_vue_no_child_content(root C.vt_node, abs_path string, mu
 		mut report := c.vue_report(start, end, 'disallowedChildContent', {
 			'directiveName': name
 		})
-		// Overlapping removals (a comment inside a child) make ESLint throw: no suggestion then.
-		ok, suggestion := c.suggestion('removeChildContent', {}, ranges.map(fix_remove_range(it[0],
-			it[1]))) or { false, Suggestion{} }
+		ok, suggestion := c.suggestion('removeChildContent', {}, [
+			fix_remove_range(after, before),
+		])!
 		if ok {
 			report = Finding{
 				...report

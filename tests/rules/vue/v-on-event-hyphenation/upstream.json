@@ -1,4 +1,4 @@
-{"rule": "vue/v-on-event-hyphenation", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/v-on-event-hyphenation.test.ts"],
+{"rule": "vue/v-on-event-hyphenation", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/v-on-event-hyphenation.test.ts"],
 "messages": {"mustBeHyphenated":"v-on event '{{text}}' must be hyphenated.","cannotBeHyphenated":"v-on event '{{text}}' can't be hyphenated."},
 "cases": [
 {"id":"v-on-event-hyphenation/v0","kind":"valid","code":"\n    <template>\n        <VueComponent @custom-event=\"onEvent\"/>\n    </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2019},"sfc":true,"script":"none"},

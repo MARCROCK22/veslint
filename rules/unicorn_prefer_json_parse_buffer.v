@@ -1,7 +1,8 @@
 module rules
 
-// `unicorn/prefer-json-parse-buffer` of eslint-plugin-unicorn 79.0.0: a deprecated rule
-// (rules/utils/create-deprecated-rules.js), which reports nothing (`create: () => ({})`).
+// `unicorn/prefer-json-parse-buffer` of eslint-plugin-unicorn 81.0.2: a deprecated rule, "Renamed
+// to `unicorn/consistent-json-file-read`." (create-plugin.js, rules/utils/create-deprecated-rules.js),
+// which reports nothing (`create: () => ({})`).
 
 const upjpb_messages = map[string]string{}
 

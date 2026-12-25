@@ -2,11 +2,11 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-inline-template` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-deprecated-inline-template` rule of eslint-plugin-vue 10.14.0 (no options):
 // the name of every plain attribute written `inline-template` (its rawName).
 
 const vndit_messages = {
-	'unexpected': '`inline-template` are deprecated.'
+	'unexpected': '`inline-template` is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_inline_template(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

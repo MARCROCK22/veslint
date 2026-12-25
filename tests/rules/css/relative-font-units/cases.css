@@ -1,0 +1,10 @@
+a { font-size: 12px; font-size: 1rem; font-size: 1em; font-size: 120%; font-size: 1.2; }
+a { font-size: 12pt; font-size: 1vw; font-size: 1cqi; font-size: LARGE; font-size: 1REM; }
+a { font: 12px/1.5 serif; font: 1rem serif; font: italic bold .8em/1.2 Arial, sans-serif; font: caption; }
+a { font: 12px / 20px "x"; font: 100% x; font: bold 1cm x; }
+a { font-size: calc(1rem + 1px); font-size: clamp(1rem, 2vw, 3rem); font-size: var(--x); font: var(--x); }
+a { FONT-SIZE: 10px !important; line-height: 12px; width: 1px; }
+@font-face { font-size: 10px; }
+@media (min-width: 1px) { a { font-size: 1px; & b { font: 1px x; } } }
+:root { font-size: 10px; --font-size: 1px; }
+/* 😀 */ a { font: 2px "😀"; font-size: 0; font-size: 0px; }

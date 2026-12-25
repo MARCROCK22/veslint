@@ -1,13 +1,1 @@
 # Files of tools/svelte_parse_diff.mjs's corpus (content hash) whose difference is expected: path, reason, origin.
-# Open differences of the scope summary (see the header of scope_info.v):
-25f1d0c017e7.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	no-dupe-use-directives/v1
-94fa30a8cfdb.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	no-dupe-use-directives/i0
-7a4407815f74.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	no-dupe-use-directives/i2
-3c6c006da68d.svelte	open (scope): virtual references (props, write-only stores) not all ported	require-store-reactive-access/v19
-41e47d51307d.svelte	open (scope): virtual references (props, write-only stores) not all ported	valid-prop-names-in-kit-pages/v5
-9e5003e8f9d6.svelte	open (scope): virtual references (props, write-only stores) not all ported	build/upstream/svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/invalid/return-type-output.svelte
-8bddcbf6c6c1.svelte	open (scope): virtual references (props, write-only stores) not all ported	build/upstream/svelte-eslint-parser/tests/fixtures/integrations/type-info-tests/$bindable-no-useless-default-assignment-input.svelte
-df5f54299096.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	build/upstream/svelte-eslint-parser/tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/06-use-action/01-input.svelte
-40b0f01658bc.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	build/upstream/svelte-eslint-parser/tests/fixtures/parser/ast/docs/template-syntax/11-element-directives/06-use-action/03-input.svelte
-2f372a9aaa8b.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	build/upstream/svelte-eslint-parser/tests/fixtures/parser/ast/ts-use01-input.svelte
-1f0b8e9601de.svelte	open (scope): the references of the typings of use: (Parameters<typeof action>) are not where svelte-eslint-parser puts them	build/upstream/svelte-eslint-parser/tests/fixtures/parser/ast/ts-use01-type-output.svelte

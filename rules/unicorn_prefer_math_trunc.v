@@ -3,12 +3,12 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-math-trunc` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-math-trunc` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its suggestions.
 
 const upmt_messages = {
-	'error-bitwise':      'Use `Math.trunc` instead of `{{operator}} {{value}}`.'
-	'error-bitwise-not':  'Use `Math.trunc` instead of `~~`.'
+	'error-bitwise':          'Use `Math.trunc` instead of `{{operator}} {{value}}`.'
+	'error-bitwise-not':      'Use `Math.trunc` instead of `~~`.'
 	'error-parse-int':        'Use `Math.trunc` instead of `{{name}}(String(...), 10)`.'
 	'suggestion-bitwise':     'Replace `{{operator}} {{value}}` with `Math.trunc`.'
 	'suggestion-bitwise-not': 'Replace `~~` with `Math.trunc`.'
@@ -63,6 +63,7 @@ fn (mut c Checker) lint_unicorn_prefer_math_trunc(root C.vt_node, abs_path strin
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		typ := t.typ(node)
 		if typ == .call_expression {
@@ -73,7 +74,9 @@ fn (mut c Checker) lint_unicorn_prefer_math_trunc(root C.vt_node, abs_path strin
 			}
 			args := t.list(node, .arguments) or { continue }
 			string_call := args[0]
-			if !c.upmt_is_string_call(root, t, string_call) || !unb_is_number_literal_of(t, args[1], 10) {
+			if !c.upmt_is_string_call(root, t, string_call) || !unb_is_number_literal_of(t, args[1], 10)
+				|| c.un_is_bigint(mut ctx, (t.list(string_call, .arguments) or { continue })[0],
+					unb_bigint_options()) {
 				continue
 			}
 			mut finding := Finding{
@@ -115,7 +118,13 @@ fn (mut c Checker) lint_unicorn_prefer_math_trunc(root C.vt_node, abs_path strin
 			assignment := typ == .assignment_expression
 			bare := if assignment { operator[..operator.len - 1] } else { operator }
 			value := t.get(right, .value)
-			if t.typ(right) != .literal || !(value is f64 && value == 0) || bare !in ['|', '>>', '<<', '^'] {
+			if t.typ(right) != .literal || !(value is f64 && value == 0) || bare !in [
+				'|',
+				'>>',
+				'<<',
+				'^',
+			]
+				|| c.un_is_bigint(mut ctx, left, unb_bigint_options()) {
 				continue
 			}
 			mut finding := Finding{
@@ -171,6 +180,9 @@ fn (mut c Checker) lint_unicorn_prefer_math_trunc(root C.vt_node, abs_path strin
 				continue
 			}
 			inner := t.node(argument, .argument) or { continue }
+			if c.un_is_bigint(mut ctx, inner, unb_bigint_options()) {
+				continue
+			}
 			mut finding := Finding{
 				stmt:       c.es_tree_position(t, node)
 				message_id: 'error-bitwise-not'

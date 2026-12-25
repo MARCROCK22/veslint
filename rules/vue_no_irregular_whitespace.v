@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-irregular-whitespace` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-irregular-whitespace` rule of eslint-plugin-vue 10.14.0 (options
 // `skipComments`, `skipStrings` (on by default), `skipTemplates`, `skipRegExps`,
 // `skipHTMLAttributeValues`, `skipHTMLTextContents`): ESLint core's no-irregular-whitespace on the
 // script and the template of a .vue file (and on a .ts file): the runs of irregular white space
@@ -77,7 +77,8 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 	sw := time.new_stopwatch()
 	stats.checked++
 	mut findings := []Finding{}
-	if !niw_has_irregular(c.src) {
+	src := c.file_text()
+	if !niw_has_irregular(src) {
 		stats.eval_ms += ms(sw.elapsed())
 		return findings
 	}
@@ -86,8 +87,8 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 	mut errors := [][]int{}
 	mut i := 0
 	mut in_run := false
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_spaces {
 			if !in_run {
 				errors << [i, i + size]
@@ -101,8 +102,8 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 		i += size
 	}
 	i = 0
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_terminators {
 			errors << [i, i + size]
 		}
@@ -114,6 +115,10 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 		for node in 0 .. t.nodes.len {
 			c.vnirw_skip_es(t, node, opts, mut allowed)
 		}
+	}
+	for mut range in allowed {
+		range[0] = c.file_offset(range[0], false)
+		range[1] = c.file_offset(range[1], true)
 	}
 	vue_file := c.is_vue()
 	if c.vue_has_template() {
@@ -144,7 +149,7 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 		}
 	}
 	if opts.skip_comments {
-		for comment in c.source_tokens(root).comments {
+		for comment in c.file_comments(root) {
 			text := c.src[comment.start..comment.end]
 			value := if text.starts_with('//') {
 				text[2..]
@@ -174,7 +179,7 @@ fn (mut c Checker) lint_vue_no_irregular_whitespace(root C.vt_node, abs_path str
 			ranges << [body.start, body.end]
 		}
 	} else {
-		ranges << [0, c.src.len]
+		ranges << [0, src.len]
 	}
 	for error in errors {
 		offset := error[0]

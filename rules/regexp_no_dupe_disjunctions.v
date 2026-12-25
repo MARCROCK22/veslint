@@ -2,7 +2,6 @@ module rules
 
 import estree
 import json2
-import offsets
 import refa
 import regexp_ast
 import regexpp

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins what ESLint 10.15.0 + eslint-plugin-import-x 4.20.1 give for the project of
+# pin.sh: pins what ESLint 10.17.0 + eslint-plugin-import-x 4.20.4 give for the project of
 # tests/import-x-lint/project (modules in TypeScript, Vue and Svelte that import each other) with
 # the rules and the settings of config.json, as `veslint --fixes` lines: expected.txt, which the
 # "import-x on a project" section of tests/run.sh compares veslint with. Run it after changing the

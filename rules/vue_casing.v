@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// Port of eslint-plugin-vue 10.12.1's lib/utils/casing.ts: the case converters and checkers of the
+// Port of eslint-plugin-vue 10.14.0's lib/utils/casing.ts: the case converters and checkers of the
 // vue/* rules. The texts are handled as JavaScript strings (UTF-16 units: charAt, slice and the
 // full Unicode toLowerCase and toUpperCase of V8, jsregexp's), the regular expressions of the
 // original being of ASCII classes (`[A-Z]`, `\w`, `\B`) and of JavaScript white space (`\s`).

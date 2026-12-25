@@ -4,7 +4,7 @@ import globs
 import json2
 import time
 
-// Port of the `import-x/no-internal-modules` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-internal-modules` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_internal_modules_messages = {
 	'noAllowed': 'Reaching to "{{importPath}}" is not allowed.'

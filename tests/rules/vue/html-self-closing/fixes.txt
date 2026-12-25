@@ -31,3 +31,7 @@ tests/rules/vue/html-self-closing/options-97b59621/cases.vue:7:11	vue/html-self-
 tests/rules/vue/html-self-closing/options-b83be2f9/cases.vue:10:13	vue/html-self-closing	disallowSelfClosing	Disallow self-closing on SVG elements (<path/>).	fix	125	132	<path></path>	end	10	15
 tests/rules/vue/html-self-closing/options-c738427b/cases.vue:8:10	vue/html-self-closing	disallowSelfClosing	Disallow self-closing on Vue.js custom components (<x-test/>).	fix	81	90	<x-test></x-test>	end	8	12
 tests/rules/vue/html-self-closing/options-d77b2ddf/cases.vue:9:14	vue/html-self-closing	requireSelfClosing	Require self-closing on SVG elements (<path>).	fix	103	111	 />	end	9	21
+tests/rules/vue/html-self-closing/v10-14/cases.vue:5:17	vue/html-self-closing	requireSelfClosing	Require self-closing on Vue.js custom components (<my-comp>).	fix	86	100	 />	end	5	27
+tests/rules/vue/html-self-closing/v10-14/cases.vue:7:15	vue/html-self-closing	requireSelfClosing	Require self-closing on Vue.js custom components (<my-comp>).	fix	138	150	 />	end	7	25
+tests/rules/vue/html-self-closing/v10-14/cases.vue:10:5	vue/html-self-closing	requireSelfClosing	Require self-closing on Vue.js custom components (<my-comp>).	fix	163	180	 />	end	10	15
+tests/rules/vue/html-self-closing/v10-14/cases.vue:12:11	vue/html-self-closing	requireSelfClosing	Require self-closing on HTML elements (<div>).	fix	206	214	 />	end	12	17

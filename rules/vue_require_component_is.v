@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/require-component-is` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/require-component-is` rule of eslint-plugin-vue 10.14.0 (no options): a
 // <component> element without a `v-bind:is` (`:is`).
 
 const vrci_messages = {

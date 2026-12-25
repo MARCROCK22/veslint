@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/valid-define-emits` rule of eslint-plugin-vue 10.12.1 (no options): in
+// Port of the `vue/valid-define-emits` rule of eslint-plugin-vue 10.14.0 (no options): in
 // `<script setup>`, `defineEmits` with both a type argument and an argument, an argument that uses a
 // variable `<script setup>` declares, more than one call, a call without events (unless
 // `export default` has `emits`), and events in both `defineEmits` and `export default`.

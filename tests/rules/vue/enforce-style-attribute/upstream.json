@@ -1,4 +1,4 @@
-{"rule": "vue/enforce-style-attribute", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/enforce-style-attribute.test.ts"],
+{"rule": "vue/enforce-style-attribute", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/enforce-style-attribute.test.ts"],
 "messages": {"notAllowedScoped":"The scoped attribute is not allowed. Allowed: {{ allowedAttrsString }}.","notAllowedModule":"The module attribute is not allowed. Allowed: {{ allowedAttrsString }}.","notAllowedPlain":"Plain <style> tags are not allowed. Allowed: {{ allowedAttrsString }}."},
 "cases": [
 {"id":"enforce-style-attribute/v0","kind":"valid","code":"<template></template><script></script><style scoped></style>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

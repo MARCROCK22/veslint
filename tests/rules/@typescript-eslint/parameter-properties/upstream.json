@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/parameter-properties", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/parameter-properties.test.ts"],
+{"rule": "@typescript-eslint/parameter-properties", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/parameter-properties.test.ts"],
 "messages": {"preferClassProperty":"Property {{parameter}} should be declared as a class property.","preferParameterProperty":"Property {{parameter}} should be declared as a parameter property."},
 "cases": [
 {"id":"parameter-properties/v0","kind":"valid","code":"\nclass Foo {\n  constructor(name: string) {}\n}\n    ","file":"file.ts","tsconfig":null},

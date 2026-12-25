@@ -71,6 +71,15 @@ fn utf16_column(src string, offset int) int {
 // the same range; none for no fixes, and an error if
 // two overlap ("Fix objects must not be overlapped in a report.", which ESLint throws).
 fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
+	if c.vue_wrap_text.snippet != unsafe { nil } {
+		return c.vue_wrap_merge_fixes(fixes)
+	}
+	given := if c.is_svelte() && fixes.len > 1 { c.svelte_file_fixes(fixes) } else { fixes }
+	return merge_fixes_in(c.src, given)
+}
+
+// merge_fixes_in is merge_fixes for fixes of any text.
+fn merge_fixes_in(src string, fixes []Fix) !(bool, Fix) {
 	if fixes.len == 0 {
 		return false, Fix{}
 	}
@@ -99,11 +108,11 @@ fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
 		if fix.start < last {
 			return error('fix objects must not be overlapped in a report')
 		}
-		text << c.src[last..fix.start].bytes()
+		text << src[last..fix.start].bytes()
 		text << fix.text.bytes()
 		last = fix.end
 	}
-	text << c.src[last..if end > c.src.len { c.src.len } else { end }].bytes()
+	text << src[last..if end > src.len { src.len } else { end }].bytes()
 	return true, Fix{
 		start: start
 		end:   end
@@ -151,7 +160,13 @@ pub fn apply_fixes(src string, findings []Finding) (bool, string) {
 		last = fix.end
 	}
 	// A fix may end past the end of the text, like a range of ESLint (`text.slice` stops there).
-	out << src[if last < 0 { 0 } else if last > src.len { src.len } else { last }..].bytes()
+	out << src[if last < 0 {
+		0
+	} else if last > src.len {
+		src.len
+	} else {
+		last
+	}..].bytes()
 	return true, out.bytestr()
 }
 

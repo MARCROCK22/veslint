@@ -1,0 +1,1 @@
+<script lang="ts" module>let a = b</script><script lang="ts">`x`.trim()</script>{a}

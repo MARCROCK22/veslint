@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-import-from-vue` rule of eslint-plugin-vue 10.12.1 (no options): an
+// Port of the `vue/prefer-import-from-vue` rule of eslint-plugin-vue 10.14.0 (no options): an
 // import or export from '@vue/runtime-dom', '@vue/runtime-core', '@vue/reactivity' or
 // '@vue/shared' (unless none of its names is one 'vue' exports), with the fix that imports from
 // 'vue' when every name it takes is one 'vue' exports.

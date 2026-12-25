@@ -4,7 +4,7 @@ import estree
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/no-static-only-class` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/no-static-only-class` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const unsoc_messages = {
@@ -95,10 +95,96 @@ fn (mut c Checker) unsoc_references_class_name(root C.vt_node, t &estree.EsTree,
 	return false
 }
 
+// unsoc_distinct_static_members ports getDistinctStaticMembers: the members by name; none when a name
+// is not known or is repeated. Classes evaluate computed names before field initializers, and fields
+// can overwrite earlier or later methods with the same name.
+fn (mut c Checker) unsoc_distinct_static_members(t &estree.EsTree, members []int) ?map[string]int {
+	mut out := map[string]int{}
+	for member in members {
+		name := c.unc_static_property_name(t, member)?
+		if name in out {
+			return none
+		}
+		out[name] = member
+	}
+	return out
+}
+
+// unsoc_reads_declared_static_member ports readsDeclaredStaticMember: `Class.member`, only read.
+fn (mut c Checker) unsoc_reads_declared_static_member(t &estree.EsTree, node int, static_members map[string]int) bool {
+	expression := un_outermost_ts_expression(t, node)
+	parent := t.nodes[expression].parent
+	if !un_is_type(t, parent, .member_expression)
+		|| (t.node(parent, .object) or { -1 }) != expression || unb_is_left_hand_side(t, parent) {
+		return false
+	}
+	member := static_members[c.un_static_property_name(t, parent) or { return false }] or {
+		return false
+	}
+	// Functions from fields or getters can observe the class receiver when called as a member.
+	return (t.string_of(member, .kind) or { '' }) == 'method'
+		|| !unc_is_reference_context(t, unb_outermost_chain_and_ts(t, parent))
+}
+
+// unsoc_can_replace_class_value ports canReplaceClassValue: nothing can use the class as a constructor.
+fn (mut c Checker) unsoc_can_replace_class_value(root C.vt_node, t &estree.EsTree, node int, static_members map[string]int) bool {
+	if c.unsoc_reads_declared_static_member(t, node, static_members) {
+		return true
+	}
+	expression := un_outermost_ts_expression(t, node)
+	parent := t.nodes[expression].parent
+	is_declaration := t.typ(node) == .class_declaration
+	if !is_declaration && !(un_is_type(t, parent, .variable_declarator)
+		&& (t.node(parent, .init) or { -1 }) == expression
+		&& un_is_type(t, t.node(parent, .id) or { -1 }, .identifier)
+		&& (t.string_of(t.nodes[parent].parent, .kind) or { '' }) in ['let', 'const']) {
+		return false
+	}
+	// Exports can be used as constructors in other files. A default export of an object literal would
+	// also change the statement boundary before `(`, `[`, a backtick, `+`, `-`, or `/`.
+	statement := if is_declaration { node } else { t.nodes[parent].parent }
+	if t.typ(t.nodes[statement].parent) in [.export_named_declaration, .export_default_declaration] {
+		return false
+	}
+	// An alias can be used as a constructor, so every use beyond initialization must read a declared
+	// static member.
+	declaration := t.ts_node(if is_declaration { node } else { parent }) or { return false }
+	tree := c.scope_tree(root)
+	for v in c.es_declared_variables(root, declaration) {
+		for r in tree.variables[v].references {
+			reference := tree.references[r]
+			if reference.init {
+				continue
+			}
+			identifier := c.es_index_of(t, reference.identifier) or { return false }
+			if reference.type_ref || !c.unsoc_reads_declared_static_member(t, identifier, static_members) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// unsoc_uses_class_receiver: the node has a `super`, which would resolve against `Object.prototype`
+// instead of `Function.prototype`, or a `this` that does more than read a declared static member.
+fn (mut c Checker) unsoc_uses_class_receiver(t &estree.EsTree, node int, static_members map[string]int) bool {
+	if t.typ(node) == .super || (t.typ(node) == .this_expression
+		&& !c.unsoc_reads_declared_static_member(t, node, static_members)) {
+		return true
+	}
+	for child in t.children(node) {
+		if c.unsoc_uses_class_receiver(t, child, static_members) {
+			return true
+		}
+	}
+	return false
+}
+
 // unsoc_switch_class_to_object ports switchClassToObject: the fixes, none when the class cannot
 // become an object.
 fn (mut c Checker) unsoc_switch_class_to_object(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int) ?[]Fix {
 	if (t.flag(node, .declare_) or { false }) || (t.flag(node, .abstract_) or { false })
+		|| t.node(node, .type_parameters) != none
 		|| (t.list(node, .implements_) or { []int{} }).len > 0 {
 		return none
 	}
@@ -108,36 +194,43 @@ fn (mut c Checker) unsoc_switch_class_to_object(root C.vt_node, t &estree.EsTree
 		return none
 	}
 	parent := t.nodes[node].parent
-	is_export_default := t.typ(node) == .class_declaration && parent >= 0
-		&& t.typ(parent) == .export_default_declaration
-		&& t.node(parent, .declaration) or { -1 } == node
-	if is_export_default && id >= 0 {
-		return none
-	}
 	body := t.node(node, .body)?
 	members := t.list(body, .body) or { []int{} }
+	static_members := c.unsoc_distinct_static_members(t, members)?
+	if !c.unsoc_can_replace_class_value(root, t, node, static_members) {
+		return none
+	}
 	for member in members {
 		// A computed key is evaluated while the class is being created, where the class binding is
 		// initialized, but the `const` the class becomes is still in its temporal dead zone.
 		if c.unsoc_references_class_name(root, t, t.node(member, .key) or { -1 }, id) {
 			return none
 		}
+		value := t.node(member, .value) or { -1 }
+		if t.typ(member) == .method_definition {
+			// An object cannot preserve the class receiver nor method overload declarations.
+			if value < 0 || t.node(value, .body) == none
+				|| c.unsoc_uses_class_receiver(t, value, static_members) {
+				return none
+			}
+			continue
+		}
 		// This is a stupid way to check if the initializer of a `PropertyDefinition` uses `this`,
 		// `super` or `new.target`, which only exist in a class context.
-		value := t.node(member, .value) or { -1 }
 		value_text := if value >= 0 { c.un_text(t, value) } else { '' }
-		uses_class_only_keyword := value_text != ''
-			&& unsoc_class_only_keywords.any(value_text.contains(it))
-		if t.typ(member) == .property_definition && (t.node(member, .type_annotation) != none
-			|| uses_class_only_keyword || c.unsoc_references_class_name(root, t, member, id)) {
+		// A static field initializer runs after the class binding is initialized, but the `const` the
+		// class becomes is still in its temporal dead zone while it runs.
+		if t.node(member, .type_annotation) != none
+			|| unsoc_class_only_keywords.any(value_text.contains(it))
+			|| c.unsoc_references_class_name(root, t, member, id) {
 			return none
 		}
 	}
 	mut fixes := []Fix{}
 	class_token := un_first_token(t, tokens, node, 0)?
-	if is_export_default || is_expression {
+	if is_expression {
 		// A concise arrow body is an `AssignmentExpression`, so a bare `{` there would be parsed as
-		// a block body: `() => class {}` has to become `() => ({})`.
+		// a block body: `() => class { static a = 1 }.a` needs parentheses around the object.
 		before_class := tokens.before(class_token.start, false)
 		is_concise_arrow_body := if token := before_class {
 			c.token_text(token) == '=>'
@@ -145,9 +238,9 @@ fn (mut c Checker) unsoc_switch_class_to_object(root C.vt_node, t &estree.EsTree
 			false
 		}
 		// There are comments after the keyword, and `{` is not on the same line.
-		if is_expression && c.un_unparenthesized_keyword_argument_parent(t, tokens, node) != none
+		if c.un_unparenthesized_keyword_argument_parent(t, tokens, node) != none
 			&& !un_same_line(t, t.nodes[body].start, t.nodes[parent].start)
-			&& c.src[class_token.end..t.nodes[body].start].trim_space() != '' {
+			&& js_trim(c.src[class_token.end..t.nodes[body].start]) != '' {
 			fixes << fix_replace_range(class_token.start, class_token.end, '{')
 			opening_brace := un_first_token(t, tokens, body, 0)?
 			fixes << fix_remove_range(opening_brace.start, opening_brace.end)
@@ -157,21 +250,11 @@ fn (mut c Checker) unsoc_switch_class_to_object(root C.vt_node, t &estree.EsTree
 			} else {
 				''
 			})
-			// Avoid breaking `return class\n{};`.
+			// Avoid breaking `return class\n{ static a = 1 }.a;`.
 			fixes << c.un_remove_spaces_after(class_token.end)
 		}
 		if is_concise_arrow_body {
 			fixes << fix_insert_at(t.nodes[body].end, ')')
-		}
-		// `export default {…}` is an expression: a following `(`, `[`, `` ` ``, `+`, `-` or `/`
-		// would continue it instead of starting a new statement.
-		if is_export_default {
-			last_token := un_last_token(t, tokens, node)?
-			token_after := tokens.after(last_token.end, false)
-			code := if token := token_after { c.token_text(token) } else { '' }
-			if c.unb_needs_semicolon(t, tokens, last_token, code) {
-				fixes << fix_insert_at(last_token.end, ';')
-			}
 		}
 	} else {
 		fixes << fix_replace_range(class_token.start, class_token.end, 'const')
@@ -185,7 +268,7 @@ fn (mut c Checker) unsoc_switch_class_to_object(root C.vt_node, t &estree.EsTree
 }
 
 // unsoc_switch_class_member_to_object_property ports switchClassMemberToObjectProperty.
-fn (c &Checker) unsoc_switch_class_member_to_object_property(t &estree.EsTree, tokens &SourceTokens, node int) ?[]Fix {
+fn (mut c Checker) unsoc_switch_class_member_to_object_property(t &estree.EsTree, tokens &SourceTokens, node int) ?[]Fix {
 	mut fixes := []Fix{}
 	static_token := un_first_token(t, tokens, node, 0)?
 	if c.token_text(static_token) != 'static' {
@@ -203,6 +286,10 @@ fn (c &Checker) unsoc_switch_class_member_to_object_property(t &estree.EsTree, t
 	has_semicolon := maybe_semicolon != none && c.token_is(semicolon, ';')
 	if is_property {
 		key := t.node(node, .key)?
+		// A non-computed `__proto__` property in an object literal sets its prototype.
+		if !(t.flag(node, .computed) or { false }) && (c.un_property_name(t, node) or { '' }) == '__proto__' {
+			fixes << fix_replace_range(t.nodes[key].start, t.nodes[key].end, "['__proto__']")
+		}
 		if t.node(node, .value) != none {
 			// A computed key may have `]` after the key.
 			equal := c.un_token_after_punctuator(tokens, t.nodes[key].end, '=')?

@@ -7,3 +7,12 @@ tests/rules/unicorn/require-module-specifiers/cases.ts:8:8	unicorn/require-modul
 tests/rules/unicorn/require-module-specifiers/cases.ts:9:13	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
 tests/rules/unicorn/require-module-specifiers/cases.ts:10:8	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
 tests/rules/unicorn/require-module-specifiers/cases.ts:12:8	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/directives/cases.ts:1:13	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/directives/cases.ts:4:13	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/directives/cases.ts:7:13	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:2:15	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:3:10	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:4:10	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:7:15	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:8:15	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.
+tests/rules/unicorn/require-module-specifiers/svelte/cases.svelte:9:10	unicorn/require-module-specifiers	error	import statement without specifiers is not allowed.

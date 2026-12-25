@@ -1,4 +1,4 @@
-{"rule": "vue/no-empty-component-block", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-empty-component-block.test.ts"],
+{"rule": "vue/no-empty-component-block", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-empty-component-block.test.ts"],
 "messages": {"unexpected":"`<{{ blockName }}>` is empty. Empty block is not allowed."},
 "cases": [
 {"id":"no-empty-component-block/v0","kind":"valid","code":"<template><p>foo</p></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018},"sfc":true,"script":"none"},

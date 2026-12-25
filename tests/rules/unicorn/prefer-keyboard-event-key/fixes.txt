@@ -1,0 +1,57 @@
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:6:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	133	147	key === 'Enter'	end	6	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:7:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	fix	163	174	key == 'Escape'	end	7	17
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:8:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	190	203	key === 'Backspace'	end	8	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:9:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	219	234	key === 'A'	end	9	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:10:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	250	267	key === 'a'	end	10	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:11:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	283	297	key === ' '	end	11	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:12:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	313	328	key === 'F1'	end	12	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:13:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	344	360	key === 'p'	end	13	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:14:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	376	391	key === '\\''	end	14	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:15:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	407	422	key === '\\\\'	end	15	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:16:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	fix	438	457	key === '😀'	end	16	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:17:30	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	491	513	key === /* c */ 'Enter'	end	17	37
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:20:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	588	602	key === 'Enter'	end	20	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:25:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `A`.	689	703	key === 'A'	end	25	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:26:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `0`.	719	731	key === '0'	end	26	17
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:29:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Enter`.	790	804	key === 'Enter'	end	29	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:30:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `A`.	820	835	key === 'A'	end	30	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:33:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Enter`.	910	924	key === 'Enter'	end	33	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:37:13	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Escape`.	992	1004	key === 'Escape'	end	37	18
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:41:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Enter`.	1070	1084	key === 'Enter'	end	41	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:46:8	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	46	15
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:47:17	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	47	22
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:48:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	48	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:49:19	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	49	26
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:50:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	50	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:51:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	51	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:52:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	52	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:53:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	53	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:54:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	end	54	20
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:55:12	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	55	19
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:56:15	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	56	22
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:57:10	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	57	17
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:58:10	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	58	15
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:58:23	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	end	58	31
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:60:16	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	60	23
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:63:40	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	63	47
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:63:49	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	63	54
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:64:40	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	64	47
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:65:25	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	65	32
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:68:9	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	68	16
+tests/rules/unicorn/prefer-keyboard-event-key/cases.ts:69:9	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	69	16
+tests/rules/unicorn/prefer-keyboard-event-key/jsx/cases.tsx:9:57	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Enter`.	173	187	key === 'Enter'	end	9	64
+tests/rules/unicorn/prefer-keyboard-event-key/jsx/cases.tsx:10:63	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `A`.	261	276	key === 'A'	end	10	71
+tests/rules/unicorn/prefer-keyboard-event-key/jsx/cases.tsx:13:63	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	13	68
+tests/rules/unicorn/prefer-keyboard-event-key/jsx/cases.tsx:14:39	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	14	46
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:3:15	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	90	104	key === 'Enter'	end	3	22
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:8:15	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `A`.	221	235	key === 'A'	end	8	22
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:9:13	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	9	18
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:12:41	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	end	12	49
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:14:84	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	fix	493	505	key === 'Escape'	end	14	89
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:15:56	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	end	15	63
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:17:57	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `Enter`.	725	739	key === 'Enter'	end	17	64
+tests/rules/unicorn/prefer-keyboard-event-key/svelte/cases.svelte:18:22	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	18	27
+tests/rules/unicorn/prefer-keyboard-event-key/vue/cases.vue:3:13	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	fix	79	93	key === 'Enter'	end	3	20
+tests/rules/unicorn/prefer-keyboard-event-key/vue/cases.vue:8:13	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.keyCode`.	suggestion	prefer-keyboard-event-key/suggestion	Use `.key` with `A`.	210	224	key === 'A'	end	8	20
+tests/rules/unicorn/prefer-keyboard-event-key/vue/cases.vue:9:11	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.which`.	end	9	16
+tests/rules/unicorn/prefer-keyboard-event-key/vue/cases.vue:12:39	unicorn/prefer-keyboard-event-key	prefer-keyboard-event-key	Use `.key` instead of `.charCode`.	end	12	47

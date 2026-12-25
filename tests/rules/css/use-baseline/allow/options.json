@@ -1,0 +1,1 @@
+[{"available": "widely", "allowAtRules": ["container", "view-transition"], "allowProperties": ["accent-color"], "allowFunctions": ["abs"], "allowMediaConditions": ["inverted-colors"], "allowPropertyValues": {"display": ["grid-lanes"], "word-break": ["auto-phrase"]}, "allowSelectors": ["has", "open", "nesting"], "allowUnits": ["ric"]}]

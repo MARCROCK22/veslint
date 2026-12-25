@@ -1,0 +1,37 @@
+tests/rules/css/relative-font-units/allow/cases.css:1:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	1	20
+tests/rules/css/relative-font-units/allow/cases.css:1:33	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	1	37
+tests/rules/css/relative-font-units/allow/cases.css:2:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	2	20
+tests/rules/css/relative-font-units/allow/cases.css:2:33	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	2	36
+tests/rules/css/relative-font-units/allow/cases.css:2:49	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	2	53
+tests/rules/css/relative-font-units/allow/cases.css:2:66	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	2	71
+tests/rules/css/relative-font-units/allow/cases.css:2:84	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	2	88
+tests/rules/css/relative-font-units/allow/cases.css:3:11	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	3	15
+tests/rules/css/relative-font-units/allow/cases.css:3:33	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	3	37
+tests/rules/css/relative-font-units/allow/cases.css:4:11	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	4	15
+tests/rules/css/relative-font-units/allow/cases.css:4:53	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	4	56
+tests/rules/css/relative-font-units/allow/cases.css:6:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	6	20
+tests/rules/css/relative-font-units/allow/cases.css:7:25	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	7	29
+tests/rules/css/relative-font-units/allow/cases.css:8:42	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	8	45
+tests/rules/css/relative-font-units/allow/cases.css:8:59	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	8	62
+tests/rules/css/relative-font-units/allow/cases.css:9:20	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	9	24
+tests/rules/css/relative-font-units/allow/cases.css:10:20	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	10	23
+tests/rules/css/relative-font-units/allow/cases.css:10:55	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - %, em, cap.	end	10	58
+tests/rules/css/relative-font-units/cases.css:1:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	1	20
+tests/rules/css/relative-font-units/cases.css:1:50	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	1	53
+tests/rules/css/relative-font-units/cases.css:1:66	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	1	70
+tests/rules/css/relative-font-units/cases.css:2:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	2	20
+tests/rules/css/relative-font-units/cases.css:2:33	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	2	36
+tests/rules/css/relative-font-units/cases.css:2:49	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	2	53
+tests/rules/css/relative-font-units/cases.css:2:66	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	2	71
+tests/rules/css/relative-font-units/cases.css:3:11	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	3	15
+tests/rules/css/relative-font-units/cases.css:3:63	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	3	67
+tests/rules/css/relative-font-units/cases.css:4:11	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	4	15
+tests/rules/css/relative-font-units/cases.css:4:34	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	4	38
+tests/rules/css/relative-font-units/cases.css:4:53	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	4	56
+tests/rules/css/relative-font-units/cases.css:6:16	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	6	20
+tests/rules/css/relative-font-units/cases.css:7:25	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	7	29
+tests/rules/css/relative-font-units/cases.css:8:42	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	8	45
+tests/rules/css/relative-font-units/cases.css:8:59	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	8	62
+tests/rules/css/relative-font-units/cases.css:9:20	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	9	24
+tests/rules/css/relative-font-units/cases.css:10:20	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	10	23
+tests/rules/css/relative-font-units/cases.css:10:55	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	10	58

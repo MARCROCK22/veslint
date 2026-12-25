@@ -5,7 +5,7 @@ import json2
 import treesitter { Ident }
 import time
 
-// Port of the `unicorn/relative-url-style` rule of eslint-plugin-unicorn 79.0.0, option `never`
+// Port of the `unicorn/relative-url-style` rule of eslint-plugin-unicorn 81.0.2, option `never`
 // (the default) or `always`, with its fix and suggestion: the JavaScript listeners (`new URL()`,
 // `URL.canParse()`, `URL.parse()` and the attributes of native JSX elements); its CSS, HTML and
 // Markdown listeners do not apply to TypeScript. Whether `./` can be added or removed runs the

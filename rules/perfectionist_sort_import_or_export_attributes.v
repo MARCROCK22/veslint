@@ -2,7 +2,7 @@ module rules
 
 import json2
 
-// What sort-import-attributes and sort-export-attributes of eslint-plugin-perfectionist 5.13.0
+// What sort-import-attributes and sort-export-attributes of eslint-plugin-perfectionist 5.14.0
 // share (rules/sort-import-attributes/: sortImportOrExportAttributes, computeNodeName,
 // computeMatchedContextOptions): the attributes of an import or an export (`with { … }`) sorted
 // by their keys.
@@ -36,13 +36,14 @@ fn (mut ctx PfContext) pfie_sort(node int, matched_ast_selectors []string, defau
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, [], [])!
 	pf_validate_newlines_and_partition_config(options)!
-	if !pf_can_report_errors(options, pf_default_comparator_computer, ids) {
+	if !pf_can_report_errors(options, pf_default_comparator_computer, ids, false) {
 		return
 	}
+	group_matcher := pf_group_matcher(options, [], [])
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for attribute in attributes {
 		name := ctx.pfie_node_name(attribute)
-		group := pf_compute_group(options, [], PfElement{
+		group := group_matcher.compute_group(PfElement{
 			name: name
 		})!
 		mut last_node := ?int(none)

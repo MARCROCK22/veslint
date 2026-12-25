@@ -1,0 +1,61 @@
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:11:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	290	306		end	11	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:13:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	313	333		end	13	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:14:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	333	354		end	14	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:15:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	15	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:16:25	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	397	416		end	16	31
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:17:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	17	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:18:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	18	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:19:18	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	19	24
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:21:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	532	553		end	21	14
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:24:15	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	24	21
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:25:11	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	25	17
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:26:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	610	628	array.shift()	end	26	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:27:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	630	658	array.shift()	end	27	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:28:9	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	660	680	(array).shift()	end	28	15
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:29:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	682	714	(array as number[]).shift()	end	29	27
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:30:23	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	716	750	(use() ? array : [1]).shift()	end	30	29
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:31:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	31	27
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:32:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.	fix	786	807	array.unshift(1)	end	32	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:33:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.	fix	809	852	array.unshift(1, ...array, (use(), 2))	end	33	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:34:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.	fix	854	880	array.unshift(use())	end	34	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:35:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.	fix	882	901	array.pop()	end	35	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:36:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.	fix	903	936	array.pop()	end	36	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:37:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.	fix	938	972	array.pop()	end	37	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:38:11	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.	fix	974	1015	matrix[0].pop()	end	38	17
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:39:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	1017	1052	array.push(1, 2)	end	39	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:40:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	1054	1097	array.push('😀ñ' as any)	end	40	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:41:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	end	41	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:42:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	1137	1174	array.push((1, 2))	end	42	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:43:7	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	1176	1191	array.length = 0	end	43	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:44:7	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	1193	1222	array.length = 0	end	44	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:45:8	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	1225	1240	array.length = 0	end	45	14
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:50:14	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	1291	1311	this.items.length = 0	end	50	20
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:51:14	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	1315	1354	this.items.length = 0	end	51	20
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:52:14	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	1358	1400	this.items.push(1)	end	52	20
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:53:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	53	27
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:56:10	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	1453	1474	anything.shift()	end	56	16
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:57:14	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	1476	1501	new Array(1).shift()	end	57	20
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:58:5	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	1503	1519	[1].shift()	end	58	11
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:59:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	59	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:60:15	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	1562	1582		end	60	21
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:61:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	1583	1603		end	61	13
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:62:6	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	1603	1619		end	62	12
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:63:34	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.	fix	1647	1672	array.unshift(value)	end	63	40
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:3:10	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	3	16
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:4:10	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	79	95	values.length = 0	end	4	16
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:9:9	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	end	9	15
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:10:9	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	180	198	names.shift()	end	10	15
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:12:11	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	214	238		end	12	17
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:14:9	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	245	279	names.push('ñ')	end	14	15
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:17:17	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	17	23
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:17:40	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	17	46
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:18:33	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	374	394		end	18	39
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:18:54	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	395	411	values.length = 0	end	18	60
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:19:12	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	19	18
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:19:35	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	end	19	41
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:3:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	44	65		end	3	14
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:4:8	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.	fix	66	82	values.length = 0	end	4	14
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:8:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	145	165		end	8	13
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:9:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.	fix	166	184	names.shift()	end	9	13
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:11:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.	fix	198	219		end	11	14
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:13:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.	fix	222	256	names.push('ñ')	end	13	13

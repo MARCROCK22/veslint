@@ -2,7 +2,7 @@ module vue
 
 import treesitter { children, named_children, node_kind, node_parent }
 
-// The tokens and comments typescript-estree 8.72.2 gives for a snippet (convertTokens,
+// The tokens and comments typescript-estree 8.77.0 gives for a snippet (convertTokens,
 // convertComments), from its tree-sitter tree. The same rules as rules/fix_tokens.v, which builds
 // them for the rules of a whole file.
 

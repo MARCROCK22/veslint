@@ -1,0 +1,25 @@
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:10:34	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "a" to come before "c".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:11:30	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:11:45	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:12:38	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "data-a" to come before "data-b".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:12:49	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "aria-label" to come before "data-a".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:12:79	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "xlink:actuate" to come before "xlink:href".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:12:97	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "B" to come before "xlink:actuate".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:17:13	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "y" to come before "z".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:22:5	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "w" to come before "x".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:24:17	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "className" to come before "id".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:29:53	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "lang" to come before "title".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:29:67	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-jsx-props/cases.tsx:31:37	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "dir" to come before "hidden".
+tests/rules/perfectionist/sort-jsx-props/groups/cases.tsx:9:5	perfectionist/sort-jsx-props	unexpectedJSXPropsGroupOrder	Expected "onOther" (unknown) to come before "onClick" (callbacks).
+tests/rules/perfectionist/sort-jsx-props/groups/cases.tsx:12:5	perfectionist/sort-jsx-props	unexpectedJSXPropsGroupOrder	Expected "ref" (keys) to come before "title" (unknown).
+tests/rules/perfectionist/sort-jsx-props/groups/cases.tsx:14:5	perfectionist/sort-jsx-props	missedSpacingBetweenJSXPropsMembers	Missed spacing between "key" and "style".
+tests/rules/perfectionist/sort-jsx-props/groups/cases.tsx:17:5	perfectionist/sort-jsx-props	unexpectedJSXPropsGroupOrder	Expected "hidden" (shorthand-prop) to come before "style" (multiline-prop).
+tests/rules/perfectionist/sort-jsx-props/groups/cases.tsx:18:5	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "disabled" to come before "hidden".
+tests/rules/perfectionist/sort-jsx-props/partitions/cases.tsx:8:5	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-jsx-props/partitions/cases.tsx:12:5	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "d" to come before "c".
+tests/rules/perfectionist/sort-jsx-props/tag-matches/cases.tsx:8:37	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-jsx-props/tag-matches/cases.tsx:8:39	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "c" to come before "b".
+tests/rules/perfectionist/sort-jsx-props/tag-matches/cases.tsx:9:39	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-jsx-props/tag-matches/cases.tsx:10:37	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "a" to come before "d".
+tests/rules/perfectionist/sort-jsx-props/tag-matches/cases.tsx:11:27	perfectionist/sort-jsx-props	unexpectedJSXPropsOrder	Expected "bbb" to come before "a".

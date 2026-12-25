@@ -63,6 +63,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		triple_slash_reference { tsr_options(options)! }
 		consistent_generic_constructors { cgc_option(options)! }
 		consistent_type_assertions { cta_options(options)! }
+		adjacent_overload_signatures { aos_options(options)! }
 		consistent_type_definitions { ctd_option(options)! }
 		unified_signatures { us_options(options)! }
 		no_require_imports { nri_options(options)! }
@@ -148,6 +149,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		no_explicit_any { nea_options(options)! }
 		unicorn_prefer_single_call { upsg_options(options)! }
 		unicorn_no_immediate_mutation { unim_options(options)! }
+		unicorn_no_useless_spread { unus_options(options)! }
+		unicorn_custom_error_definition { ucedf_options(options)! }
 		unicorn_prefer_export_from { upef_options(options)! }
 		unicorn_relative_url_style { rus_options(options)! }
 		stylistic_array_bracket_spacing { sabs_options(options)! }
@@ -326,6 +329,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		}
 		vue_no_deprecated_model_definition { vue_no_deprecated_model_definition_options(options)! }
 		vue_match_component_file_name { vue_match_component_file_name_options(options)! }
+		vue_match_component_import_name { vmcin_options(options)! }
+		vue_require_name_property { vrnp_options(options)! }
 		vue_enforce_style_attribute { vue_enforce_style_attribute_options(options)! }
 		vue_require_direct_export { vue_require_direct_export_options(options)! }
 		vue_no_restricted_component_names { vue_no_restricted_component_names_options(options)! }
@@ -552,6 +557,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_padded_blocks { spbl_options(options)! }
 		stylistic_padding_line_between_statements { spls_options(options)! }
 		stylistic_wrap_iife { swif_options(options)! }
+		unicorn_no_array_reduce { unared_options(options)! }
 		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
 		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
 		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }
@@ -569,7 +575,37 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
 		stylistic_jsx_tag_spacing { sjts_options(options)! }
 		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
-		else { return false }
+		perfectionist_sort_interfaces { pf_options(options)! }
+		perfectionist_sort_object_types { pf_options(options)! }
+		perfectionist_sort_enums { pf_options(options)! }
+		perfectionist_sort_variable_declarations { pf_options(options)! }
+		perfectionist_sort_arrays { pf_options(options)! }
+		perfectionist_sort_decorators { pf_options(options)! }
+		perfectionist_sort_constructor_parameters { pf_options(options)! }
+		perfectionist_sort_jsx_props { pf_options(options)! }
+		perfectionist_sort_objects { pf_options(options)! }
+		perfectionist_sort_modules { pf_options(options)! }
+		vue_no_deprecated_html_elements { vndhe_options(options)! }
+		unicorn_class_reference_in_static_methods { uncrs_options(options)! }
+		unicorn_consistent_class_member_order { unccm_options(options)! }
+		unicorn_prefer_smaller_scope { unpss_options(options)! }
+		unicorn_no_top_level_side_effects { untse_options(options)! }
+		unicorn_string_content { untxsc_options(options)! }
+		unicorn_prefer_named_character_references { untxnc_options(options)! }
+		unicorn_number_literal_case { untxnl_options(options)! }
+		unicorn_numeric_separators_style { untxns_options(options)! }
+		unicorn_prefer_string_repeat { untxsr_options(options)! }
+		unicorn_dom_node_dataset { udnd_options(options)! }
+		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
+		unicorn_prefer_query_selector { updqs_options(options)! }
+		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_prefer_add_event_listener { unevael_options(options)! }
+		unicorn_explicit_timer_delay { unevetd_options(options)! }
+		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
+		else {
+			// The options of the rules of @eslint/css are read in the .css files (effective_options).
+			return is_css_rule(rule)
+		}
 	}
 	return true
 }
@@ -621,6 +657,15 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		|| name.starts_with('react-hooks/') || name.starts_with('jsx-a11y/') {
 		check_options(name, options) or { return error('`${name}`: ${err.msg()}') }
 		return options
+	}
+	// ESLint core merges the options of the rules of @eslint/css over their meta.defaultOptions, and
+	// their schemas tell which there are.
+	if is_css_rule(name) {
+		merged := deep_merge_arrays(defaults, options)
+		if name == css_use_layers {
+			css_ul_pattern(merged) or { return error('`${name}`: ${err.msg()}') }
+		}
+		return merged
 	}
 	mut merged := apply_default(defaults, options)
 	// ESLint merges the options of its core rules with deepMergeArrays, which keeps the options

@@ -627,20 +627,7 @@ fn is_directive_name(name string) bool {
 }
 
 fn (p &SfcParser) is_script_setup_ts(element int) bool {
-	el := p.doc.nodes[element]
-	if el.name != 'script' {
-		return false
-	}
-	start_tag := p.doc.nodes[el.start_tag]
-	mut setup := false
-	for a in start_tag.attributes {
-		attr := p.doc.nodes[a]
-		if !attr.directive && p.doc.nodes[attr.key].name == 'setup' {
-			setup = true
-			break
-		}
-	}
-	if !setup {
+	if !p.doc.is_script_setup(element) {
 		return false
 	}
 	lang := p.doc.lang_of(element) or { return false }

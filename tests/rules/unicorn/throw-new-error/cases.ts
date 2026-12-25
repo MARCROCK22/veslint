@@ -44,3 +44,18 @@ const y5 = Error?.();
 const y6 = getErrors()!.Error('message');
 const y7 = getErrors()!.nested.Error('message');
 const y8 = (lib.getErrors() as any).Error('message');
+
+// 81.0.2: factories of errors are called without `new`.
+const CustomError81 = (message: string) => new Error(message);
+async function AsyncError81() { return new Error('message'); }
+function* GeneratorError81() { yield new Error('message'); }
+const QueryError81 = Data.TaggedError('QueryError');
+declare function TaggedError81<Tag extends string>(tag: Tag): new <P>(props: P) => Error & P;
+class NotFound81 extends TaggedError81('NotFound')<{ id: string }> {}
+class Cause81 extends (TaggedError81(String(Error())) as unknown as ErrorConstructor) {}
+const OtherError81 = class extends (lib as any).TaggedError() {};
+function errors81() {
+	AsyncError81();
+	GeneratorError81().next();
+	throw CustomError81('message');
+}

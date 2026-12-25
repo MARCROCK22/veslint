@@ -10,9 +10,8 @@ import jsregexp
 import refa
 import time
 import tsparse
-import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
+import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
-import offsets
 import os
 
 // Lint rules ported to V. Each rule lives in its own file of this module and shares what is
@@ -140,7 +139,7 @@ pub const seyfert_declare_description = 'seyfert/declare-description'
 pub const seyfert_no_deep_imports = 'seyfert/no-deep-imports'
 pub const seyfert_no_hanging_middleware = 'seyfert/no-hanging-middleware'
 pub const seyfert_group_exists = 'seyfert/group-exists'
-// ESLint core 10.15.0: a rule id without a plugin.
+// ESLint core 10.17.0: a rule id without a plugin.
 pub const no_compare_neg_zero = 'no-compare-neg-zero'
 pub const use_isnan = 'use-isnan'
 pub const valid_typeof = 'valid-typeof'
@@ -1171,6 +1170,12 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_no_array_concat_in_loop = 'unicorn/no-array-concat-in-loop'
+pub const unicorn_no_array_fill_with_reference_type = 'unicorn/no-array-fill-with-reference-type'
+pub const unicorn_no_array_from_fill = 'unicorn/no-array-from-fill'
+pub const unicorn_no_array_front_mutation = 'unicorn/no-array-front-mutation'
+pub const unicorn_no_array_reduce = 'unicorn/no-array-reduce'
+pub const unicorn_no_array_sort_for_min_max = 'unicorn/no-array-sort-for-min-max'
 pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
 pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
 pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
@@ -1197,717 +1202,131 @@ pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
 pub const unicorn_no_object_methods_with_collections = 'unicorn/no-object-methods-with-collections'
 pub const unicorn_no_useless_set_construction = 'unicorn/no-useless-set-construction'
 pub const unicorn_prefer_set_methods = 'unicorn/prefer-set-methods'
-pub const names = [no_floating_promises, await_thenable, require_await, return_await,
-	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
-	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
-	switch_exhaustiveness_check, prefer_nullish_coalescing, no_unnecessary_condition, no_for_in_array,
-	no_array_delete, no_unnecessary_boolean_literal_compare, no_unsafe_unary_minus,
-	no_meaningless_void_operator, related_getter_setter_pairs, non_nullable_type_assertion_style,
-	prefer_return_this_type, no_duplicate_type_constituents, no_unnecessary_template_expression,
-	dot_notation, restrict_plus_operands, no_confusing_void_expression, no_misused_spread,
-	no_redundant_type_constituents, no_useless_default_assignment, no_unnecessary_type_arguments,
-	no_unnecessary_qualifier, no_implied_eval, no_unnecessary_type_conversion,
-	no_unnecessary_type_assertion, no_base_to_string, no_unsafe_enum_comparison, no_mixed_enums,
-	unbound_method, prefer_reduce_type_parameter, prefer_find, prefer_regexp_exec, prefer_includes,
-	prefer_string_starts_ends_with, prefer_optional_chain, no_deprecated, prefer_promise_reject_errors,
-	use_unknown_in_catch_callback_variable, only_throw_error, require_array_sort_compare,
-	no_unsafe_type_assertion, promise_function_async, prefer_readonly_parameter_types,
-	consistent_type_exports, strict_void_return, consistent_return, prefer_destructuring,
-	prefer_readonly, strict_boolean_expressions, no_unnecessary_type_parameters, naming_convention,
-	no_duplicate_enum_values, no_extra_non_null_assertion, no_non_null_asserted_optional_chain,
-	no_unsafe_function_type, no_wrapper_object_types, prefer_enum_initializers, no_dynamic_delete,
-	no_namespace, no_unnecessary_type_constraint, prefer_as_const, no_invalid_void_type, no_this_alias,
-	no_misused_new, no_useless_empty_export, no_extraneous_class, adjacent_overload_signatures,
-	no_dupe_class_members, class_literal_property_style, no_empty_function, no_unused_expressions,
-	no_useless_constructor, no_array_constructor, no_confusing_non_null_assertion,
-	no_import_type_side_effects, no_inferrable_types, prefer_namespace_keyword, triple_slash_reference,
-	consistent_generic_constructors, consistent_type_assertions, consistent_type_definitions,
-	prefer_function_type, unified_signatures, no_unsafe_declaration_merging, no_require_imports,
-	no_non_null_asserted_nullish_coalescing, prefer_for_of, array_type,
-	consistent_indexed_object_style, no_unnecessary_parameter_property_assignment,
-	no_unused_private_class_members, no_use_before_define, no_shadow, consistent_type_imports,
-	no_unused_vars, seyfert_prefer_typed_group, seyfert_autocomplete_respond,
-	seyfert_config_default_export, seyfert_decorator_target, seyfert_decorator_on_command,
-	seyfert_i18n_resolve_with_get, seyfert_no_method_destructure, seyfert_require_declare,
-	seyfert_context_menu_declare, seyfert_required_options_order, seyfert_options_use_builders,
-	seyfert_declare_description, seyfert_no_deep_imports, seyfert_no_hanging_middleware,
-	seyfert_group_exists, no_compare_neg_zero, use_isnan, valid_typeof, no_dupe_else_if,
-	no_duplicate_case, no_self_compare, no_self_assign, no_unsafe_negation,
-	no_unsafe_optional_chaining, no_cond_assign, for_direction, no_constant_condition,
-	no_constant_binary_expression, curly, no_else_return, no_empty, no_empty_static_block,
-	default_case_last, no_case_declarations, no_labels, no_extra_label, no_unused_labels, no_with,
-	no_debugger, no_unsafe_finally, no_useless_catch, arrow_body_style, prefer_arrow_callback,
-	func_name_matching, func_names, grouped_accessor_pairs, no_setter_return, no_dupe_args,
-	no_dupe_keys, no_empty_pattern, no_useless_rename, no_useless_computed_key, object_shorthand,
-	require_yield, eqeqeq, yoda, no_eq_null, no_extra_boolean_cast, no_implicit_coercion,
-	logical_assignment_operators, operator_assignment, prefer_exponentiation_operator, no_sequences,
-	no_return_assign, no_unexpected_multiline, no_loss_of_precision, no_nonoctal_decimal_escape,
-	no_octal, no_octal_escape, prefer_numeric_literals, no_multi_str, no_template_curly_in_string,
-	no_useless_concat, prefer_template, no_irregular_whitespace, unicode_bom, no_sparse_arrays,
-	no_new, no_new_func, no_new_wrappers, no_new_native_nonconstructor, no_obj_calls,
-	no_object_constructor, no_async_promise_executor, no_extra_bind, no_useless_call, prefer_spread,
-	prefer_rest_params, symbol_description, radix_rule, no_extend_native, core_no_implied_eval,
-	no_caller, no_iterator, no_proto, no_script_url, no_prototype_builtins, prefer_object_has_own,
-	prefer_object_spread, core_dot_notation, preserve_caught_error, no_class_assign, no_const_assign,
-	no_ex_assign, no_func_assign, no_global_assign, no_import_assign, no_label_var,
-	no_shadow_restricted_names, no_unassigned_vars, no_delete_var, block_scoped_var, consistent_this,
-	no_var, prefer_const, vars_on_top, sort_vars, strict_rule, no_inner_declarations, no_lone_blocks,
-	no_loop_func, no_implicit_globals, no_unmodified_loop_condition, no_control_regex, no_div_regex,
-	no_empty_character_class, no_invalid_regexp, no_misleading_character_class, no_regex_spaces,
-	no_useless_backreference, no_useless_escape, prefer_regex_literals, no_warning_comments,
-	no_restricted_globals, no_restricted_properties, no_restricted_exports, no_restricted_imports,
-	no_constructor_return, no_promise_executor_return, no_invalid_this, getter_return,
-	no_unreachable_loop, no_useless_return, no_unreachable, no_fallthrough, constructor_super,
-	no_this_before_super, no_useless_assignment, no_restricted_syntax, unicorn_no_lonely_if,
-	unicorn_no_negated_condition, unicorn_no_negation_in_equality_check, unicorn_no_nested_ternary,
-	unicorn_no_typeof_undefined, unicorn_prefer_logical_operator_over_ternary, unicorn_prefer_ternary,
-	unicorn_prefer_switch, unicorn_switch_case_braces, unicorn_switch_case_break_position,
-	unicorn_no_useless_switch_case, unicorn_prefer_simple_condition_first, unicorn_prefer_date_now,
-	unicorn_throw_new_error, unicorn_error_message, unicorn_consistent_date_clone,
-	unicorn_consistent_assert, unicorn_no_new_buffer, unicorn_prefer_type_error,
-	unicorn_no_useless_error_capture_stack_trace, unicorn_prefer_structured_clone,
-	unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins,
-	unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape,
-	unicorn_prefer_string_trim_start_end, unicorn_no_console_spaces, unicorn_prefer_code_point,
-	unicorn_prefer_string_slice, unicorn_text_encoding_identifier_case, unicorn_no_zero_fractions,
-	unicorn_prefer_bigint_literals, unicorn_prefer_number_properties, unicorn_prefer_string_raw,
-	unicorn_prefer_string_replace_all, unicorn_require_number_to_fixed_digits_argument,
-	unicorn_prefer_math_trunc, unicorn_prefer_math_min_max, unicorn_prefer_modern_math_apis,
-	unicorn_prefer_native_coercion_functions, unicorn_no_array_callback_reference, unicorn_no_for_each,
-	unicorn_no_array_method_this_argument, unicorn_no_array_reverse, unicorn_no_array_sort,
-	unicorn_no_new_array, unicorn_prefer_array_flat, unicorn_prefer_array_flat_map,
-	unicorn_prefer_array_index_of, unicorn_prefer_array_some, unicorn_require_array_join_separator,
-	unicorn_prefer_negative_index, unicorn_consistent_existence_index_check,
-	unicorn_explicit_length_check, unicorn_no_unnecessary_array_flat_depth,
-	unicorn_no_unnecessary_array_splice_count, unicorn_no_unnecessary_slice_end,
-	unicorn_no_useless_length_check, unicorn_no_unreadable_array_destructuring,
-	unicorn_prefer_set_size, array_callback_return, no_lonely_if, no_negated_condition,
-	no_throw_literal, require_atomic_updates, class_methods_use_this, no_explicit_any,
-	unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread,
-	unicorn_no_useless_collection_argument, unicorn_no_useless_iterator_to_array,
-	unicorn_no_useless_spread, unicorn_prefer_single_call, unicorn_no_immediate_mutation,
-	unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json,
-	unicorn_no_await_expression_member, unicorn_prefer_spread, unicorn_no_await_in_promise_methods,
-	unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable,
-	unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject,
-	unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default,
-	unicorn_require_module_attributes, unicorn_require_module_specifiers,
-	unicorn_prefer_json_parse_buffer, unicorn_no_anonymous_default_export,
-	unicorn_prefer_import_meta_properties, unicorn_prefer_module, unicorn_prefer_reflect_apply,
-	unicorn_prefer_export_from, unicorn_relative_url_style, unicorn_prefer_prototype_methods,
-	unicorn_better_regex, unicorn_no_this_assignment, unicorn_no_unreadable_iife,
-	unicorn_no_accessor_recursion, unicorn_no_static_only_class, unicorn_prefer_class_fields,
-	unicorn_consistent_function_scoping, unicorn_isolated_functions, unicorn_no_useless_undefined,
-	unicorn_no_keyword_prefix, unicorn_prefer_object_from_entries, unicorn_prefer_default_parameters,
-	unicorn_no_unused_properties, stylistic_array_bracket_spacing, stylistic_rest_spread_spacing,
-	stylistic_semi_spacing, stylistic_space_in_parens, stylistic_switch_colon_spacing,
-	stylistic_template_curly_spacing, stylistic_template_tag_spacing,
-	stylistic_no_whitespace_before_property, stylistic_block_spacing, stylistic_comma_spacing,
-	stylistic_computed_property_spacing, stylistic_object_curly_spacing, stylistic_keyword_spacing,
-	stylistic_space_before_blocks, stylistic_arrow_spacing, stylistic_yield_star_spacing,
-	stylistic_type_annotation_spacing, stylistic_type_generic_spacing,
-	stylistic_type_named_tuple_spacing, stylistic_space_before_function_paren, stylistic_key_spacing,
-	stylistic_space_infix_ops, stylistic_space_unary_ops, stylistic_function_call_spacing,
-	stylistic_brace_style, stylistic_comma_style, stylistic_dot_location,
-	stylistic_function_call_argument_newline, stylistic_function_paren_newline,
-	stylistic_implicit_arrow_linebreak, stylistic_multiline_ternary,
-	stylistic_nonblock_statement_body_position, stylistic_one_var_declaration_per_line,
-	stylistic_quotes, stylistic_no_multi_spaces, stylistic_no_trailing_spaces,
-	stylistic_no_mixed_spaces_and_tabs, stylistic_eol_last, stylistic_spaced_comment,
-	stylistic_lines_between_class_members, stylistic_new_parens, stylistic_no_floating_decimal,
-	stylistic_no_extra_semi, stylistic_semi_style, stylistic_semi, stylistic_object_curly_newline,
-	stylistic_object_property_newline, stylistic_list_style, stylistic_exp_jsx_props_style,
-	stylistic_arrow_parens, stylistic_comma_dangle, stylistic_member_delimiter_style,
-	stylistic_quote_props, stylistic_no_extra_parens, marcrock_no_newline_if_body_class_empty,
-	marcrock_numeric_separators, marcrock_uppercase_first_class_letter, marcrock_prefer_at,
-	perfectionist_sort_array_includes, perfectionist_sort_sets, perfectionist_sort_maps,
-	perfectionist_sort_union_types, perfectionist_sort_intersection_types, ban_ts_comment,
-	ban_tslint_comment, default_param_last, init_declarations, max_params, method_signature_style,
-	no_empty_object_type, no_non_null_assertion, ts_no_invalid_this, no_redeclare,
-	perfectionist_sort_heritage_clauses, perfectionist_sort_import_attributes,
-	perfectionist_sort_export_attributes, perfectionist_sort_switch_case,
-	perfectionist_sort_named_imports, perfectionist_sort_named_exports, perfectionist_sort_exports,
-	explicit_function_return_type, explicit_module_boundary_types, explicit_member_accessibility,
-	parameter_properties, prefer_literal_enum_member, no_magic_numbers, no_restricted_types,
-	no_generated_empty_object_type, no_unsafe_enum_assignment, member_ordering,
-	perfectionist_sort_classes, perfectionist_sort_imports, vue_comment_directive,
-	vue_no_parsing_error, vue_no_v_html, vue_no_v_text, vue_no_duplicate_attributes,
-	vue_no_deprecated_v_is, vue_no_deprecated_scope_attribute, vue_no_deprecated_filter,
-	vue_no_deprecated_inline_template, vue_require_component_is,
-	vue_no_deprecated_v_on_native_modifier, vue_no_v_model_argument, vue_no_textarea_mustache,
-	vue_no_use_v_else_with_v_for, vue_no_v_for_template_key, vue_no_template_key,
-	vue_no_custom_modifiers_on_v_model, vue_no_deprecated_v_bind_sync,
-	vue_no_spaces_around_equal_signs_in_attribute, vue_no_deprecated_v_on_number_modifiers,
-	vue_valid_v_bind, vue_valid_v_cloak, vue_valid_v_html, vue_valid_v_once, vue_valid_v_pre,
-	vue_valid_v_text, vue_valid_v_show, vue_valid_v_if, vue_valid_v_else_if, vue_valid_v_else,
-	vue_valid_v_is, vue_valid_v_on, vue_v_on_style, vue_v_bind_style, vue_no_multiple_objects_in_class,
-	vue_require_v_for_key, vue_no_deprecated_html_element_is, vue_no_use_v_if_with_v_for,
-	vue_no_v_for_template_key_on_child, vue_html_end_tags, vue_valid_attribute_name,
-	vue_v_for_delimiter_style, vue_no_v_text_v_html_on_component, vue_no_lone_template,
-	vue_html_button_has_type, vue_no_deprecated_router_link_tag_prop, vue_no_restricted_html_elements,
-	vue_no_useless_template_attributes, vue_mustache_interpolation_spacing,
-	vue_static_class_names_order, vue_restricted_component_names, vue_slot_name_casing,
-	vue_first_attribute_linebreak, vue_html_quotes, vue_no_literals_in_template,
-	vue_require_toggle_inside_transition, vue_no_restricted_static_attribute,
-	vue_html_closing_bracket_spacing, vue_html_closing_bracket_newline, vue_attribute_hyphenation,
-	vue_v_on_event_hyphenation, vue_valid_v_memo, vue_no_static_inline_styles, vue_no_child_content,
-	vue_no_template_target_blank, vue_no_restricted_class, vue_no_useless_v_bind,
-	vue_no_restricted_v_bind, vue_no_restricted_v_on, vue_valid_v_bind_sync, vue_v_slot_style,
-	vue_prefer_true_attribute_shorthand, vue_no_dupe_v_else_if, vue_no_deprecated_slot_attribute,
-	vue_no_deprecated_slot_scope_attribute, vue_this_in_template, vue_no_unused_vars,
-	vue_no_define_model_default, vue_no_deprecated_functional_template, vue_require_render_return,
-	vue_no_deprecated_vue_config_keycodes, vue_no_root_v_if, vue_no_arrow_functions_in_watch,
-	vue_one_component_per_file, vue_valid_model_definition, vue_no_deprecated_events_api,
-	vue_define_props_declaration, vue_valid_template_root, vue_no_export_in_script_setup,
-	vue_require_default_export, vue_jsx_uses_vars, vue_match_component_import_name,
-	vue_no_deprecated_destroyed_lifecycle, vue_max_template_depth, vue_no_reserved_props,
-	vue_no_this_in_before_route_enter, vue_max_props, vue_no_content_outside_block,
-	vue_no_shared_component_data, vue_no_deprecated_data_object_declaration, vue_prop_name_casing,
-	vue_define_props_destructuring, vue_component_definition_name_casing, vue_require_emit_validator,
-	vue_no_computed_properties_in_data, vue_no_empty_component_block, vue_no_import_compiler_macros,
-	vue_prefer_prop_type_boolean_first, vue_require_macro_variable_name, vue_define_emits_declaration,
-	vue_no_props_shadow, vue_require_prop_type_constructor, vue_no_restricted_block,
-	vue_component_options_name_casing, vue_max_lines_per_block, vue_no_multiple_slot_args,
-	vue_no_reserved_keys, vue_no_deprecated_delete_set, vue_require_prop_types,
-	vue_return_in_computed_property, vue_no_deprecated_props_default_this,
-	vue_require_slots_as_functions, vue_require_name_property, vue_arrow_spacing, vue_camelcase,
-	vue_comma_dangle, vue_dot_location, vue_no_empty_pattern, vue_no_sparse_arrays,
-	vue_operator_linebreak, vue_array_bracket_newline, vue_array_bracket_spacing,
-	vue_array_element_newline, vue_block_spacing, vue_brace_style, vue_dot_notation, vue_eqeqeq,
-	vue_key_spacing, vue_keyword_spacing, vue_no_restricted_syntax, vue_no_useless_concat,
-	vue_object_curly_newline, vue_object_curly_spacing, vue_object_property_newline,
-	vue_prefer_template, vue_no_implicit_coercion, vue_no_loss_of_precision, vue_no_negated_condition,
-	vue_object_shorthand, vue_space_infix_ops, vue_space_unary_ops, vue_template_curly_spacing,
-	vue_comma_spacing, vue_multiline_ternary, vue_space_in_parens, vue_func_call_spacing,
-	vue_comma_style, vue_no_constant_condition, vue_no_console, vue_quote_props, vue_no_extra_parens,
-	vue_max_attributes_per_line, vue_no_useless_mustaches, vue_no_negated_v_if_condition,
-	vue_use_v_on_exact, vue_prefer_v_model, vue_singleline_html_element_content_newline,
-	vue_multiline_html_element_content_newline, vue_html_self_closing, vue_padding_line_between_blocks,
-	vue_padding_line_between_tags, vue_block_tag_newline, vue_block_lang,
-	vue_no_bare_strings_in_template, vue_v_if_else_key, vue_no_irregular_whitespace, vue_valid_v_for,
-	vue_valid_v_model, vue_valid_v_slot, vue_no_unsupported_features, vue_prefer_separate_static_class,
-	vue_no_duplicate_class_names, vue_max_len, vue_attributes_order,
-	vue_no_deprecated_dollar_listeners_api, vue_no_deprecated_dollar_scopedslots_api,
-	vue_prefer_use_template_ref, vue_no_duplicate_attr_inheritance, vue_no_unused_components,
-	vue_no_template_shadow, vue_require_explicit_slots, vue_no_undef_directives,
-	vue_component_name_in_template_casing, vue_no_unused_refs, vue_custom_event_name_casing,
-	vue_no_restricted_custom_event, vue_no_unused_emit_declarations, vue_prefer_single_event_payload,
-	vue_no_shadow_native_events, vue_require_explicit_emits, vue_no_undef_components,
-	vue_v_on_handler_style, vue_no_mutating_props, vue_no_use_computed_property_like_method,
-	vue_no_unused_properties, vue_no_undef_properties, vue_prefer_define_options,
-	vue_multi_word_component_names, vue_no_multiple_template_root,
-	vue_no_potential_component_option_typo, vue_no_deprecated_model_definition,
-	vue_match_component_file_name, vue_enforce_style_attribute, vue_require_direct_export,
-	vue_no_restricted_component_names, vue_no_restricted_component_options, vue_prefer_import_from_vue,
-	vue_new_line_between_multi_line_property, vue_component_api_style, vue_no_reserved_component_names,
-	vue_require_typed_object_prop, vue_return_in_emits_validator, vue_valid_define_props,
-	vue_valid_define_emits, vue_valid_define_options, vue_require_prop_comment,
-	vue_define_macros_order, vue_order_in_components, vue_padding_lines_in_component_definition,
-	vue_sort_keys, vue_html_comment_content_spacing, vue_html_comment_content_newline,
-	vue_html_comment_indent, vue_no_multi_spaces, vue_block_order, vue_no_lifecycle_after_await,
-	vue_no_watch_after_await, vue_no_expose_after_await, vue_no_restricted_call_after_await,
-	vue_next_tick_style, vue_valid_next_tick, vue_no_boolean_default,
-	vue_no_required_prop_with_default, vue_require_default_prop, vue_require_valid_default_prop,
-	vue_no_restricted_props, vue_require_typed_ref, vue_no_ref_as_operand,
-	vue_no_ref_object_reactivity_loss, vue_no_setup_props_reactivity_loss, vue_require_expose,
-	vue_no_side_effects_in_computed_properties, vue_no_async_in_computed_properties, vue_no_dupe_keys,
-	svelte_comment_directive, svelte_system, svelte_no_at_html_tags, svelte_no_at_debug_tags,
-	svelte_button_has_type, svelte_no_target_blank, svelte_require_each_key, svelte_valid_each_key,
-	svelte_no_object_in_text_mustaches, svelte_shorthand_attribute,
-	svelte_no_spaces_around_equal_signs_in_attribute, svelte_spaced_html_comment,
-	svelte_no_dupe_else_if_blocks, svelte_no_useless_mustaches, svelte_first_attribute_linebreak,
-	svelte_shorthand_directive, svelte_html_closing_bracket_spacing,
-	svelte_html_closing_bracket_new_line, svelte_no_dynamic_slot_name, svelte_html_quotes,
-	svelte_mustache_spacing, svelte_no_inline_styles, svelte_no_raw_special_elements,
-	svelte_no_nested_style_tag, svelte_no_useless_children_snippet, svelte_no_dupe_on_directives,
-	svelte_no_dupe_use_directives, svelte_prefer_attribute_interpolation,
-	svelte_max_attributes_per_line, svelte_html_self_closing, svelte_no_at_const_tags,
-	svelte_no_not_function_handler, svelte_block_lang, svelte_prefer_class_directive,
-	svelte_no_restricted_html_elements, svelte_no_unknown_style_directive_property,
-	svelte_no_dupe_style_properties, svelte_no_shorthand_style_property_overrides,
-	svelte_require_optimized_style_attribute, svelte_prefer_style_directive, svelte_valid_style_parse,
-	svelte_consistent_selector_style, svelte_no_unused_class_name,
-	svelte_experimental_require_slot_types, svelte_experimental_require_strict_events,
-	svelte_sort_attributes, svelte_max_lines_per_block, svelte_no_bind_value_on_checkable_inputs,
-	svelte_require_event_prefix, svelte_no_unused_svelte_ignore, svelte_no_svelte_internal,
-	svelte_no_inspect, svelte_no_store_async, svelte_require_stores_init,
-	svelte_no_ignored_unsubscribe, svelte_require_store_callbacks_use_set_param,
-	svelte_derived_has_same_inputs_outputs, svelte_require_event_dispatcher_types,
-	svelte_no_add_event_listener, svelte_no_dom_manipulating, svelte_no_extra_reactive_curlies,
-	svelte_no_reactive_literals, svelte_no_reactive_functions,
-	svelte_no_export_load_in_svelte_module_in_kit_pages, svelte_valid_prop_names_in_kit_pages,
-	svelte_no_goto_without_base, svelte_prefer_const, svelte_no_inner_declarations,
-	svelte_no_trailing_spaces, svelte_no_conflicting_module_names,
-	svelte_prefer_derived_over_derived_by, svelte_no_unnecessary_state_wrap,
-	svelte_prefer_writable_derived, svelte_no_reactive_reassign,
-	svelte_no_immutable_reactive_statements, svelte_infinite_reactive_loop,
-	svelte_prefer_svelte_reactivity, svelte_prefer_destructured_store_props,
-	svelte_no_top_level_browser_globals, svelte_no_navigation_without_base,
-	svelte_require_store_reactive_access, svelte_no_navigation_without_resolve, svelte_no_unused_props,
-	svelte_valid_compile, svelte_indent, svelte_ts_no_unnecessary_condition, vue_html_indent,
-	vue_script_indent, eslint_comments_disable_enable_pair, eslint_comments_no_aggregating_enable,
-	eslint_comments_no_duplicate_disable, eslint_comments_no_restricted_disable,
-	eslint_comments_no_unlimited_disable, eslint_comments_no_unused_enable, eslint_comments_no_use,
-	eslint_comments_require_description, promise_avoid_new, promise_no_new_statics,
-	promise_no_return_in_finally, promise_param_names, promise_prefer_catch, promise_spec_only,
-	promise_valid_params, promise_no_return_wrap, promise_no_promise_in_callback,
-	promise_catch_or_return, promise_prefer_await_to_callbacks, promise_prefer_await_to_then,
-	promise_no_callback_in_promise, promise_no_native, promise_no_nesting, promise_always_return,
-	promise_no_multiple_resolved, regexp_no_empty_group, regexp_no_invalid_regexp,
-	regexp_no_non_standard_flag, regexp_no_empty_alternative, regexp_no_empty_string_literal,
-	regexp_no_escape_backspace, regexp_no_control_character, regexp_control_character_escape,
-	regexp_no_extra_lookaround_assertions, regexp_no_octal, regexp_no_standalone_backslash,
-	regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends, regexp_no_obscure_range,
-	regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
-	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
-	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
-	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
-	react_default_props_match_prop_types, react_prefer_read_only_props,
-	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
-	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
-	react_require_default_props, react_static_property_placement, react_hook_use_state,
-	react_forbid_component_props, react_require_optimization, react_no_typos,
-	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
-	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
-	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
-	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
-	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
-	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
-	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
-	react_no_will_update_set_state, react_no_redundant_should_component_update,
-	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
-	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
-	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
-	react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range,
-	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
-	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
-	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
-	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
-	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
-	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
-	regexp_prefer_escape_replacement_dollar_char, regexp_prefer_regexp_exec, regexp_prefer_regexp_test,
-	regexp_prefer_named_replacement, regexp_prefer_result_array_groups, regexp_confusing_quantifier,
-	regexp_match_any, regexp_negation, regexp_no_contradiction_with_assertion,
-	regexp_no_empty_capturing_group, regexp_no_empty_character_class,
-	regexp_no_empty_lookarounds_assertion, regexp_no_optional_assertion,
-	regexp_no_potentially_useless_backreference, regexp_no_super_linear_backtracking,
-	regexp_no_super_linear_move, regexp_no_trivially_nested_assertion,
-	regexp_no_unused_capturing_group, regexp_no_useless_backreference, regexp_no_useless_lazy,
-	regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier,
-	regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion,
-	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
-	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
-	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
-	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
-	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
-	regexp_prefer_lookaround, regexp_no_useless_flag, import_x_consistent_type_specifier_style,
-	import_x_dynamic_import_chunkname, import_x_first, import_x_max_dependencies,
-	import_x_newline_after_import, import_x_no_anonymous_default_export, import_x_no_commonjs,
-	import_x_no_dynamic_require, import_x_no_namespace, import_x_no_unassigned_import,
-	import_x_prefer_default_export, import_x_prefer_namespace_import, import_x_avoid_barrel_files,
-	import_x_avoid_namespace_import, import_x_imports_first, import_x_exports_last,
-	import_x_group_exports, import_x_no_amd, import_x_no_default_export,
-	import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default,
-	import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous,
-	import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path,
-	import_x_no_useless_path_segments, import_x_no_relative_packages,
-	import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules,
-	import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import,
-	import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports,
-	import_x_no_duplicates, import_x_order, react_jsx_uses_react, react_jsx_uses_vars,
-	react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace,
-	react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line,
-	react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
-	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
-	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
-	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
-	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
-	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
-	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
-	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
-	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
-	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
-	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
-	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
-	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
-	import_x_default, import_x_named, import_x_no_named_as_default,
-	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
-	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
-	import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text,
-	jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex,
-	jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role,
-	jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid,
-	jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label,
-	jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title,
-	jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
-	jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang,
-	jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key,
-	jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements,
-	jsx_a11y_no_interactive_element_to_noninteractive_role,
-	jsx_a11y_no_noninteractive_element_interactions,
-	jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex,
-	jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions,
-	jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props,
-	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive,
-	react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components,
-	react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization,
-	react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability,
-	react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies,
-	react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect,
-	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
-	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
-	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
-	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
-	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
-	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
-	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
-	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
-	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex,
-	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
-	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
-	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
-	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
-	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
-	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
-	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines, unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction, unicorn_prefer_set_methods]
+pub const names = [no_floating_promises, await_thenable, require_await, return_await, no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return, no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions, switch_exhaustiveness_check, prefer_nullish_coalescing, no_unnecessary_condition, no_for_in_array, no_array_delete, no_unnecessary_boolean_literal_compare, no_unsafe_unary_minus, no_meaningless_void_operator, related_getter_setter_pairs, non_nullable_type_assertion_style, prefer_return_this_type, no_duplicate_type_constituents, no_unnecessary_template_expression, dot_notation, restrict_plus_operands, no_confusing_void_expression, no_misused_spread, no_redundant_type_constituents, no_useless_default_assignment, no_unnecessary_type_arguments, no_unnecessary_qualifier, no_implied_eval, no_unnecessary_type_conversion, no_unnecessary_type_assertion, no_base_to_string, no_unsafe_enum_comparison, no_mixed_enums, unbound_method, prefer_reduce_type_parameter, prefer_find, prefer_regexp_exec, prefer_includes, prefer_string_starts_ends_with, prefer_optional_chain, no_deprecated, prefer_promise_reject_errors, use_unknown_in_catch_callback_variable, only_throw_error, require_array_sort_compare, no_unsafe_type_assertion, promise_function_async, prefer_readonly_parameter_types, consistent_type_exports, strict_void_return, consistent_return, prefer_destructuring, prefer_readonly, strict_boolean_expressions, no_unnecessary_type_parameters, naming_convention, no_duplicate_enum_values, no_extra_non_null_assertion, no_non_null_asserted_optional_chain, no_unsafe_function_type, no_wrapper_object_types, prefer_enum_initializers, no_dynamic_delete, no_namespace, no_unnecessary_type_constraint, prefer_as_const, no_invalid_void_type, no_this_alias, no_misused_new, no_useless_empty_export, no_extraneous_class, adjacent_overload_signatures, no_dupe_class_members, class_literal_property_style, no_empty_function, no_unused_expressions, no_useless_constructor, no_array_constructor, no_confusing_non_null_assertion, no_import_type_side_effects, no_inferrable_types, prefer_namespace_keyword, triple_slash_reference, consistent_generic_constructors, consistent_type_assertions, consistent_type_definitions, prefer_function_type, unified_signatures, no_unsafe_declaration_merging, no_require_imports, no_non_null_asserted_nullish_coalescing, prefer_for_of, array_type, consistent_indexed_object_style, no_unnecessary_parameter_property_assignment, no_unused_private_class_members, no_use_before_define, no_shadow, consistent_type_imports, no_unused_vars, seyfert_prefer_typed_group, seyfert_autocomplete_respond, seyfert_config_default_export, seyfert_decorator_target, seyfert_decorator_on_command, seyfert_i18n_resolve_with_get, seyfert_no_method_destructure, seyfert_require_declare, seyfert_context_menu_declare, seyfert_required_options_order, seyfert_options_use_builders, seyfert_declare_description, seyfert_no_deep_imports, seyfert_no_hanging_middleware, seyfert_group_exists, no_compare_neg_zero, use_isnan, valid_typeof, no_dupe_else_if, no_duplicate_case, no_self_compare, no_self_assign, no_unsafe_negation, no_unsafe_optional_chaining, no_cond_assign, for_direction, no_constant_condition, no_constant_binary_expression, curly, no_else_return, no_empty, no_empty_static_block, default_case_last, no_case_declarations, no_labels, no_extra_label, no_unused_labels, no_with, no_debugger, no_unsafe_finally, no_useless_catch, arrow_body_style, prefer_arrow_callback, func_name_matching, func_names, grouped_accessor_pairs, no_setter_return, no_dupe_args, no_dupe_keys, no_empty_pattern, no_useless_rename, no_useless_computed_key, object_shorthand, require_yield, eqeqeq, yoda, no_eq_null, no_extra_boolean_cast, no_implicit_coercion, logical_assignment_operators, operator_assignment, prefer_exponentiation_operator, no_sequences, no_return_assign, no_unexpected_multiline, no_loss_of_precision, no_nonoctal_decimal_escape, no_octal, no_octal_escape, prefer_numeric_literals, no_multi_str, no_template_curly_in_string, no_useless_concat, prefer_template, no_irregular_whitespace, unicode_bom, no_sparse_arrays, no_new, no_new_func, no_new_wrappers, no_new_native_nonconstructor, no_obj_calls, no_object_constructor, no_async_promise_executor, no_extra_bind, no_useless_call, prefer_spread, prefer_rest_params, symbol_description, radix_rule, no_extend_native, core_no_implied_eval, no_caller, no_iterator, no_proto, no_script_url, no_prototype_builtins, prefer_object_has_own, prefer_object_spread, core_dot_notation, preserve_caught_error, no_class_assign, no_const_assign, no_ex_assign, no_func_assign, no_global_assign, no_import_assign, no_label_var, no_shadow_restricted_names, no_unassigned_vars, no_delete_var, block_scoped_var, consistent_this, no_var, prefer_const, vars_on_top, sort_vars, strict_rule, no_inner_declarations, no_lone_blocks, no_loop_func, no_implicit_globals, no_unmodified_loop_condition, no_control_regex, no_div_regex, no_empty_character_class, no_invalid_regexp, no_misleading_character_class, no_regex_spaces, no_useless_backreference, no_useless_escape, prefer_regex_literals, no_warning_comments, no_restricted_globals, no_restricted_properties, no_restricted_exports, no_restricted_imports, no_constructor_return, no_promise_executor_return, no_invalid_this, getter_return, no_unreachable_loop, no_useless_return, no_unreachable, no_fallthrough, constructor_super, no_this_before_super, no_useless_assignment, no_restricted_syntax, unicorn_no_lonely_if, unicorn_no_negated_condition, unicorn_no_negation_in_equality_check, unicorn_no_nested_ternary, unicorn_no_typeof_undefined, unicorn_prefer_logical_operator_over_ternary, unicorn_prefer_ternary, unicorn_prefer_switch, unicorn_switch_case_braces, unicorn_switch_case_break_position, unicorn_no_useless_switch_case, unicorn_prefer_simple_condition_first, unicorn_prefer_date_now, unicorn_throw_new_error, unicorn_error_message, unicorn_consistent_date_clone, unicorn_consistent_assert, unicorn_no_new_buffer, unicorn_prefer_type_error, unicorn_no_useless_error_capture_stack_trace, unicorn_prefer_structured_clone, unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins, unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape, unicorn_prefer_string_trim_start_end, unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_prefer_string_slice, unicorn_text_encoding_identifier_case, unicorn_no_zero_fractions, unicorn_prefer_bigint_literals, unicorn_prefer_number_properties, unicorn_prefer_string_raw, unicorn_prefer_string_replace_all, unicorn_require_number_to_fixed_digits_argument, unicorn_prefer_math_trunc, unicorn_prefer_math_min_max, unicorn_prefer_modern_math_apis, unicorn_prefer_native_coercion_functions, unicorn_no_array_callback_reference, unicorn_no_for_each, unicorn_no_array_method_this_argument, unicorn_no_array_reverse, unicorn_no_array_sort, unicorn_no_new_array, unicorn_prefer_array_flat, unicorn_prefer_array_flat_map, unicorn_prefer_array_index_of, unicorn_prefer_array_some, unicorn_require_array_join_separator, unicorn_prefer_negative_index, unicorn_consistent_existence_index_check, unicorn_explicit_length_check, unicorn_no_unnecessary_array_flat_depth, unicorn_no_unnecessary_array_splice_count, unicorn_no_unnecessary_slice_end, unicorn_no_useless_length_check, unicorn_no_unreadable_array_destructuring, unicorn_prefer_set_size, array_callback_return, no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates, class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread, unicorn_no_useless_collection_argument, unicorn_no_useless_iterator_to_array, unicorn_no_useless_spread, unicorn_prefer_single_call, unicorn_no_immediate_mutation, unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json, unicorn_no_await_expression_member, unicorn_prefer_spread, unicorn_no_await_in_promise_methods, unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable, unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject, unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default, unicorn_require_module_attributes, unicorn_require_module_specifiers, unicorn_prefer_json_parse_buffer, unicorn_no_anonymous_default_export, unicorn_prefer_import_meta_properties, unicorn_prefer_module, unicorn_prefer_reflect_apply, unicorn_prefer_export_from, unicorn_relative_url_style, unicorn_prefer_prototype_methods, unicorn_better_regex, unicorn_no_this_assignment, unicorn_no_unreadable_iife, unicorn_no_accessor_recursion, unicorn_no_static_only_class, unicorn_prefer_class_fields, unicorn_consistent_function_scoping, unicorn_isolated_functions, unicorn_no_useless_undefined, unicorn_no_keyword_prefix, unicorn_prefer_object_from_entries, unicorn_prefer_default_parameters, unicorn_no_unused_properties, stylistic_array_bracket_spacing, stylistic_rest_spread_spacing, stylistic_semi_spacing, stylistic_space_in_parens, stylistic_switch_colon_spacing, stylistic_template_curly_spacing, stylistic_template_tag_spacing, stylistic_no_whitespace_before_property, stylistic_block_spacing, stylistic_comma_spacing, stylistic_computed_property_spacing, stylistic_object_curly_spacing, stylistic_keyword_spacing, stylistic_space_before_blocks, stylistic_arrow_spacing, stylistic_yield_star_spacing, stylistic_type_annotation_spacing, stylistic_type_generic_spacing, stylistic_type_named_tuple_spacing, stylistic_space_before_function_paren, stylistic_key_spacing, stylistic_space_infix_ops, stylistic_space_unary_ops, stylistic_function_call_spacing, stylistic_brace_style, stylistic_comma_style, stylistic_dot_location, stylistic_function_call_argument_newline, stylistic_function_paren_newline, stylistic_implicit_arrow_linebreak, stylistic_multiline_ternary, stylistic_nonblock_statement_body_position, stylistic_one_var_declaration_per_line, stylistic_quotes, stylistic_no_multi_spaces, stylistic_no_trailing_spaces, stylistic_no_mixed_spaces_and_tabs, stylistic_eol_last, stylistic_spaced_comment, stylistic_lines_between_class_members, stylistic_new_parens, stylistic_no_floating_decimal, stylistic_no_extra_semi, stylistic_semi_style, stylistic_semi, stylistic_object_curly_newline, stylistic_object_property_newline, stylistic_list_style, stylistic_exp_jsx_props_style, stylistic_arrow_parens, stylistic_comma_dangle, stylistic_member_delimiter_style, stylistic_quote_props, stylistic_no_extra_parens, marcrock_no_newline_if_body_class_empty, marcrock_numeric_separators, marcrock_uppercase_first_class_letter, marcrock_prefer_at, perfectionist_sort_array_includes, perfectionist_sort_sets, perfectionist_sort_maps, perfectionist_sort_union_types, perfectionist_sort_intersection_types, ban_ts_comment, ban_tslint_comment, default_param_last, init_declarations, max_params, method_signature_style, no_empty_object_type, no_non_null_assertion, ts_no_invalid_this, no_redeclare, perfectionist_sort_heritage_clauses, perfectionist_sort_import_attributes, perfectionist_sort_export_attributes, perfectionist_sort_switch_case, perfectionist_sort_named_imports, perfectionist_sort_named_exports, perfectionist_sort_exports, explicit_function_return_type, explicit_module_boundary_types, explicit_member_accessibility, parameter_properties, prefer_literal_enum_member, no_magic_numbers, no_restricted_types, no_generated_empty_object_type, no_unsafe_enum_assignment, member_ordering, perfectionist_sort_classes, perfectionist_sort_imports, vue_comment_directive, vue_no_parsing_error, vue_no_v_html, vue_no_v_text, vue_no_duplicate_attributes, vue_no_deprecated_v_is, vue_no_deprecated_scope_attribute, vue_no_deprecated_filter, vue_no_deprecated_inline_template, vue_require_component_is, vue_no_deprecated_v_on_native_modifier, vue_no_v_model_argument, vue_no_textarea_mustache, vue_no_use_v_else_with_v_for, vue_no_v_for_template_key, vue_no_template_key, vue_no_custom_modifiers_on_v_model, vue_no_deprecated_v_bind_sync, vue_no_spaces_around_equal_signs_in_attribute, vue_no_deprecated_v_on_number_modifiers, vue_valid_v_bind, vue_valid_v_cloak, vue_valid_v_html, vue_valid_v_once, vue_valid_v_pre, vue_valid_v_text, vue_valid_v_show, vue_valid_v_if, vue_valid_v_else_if, vue_valid_v_else, vue_valid_v_is, vue_valid_v_on, vue_v_on_style, vue_v_bind_style, vue_no_multiple_objects_in_class, vue_require_v_for_key, vue_no_deprecated_html_element_is, vue_no_use_v_if_with_v_for, vue_no_v_for_template_key_on_child, vue_html_end_tags, vue_valid_attribute_name, vue_v_for_delimiter_style, vue_no_v_text_v_html_on_component, vue_no_lone_template, vue_html_button_has_type, vue_no_deprecated_router_link_tag_prop, vue_no_restricted_html_elements, vue_no_useless_template_attributes, vue_mustache_interpolation_spacing, vue_static_class_names_order, vue_restricted_component_names, vue_slot_name_casing, vue_first_attribute_linebreak, vue_html_quotes, vue_no_literals_in_template, vue_require_toggle_inside_transition, vue_no_restricted_static_attribute, vue_html_closing_bracket_spacing, vue_html_closing_bracket_newline, vue_attribute_hyphenation, vue_v_on_event_hyphenation, vue_valid_v_memo, vue_no_static_inline_styles, vue_no_child_content, vue_no_template_target_blank, vue_no_restricted_class, vue_no_useless_v_bind, vue_no_restricted_v_bind, vue_no_restricted_v_on, vue_valid_v_bind_sync, vue_v_slot_style, vue_prefer_true_attribute_shorthand, vue_no_dupe_v_else_if, vue_no_deprecated_slot_attribute, vue_no_deprecated_slot_scope_attribute, vue_this_in_template, vue_no_unused_vars, vue_no_define_model_default, vue_no_deprecated_functional_template, vue_require_render_return, vue_no_deprecated_vue_config_keycodes, vue_no_root_v_if, vue_no_arrow_functions_in_watch, vue_one_component_per_file, vue_valid_model_definition, vue_no_deprecated_events_api, vue_define_props_declaration, vue_valid_template_root, vue_no_export_in_script_setup, vue_require_default_export, vue_jsx_uses_vars, vue_match_component_import_name, vue_no_deprecated_destroyed_lifecycle, vue_max_template_depth, vue_no_reserved_props, vue_no_this_in_before_route_enter, vue_max_props, vue_no_content_outside_block, vue_no_shared_component_data, vue_no_deprecated_data_object_declaration, vue_prop_name_casing, vue_define_props_destructuring, vue_component_definition_name_casing, vue_require_emit_validator, vue_no_computed_properties_in_data, vue_no_empty_component_block, vue_no_import_compiler_macros, vue_prefer_prop_type_boolean_first, vue_require_macro_variable_name, vue_define_emits_declaration, vue_no_props_shadow, vue_require_prop_type_constructor, vue_no_restricted_block, vue_component_options_name_casing, vue_max_lines_per_block, vue_no_multiple_slot_args, vue_no_reserved_keys, vue_no_deprecated_delete_set, vue_require_prop_types, vue_return_in_computed_property, vue_no_deprecated_props_default_this, vue_require_slots_as_functions, vue_require_name_property, vue_arrow_spacing, vue_camelcase, vue_comma_dangle, vue_dot_location, vue_no_empty_pattern, vue_no_sparse_arrays, vue_operator_linebreak, vue_array_bracket_newline, vue_array_bracket_spacing, vue_array_element_newline, vue_block_spacing, vue_brace_style, vue_dot_notation, vue_eqeqeq, vue_key_spacing, vue_keyword_spacing, vue_no_restricted_syntax, vue_no_useless_concat, vue_object_curly_newline, vue_object_curly_spacing, vue_object_property_newline, vue_prefer_template, vue_no_implicit_coercion, vue_no_loss_of_precision, vue_no_negated_condition, vue_object_shorthand, vue_space_infix_ops, vue_space_unary_ops, vue_template_curly_spacing, vue_comma_spacing, vue_multiline_ternary, vue_space_in_parens, vue_func_call_spacing, vue_comma_style, vue_no_constant_condition, vue_no_console, vue_quote_props, vue_no_extra_parens, vue_max_attributes_per_line, vue_no_useless_mustaches, vue_no_negated_v_if_condition, vue_use_v_on_exact, vue_prefer_v_model, vue_singleline_html_element_content_newline, vue_multiline_html_element_content_newline, vue_html_self_closing, vue_padding_line_between_blocks, vue_padding_line_between_tags, vue_block_tag_newline, vue_block_lang, vue_no_bare_strings_in_template, vue_v_if_else_key, vue_no_irregular_whitespace, vue_valid_v_for, vue_valid_v_model, vue_valid_v_slot, vue_no_unsupported_features, vue_prefer_separate_static_class, vue_no_duplicate_class_names, vue_max_len, vue_attributes_order, vue_no_deprecated_dollar_listeners_api, vue_no_deprecated_dollar_scopedslots_api, vue_prefer_use_template_ref, vue_no_duplicate_attr_inheritance, vue_no_unused_components, vue_no_template_shadow, vue_require_explicit_slots, vue_no_undef_directives, vue_component_name_in_template_casing, vue_no_unused_refs, vue_custom_event_name_casing, vue_no_restricted_custom_event, vue_no_unused_emit_declarations, vue_prefer_single_event_payload, vue_no_shadow_native_events, vue_require_explicit_emits, vue_no_undef_components, vue_v_on_handler_style, vue_no_mutating_props, vue_no_use_computed_property_like_method, vue_no_unused_properties, vue_no_undef_properties, vue_prefer_define_options, vue_multi_word_component_names, vue_no_multiple_template_root, vue_no_potential_component_option_typo, vue_no_deprecated_model_definition, vue_match_component_file_name, vue_enforce_style_attribute, vue_require_direct_export, vue_no_restricted_component_names, vue_no_restricted_component_options, vue_prefer_import_from_vue, vue_new_line_between_multi_line_property, vue_component_api_style, vue_no_reserved_component_names, vue_require_typed_object_prop, vue_return_in_emits_validator, vue_valid_define_props, vue_valid_define_emits, vue_valid_define_options, vue_require_prop_comment, vue_define_macros_order, vue_order_in_components, vue_padding_lines_in_component_definition, vue_sort_keys, vue_html_comment_content_spacing, vue_html_comment_content_newline, vue_html_comment_indent, vue_no_multi_spaces, vue_block_order, vue_no_lifecycle_after_await, vue_no_watch_after_await, vue_no_expose_after_await, vue_no_restricted_call_after_await, vue_next_tick_style, vue_valid_next_tick, vue_no_boolean_default, vue_no_required_prop_with_default, vue_require_default_prop, vue_require_valid_default_prop, vue_no_restricted_props, vue_require_typed_ref, vue_no_ref_as_operand, vue_no_ref_object_reactivity_loss, vue_no_setup_props_reactivity_loss, vue_require_expose, vue_no_side_effects_in_computed_properties, vue_no_async_in_computed_properties, vue_no_dupe_keys, svelte_comment_directive, svelte_system, svelte_no_at_html_tags, svelte_no_at_debug_tags, svelte_button_has_type, svelte_no_target_blank, svelte_require_each_key, svelte_valid_each_key, svelte_no_object_in_text_mustaches, svelte_shorthand_attribute, svelte_no_spaces_around_equal_signs_in_attribute, svelte_spaced_html_comment, svelte_no_dupe_else_if_blocks, svelte_no_useless_mustaches, svelte_first_attribute_linebreak, svelte_shorthand_directive, svelte_html_closing_bracket_spacing, svelte_html_closing_bracket_new_line, svelte_no_dynamic_slot_name, svelte_html_quotes, svelte_mustache_spacing, svelte_no_inline_styles, svelte_no_raw_special_elements, svelte_no_nested_style_tag, svelte_no_useless_children_snippet, svelte_no_dupe_on_directives, svelte_no_dupe_use_directives, svelte_prefer_attribute_interpolation, svelte_max_attributes_per_line, svelte_html_self_closing, svelte_no_at_const_tags, svelte_no_not_function_handler, svelte_block_lang, svelte_prefer_class_directive, svelte_no_restricted_html_elements, svelte_no_unknown_style_directive_property, svelte_no_dupe_style_properties, svelte_no_shorthand_style_property_overrides, svelte_require_optimized_style_attribute, svelte_prefer_style_directive, svelte_valid_style_parse, svelte_consistent_selector_style, svelte_no_unused_class_name, svelte_experimental_require_slot_types, svelte_experimental_require_strict_events, svelte_sort_attributes, svelte_max_lines_per_block, svelte_no_bind_value_on_checkable_inputs, svelte_require_event_prefix, svelte_no_unused_svelte_ignore, svelte_no_svelte_internal, svelte_no_inspect, svelte_no_store_async, svelte_require_stores_init, svelte_no_ignored_unsubscribe, svelte_require_store_callbacks_use_set_param, svelte_derived_has_same_inputs_outputs, svelte_require_event_dispatcher_types, svelte_no_add_event_listener, svelte_no_dom_manipulating, svelte_no_extra_reactive_curlies, svelte_no_reactive_literals, svelte_no_reactive_functions, svelte_no_export_load_in_svelte_module_in_kit_pages, svelte_valid_prop_names_in_kit_pages, svelte_no_goto_without_base, svelte_prefer_const, svelte_no_inner_declarations, svelte_no_trailing_spaces, svelte_no_conflicting_module_names, svelte_prefer_derived_over_derived_by, svelte_no_unnecessary_state_wrap, svelte_prefer_writable_derived, svelte_no_reactive_reassign, svelte_no_immutable_reactive_statements, svelte_infinite_reactive_loop, svelte_prefer_svelte_reactivity, svelte_prefer_destructured_store_props, svelte_no_top_level_browser_globals, svelte_no_navigation_without_base, svelte_require_store_reactive_access, svelte_no_navigation_without_resolve, svelte_no_unused_props, svelte_valid_compile, svelte_indent, svelte_ts_no_unnecessary_condition, vue_html_indent, vue_script_indent, eslint_comments_disable_enable_pair, eslint_comments_no_aggregating_enable, eslint_comments_no_duplicate_disable, eslint_comments_no_restricted_disable, eslint_comments_no_unlimited_disable, eslint_comments_no_unused_enable, eslint_comments_no_use, eslint_comments_require_description, promise_avoid_new, promise_no_new_statics, promise_no_return_in_finally, promise_param_names, promise_prefer_catch, promise_spec_only, promise_valid_params, promise_no_return_wrap, promise_no_promise_in_callback, promise_catch_or_return, promise_prefer_await_to_callbacks, promise_prefer_await_to_then, promise_no_callback_in_promise, promise_no_native, promise_no_nesting, promise_always_return, promise_no_multiple_resolved, regexp_no_empty_group, regexp_no_invalid_regexp, regexp_no_non_standard_flag, regexp_no_empty_alternative, regexp_no_empty_string_literal, regexp_no_escape_backspace, regexp_no_control_character, regexp_control_character_escape, regexp_no_extra_lookaround_assertions, regexp_no_octal, regexp_no_standalone_backslash, regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends, regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character, regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features, regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent, react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank, jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return, react_default_props_match_prop_types, react_prefer_read_only_props, react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state, react_prop_types, react_no_unused_prop_types, react_prefer_exact_props, react_require_default_props, react_static_property_placement, react_hook_use_state, react_forbid_component_props, react_require_optimization, react_no_typos, react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition, react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function, react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc, react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp, react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated, react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate, react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state, react_no_will_update_set_state, react_no_redundant_should_component_update, react_state_in_constructor, react_sort_prop_types, react_sort_default_props, react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs, react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value, react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference, regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier, regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict, regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group, regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property, regexp_prefer_escape_replacement_dollar_char, regexp_prefer_regexp_exec, regexp_prefer_regexp_test, regexp_prefer_named_replacement, regexp_prefer_result_array_groups, regexp_confusing_quantifier, regexp_match_any, regexp_negation, regexp_no_contradiction_with_assertion, regexp_no_empty_capturing_group, regexp_no_empty_character_class, regexp_no_empty_lookarounds_assertion, regexp_no_optional_assertion, regexp_no_potentially_useless_backreference, regexp_no_super_linear_backtracking, regexp_no_super_linear_move, regexp_no_trivially_nested_assertion, regexp_no_unused_capturing_group, regexp_no_useless_backreference, regexp_no_useless_lazy, regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier, regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion, regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp, regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class, regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements, regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions, regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives, regexp_prefer_lookaround, regexp_no_useless_flag, import_x_consistent_type_specifier_style, import_x_dynamic_import_chunkname, import_x_first, import_x_max_dependencies, import_x_newline_after_import, import_x_no_anonymous_default_export, import_x_no_commonjs, import_x_no_dynamic_require, import_x_no_namespace, import_x_no_unassigned_import, import_x_prefer_default_export, import_x_prefer_namespace_import, import_x_avoid_barrel_files, import_x_avoid_namespace_import, import_x_imports_first, import_x_exports_last, import_x_group_exports, import_x_no_amd, import_x_no_default_export, import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default, import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous, import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path, import_x_no_useless_path_segments, import_x_no_relative_packages, import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules, import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import, import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports, import_x_no_duplicates, import_x_order, react_jsx_uses_react, react_jsx_uses_vars, react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace, react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line, react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing, react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements, react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop, react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox, react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object, react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities, react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline, react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline, react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props, react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines, react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence, react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props, react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key, import_x_default, import_x_named, import_x_no_named_as_default, import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated, import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle, import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text, jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex, jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role, jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid, jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label, jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title, jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus, jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang, jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key, jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements, jsx_a11y_no_interactive_element_to_noninteractive_role, jsx_a11y_no_noninteractive_element_interactions, jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex, jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions, jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props, jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive, react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components, react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization, react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability, react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies, react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect, react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity, react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax, react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating, react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines, unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction, unicorn_prefer_set_methods, pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const no_unsafe_class_instance_assignment = '@typescript-eslint/no-unsafe-class-instance-assignment'
+pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
+pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
+pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
+pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
+pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
+pub const unicorn_prefer_private_class_fields = 'unicorn/prefer-private-class-fields'
+pub const unicorn_no_this_outside_of_class = 'unicorn/no-this-outside-of-class'
+pub const unicorn_no_incomplete_accessor_override = 'unicorn/no-incomplete-accessor-override'
+pub const unicorn_no_useless_override = 'unicorn/no-useless-override'
+pub const unicorn_no_invalid_well_known_symbol_methods = 'unicorn/no-invalid-well-known-symbol-methods'
+pub const unicorn_no_invalid_property_descriptor = 'unicorn/no-invalid-property-descriptor'
+pub const unicorn_prefer_object_define_properties = 'unicorn/prefer-object-define-properties'
+pub const unicorn_no_error_property_assignment = 'unicorn/no-error-property-assignment'
+pub const unicorn_no_caught_error_message_rewrite = 'unicorn/no-caught-error-message-rewrite'
+pub const unicorn_prefer_error_is_error = 'unicorn/prefer-error-is-error'
+pub const unicorn_no_global_object_property_assignment = 'unicorn/no-global-object-property-assignment'
+pub const unicorn_no_top_level_assignment_in_function = 'unicorn/no-top-level-assignment-in-function'
+pub const unicorn_prefer_aggregate_error = 'unicorn/prefer-aggregate-error'
+pub const unicorn_prefer_smaller_scope = 'unicorn/prefer-smaller-scope'
+pub const unicorn_no_top_level_side_effects = 'unicorn/no-top-level-side-effects'
+pub const unicorn_string_content = 'unicorn/string-content'
+pub const unicorn_prefer_literal_ascii = 'unicorn/prefer-literal-ascii'
+pub const unicorn_prefer_escaped_irregular_whitespace = 'unicorn/prefer-escaped-irregular-whitespace'
+pub const unicorn_prefer_short_escape_sequences = 'unicorn/prefer-short-escape-sequences'
+pub const unicorn_prefer_named_character_references = 'unicorn/prefer-named-character-references'
+pub const unicorn_no_magic_escape_sequences = 'unicorn/no-magic-escape-sequences'
+pub const unicorn_prefer_unicode_code_point_escapes = 'unicorn/prefer-unicode-code-point-escapes'
+pub const unicorn_number_literal_case = 'unicorn/number-literal-case'
+pub const unicorn_numeric_separators_style = 'unicorn/numeric-separators-style'
+pub const unicorn_no_useless_concat = 'unicorn/no-useless-concat'
+pub const unicorn_no_useless_template_literals = 'unicorn/no-useless-template-literals'
+pub const unicorn_no_incorrect_template_string_interpolation = 'unicorn/no-incorrect-template-string-interpolation'
+pub const unicorn_prefer_string_coercion = 'unicorn/prefer-string-coercion'
+pub const unicorn_prefer_string_repeat = 'unicorn/prefer-string-repeat'
+pub const unicorn_prefer_string_pad_start_end = 'unicorn/prefer-string-pad-start-end'
+pub const unicorn_no_unnecessary_string_trim = 'unicorn/no-unnecessary-string-trim'
+pub const unicorn_no_invalid_character_comparison = 'unicorn/no-invalid-character-comparison'
+pub const unicorn_prefer_regexp_escape = 'unicorn/prefer-regexp-escape'
+pub const unicorn_better_dom_traversing = 'unicorn/better-dom-traversing'
+pub const unicorn_dom_node_dataset = 'unicorn/dom-node-dataset'
+pub const unicorn_prefer_dom_node_append = 'unicorn/prefer-dom-node-append'
+pub const unicorn_prefer_dom_node_html_methods = 'unicorn/prefer-dom-node-html-methods'
+pub const unicorn_prefer_dom_node_remove = 'unicorn/prefer-dom-node-remove'
+pub const unicorn_prefer_dom_node_replace_children = 'unicorn/prefer-dom-node-replace-children'
+pub const unicorn_prefer_dom_node_text_content = 'unicorn/prefer-dom-node-text-content'
+pub const unicorn_prefer_modern_dom_apis = 'unicorn/prefer-modern-dom-apis'
+pub const unicorn_prefer_query_selector = 'unicorn/prefer-query-selector'
+pub const unicorn_prefer_scoped_selector = 'unicorn/prefer-scoped-selector'
+pub const unicorn_prefer_toggle_attribute = 'unicorn/prefer-toggle-attribute'
+pub const unicorn_prefer_classlist_toggle = 'unicorn/prefer-classlist-toggle'
+pub const unicorn_no_incorrect_query_selector = 'unicorn/no-incorrect-query-selector'
+pub const unicorn_no_selector_as_dom_name = 'unicorn/no-selector-as-dom-name'
+pub const unicorn_no_invalid_dom_token = 'unicorn/no-invalid-dom-token'
+pub const unicorn_require_css_escape = 'unicorn/require-css-escape'
+pub const unicorn_no_invalid_boolean_attribute_value = 'unicorn/no-invalid-boolean-attribute-value'
+pub const unicorn_no_unsafe_dom_html = 'unicorn/no-unsafe-dom-html'
+pub const unicorn_prefer_keyboard_event_key = 'unicorn/prefer-keyboard-event-key'
+pub const css_font_family_fallbacks = 'css/font-family-fallbacks'
+pub const css_no_duplicate_imports = 'css/no-duplicate-imports'
+pub const css_no_duplicate_keyframe_selectors = 'css/no-duplicate-keyframe-selectors'
+pub const css_no_empty_blocks = 'css/no-empty-blocks'
+pub const css_no_important = 'css/no-important'
+pub const css_no_invalid_at_rule_placement = 'css/no-invalid-at-rule-placement'
+pub const css_no_invalid_at_rules = 'css/no-invalid-at-rules'
+pub const css_no_invalid_named_grid_areas = 'css/no-invalid-named-grid-areas'
+pub const css_no_invalid_properties = 'css/no-invalid-properties'
+pub const css_no_unmatchable_selectors = 'css/no-unmatchable-selectors'
+pub const css_prefer_logical_properties = 'css/prefer-logical-properties'
+pub const css_relative_font_units = 'css/relative-font-units'
+pub const css_selector_complexity = 'css/selector-complexity'
+pub const css_use_baseline = 'css/use-baseline'
+pub const css_use_layers = 'css/use-layers'
+pub const unicorn_no_array_splice = 'unicorn/no-array-splice'
+pub const unicorn_no_unnecessary_splice = 'unicorn/no-unnecessary-splice'
+pub const unicorn_no_confusing_array_splice = 'unicorn/no-confusing-array-splice'
+pub const unicorn_no_confusing_array_with = 'unicorn/no-confusing-array-with'
+pub const unicorn_no_return_array_push = 'unicorn/no-return-array-push'
+pub const unicorn_no_magic_array_flat_depth = 'unicorn/no-magic-array-flat-depth'
+pub const unicorn_no_negated_array_predicate = 'unicorn/no-negated-array-predicate'
+pub const unicorn_no_unnecessary_array_flat_map = 'unicorn/no-unnecessary-array-flat-map'
+pub const unicorn_no_boolean_sort_comparator = 'unicorn/no-boolean-sort-comparator'
+pub const unicorn_require_array_sort_compare = 'unicorn/require-array-sort-compare'
+pub const unicorn_prefer_simple_sort_comparator = 'unicorn/prefer-simple-sort-comparator'
+pub const unicorn_prefer_single_array_predicate = 'unicorn/prefer-single-array-predicate'
+pub const unicorn_prefer_flat_math_min_max = 'unicorn/prefer-flat-math-min-max'
+pub const unicorn_no_two_element_array_literal_loop = 'unicorn/no-two-element-array-literal-loop'
+pub const unicorn_prefer_add_event_listener = 'unicorn/prefer-add-event-listener'
+pub const unicorn_prefer_add_event_listener_options = 'unicorn/prefer-add-event-listener-options'
+pub const unicorn_no_invalid_remove_event_listener = 'unicorn/no-invalid-remove-event-listener'
+pub const unicorn_no_late_current_target_access = 'unicorn/no-late-current-target-access'
+pub const unicorn_no_late_event_control = 'unicorn/no-late-event-control'
+pub const unicorn_no_prevent_default_in_passive_listener = 'unicorn/no-prevent-default-in-passive-listener'
+pub const unicorn_require_passive_events = 'unicorn/require-passive-events'
+pub const unicorn_prefer_abort_signal_any = 'unicorn/prefer-abort-signal-any'
+pub const unicorn_prefer_abort_signal_timeout = 'unicorn/prefer-abort-signal-timeout'
+pub const unicorn_prefer_event_target = 'unicorn/prefer-event-target'
+pub const unicorn_explicit_timer_delay = 'unicorn/explicit-timer-delay'
+pub const unicorn_prefer_queue_microtask = 'unicorn/prefer-queue-microtask'
+pub const unicorn_prefer_location_assign = 'unicorn/prefer-location-assign'
+pub const unicorn_no_document_cookie = 'unicorn/no-document-cookie'
+pub const unicorn_no_canvas_to_image = 'unicorn/no-canvas-to-image'
+pub const unicorn_no_blob_to_file = 'unicorn/no-blob-to-file'
+pub const unicorn_prefer_observer_apis = 'unicorn/prefer-observer-apis'
+pub const unicorn_require_post_message_target_origin = 'unicorn/require-post-message-target-origin'
+pub const unicorn_prefer_path2d = 'unicorn/prefer-path2d'
+pub const names = [no_floating_promises, perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules, no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties, vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override, unicorn_no_useless_override, unicorn_no_invalid_well_known_symbol_methods, unicorn_no_invalid_property_descriptor, unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment, unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error, unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function, unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects, unicorn_string_content, unicorn_prefer_literal_ascii, unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences, unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences, unicorn_prefer_unicode_code_point_escapes, unicorn_number_literal_case, unicorn_numeric_separators_style, unicorn_no_useless_concat, unicorn_no_useless_template_literals, unicorn_no_incorrect_template_string_interpolation, unicorn_prefer_string_coercion, unicorn_prefer_string_repeat, unicorn_prefer_string_pad_start_end, unicorn_no_unnecessary_string_trim, unicorn_no_invalid_character_comparison, unicorn_prefer_regexp_escape, unicorn_better_dom_traversing, unicorn_dom_node_dataset, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children, unicorn_prefer_dom_node_text_content, unicorn_prefer_modern_dom_apis, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector, unicorn_prefer_toggle_attribute, unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector, unicorn_no_selector_as_dom_name, unicorn_no_invalid_dom_token, unicorn_require_css_escape, unicorn_no_invalid_boolean_attribute_value, unicorn_no_unsafe_dom_html, unicorn_prefer_keyboard_event_key, css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers, unicorn_no_array_concat_in_loop, unicorn_no_array_fill_with_reference_type, unicorn_no_array_from_fill, unicorn_no_array_front_mutation, unicorn_no_array_reduce, unicorn_no_array_sort_for_min_max, unicorn_no_array_splice, unicorn_no_unnecessary_splice, unicorn_no_confusing_array_splice, unicorn_no_confusing_array_with, unicorn_no_return_array_push, unicorn_no_magic_array_flat_depth, unicorn_no_negated_array_predicate, unicorn_no_unnecessary_array_flat_map, unicorn_no_boolean_sort_comparator, unicorn_require_array_sort_compare, unicorn_prefer_simple_sort_comparator, unicorn_prefer_single_array_predicate, unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop, unicorn_prefer_add_event_listener, unicorn_prefer_add_event_listener_options, unicorn_no_invalid_remove_event_listener, unicorn_no_late_current_target_access, unicorn_no_late_event_control, unicorn_no_prevent_default_in_passive_listener, unicorn_require_passive_events, unicorn_prefer_abort_signal_any, unicorn_prefer_abort_signal_timeout, unicorn_prefer_event_target, unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign, unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file, unicorn_prefer_observer_apis, unicorn_require_post_message_target_origin, unicorn_prefer_path2d]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
 // program, through withTypeInformation, are not here): with only these, the command line makes no
 // snapshot (Checker.make_snapshot).
-pub const untyped_rules = [adjacent_overload_signatures, array_type, class_literal_property_style,
-	consistent_generic_constructors, consistent_indexed_object_style, consistent_type_assertions,
-	consistent_type_definitions, consistent_type_imports, no_array_constructor,
-	no_confusing_non_null_assertion, no_dupe_class_members, no_duplicate_enum_values,
-	no_dynamic_delete, no_empty_function, no_extra_non_null_assertion, no_extraneous_class,
-	no_import_type_side_effects, no_inferrable_types, no_invalid_void_type, no_misused_new,
-	no_namespace, no_non_null_asserted_nullish_coalescing, no_non_null_asserted_optional_chain,
-	no_require_imports, no_shadow, no_this_alias, no_unnecessary_parameter_property_assignment,
-	no_unnecessary_type_constraint, no_unsafe_declaration_merging, no_unsafe_function_type,
-	no_unused_expressions, no_unused_private_class_members, no_unused_vars, no_use_before_define,
-	no_useless_constructor, no_useless_empty_export, no_wrapper_object_types, prefer_as_const,
-	prefer_enum_initializers, prefer_for_of, prefer_function_type, prefer_namespace_keyword,
-	triple_slash_reference, unified_signatures, no_compare_neg_zero, use_isnan, valid_typeof,
-	no_dupe_else_if, no_duplicate_case, no_self_compare, no_self_assign, no_unsafe_negation,
-	no_unsafe_optional_chaining, no_cond_assign, for_direction, no_constant_condition,
-	no_constant_binary_expression, curly, no_else_return, no_empty, no_empty_static_block,
-	default_case_last, no_case_declarations, no_labels, no_extra_label, no_unused_labels, no_with,
-	no_debugger, no_unsafe_finally, no_useless_catch, arrow_body_style, prefer_arrow_callback,
-	func_name_matching, func_names, grouped_accessor_pairs, no_setter_return, no_dupe_args,
-	no_dupe_keys, no_empty_pattern, no_useless_rename, no_useless_computed_key, object_shorthand,
-	require_yield, eqeqeq, yoda, no_eq_null, no_extra_boolean_cast, no_implicit_coercion,
-	logical_assignment_operators, operator_assignment, prefer_exponentiation_operator, no_sequences,
-	no_return_assign, no_unexpected_multiline, no_loss_of_precision, no_nonoctal_decimal_escape,
-	no_octal, no_octal_escape, prefer_numeric_literals, no_multi_str, no_template_curly_in_string,
-	no_useless_concat, prefer_template, no_irregular_whitespace, unicode_bom, no_sparse_arrays,
-	no_new, no_new_func, no_new_wrappers, no_new_native_nonconstructor, no_obj_calls,
-	no_object_constructor, no_async_promise_executor, no_extra_bind, no_useless_call, prefer_spread,
-	prefer_rest_params, symbol_description, radix_rule, no_extend_native, core_no_implied_eval,
-	no_caller, no_iterator, no_proto, no_script_url, no_prototype_builtins, prefer_object_has_own,
-	prefer_object_spread, core_dot_notation, preserve_caught_error, no_class_assign, no_const_assign,
-	no_ex_assign, no_func_assign, no_global_assign, no_import_assign, no_label_var,
-	no_shadow_restricted_names, no_unassigned_vars, no_delete_var, block_scoped_var, consistent_this,
-	no_var, prefer_const, vars_on_top, sort_vars, strict_rule, no_inner_declarations, no_lone_blocks,
-	no_loop_func, no_implicit_globals, no_unmodified_loop_condition, no_control_regex, no_div_regex,
-	no_empty_character_class, no_invalid_regexp, no_misleading_character_class, no_regex_spaces,
-	no_useless_backreference, no_useless_escape, prefer_regex_literals, no_warning_comments,
-	no_restricted_globals, no_restricted_properties, no_restricted_exports, no_restricted_imports,
-	no_constructor_return, no_promise_executor_return, no_invalid_this, getter_return,
-	no_unreachable_loop, no_useless_return, no_unreachable, no_fallthrough, constructor_super,
-	no_this_before_super, no_useless_assignment, no_restricted_syntax, unicorn_no_lonely_if,
-	unicorn_no_negated_condition, unicorn_no_negation_in_equality_check, unicorn_no_nested_ternary,
-	unicorn_no_typeof_undefined, unicorn_prefer_switch, unicorn_switch_case_braces,
-	unicorn_switch_case_break_position, unicorn_no_useless_switch_case,
-	unicorn_prefer_simple_condition_first, unicorn_prefer_date_now, unicorn_error_message,
-	unicorn_consistent_date_clone, unicorn_consistent_assert, unicorn_prefer_type_error,
-	unicorn_no_useless_error_capture_stack_trace, unicorn_prefer_structured_clone,
-	unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins,
-	unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape,
-	unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_text_encoding_identifier_case,
-	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals,
-	unicorn_require_number_to_fixed_digits_argument, unicorn_prefer_math_trunc,
-	unicorn_prefer_modern_math_apis, unicorn_prefer_native_coercion_functions, unicorn_no_new_array,
-	unicorn_prefer_negative_index, unicorn_consistent_existence_index_check,
-	unicorn_explicit_length_check, unicorn_no_unnecessary_slice_end, array_callback_return,
-	no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates,
-	class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread,
-	unicorn_no_useless_fallback_in_spread, unicorn_no_useless_collection_argument,
-	unicorn_no_useless_iterator_to_array, unicorn_no_immediate_mutation,
-	unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json,
-	unicorn_no_await_expression_member, unicorn_no_await_in_promise_methods,
-	unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable,
-	unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject,
-	unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default,
-	unicorn_require_module_attributes, unicorn_require_module_specifiers,
-	unicorn_prefer_json_parse_buffer, unicorn_no_anonymous_default_export,
-	unicorn_prefer_import_meta_properties, unicorn_prefer_module, unicorn_prefer_reflect_apply,
-	unicorn_prefer_export_from, unicorn_relative_url_style, unicorn_prefer_prototype_methods,
-	unicorn_better_regex, unicorn_no_this_assignment, unicorn_no_unreadable_iife,
-	unicorn_no_accessor_recursion, unicorn_no_static_only_class, unicorn_prefer_class_fields,
-	unicorn_consistent_function_scoping, unicorn_isolated_functions, unicorn_no_useless_undefined,
-	unicorn_no_keyword_prefix, unicorn_no_unused_properties, stylistic_array_bracket_spacing,
-	stylistic_rest_spread_spacing, stylistic_semi_spacing, stylistic_space_in_parens,
-	stylistic_switch_colon_spacing, stylistic_template_curly_spacing, stylistic_template_tag_spacing,
-	stylistic_no_whitespace_before_property, stylistic_block_spacing, stylistic_comma_spacing,
-	stylistic_computed_property_spacing, stylistic_object_curly_spacing, stylistic_keyword_spacing,
-	stylistic_space_before_blocks, stylistic_arrow_spacing, stylistic_yield_star_spacing,
-	stylistic_type_annotation_spacing, stylistic_type_generic_spacing,
-	stylistic_type_named_tuple_spacing, stylistic_space_before_function_paren, stylistic_key_spacing,
-	stylistic_space_infix_ops, stylistic_space_unary_ops, stylistic_function_call_spacing,
-	stylistic_brace_style, stylistic_comma_style, stylistic_dot_location,
-	stylistic_function_call_argument_newline, stylistic_function_paren_newline,
-	stylistic_implicit_arrow_linebreak, stylistic_multiline_ternary,
-	stylistic_nonblock_statement_body_position, stylistic_one_var_declaration_per_line,
-	stylistic_quotes, stylistic_no_multi_spaces, stylistic_no_trailing_spaces,
-	stylistic_no_mixed_spaces_and_tabs, stylistic_eol_last, stylistic_spaced_comment,
-	stylistic_lines_between_class_members, stylistic_new_parens, stylistic_no_floating_decimal,
-	stylistic_no_extra_semi, stylistic_semi_style, stylistic_semi, stylistic_object_curly_newline,
-	stylistic_object_property_newline, stylistic_list_style, stylistic_exp_jsx_props_style,
-	stylistic_arrow_parens, stylistic_comma_dangle, stylistic_member_delimiter_style,
-	stylistic_quote_props, stylistic_no_extra_parens, marcrock_no_newline_if_body_class_empty,
-	marcrock_numeric_separators, marcrock_uppercase_first_class_letter,
-	perfectionist_sort_array_includes, perfectionist_sort_sets, perfectionist_sort_maps,
-	perfectionist_sort_union_types, perfectionist_sort_intersection_types, ban_ts_comment,
-	ban_tslint_comment, default_param_last, init_declarations, max_params, method_signature_style,
-	no_empty_object_type, no_non_null_assertion, ts_no_invalid_this, no_redeclare,
-	perfectionist_sort_heritage_clauses, perfectionist_sort_import_attributes,
-	perfectionist_sort_export_attributes, perfectionist_sort_switch_case,
-	perfectionist_sort_named_imports, perfectionist_sort_named_exports, perfectionist_sort_exports,
-	explicit_function_return_type, explicit_module_boundary_types, explicit_member_accessibility,
-	parameter_properties, prefer_literal_enum_member, no_magic_numbers, no_restricted_types,
-	member_ordering, perfectionist_sort_classes, perfectionist_sort_imports, vue_no_v_html,
-	vue_no_v_text, vue_no_duplicate_attributes, vue_comment_directive, vue_no_parsing_error,
-	vue_no_deprecated_v_is, vue_no_deprecated_scope_attribute, vue_no_deprecated_filter,
-	vue_no_deprecated_inline_template, vue_require_component_is,
-	vue_no_deprecated_v_on_native_modifier, vue_no_v_model_argument, vue_no_textarea_mustache,
-	vue_no_use_v_else_with_v_for, vue_no_v_for_template_key, vue_no_template_key,
-	vue_no_custom_modifiers_on_v_model, vue_no_deprecated_v_bind_sync,
-	vue_no_spaces_around_equal_signs_in_attribute, vue_no_deprecated_v_on_number_modifiers,
-	vue_valid_v_bind, vue_valid_v_cloak, vue_valid_v_html, vue_valid_v_once, vue_valid_v_pre,
-	vue_valid_v_text, vue_valid_v_show, vue_valid_v_if, vue_valid_v_else_if, vue_valid_v_else,
-	vue_valid_v_is, vue_valid_v_on, vue_v_on_style, vue_v_bind_style, vue_no_multiple_objects_in_class,
-	vue_require_v_for_key, vue_no_deprecated_html_element_is, vue_no_use_v_if_with_v_for,
-	vue_no_v_for_template_key_on_child, vue_html_end_tags, vue_valid_attribute_name,
-	vue_v_for_delimiter_style, vue_no_v_text_v_html_on_component, vue_no_lone_template,
-	vue_html_button_has_type, vue_no_deprecated_router_link_tag_prop, vue_no_restricted_html_elements,
-	vue_no_useless_template_attributes, vue_mustache_interpolation_spacing,
-	vue_static_class_names_order, vue_restricted_component_names, vue_slot_name_casing,
-	vue_first_attribute_linebreak, vue_html_quotes, vue_no_literals_in_template,
-	vue_require_toggle_inside_transition, vue_no_restricted_static_attribute,
-	vue_html_closing_bracket_spacing, vue_html_closing_bracket_newline, vue_attribute_hyphenation,
-	vue_v_on_event_hyphenation, vue_valid_v_memo, vue_no_static_inline_styles, vue_no_child_content,
-	vue_no_template_target_blank, vue_no_restricted_class, vue_no_useless_v_bind,
-	vue_no_restricted_v_bind, vue_no_restricted_v_on, vue_valid_v_bind_sync, vue_v_slot_style,
-	vue_prefer_true_attribute_shorthand, vue_no_dupe_v_else_if, vue_no_deprecated_slot_attribute,
-	vue_no_deprecated_slot_scope_attribute, vue_this_in_template, vue_no_unused_vars,
-	vue_no_define_model_default, vue_no_deprecated_functional_template,
-	vue_no_deprecated_vue_config_keycodes, vue_no_root_v_if, vue_no_arrow_functions_in_watch,
-	vue_one_component_per_file, vue_valid_model_definition, vue_no_deprecated_events_api,
-	vue_define_props_declaration, vue_valid_template_root, vue_no_export_in_script_setup,
-	vue_require_default_export, vue_jsx_uses_vars, vue_match_component_import_name,
-	vue_no_deprecated_destroyed_lifecycle, vue_max_template_depth, vue_no_this_in_before_route_enter,
-	vue_no_content_outside_block, vue_no_shared_component_data,
-	vue_no_deprecated_data_object_declaration, vue_component_definition_name_casing,
-	vue_require_emit_validator, vue_no_computed_properties_in_data, vue_no_empty_component_block,
-	vue_no_import_compiler_macros, vue_prefer_prop_type_boolean_first, vue_require_macro_variable_name,
-	vue_define_emits_declaration, vue_require_prop_type_constructor, vue_no_restricted_block,
-	vue_component_options_name_casing, vue_max_lines_per_block, vue_no_multiple_slot_args,
-	vue_no_deprecated_delete_set, vue_require_prop_types, vue_no_deprecated_props_default_this,
-	vue_require_slots_as_functions, vue_require_name_property, vue_arrow_spacing, vue_camelcase,
-	vue_comma_dangle, vue_dot_location, vue_no_empty_pattern, vue_no_sparse_arrays,
-	vue_operator_linebreak, vue_array_bracket_newline, vue_array_bracket_spacing,
-	vue_array_element_newline, vue_block_spacing, vue_brace_style, vue_dot_notation, vue_eqeqeq,
-	vue_key_spacing, vue_keyword_spacing, vue_no_restricted_syntax, vue_no_useless_concat,
-	vue_object_curly_newline, vue_object_curly_spacing, vue_object_property_newline,
-	vue_prefer_template, vue_no_implicit_coercion, vue_no_loss_of_precision, vue_no_negated_condition,
-	vue_object_shorthand, vue_space_infix_ops, vue_space_unary_ops, vue_template_curly_spacing,
-	vue_comma_spacing, vue_multiline_ternary, vue_space_in_parens, vue_func_call_spacing,
-	vue_comma_style, vue_no_constant_condition, vue_no_console, vue_quote_props, vue_no_extra_parens,
-	vue_max_attributes_per_line, vue_no_useless_mustaches, vue_no_negated_v_if_condition,
-	vue_use_v_on_exact, vue_prefer_v_model, vue_singleline_html_element_content_newline,
-	vue_multiline_html_element_content_newline, vue_html_self_closing, vue_padding_line_between_blocks,
-	vue_padding_line_between_tags, vue_block_tag_newline, vue_block_lang,
-	vue_no_bare_strings_in_template, vue_v_if_else_key, vue_no_irregular_whitespace, vue_valid_v_for,
-	vue_valid_v_model, vue_valid_v_slot, vue_no_unsupported_features, vue_prefer_separate_static_class,
-	vue_no_duplicate_class_names, vue_max_len, vue_attributes_order,
-	vue_no_deprecated_dollar_listeners_api, vue_no_deprecated_dollar_scopedslots_api,
-	vue_prefer_use_template_ref, vue_no_duplicate_attr_inheritance, vue_no_unused_components,
-	vue_no_undef_directives, vue_component_name_in_template_casing, vue_no_unused_refs,
-	vue_custom_event_name_casing, vue_no_restricted_custom_event, vue_no_undef_components,
-	vue_v_on_handler_style, vue_no_use_computed_property_like_method, vue_prefer_define_options,
-	vue_multi_word_component_names, vue_no_multiple_template_root,
-	vue_no_potential_component_option_typo, vue_no_deprecated_model_definition,
-	vue_match_component_file_name, vue_enforce_style_attribute, vue_require_direct_export,
-	vue_no_restricted_component_names, vue_no_restricted_component_options, vue_prefer_import_from_vue,
-	vue_new_line_between_multi_line_property, vue_component_api_style, vue_no_reserved_component_names,
-	vue_require_typed_object_prop, vue_return_in_emits_validator, vue_valid_define_props,
-	vue_valid_define_emits, vue_valid_define_options, vue_require_prop_comment,
-	vue_define_macros_order, vue_order_in_components, vue_padding_lines_in_component_definition,
-	vue_sort_keys, vue_html_comment_content_spacing, vue_html_comment_content_newline,
-	vue_html_comment_indent, vue_no_multi_spaces, vue_block_order, vue_no_lifecycle_after_await,
-	vue_no_watch_after_await, vue_no_expose_after_await, vue_no_restricted_call_after_await,
-	vue_next_tick_style, vue_valid_next_tick, vue_require_typed_ref, vue_no_ref_object_reactivity_loss,
-	vue_no_setup_props_reactivity_loss, vue_require_expose, vue_no_side_effects_in_computed_properties,
-	vue_no_async_in_computed_properties, svelte_comment_directive, svelte_system,
-	svelte_no_at_html_tags, svelte_no_at_debug_tags, svelte_button_has_type, svelte_no_target_blank,
-	svelte_require_each_key, svelte_valid_each_key, svelte_no_object_in_text_mustaches,
-	svelte_shorthand_attribute, svelte_no_spaces_around_equal_signs_in_attribute,
-	svelte_spaced_html_comment, svelte_no_dupe_else_if_blocks, svelte_no_useless_mustaches,
-	svelte_first_attribute_linebreak, svelte_shorthand_directive, svelte_html_closing_bracket_spacing,
-	svelte_html_closing_bracket_new_line, svelte_no_dynamic_slot_name, svelte_html_quotes,
-	svelte_mustache_spacing, svelte_no_inline_styles, svelte_no_raw_special_elements,
-	svelte_no_nested_style_tag, svelte_no_useless_children_snippet, svelte_no_dupe_on_directives,
-	svelte_no_dupe_use_directives, svelte_prefer_attribute_interpolation,
-	svelte_max_attributes_per_line, svelte_html_self_closing, svelte_no_at_const_tags,
-	svelte_no_not_function_handler, svelte_block_lang, svelte_prefer_class_directive,
-	svelte_no_restricted_html_elements, svelte_no_unknown_style_directive_property,
-	svelte_no_dupe_style_properties, svelte_no_shorthand_style_property_overrides,
-	svelte_require_optimized_style_attribute, svelte_prefer_style_directive, svelte_valid_style_parse,
-	svelte_consistent_selector_style, svelte_no_unused_class_name,
-	svelte_experimental_require_slot_types, svelte_experimental_require_strict_events,
-	svelte_sort_attributes, svelte_max_lines_per_block, svelte_no_bind_value_on_checkable_inputs,
-	svelte_no_unused_svelte_ignore, svelte_no_svelte_internal, svelte_no_inspect,
-	svelte_no_store_async, svelte_require_stores_init, svelte_no_ignored_unsubscribe,
-	svelte_require_store_callbacks_use_set_param, svelte_derived_has_same_inputs_outputs,
-	svelte_require_event_dispatcher_types, svelte_no_add_event_listener, svelte_no_dom_manipulating,
-	svelte_no_extra_reactive_curlies, svelte_no_reactive_literals, svelte_no_reactive_functions,
-	svelte_no_export_load_in_svelte_module_in_kit_pages, svelte_valid_prop_names_in_kit_pages,
-	svelte_no_goto_without_base, svelte_prefer_const, svelte_no_inner_declarations,
-	svelte_no_trailing_spaces, svelte_no_conflicting_module_names,
-	svelte_prefer_derived_over_derived_by, svelte_no_unnecessary_state_wrap,
-	svelte_prefer_writable_derived, svelte_no_reactive_reassign,
-	svelte_no_immutable_reactive_statements, svelte_infinite_reactive_loop,
-	svelte_prefer_svelte_reactivity, svelte_prefer_destructured_store_props,
-	svelte_no_top_level_browser_globals, svelte_no_navigation_without_base, svelte_valid_compile,
-	svelte_indent, vue_html_indent, vue_script_indent, eslint_comments_disable_enable_pair,
-	eslint_comments_no_aggregating_enable, eslint_comments_no_duplicate_disable,
-	eslint_comments_no_restricted_disable, eslint_comments_no_unlimited_disable,
-	eslint_comments_no_unused_enable, eslint_comments_no_use, eslint_comments_require_description,
-	promise_avoid_new, promise_no_new_statics, promise_no_return_in_finally, promise_param_names,
-	promise_prefer_catch, promise_spec_only, promise_valid_params, promise_no_return_wrap,
-	promise_no_promise_in_callback, promise_catch_or_return, promise_prefer_await_to_callbacks,
-	promise_prefer_await_to_then, promise_no_callback_in_promise, promise_no_native,
-	promise_no_nesting, promise_always_return, promise_no_multiple_resolved, regexp_no_empty_group,
-	regexp_no_invalid_regexp, regexp_no_non_standard_flag, regexp_no_empty_alternative,
-	regexp_no_empty_string_literal, regexp_no_escape_backspace, regexp_no_control_character,
-	regexp_control_character_escape, regexp_no_extra_lookaround_assertions, regexp_no_octal,
-	regexp_no_standalone_backslash, regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends,
-	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
-	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
-	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
-	react_default_props_match_prop_types, react_prefer_read_only_props,
-	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
-	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
-	react_require_default_props, react_static_property_placement, react_hook_use_state,
-	react_forbid_component_props, react_require_optimization, react_no_typos,
-	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
-	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
-	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
-	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
-	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
-	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
-	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
-	react_no_will_update_set_state, react_no_redundant_should_component_update,
-	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
-	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
-	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
-	react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range,
-	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
-	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
-	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
-	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
-	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
-	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
-	regexp_confusing_quantifier, regexp_match_any, regexp_negation,
-	regexp_no_contradiction_with_assertion, regexp_no_empty_capturing_group,
-	regexp_no_empty_character_class, regexp_no_empty_lookarounds_assertion,
-	regexp_no_optional_assertion, regexp_no_potentially_useless_backreference,
-	regexp_no_super_linear_backtracking, regexp_no_super_linear_move,
-	regexp_no_trivially_nested_assertion, regexp_no_useless_backreference, regexp_no_useless_lazy,
-	regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier,
-	regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion,
-	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
-	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
-	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
-	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
-	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
-	import_x_consistent_type_specifier_style, import_x_dynamic_import_chunkname, import_x_first,
-	import_x_max_dependencies, import_x_newline_after_import, import_x_no_anonymous_default_export,
-	import_x_no_commonjs, import_x_no_dynamic_require, import_x_no_namespace,
-	import_x_no_unassigned_import, import_x_prefer_default_export, import_x_prefer_namespace_import,
-	import_x_avoid_barrel_files, import_x_avoid_namespace_import, import_x_imports_first,
-	import_x_exports_last, import_x_group_exports, import_x_no_amd, import_x_no_default_export,
-	import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default,
-	import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous,
-	import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path,
-	import_x_no_useless_path_segments, import_x_no_relative_packages,
-	import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules,
-	import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import,
-	import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports,
-	import_x_no_duplicates, import_x_order, react_jsx_uses_react, react_jsx_uses_vars,
-	react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace,
-	react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line,
-	react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
-	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
-	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
-	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
-	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
-	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
-	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
-	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
-	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
-	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
-	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
-	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
-	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
-	import_x_default, import_x_named, import_x_no_named_as_default,
-	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
-	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
-	import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text,
-	jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex,
-	jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role,
-	jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid,
-	jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label,
-	jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title,
-	jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
-	jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang,
-	jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key,
-	jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements,
-	jsx_a11y_no_interactive_element_to_noninteractive_role,
-	jsx_a11y_no_noninteractive_element_interactions,
-	jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex,
-	jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions,
-	jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props,
-	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive,
-	react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components,
-	react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization,
-	react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability,
-	react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies,
-	react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect,
-	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
-	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
-	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
-	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
-	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
-	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
-	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
-	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
-	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex,
-	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
-	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
-	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
-	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
-	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
-	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
-	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+pub const untyped_rules = [adjacent_overload_signatures, array_type, class_literal_property_style, consistent_generic_constructors, consistent_indexed_object_style, consistent_type_assertions, consistent_type_definitions, consistent_type_imports, no_array_constructor, no_confusing_non_null_assertion, no_dupe_class_members, no_duplicate_enum_values, no_dynamic_delete, no_empty_function, no_extra_non_null_assertion, no_extraneous_class, no_import_type_side_effects, no_inferrable_types, no_invalid_void_type, no_misused_new, no_namespace, no_non_null_asserted_nullish_coalescing, no_non_null_asserted_optional_chain, no_require_imports, no_shadow, no_this_alias, no_unnecessary_parameter_property_assignment, no_unnecessary_type_constraint, no_unsafe_declaration_merging, no_unsafe_function_type, no_unused_expressions, no_unused_private_class_members, no_unused_vars, no_use_before_define, no_useless_constructor, no_useless_empty_export, no_wrapper_object_types, prefer_as_const, prefer_enum_initializers, prefer_for_of, prefer_function_type, prefer_namespace_keyword, triple_slash_reference, unified_signatures, no_compare_neg_zero, use_isnan, valid_typeof, no_dupe_else_if, no_duplicate_case, no_self_compare, no_self_assign, no_unsafe_negation, no_unsafe_optional_chaining, no_cond_assign, for_direction, no_constant_condition, no_constant_binary_expression, curly, no_else_return, no_empty, no_empty_static_block, default_case_last, no_case_declarations, no_labels, no_extra_label, no_unused_labels, no_with, no_debugger, no_unsafe_finally, no_useless_catch, arrow_body_style, prefer_arrow_callback, func_name_matching, func_names, grouped_accessor_pairs, no_setter_return, no_dupe_args, no_dupe_keys, no_empty_pattern, no_useless_rename, no_useless_computed_key, object_shorthand, require_yield, eqeqeq, yoda, no_eq_null, no_extra_boolean_cast, no_implicit_coercion, logical_assignment_operators, operator_assignment, prefer_exponentiation_operator, no_sequences, no_return_assign, no_unexpected_multiline, no_loss_of_precision, no_nonoctal_decimal_escape, no_octal, no_octal_escape, prefer_numeric_literals, no_multi_str, no_template_curly_in_string, no_useless_concat, prefer_template, no_irregular_whitespace, unicode_bom, no_sparse_arrays, no_new, no_new_func, no_new_wrappers, no_new_native_nonconstructor, no_obj_calls, no_object_constructor, no_async_promise_executor, no_extra_bind, no_useless_call, prefer_spread, prefer_rest_params, symbol_description, radix_rule, no_extend_native, core_no_implied_eval, no_caller, no_iterator, no_proto, no_script_url, no_prototype_builtins, prefer_object_has_own, prefer_object_spread, core_dot_notation, preserve_caught_error, no_class_assign, no_const_assign, no_ex_assign, no_func_assign, no_global_assign, no_import_assign, no_label_var, no_shadow_restricted_names, no_unassigned_vars, no_delete_var, block_scoped_var, consistent_this, no_var, prefer_const, vars_on_top, sort_vars, strict_rule, no_inner_declarations, no_lone_blocks, no_loop_func, no_implicit_globals, no_unmodified_loop_condition, no_control_regex, no_div_regex, no_empty_character_class, no_invalid_regexp, no_misleading_character_class, no_regex_spaces, no_useless_backreference, no_useless_escape, prefer_regex_literals, no_warning_comments, no_restricted_globals, no_restricted_properties, no_restricted_exports, no_restricted_imports, no_constructor_return, no_promise_executor_return, no_invalid_this, getter_return, no_unreachable_loop, no_useless_return, no_unreachable, no_fallthrough, constructor_super, no_this_before_super, no_useless_assignment, no_restricted_syntax, unicorn_no_lonely_if, unicorn_no_negated_condition, unicorn_no_negation_in_equality_check, unicorn_no_nested_ternary, unicorn_no_typeof_undefined, unicorn_prefer_switch, unicorn_switch_case_braces, unicorn_switch_case_break_position, unicorn_no_useless_switch_case, unicorn_prefer_simple_condition_first, unicorn_prefer_date_now, unicorn_error_message, unicorn_consistent_date_clone, unicorn_consistent_assert, unicorn_prefer_type_error, unicorn_no_useless_error_capture_stack_trace, unicorn_prefer_structured_clone, unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins, unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape, unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_text_encoding_identifier_case, unicorn_no_zero_fractions, unicorn_prefer_bigint_literals, unicorn_prefer_modern_math_apis, unicorn_no_new_array, unicorn_prefer_negative_index, unicorn_explicit_length_check, array_callback_return, no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates, class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread, unicorn_no_useless_iterator_to_array, unicorn_no_immediate_mutation, unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json, unicorn_no_await_in_promise_methods, unicorn_no_unnecessary_await, unicorn_no_thenable, unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject, unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default, unicorn_require_module_attributes, unicorn_require_module_specifiers, unicorn_prefer_json_parse_buffer, unicorn_no_anonymous_default_export, unicorn_prefer_import_meta_properties, unicorn_prefer_module, unicorn_prefer_reflect_apply, unicorn_prefer_export_from, unicorn_relative_url_style, unicorn_prefer_prototype_methods, unicorn_better_regex, unicorn_no_this_assignment, unicorn_no_unreadable_iife, unicorn_no_accessor_recursion, unicorn_no_static_only_class, unicorn_prefer_class_fields, unicorn_consistent_function_scoping, unicorn_isolated_functions, unicorn_no_useless_undefined, unicorn_no_keyword_prefix, unicorn_no_unused_properties, stylistic_array_bracket_spacing, stylistic_rest_spread_spacing, stylistic_semi_spacing, stylistic_space_in_parens, stylistic_switch_colon_spacing, stylistic_template_curly_spacing, stylistic_template_tag_spacing, stylistic_no_whitespace_before_property, stylistic_block_spacing, stylistic_comma_spacing, stylistic_computed_property_spacing, stylistic_object_curly_spacing, stylistic_keyword_spacing, stylistic_space_before_blocks, stylistic_arrow_spacing, stylistic_yield_star_spacing, stylistic_type_annotation_spacing, stylistic_type_generic_spacing, stylistic_type_named_tuple_spacing, stylistic_space_before_function_paren, stylistic_key_spacing, stylistic_space_infix_ops, stylistic_space_unary_ops, stylistic_function_call_spacing, stylistic_brace_style, stylistic_comma_style, stylistic_dot_location, stylistic_function_call_argument_newline, stylistic_function_paren_newline, stylistic_implicit_arrow_linebreak, stylistic_multiline_ternary, stylistic_nonblock_statement_body_position, stylistic_one_var_declaration_per_line, stylistic_quotes, stylistic_no_multi_spaces, stylistic_no_trailing_spaces, stylistic_no_mixed_spaces_and_tabs, stylistic_eol_last, stylistic_spaced_comment, stylistic_lines_between_class_members, stylistic_new_parens, stylistic_no_floating_decimal, stylistic_no_extra_semi, stylistic_semi_style, stylistic_semi, stylistic_object_curly_newline, stylistic_object_property_newline, stylistic_list_style, stylistic_exp_jsx_props_style, stylistic_arrow_parens, stylistic_comma_dangle, stylistic_member_delimiter_style, stylistic_quote_props, stylistic_no_extra_parens, marcrock_no_newline_if_body_class_empty, marcrock_numeric_separators, marcrock_uppercase_first_class_letter, perfectionist_sort_array_includes, perfectionist_sort_sets, perfectionist_sort_maps, perfectionist_sort_union_types, perfectionist_sort_intersection_types, ban_ts_comment, ban_tslint_comment, default_param_last, init_declarations, max_params, method_signature_style, no_empty_object_type, no_non_null_assertion, ts_no_invalid_this, no_redeclare, perfectionist_sort_heritage_clauses, perfectionist_sort_import_attributes, perfectionist_sort_export_attributes, perfectionist_sort_switch_case, perfectionist_sort_named_imports, perfectionist_sort_named_exports, perfectionist_sort_exports, explicit_function_return_type, explicit_module_boundary_types, explicit_member_accessibility, parameter_properties, prefer_literal_enum_member, no_magic_numbers, no_restricted_types, member_ordering, perfectionist_sort_classes, perfectionist_sort_imports, vue_no_v_html, vue_no_v_text, vue_no_duplicate_attributes, vue_comment_directive, vue_no_parsing_error, vue_no_deprecated_v_is, vue_no_deprecated_scope_attribute, vue_no_deprecated_filter, vue_no_deprecated_inline_template, vue_require_component_is, vue_no_deprecated_v_on_native_modifier, vue_no_v_model_argument, vue_no_textarea_mustache, vue_no_use_v_else_with_v_for, vue_no_v_for_template_key, vue_no_template_key, vue_no_custom_modifiers_on_v_model, vue_no_deprecated_v_bind_sync, vue_no_spaces_around_equal_signs_in_attribute, vue_no_deprecated_v_on_number_modifiers, vue_valid_v_bind, vue_valid_v_cloak, vue_valid_v_html, vue_valid_v_once, vue_valid_v_pre, vue_valid_v_text, vue_valid_v_show, vue_valid_v_if, vue_valid_v_else_if, vue_valid_v_else, vue_valid_v_is, vue_valid_v_on, vue_v_on_style, vue_v_bind_style, vue_no_multiple_objects_in_class, vue_require_v_for_key, vue_no_deprecated_html_element_is, vue_no_use_v_if_with_v_for, vue_no_v_for_template_key_on_child, vue_html_end_tags, vue_valid_attribute_name, vue_v_for_delimiter_style, vue_no_v_text_v_html_on_component, vue_no_lone_template, vue_html_button_has_type, vue_no_deprecated_router_link_tag_prop, vue_no_restricted_html_elements, vue_no_useless_template_attributes, vue_mustache_interpolation_spacing, vue_static_class_names_order, vue_restricted_component_names, vue_slot_name_casing, vue_first_attribute_linebreak, vue_html_quotes, vue_no_literals_in_template, vue_require_toggle_inside_transition, vue_no_restricted_static_attribute, vue_html_closing_bracket_spacing, vue_html_closing_bracket_newline, vue_attribute_hyphenation, vue_v_on_event_hyphenation, vue_valid_v_memo, vue_no_static_inline_styles, vue_no_child_content, vue_no_template_target_blank, vue_no_restricted_class, vue_no_useless_v_bind, vue_no_restricted_v_bind, vue_no_restricted_v_on, vue_valid_v_bind_sync, vue_v_slot_style, vue_prefer_true_attribute_shorthand, vue_no_dupe_v_else_if, vue_no_deprecated_slot_attribute, vue_no_deprecated_slot_scope_attribute, vue_this_in_template, vue_no_unused_vars, vue_no_define_model_default, vue_no_deprecated_functional_template, vue_no_deprecated_vue_config_keycodes, vue_no_root_v_if, vue_no_arrow_functions_in_watch, vue_one_component_per_file, vue_valid_model_definition, vue_no_deprecated_events_api, vue_define_props_declaration, vue_valid_template_root, vue_no_export_in_script_setup, vue_require_default_export, vue_jsx_uses_vars, vue_match_component_import_name, vue_no_deprecated_destroyed_lifecycle, vue_max_template_depth, vue_no_this_in_before_route_enter, vue_no_content_outside_block, vue_no_shared_component_data, vue_no_deprecated_data_object_declaration, vue_component_definition_name_casing, vue_require_emit_validator, vue_no_computed_properties_in_data, vue_no_empty_component_block, vue_no_import_compiler_macros, vue_prefer_prop_type_boolean_first, vue_require_macro_variable_name, vue_define_emits_declaration, vue_require_prop_type_constructor, vue_no_restricted_block, vue_component_options_name_casing, vue_max_lines_per_block, vue_no_multiple_slot_args, vue_no_deprecated_delete_set, vue_require_prop_types, vue_no_deprecated_props_default_this, vue_require_slots_as_functions, vue_require_name_property, vue_arrow_spacing, vue_camelcase, vue_comma_dangle, vue_dot_location, vue_no_empty_pattern, vue_no_sparse_arrays, vue_operator_linebreak, vue_array_bracket_newline, vue_array_bracket_spacing, vue_array_element_newline, vue_block_spacing, vue_brace_style, vue_dot_notation, vue_eqeqeq, vue_key_spacing, vue_keyword_spacing, vue_no_restricted_syntax, vue_no_useless_concat, vue_object_curly_newline, vue_object_curly_spacing, vue_object_property_newline, vue_prefer_template, vue_no_implicit_coercion, vue_no_loss_of_precision, vue_no_negated_condition, vue_object_shorthand, vue_space_infix_ops, vue_space_unary_ops, vue_template_curly_spacing, vue_comma_spacing, vue_multiline_ternary, vue_space_in_parens, vue_func_call_spacing, vue_comma_style, vue_no_constant_condition, vue_no_console, vue_quote_props, vue_no_extra_parens, vue_max_attributes_per_line, vue_no_useless_mustaches, vue_no_negated_v_if_condition, vue_use_v_on_exact, vue_prefer_v_model, vue_singleline_html_element_content_newline, vue_multiline_html_element_content_newline, vue_html_self_closing, vue_padding_line_between_blocks, vue_padding_line_between_tags, vue_block_tag_newline, vue_block_lang, vue_no_bare_strings_in_template, vue_v_if_else_key, vue_no_irregular_whitespace, vue_valid_v_for, vue_valid_v_model, vue_valid_v_slot, vue_no_unsupported_features, vue_prefer_separate_static_class, vue_no_duplicate_class_names, vue_max_len, vue_attributes_order, vue_no_deprecated_dollar_listeners_api, vue_no_deprecated_dollar_scopedslots_api, vue_prefer_use_template_ref, vue_no_duplicate_attr_inheritance, vue_no_unused_components, vue_no_undef_directives, vue_component_name_in_template_casing, vue_no_unused_refs, vue_custom_event_name_casing, vue_no_restricted_custom_event, vue_no_undef_components, vue_v_on_handler_style, vue_no_use_computed_property_like_method, vue_prefer_define_options, vue_multi_word_component_names, vue_no_multiple_template_root, vue_no_potential_component_option_typo, vue_no_deprecated_model_definition, vue_match_component_file_name, vue_enforce_style_attribute, vue_require_direct_export, vue_no_restricted_component_names, vue_no_restricted_component_options, vue_prefer_import_from_vue, vue_new_line_between_multi_line_property, vue_component_api_style, vue_no_reserved_component_names, vue_require_typed_object_prop, vue_return_in_emits_validator, vue_valid_define_props, vue_valid_define_emits, vue_valid_define_options, vue_require_prop_comment, vue_define_macros_order, vue_order_in_components, vue_padding_lines_in_component_definition, vue_sort_keys, vue_html_comment_content_spacing, vue_html_comment_content_newline, vue_html_comment_indent, vue_no_multi_spaces, vue_block_order, vue_no_lifecycle_after_await, vue_no_watch_after_await, vue_no_expose_after_await, vue_no_restricted_call_after_await, vue_next_tick_style, vue_valid_next_tick, vue_require_typed_ref, vue_no_ref_object_reactivity_loss, vue_no_setup_props_reactivity_loss, vue_require_expose, vue_no_side_effects_in_computed_properties, vue_no_async_in_computed_properties, svelte_comment_directive, svelte_system, svelte_no_at_html_tags, svelte_no_at_debug_tags, svelte_button_has_type, svelte_no_target_blank, svelte_require_each_key, svelte_valid_each_key, svelte_no_object_in_text_mustaches, svelte_shorthand_attribute, svelte_no_spaces_around_equal_signs_in_attribute, svelte_spaced_html_comment, svelte_no_dupe_else_if_blocks, svelte_no_useless_mustaches, svelte_first_attribute_linebreak, svelte_shorthand_directive, svelte_html_closing_bracket_spacing, svelte_html_closing_bracket_new_line, svelte_no_dynamic_slot_name, svelte_html_quotes, svelte_mustache_spacing, svelte_no_inline_styles, svelte_no_raw_special_elements, svelte_no_nested_style_tag, svelte_no_useless_children_snippet, svelte_no_dupe_on_directives, svelte_no_dupe_use_directives, svelte_prefer_attribute_interpolation, svelte_max_attributes_per_line, svelte_html_self_closing, svelte_no_at_const_tags, svelte_no_not_function_handler, svelte_block_lang, svelte_prefer_class_directive, svelte_no_restricted_html_elements, svelte_no_unknown_style_directive_property, svelte_no_dupe_style_properties, svelte_no_shorthand_style_property_overrides, svelte_require_optimized_style_attribute, svelte_prefer_style_directive, svelte_valid_style_parse, svelte_consistent_selector_style, svelte_no_unused_class_name, svelte_experimental_require_slot_types, svelte_experimental_require_strict_events, svelte_sort_attributes, svelte_max_lines_per_block, svelte_no_bind_value_on_checkable_inputs, svelte_no_unused_svelte_ignore, svelte_no_svelte_internal, svelte_no_inspect, svelte_no_store_async, svelte_require_stores_init, svelte_no_ignored_unsubscribe, svelte_require_store_callbacks_use_set_param, svelte_derived_has_same_inputs_outputs, svelte_require_event_dispatcher_types, svelte_no_add_event_listener, svelte_no_dom_manipulating, svelte_no_extra_reactive_curlies, svelte_no_reactive_literals, svelte_no_reactive_functions, svelte_no_export_load_in_svelte_module_in_kit_pages, svelte_valid_prop_names_in_kit_pages, svelte_no_goto_without_base, svelte_prefer_const, svelte_no_inner_declarations, svelte_no_trailing_spaces, svelte_no_conflicting_module_names, svelte_prefer_derived_over_derived_by, svelte_no_unnecessary_state_wrap, svelte_prefer_writable_derived, svelte_no_reactive_reassign, svelte_no_immutable_reactive_statements, svelte_infinite_reactive_loop, svelte_prefer_svelte_reactivity, svelte_prefer_destructured_store_props, svelte_no_top_level_browser_globals, svelte_no_navigation_without_base, svelte_valid_compile, svelte_indent, vue_html_indent, vue_script_indent, eslint_comments_disable_enable_pair, eslint_comments_no_aggregating_enable, eslint_comments_no_duplicate_disable, eslint_comments_no_restricted_disable, eslint_comments_no_unlimited_disable, eslint_comments_no_unused_enable, eslint_comments_no_use, eslint_comments_require_description, promise_avoid_new, promise_no_new_statics, promise_no_return_in_finally, promise_param_names, promise_prefer_catch, promise_spec_only, promise_valid_params, promise_no_return_wrap, promise_no_promise_in_callback, promise_catch_or_return, promise_prefer_await_to_callbacks, promise_prefer_await_to_then, promise_no_callback_in_promise, promise_no_native, promise_no_nesting, promise_always_return, promise_no_multiple_resolved, regexp_no_empty_group, regexp_no_invalid_regexp, regexp_no_non_standard_flag, regexp_no_empty_alternative, regexp_no_empty_string_literal, regexp_no_escape_backspace, regexp_no_control_character, regexp_control_character_escape, regexp_no_extra_lookaround_assertions, regexp_no_octal, regexp_no_standalone_backslash, regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends, regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character, regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent, react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank, jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return, react_default_props_match_prop_types, react_prefer_read_only_props, react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state, react_prop_types, react_no_unused_prop_types, react_prefer_exact_props, react_require_default_props, react_static_property_placement, react_hook_use_state, react_forbid_component_props, react_require_optimization, react_no_typos, react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition, react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function, react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc, react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp, react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated, react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate, react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state, react_no_will_update_set_state, react_no_redundant_should_component_update, react_state_in_constructor, react_sort_prop_types, react_sort_default_props, react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs, react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value, react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference, regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier, regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict, regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group, regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property, regexp_confusing_quantifier, regexp_match_any, regexp_negation, regexp_no_contradiction_with_assertion, regexp_no_empty_capturing_group, regexp_no_empty_character_class, regexp_no_empty_lookarounds_assertion, regexp_no_optional_assertion, regexp_no_potentially_useless_backreference, regexp_no_super_linear_backtracking, regexp_no_super_linear_move, regexp_no_trivially_nested_assertion, regexp_no_useless_backreference, regexp_no_useless_lazy, regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier, regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion, regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp, regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class, regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements, regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions, regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives, import_x_consistent_type_specifier_style, import_x_dynamic_import_chunkname, import_x_first, import_x_max_dependencies, import_x_newline_after_import, import_x_no_anonymous_default_export, import_x_no_commonjs, import_x_no_dynamic_require, import_x_no_namespace, import_x_no_unassigned_import, import_x_prefer_default_export, import_x_prefer_namespace_import, import_x_avoid_barrel_files, import_x_avoid_namespace_import, import_x_imports_first, import_x_exports_last, import_x_group_exports, import_x_no_amd, import_x_no_default_export, import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default, import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous, import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path, import_x_no_useless_path_segments, import_x_no_relative_packages, import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules, import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import, import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports, import_x_no_duplicates, import_x_order, react_jsx_uses_react, react_jsx_uses_vars, react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace, react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line, react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing, react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements, react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop, react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox, react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object, react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities, react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline, react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline, react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props, react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines, react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence, react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props, react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key, import_x_default, import_x_named, import_x_no_named_as_default, import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated, import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle, import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text, jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex, jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role, jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid, jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label, jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title, jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus, jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang, jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key, jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements, jsx_a11y_no_interactive_element_to_noninteractive_role, jsx_a11y_no_noninteractive_element_interactions, jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex, jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions, jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props, jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive, react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components, react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization, react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability, react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies, react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect, react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity, react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax, react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating, react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules, vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override, unicorn_no_invalid_property_descriptor, unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment, unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error, unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function, unicorn_no_top_level_side_effects, unicorn_string_content, unicorn_prefer_literal_ascii, unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences, unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences, unicorn_prefer_unicode_code_point_escapes, unicorn_number_literal_case, unicorn_numeric_separators_style, unicorn_no_useless_concat, unicorn_no_incorrect_template_string_interpolation, unicorn_prefer_string_repeat, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector, unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector, unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html, css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers, unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill, unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop, unicorn_prefer_add_event_listener, unicorn_prefer_add_event_listener_options, unicorn_no_invalid_remove_event_listener, unicorn_no_prevent_default_in_passive_listener, unicorn_require_passive_events, unicorn_prefer_abort_signal_timeout, unicorn_prefer_event_target, unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign, unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -1932,7 +1351,7 @@ fn first_indexes(list []string) map[string]int {
 }
 
 // default_options are the default options of each rule (`defaultOptions` of typescript-eslint
-// 8.72.2, as JSON). For the rules that do not read options (see check_options), veslint only
+// 8.77.0, as JSON). For the rules that do not read options (see check_options), veslint only
 // applies these.
 pub const default_options = {
 	no_floating_promises:                                   '[{"allowForKnownSafeCalls":[],"allowForKnownSafePromises":[],"checkThenables":false,"ignoreIIFE":false,"ignoreVoid":true}]'
@@ -1993,7 +1412,7 @@ pub const default_options = {
 	consistent_return:                                      '[{"treatUndefinedAsUnspecified":false}]'
 	prefer_destructuring:                                   '[{"AssignmentExpression":{"array":true,"object":true},"VariableDeclarator":{"array":true,"object":true}},{}]'
 	prefer_readonly:                                        '[{"onlyInlineLambdas":false}]'
-	strict_boolean_expressions:                             '[{"allowAny":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
+	strict_boolean_expressions:                             '[{"allowAny":false,"allowEnum":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
 	no_unnecessary_type_parameters:                         '[]'
 	naming_convention:                                      '[{"format":["camelCase"],"leadingUnderscore":"allow","selector":"default","trailingUnderscore":"allow"},{"format":["camelCase","PascalCase"],"selector":"import"},{"format":["camelCase","UPPER_CASE"],"leadingUnderscore":"allow","selector":"variable","trailingUnderscore":"allow"},{"format":["PascalCase"],"selector":"typeLike"}]'
 	no_duplicate_enum_values:                               '[]'
@@ -2011,7 +1430,7 @@ pub const default_options = {
 	no_misused_new:                                         '[]'
 	no_useless_empty_export:                                '[]'
 	no_extraneous_class:                                    '[{"allowConstructorOnly":false,"allowEmpty":false,"allowStaticOnly":false,"allowWithDecorator":false}]'
-	adjacent_overload_signatures:                           '[]'
+	adjacent_overload_signatures:                           '[{"ignoreAccessors":false}]'
 	no_dupe_class_members:                                  '[]'
 	class_literal_property_style:                           '["fields"]'
 	no_empty_function:                                      '[{"allow":[]}]'
@@ -2195,7 +1614,7 @@ pub const default_options = {
 	unicorn_no_nested_ternary:                              '[]'
 	unicorn_no_typeof_undefined:                            '[{"checkGlobalVariables":false}]'
 	unicorn_prefer_logical_operator_over_ternary:           '[]'
-	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false,"checkNestedTernaries":false}]'
 	unicorn_prefer_switch:                                  '[{"minimumCases":3,"emptyDefaultCase":"no-default-comment"}]'
 	unicorn_switch_case_braces:                             '["always"]'
 	unicorn_switch_case_break_position:                     '[]'
@@ -2210,7 +1629,7 @@ pub const default_options = {
 	unicorn_prefer_type_error:                              '[]'
 	unicorn_no_useless_error_capture_stack_trace:           '[]'
 	unicorn_prefer_structured_clone:                        '[{"functions":[]}]'
-	unicorn_custom_error_definition:                        '[]'
+	unicorn_custom_error_definition:                        '[{"checkNamePlacement":false}]'
 	unicorn_no_instanceof_builtins:                         '[{"useErrorIsError":false,"strategy":"loose","include":[],"exclude":[]}]'
 	unicorn_new_for_builtins:                               '[]'
 	unicorn_no_hex_escape:                                  '[]'
@@ -2262,9 +1681,9 @@ pub const default_options = {
 	unicorn_no_useless_fallback_in_spread:                  '[]'
 	unicorn_no_useless_collection_argument:                 '[]'
 	unicorn_no_useless_iterator_to_array:                   '[]'
-	unicorn_no_useless_spread:                              '[]'
+	unicorn_no_useless_spread:                              '[{"checkConditionalPushSpreads":false}]'
 	unicorn_prefer_single_call:                             '[{"ignore":[]}]'
-	unicorn_no_immediate_mutation:                          '[{"checkConditionals":false}]'
+	unicorn_no_immediate_mutation:                          '[{"checkCollections":true,"checkConditionals":false}]'
 	unicorn_prefer_blob_reading_methods:                    '[]'
 	unicorn_prefer_response_static_json:                    '[]'
 	unicorn_no_await_expression_member:                     '[]'
@@ -2297,7 +1716,7 @@ pub const default_options = {
 	unicorn_consistent_function_scoping:                    '[{"checkArrowFunctions":true}]'
 	unicorn_isolated_functions:                             '[{"functions":["makeSynchronous","workerize"],"selectors":[],"comments":["@isolated"],"overrideGlobals":{}}]'
 	unicorn_no_useless_undefined:                           '[{"checkArguments":true,"checkArrowFunctionBody":true}]'
-	unicorn_no_keyword_prefix:                              '[{}]'
+	unicorn_no_keyword_prefix:                              '[{"disallowedPrefixes":["new","class"],"checkProperties":true,"onlyCamelCase":true}]'
 	unicorn_prefer_object_from_entries:                     '[{"functions":[]}]'
 	unicorn_prefer_default_parameters:                      '[{"checkFallbackExpressions":true}]'
 	unicorn_no_unused_properties:                           '[]'
@@ -3085,6 +2504,12 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_no_array_concat_in_loop:                        '[]'
+	unicorn_no_array_fill_with_reference_type:              '[]'
+	unicorn_no_array_from_fill:                             '[]'
+	unicorn_no_array_front_mutation:                        '[]'
+	unicorn_no_array_reduce:                                '[{"allowSimpleOperations":true}]'
+	unicorn_no_array_sort_for_min_max:                      '[]'
 	stylistic_jsx_child_element_spacing:                    '[]'
 	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
 	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
@@ -3111,6 +2536,124 @@ pub const default_options = {
 	unicorn_no_object_methods_with_collections: '[]'
 	unicorn_no_useless_set_construction: '[]'
 	unicorn_prefer_set_methods: '[]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
+	no_unsafe_class_instance_assignment:                    '[]'
+	no_unsafe_operand:                                      '[]'
+	no_unused_destructure_type_properties:                  '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
+	unicorn_no_useless_override:                            '[]'
+	unicorn_no_invalid_well_known_symbol_methods:           '[]'
+	unicorn_no_invalid_property_descriptor:                 '[]'
+	unicorn_prefer_object_define_properties:                '[]'
+	unicorn_no_error_property_assignment:                   '[]'
+	unicorn_no_caught_error_message_rewrite:                '[]'
+	unicorn_prefer_error_is_error:                          '[]'
+	unicorn_no_global_object_property_assignment:           '[]'
+	unicorn_no_top_level_assignment_in_function:            '[]'
+	unicorn_prefer_aggregate_error:                         '[]'
+	unicorn_prefer_smaller_scope:                           '[{"checkTypeAliases":true}]'
+	unicorn_no_top_level_side_effects:                      '[{"allow":{},"checkUnknownCalls":false}]'
+	unicorn_string_content:                                 '[{"patterns":{},"selectors":[]}]'
+	unicorn_prefer_literal_ascii:                           '[]'
+	unicorn_prefer_escaped_irregular_whitespace:            '[]'
+	unicorn_prefer_short_escape_sequences:                  '[]'
+	unicorn_prefer_named_character_references:              '[{"checkStrings":false}]'
+	unicorn_no_magic_escape_sequences:                      '[]'
+	unicorn_prefer_unicode_code_point_escapes:              '[]'
+	unicorn_number_literal_case:                            '[{"hexadecimalValue":"uppercase"}]'
+	unicorn_numeric_separators_style:                       '[{"onlyIfContainsSeparator":false,"binary":{"minimumDigits":0,"groupLength":4},"octal":{"minimumDigits":0,"groupLength":4},"hexadecimal":{"minimumDigits":0,"groupLength":2},"number":{"minimumDigits":5,"groupLength":3}}]'
+	unicorn_no_useless_concat:                              '[]'
+	unicorn_no_useless_template_literals:                   '[]'
+	unicorn_no_incorrect_template_string_interpolation:     '[]'
+	unicorn_prefer_string_coercion:                         '[]'
+	unicorn_prefer_string_repeat:                           '[{"minimumRepetitions":3}]'
+	unicorn_prefer_string_pad_start_end:                    '[]'
+	unicorn_no_unnecessary_string_trim:                     '[]'
+	unicorn_no_invalid_character_comparison:                '[]'
+	unicorn_prefer_regexp_escape:                           '[]'
+	unicorn_better_dom_traversing:                          '[]'
+	unicorn_dom_node_dataset:                               '[{"preferAttributes":false}]'
+	unicorn_prefer_dom_node_append:                         '[]'
+	unicorn_prefer_dom_node_html_methods:                   '[{"checkGetHTML":true,"checkSetHTML":false}]'
+	unicorn_prefer_dom_node_remove:                         '[]'
+	unicorn_prefer_dom_node_replace_children:               '[]'
+	unicorn_prefer_dom_node_text_content:                   '[]'
+	unicorn_prefer_modern_dom_apis:                         '[]'
+	unicorn_prefer_query_selector:                          '[{"allowWithVariables":false}]'
+	unicorn_prefer_scoped_selector:                         '[]'
+	unicorn_prefer_toggle_attribute:                        '[]'
+	unicorn_prefer_classlist_toggle:                        '[]'
+	unicorn_no_incorrect_query_selector:                    '[]'
+	unicorn_no_selector_as_dom_name:                        '[]'
+	unicorn_no_invalid_dom_token:                           '[]'
+	unicorn_require_css_escape:                             '[{"checkAllSelectors":false}]'
+	unicorn_no_invalid_boolean_attribute_value:             '[]'
+	unicorn_no_unsafe_dom_html:                             '[]'
+	unicorn_prefer_keyboard_event_key:                      '[]'
+	css_font_family_fallbacks:                              '[]'
+	css_no_duplicate_imports:                               '[]'
+	css_no_duplicate_keyframe_selectors:                    '[]'
+	css_no_empty_blocks:                                    '[]'
+	css_no_important:                                       '[]'
+	css_no_invalid_at_rule_placement:                       '[]'
+	css_no_invalid_at_rules:                                '[]'
+	css_no_invalid_named_grid_areas:                        '[]'
+	css_no_invalid_properties:                              '[{"allowUnknownVariables":false}]'
+	css_no_unmatchable_selectors:                           '[]'
+	css_prefer_logical_properties:                          '[{"allowProperties":[],"allowUnits":[]}]'
+	css_relative_font_units:                                '[{"allowUnits":["rem"]}]'
+	css_selector_complexity:                                '[{"maxIds":1.7976931348623157e+308,"maxClasses":1.7976931348623157e+308,"maxTypes":1.7976931348623157e+308,"maxAttributes":1.7976931348623157e+308,"maxPseudoClasses":1.7976931348623157e+308,"maxUniversals":1.7976931348623157e+308,"maxCompounds":1.7976931348623157e+308,"maxCombinators":1.7976931348623157e+308,"disallowCombinators":[],"disallowPseudoClasses":[],"disallowPseudoElements":[],"disallowAttributes":[],"disallowAttributeMatchers":[]}]'
+	css_use_baseline:                                       '[{"available":"widely","allowAtRules":[],"allowFunctions":[],"allowMediaConditions":[],"allowProperties":[],"allowPropertyValues":{},"allowSelectors":[],"allowUnits":[]}]'
+	css_use_layers:                                         '[{"allowUnnamedLayers":false,"requireImportLayers":true,"layerNamePattern":""}]'
+	unicorn_no_array_splice:                                '[]'
+	unicorn_no_unnecessary_splice:                          '[]'
+	unicorn_no_confusing_array_splice:                      '[]'
+	unicorn_no_confusing_array_with:                        '[]'
+	unicorn_no_return_array_push:                           '[]'
+	unicorn_no_magic_array_flat_depth:                      '[]'
+	unicorn_no_negated_array_predicate:                     '[]'
+	unicorn_no_unnecessary_array_flat_map:                  '[]'
+	unicorn_no_boolean_sort_comparator:                     '[]'
+	unicorn_require_array_sort_compare:                     '[]'
+	unicorn_prefer_simple_sort_comparator:                  '[]'
+	unicorn_prefer_single_array_predicate:                  '[]'
+	unicorn_prefer_flat_math_min_max:                       '[]'
+	unicorn_no_two_element_array_literal_loop:              '[]'
+	unicorn_prefer_add_event_listener:                      '[{"excludedPackages":["koa","sax"]}]'
+	unicorn_prefer_add_event_listener_options:              '[]'
+	unicorn_no_invalid_remove_event_listener:               '[]'
+	unicorn_no_late_current_target_access:                  '[]'
+	unicorn_no_late_event_control:                          '[]'
+	unicorn_no_prevent_default_in_passive_listener:         '[]'
+	unicorn_require_passive_events:                         '[]'
+	unicorn_prefer_abort_signal_any:                        '[]'
+	unicorn_prefer_abort_signal_timeout:                    '[]'
+	unicorn_prefer_event_target:                            '[]'
+	unicorn_explicit_timer_delay:                           '["always"]'
+	unicorn_prefer_queue_microtask:                         '[{"checkSetImmediate":false,"checkSetTimeout":false}]'
+	unicorn_prefer_location_assign:                         '[]'
+	unicorn_no_document_cookie:                             '[]'
+	unicorn_no_canvas_to_image:                             '[]'
+	unicorn_no_blob_to_file:                                '[]'
+	unicorn_prefer_observer_apis:                           '[]'
+	unicorn_require_post_message_target_origin:             '[]'
+	unicorn_prefer_path2d:                                  '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3156,6 +2699,12 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
+	// (svelte_merge_fixes: it goes from the script to the template).
+	fix_in_file bool
+	// The id of the rule in ESLint's lines, when the configuration has another name for its plugin
+	// (CssOptions.plugin).
+	listed_id string
 }
 
 // problem_rule is the `rule` of the problems ESLint reports without a rule (`ruleId: null`).
@@ -3227,6 +2776,8 @@ pub:
 	// configurations (TypeSource implicit) have a program when a rule needs types.
 	program_ast bool
 	no_program  bool
+	// css is what the configuration says of a .css file.
+	css CssOptions
 pub mut:
 	// program_directory is the current directory of ESLint's program, which `from: "file"` type
 	// specifiers are relative to, when it is not the directory of the tsconfig (see specifiers.v).
@@ -3261,7 +2812,12 @@ pub fn (f &Finding) eslint_id() string {
 	if f.text != '' {
 		return if f.rule == problem_rule { '' } else { f.rule }
 	}
-	return f.rule
+	return f.listed_rule()
+}
+
+// listed_rule is the name of the rule where a finding is printed.
+pub fn (f &Finding) listed_rule() string {
+	return if f.listed_id == '' { f.rule } else { f.listed_id }
 }
 
 // Fix is ESLint's fix of a report: the bytes [start, end) of the source become `text`. A rule that
@@ -4482,6 +4038,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_no_array_concat_in_loop { unacil_messages }
+		unicorn_no_array_fill_with_reference_type { unafrt_messages }
+		unicorn_no_array_from_fill { unaff_messages }
+		unicorn_no_array_front_mutation { unafm_messages }
+		unicorn_no_array_reduce { unared_messages }
+		unicorn_no_array_sort_for_min_max { unasmm_messages }
 		stylistic_jsx_child_element_spacing { sjces_messages }
 		stylistic_jsx_closing_bracket_location { sjcbl_messages }
 		stylistic_jsx_closing_tag_location { sjctl_messages }
@@ -4508,6 +4070,124 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_object_methods_with_collections { unobjcol_messages }
 		unicorn_no_useless_set_construction { unusetcon_messages }
 		unicorn_prefer_set_methods { upsetmeth_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
+		no_unsafe_class_instance_assignment { nucia_messages }
+		no_unsafe_operand { nuop_messages }
+		no_unused_destructure_type_properties { nudt_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
+		unicorn_class_reference_in_static_methods { uncrs_messages }
+		unicorn_consistent_class_member_order { unccm_messages }
+		unicorn_no_undeclared_class_members { unucm_messages }
+		unicorn_prefer_private_class_fields { unppf_messages }
+		unicorn_no_this_outside_of_class { unthis_messages }
+		unicorn_no_incomplete_accessor_override { uniao_messages }
+		unicorn_no_useless_override { unuo_messages }
+		unicorn_no_invalid_well_known_symbol_methods { uniwk_messages }
+		unicorn_no_invalid_property_descriptor { unipd_messages }
+		unicorn_prefer_object_define_properties { unpodp_messages }
+		unicorn_no_error_property_assignment { unepa_messages }
+		unicorn_no_caught_error_message_rewrite { uncem_messages }
+		unicorn_prefer_error_is_error { unpeie_messages }
+		unicorn_no_global_object_property_assignment { ungop_messages }
+		unicorn_no_top_level_assignment_in_function { untla_messages }
+		unicorn_prefer_aggregate_error { unpae_messages }
+		unicorn_prefer_smaller_scope { unpss_messages }
+		unicorn_no_top_level_side_effects { untse_messages }
+		unicorn_string_content { untxsc_messages }
+		unicorn_prefer_literal_ascii { untxla_messages }
+		unicorn_prefer_escaped_irregular_whitespace { untxiw_messages }
+		unicorn_prefer_short_escape_sequences { untxse_messages }
+		unicorn_prefer_named_character_references { untxnc_messages }
+		unicorn_no_magic_escape_sequences { untxme_messages }
+		unicorn_prefer_unicode_code_point_escapes { untxcp_messages }
+		unicorn_number_literal_case { untxnl_messages }
+		unicorn_numeric_separators_style { untxns_messages }
+		unicorn_no_useless_concat { untxuc_messages }
+		unicorn_no_useless_template_literals { untxtl_messages }
+		unicorn_no_incorrect_template_string_interpolation { untxti_messages }
+		unicorn_prefer_string_coercion { untxco_messages }
+		unicorn_prefer_string_repeat { untxsr_messages }
+		unicorn_prefer_string_pad_start_end { untxpd_messages }
+		unicorn_no_unnecessary_string_trim { untxtr_messages }
+		unicorn_no_invalid_character_comparison { untxic_messages }
+		unicorn_prefer_regexp_escape { untxre_messages }
+		unicorn_better_dom_traversing { ubdt_messages }
+		unicorn_dom_node_dataset { udnd_messages }
+		unicorn_prefer_dom_node_append { updna_messages }
+		unicorn_prefer_dom_node_html_methods { updnh_messages }
+		unicorn_prefer_dom_node_remove { updnr_messages }
+		unicorn_prefer_dom_node_replace_children { updnc_messages }
+		unicorn_prefer_dom_node_text_content { updnt_messages }
+		unicorn_prefer_modern_dom_apis { updma_messages }
+		unicorn_prefer_query_selector { updqs_messages }
+		unicorn_prefer_scoped_selector { updss_messages }
+		unicorn_prefer_toggle_attribute { updta_messages }
+		unicorn_prefer_classlist_toggle { updct_messages }
+		unicorn_no_incorrect_query_selector { udiq_messages }
+		unicorn_no_selector_as_dom_name { udsn_messages }
+		unicorn_no_invalid_dom_token { udit_messages }
+		unicorn_require_css_escape { udce_messages }
+		unicorn_no_invalid_boolean_attribute_value { udba_messages }
+		unicorn_no_unsafe_dom_html { uduh_messages }
+		unicorn_prefer_keyboard_event_key { udke_messages }
+		css_font_family_fallbacks { css_fff_messages }
+		css_no_duplicate_imports { css_ndi_messages }
+		css_no_duplicate_keyframe_selectors { css_ndk_messages }
+		css_no_empty_blocks { css_neb_messages }
+		css_no_important { css_ni_messages }
+		css_no_invalid_at_rule_placement { css_narp_messages }
+		css_no_invalid_at_rules { css_nia_messages }
+		css_no_invalid_named_grid_areas { css_nga_messages }
+		css_no_invalid_properties { css_nip_messages }
+		css_no_unmatchable_selectors { css_nus_messages }
+		css_prefer_logical_properties { css_plp_messages }
+		css_relative_font_units { css_rfu_messages }
+		css_selector_complexity { css_sc_messages }
+		css_use_baseline { css_ub_messages }
+		css_use_layers { css_ul_messages }
+		unicorn_no_array_splice { unaspl_messages }
+		unicorn_no_unnecessary_splice { ununs_messages }
+		unicorn_no_confusing_array_splice { uncas_messages }
+		unicorn_no_confusing_array_with { uncaw_messages }
+		unicorn_no_return_array_push { unrap_messages }
+		unicorn_no_magic_array_flat_depth { unmafd_messages }
+		unicorn_no_negated_array_predicate { unnap_messages }
+		unicorn_no_unnecessary_array_flat_map { unuafm_messages }
+		unicorn_no_boolean_sort_comparator { unbsc_messages }
+		unicorn_require_array_sort_compare { unrasc_messages }
+		unicorn_prefer_simple_sort_comparator { unpssc_messages }
+		unicorn_prefer_single_array_predicate { unpsap_messages }
+		unicorn_prefer_flat_math_min_max { unpfmm_messages }
+		unicorn_no_two_element_array_literal_loop { unteal_messages }
+		unicorn_prefer_add_event_listener { unevael_messages }
+		unicorn_prefer_add_event_listener_options { unevaelo_messages }
+		unicorn_no_invalid_remove_event_listener { unevirel_messages }
+		unicorn_no_late_current_target_access { unevlcta_messages }
+		unicorn_no_late_event_control { unevlec_messages }
+		unicorn_no_prevent_default_in_passive_listener { unevpdpl_messages }
+		unicorn_require_passive_events { unevrpe_messages }
+		unicorn_prefer_abort_signal_any { unevasa_messages }
+		unicorn_prefer_abort_signal_timeout { unevast_messages }
+		unicorn_prefer_event_target { unevpet_messages }
+		unicorn_explicit_timer_delay { unevetd_messages }
+		unicorn_prefer_queue_microtask { unevpqm_messages }
+		unicorn_prefer_location_assign { unevpla_messages }
+		unicorn_no_document_cookie { unevdc_messages }
+		unicorn_no_canvas_to_image { unevcti_messages }
+		unicorn_no_blob_to_file { unevbtf_messages }
+		unicorn_prefer_observer_apis { unevpoa_messages }
+		unicorn_require_post_message_target_origin { unevpmto_messages }
+		unicorn_prefer_path2d { unevp2d_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -4909,7 +4589,7 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		findings = c.svelte_move_findings(c.svelte_drop_wrapper_function_findings(root, findings))
 	}
 	findings = sort_rule_findings(findings, config.places, inline.added)
-	findings = c.apply_disable_directives(findings, inline, config)
+	findings = apply_disable_directives(c.src, findings, inline, config)
 	// The template's directive comments of a .vue file: the postprocess of eslint-plugin-vue's
 	// processor, with its rule on (vue_comment_directive.v).
 	if c.is_vue() {
@@ -4939,6 +4619,15 @@ pub fn rule_places(section map[string]json2.Any) map[string]int {
 	return first_indexes(section.keys())
 }
 
+// rule_place is the place of a rule in the order ESLint runs them: the one of the configuration, then
+// the one its comments add it in; without a configuration, the one of `names`.
+fn rule_place(rule string, places map[string]int, added []string) int {
+	return places[rule] or {
+		at := added.index(rule)
+		places.len + if at >= 0 { at } else { added.len + (rule_order[rule] or { -1 }) }
+	}
+}
+
 // sort_rule_findings orders the findings of several rules: by position, by the order in which the
 // rules report in ESLint and, within a rule, in the order the rule gave them, as ESLint keeps the
 // order of the reports at one position (switch-exhaustiveness-check reports a missing case before a
@@ -4949,10 +4638,7 @@ pub fn rule_places(section map[string]json2.Any) map[string]int {
 fn sort_rule_findings(findings []Finding, places map[string]int, added []string) []Finding {
 	mut ranks := []int{cap: findings.len}
 	for f in findings {
-		place := places[f.rule] or {
-			at := added.index(f.rule)
-			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
-		}
+		place := rule_place(f.rule, places, added)
 		phase := if f.rule == import_x_no_unused_modules && f.message_id == 'unused' {
 			unused_export_phase
 		} else {
@@ -5022,6 +4708,10 @@ const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	// The rules of @eslint/css run on the .css files (css_file.v).
+	if is_css_rule(rule) {
+		return []Finding{}
+	}
 	match rule {
 		no_floating_promises { return c.lint_no_floating_promises(root, abs_path, mut stats)! }
 		await_thenable { return c.lint_await_thenable(root, abs_path, mut stats)! }
@@ -8350,6 +8040,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
 		}
+		unicorn_no_array_concat_in_loop {
+			return c.lint_unicorn_no_array_concat_in_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_fill_with_reference_type {
+			return c.lint_unicorn_no_array_fill_with_reference_type(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_from_fill {
+			return c.lint_unicorn_no_array_from_fill(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_front_mutation {
+			return c.lint_unicorn_no_array_front_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_reduce {
+			return c.lint_unicorn_no_array_reduce(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_sort_for_min_max {
+			return c.lint_unicorn_no_array_sort_for_min_max(root, abs_path, mut stats)!
+		}
 		stylistic_jsx_child_element_spacing {
 			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
 		}
@@ -8428,6 +8136,315 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_prefer_set_methods {
 			return c.lint_unicorn_prefer_set_methods(root, abs_path, mut stats)!
 		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		no_unsafe_class_instance_assignment {
+			return c.lint_no_unsafe_class_instance_assignment(root, abs_path, mut stats)!
+		}
+		no_unsafe_operand {
+			return c.lint_no_unsafe_operand(root, abs_path, mut stats)!
+		}
+		no_unused_destructure_type_properties {
+			return c.lint_no_unused_destructure_type_properties(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
+		unicorn_class_reference_in_static_methods {
+			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_class_member_order {
+			return c.lint_unicorn_consistent_class_member_order(root, abs_path, mut stats)!
+		}
+		unicorn_no_undeclared_class_members {
+			return c.lint_unicorn_no_undeclared_class_members(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_private_class_fields {
+			return c.lint_unicorn_prefer_private_class_fields(root, abs_path, mut stats)!
+		}
+		unicorn_no_this_outside_of_class {
+			return c.lint_unicorn_no_this_outside_of_class(root, abs_path, mut stats)!
+		}
+		unicorn_no_incomplete_accessor_override {
+			return c.lint_unicorn_no_incomplete_accessor_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_override {
+			return c.lint_unicorn_no_useless_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_well_known_symbol_methods {
+			return c.lint_unicorn_no_invalid_well_known_symbol_methods(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_property_descriptor {
+			return c.lint_unicorn_no_invalid_property_descriptor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_define_properties {
+			return c.lint_unicorn_prefer_object_define_properties(root, abs_path, mut stats)!
+		}
+		unicorn_no_error_property_assignment {
+			return c.lint_unicorn_no_error_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_caught_error_message_rewrite {
+			return c.lint_unicorn_no_caught_error_message_rewrite(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_error_is_error {
+			return c.lint_unicorn_prefer_error_is_error(root, abs_path, mut stats)!
+		}
+		unicorn_no_global_object_property_assignment {
+			return c.lint_unicorn_no_global_object_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_assignment_in_function {
+			return c.lint_unicorn_no_top_level_assignment_in_function(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_aggregate_error {
+			return c.lint_unicorn_prefer_aggregate_error(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_smaller_scope {
+			return c.lint_unicorn_prefer_smaller_scope(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_side_effects {
+			return c.lint_unicorn_no_top_level_side_effects(root, abs_path, mut stats)!
+		}
+		unicorn_string_content {
+			return c.lint_unicorn_string_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_literal_ascii {
+			return c.lint_unicorn_prefer_literal_ascii(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_escaped_irregular_whitespace {
+			return c.lint_unicorn_prefer_escaped_irregular_whitespace(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_short_escape_sequences {
+			return c.lint_unicorn_prefer_short_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_named_character_references {
+			return c.lint_unicorn_prefer_named_character_references(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_escape_sequences {
+			return c.lint_unicorn_no_magic_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_unicode_code_point_escapes {
+			return c.lint_unicorn_prefer_unicode_code_point_escapes(root, abs_path, mut stats)!
+		}
+		unicorn_number_literal_case {
+			return c.lint_unicorn_number_literal_case(root, abs_path, mut stats)!
+		}
+		unicorn_numeric_separators_style {
+			return c.lint_unicorn_numeric_separators_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_concat {
+			return c.lint_unicorn_no_useless_concat(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_template_literals {
+			return c.lint_unicorn_no_useless_template_literals(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_template_string_interpolation {
+			return c.lint_unicorn_no_incorrect_template_string_interpolation(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_coercion {
+			return c.lint_unicorn_prefer_string_coercion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_repeat {
+			return c.lint_unicorn_prefer_string_repeat(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_pad_start_end {
+			return c.lint_unicorn_prefer_string_pad_start_end(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_string_trim {
+			return c.lint_unicorn_no_unnecessary_string_trim(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_character_comparison {
+			return c.lint_unicorn_no_invalid_character_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_regexp_escape {
+			return c.lint_unicorn_prefer_regexp_escape(root, abs_path, mut stats)!
+		}
+		unicorn_better_dom_traversing {
+			return c.lint_unicorn_better_dom_traversing(root, abs_path, mut stats)!
+		}
+		unicorn_dom_node_dataset {
+			return c.lint_unicorn_dom_node_dataset(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_append {
+			return c.lint_unicorn_prefer_dom_node_append(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_html_methods {
+			return c.lint_unicorn_prefer_dom_node_html_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_remove {
+			return c.lint_unicorn_prefer_dom_node_remove(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_replace_children {
+			return c.lint_unicorn_prefer_dom_node_replace_children(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_text_content {
+			return c.lint_unicorn_prefer_dom_node_text_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_modern_dom_apis {
+			return c.lint_unicorn_prefer_modern_dom_apis(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_query_selector {
+			return c.lint_unicorn_prefer_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_scoped_selector {
+			return c.lint_unicorn_prefer_scoped_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_toggle_attribute {
+			return c.lint_unicorn_prefer_toggle_attribute(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_classlist_toggle {
+			return c.lint_unicorn_prefer_classlist_toggle(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_query_selector {
+			return c.lint_unicorn_no_incorrect_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_no_selector_as_dom_name {
+			return c.lint_unicorn_no_selector_as_dom_name(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_dom_token {
+			return c.lint_unicorn_no_invalid_dom_token(root, abs_path, mut stats)!
+		}
+		unicorn_require_css_escape {
+			return c.lint_unicorn_require_css_escape(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_boolean_attribute_value {
+			return c.lint_unicorn_no_invalid_boolean_attribute_value(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_dom_html {
+			return c.lint_unicorn_no_unsafe_dom_html(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_keyboard_event_key {
+			return c.lint_unicorn_prefer_keyboard_event_key(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_splice {
+			return c.lint_unicorn_no_array_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_splice {
+			return c.lint_unicorn_no_unnecessary_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_splice {
+			return c.lint_unicorn_no_confusing_array_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_with {
+			return c.lint_unicorn_no_confusing_array_with(root, abs_path, mut stats)!
+		}
+		unicorn_no_return_array_push {
+			return c.lint_unicorn_no_return_array_push(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_array_flat_depth {
+			return c.lint_unicorn_no_magic_array_flat_depth(root, abs_path, mut stats)!
+		}
+		unicorn_no_negated_array_predicate {
+			return c.lint_unicorn_no_negated_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_array_flat_map {
+			return c.lint_unicorn_no_unnecessary_array_flat_map(root, abs_path, mut stats)!
+		}
+		unicorn_no_boolean_sort_comparator {
+			return c.lint_unicorn_no_boolean_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_require_array_sort_compare {
+			return c.lint_unicorn_require_array_sort_compare(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_simple_sort_comparator {
+			return c.lint_unicorn_prefer_simple_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_array_predicate {
+			return c.lint_unicorn_prefer_single_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_flat_math_min_max {
+			return c.lint_unicorn_prefer_flat_math_min_max(root, abs_path, mut stats)!
+		}
+		unicorn_no_two_element_array_literal_loop {
+			return c.lint_unicorn_no_two_element_array_literal_loop(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener {
+			return c.lint_unicorn_prefer_add_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener_options {
+			return c.lint_unicorn_prefer_add_event_listener_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_remove_event_listener {
+			return c.lint_unicorn_no_invalid_remove_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_current_target_access {
+			return c.lint_unicorn_no_late_current_target_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_event_control {
+			return c.lint_unicorn_no_late_event_control(root, abs_path, mut stats)!
+		}
+		unicorn_no_prevent_default_in_passive_listener {
+			return c.lint_unicorn_no_prevent_default_in_passive_listener(root, abs_path, mut stats)!
+		}
+		unicorn_require_passive_events {
+			return c.lint_unicorn_require_passive_events(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_abort_signal_any {
+			return c.lint_unicorn_prefer_abort_signal_any(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_abort_signal_timeout {
+			return c.lint_unicorn_prefer_abort_signal_timeout(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_event_target {
+			return c.lint_unicorn_prefer_event_target(root, abs_path, mut stats)!
+		}
+		unicorn_explicit_timer_delay {
+			return c.lint_unicorn_explicit_timer_delay(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_queue_microtask {
+			return c.lint_unicorn_prefer_queue_microtask(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_location_assign {
+			return c.lint_unicorn_prefer_location_assign(root, abs_path, mut stats)!
+		}
+		unicorn_no_document_cookie {
+			return c.lint_unicorn_no_document_cookie(root, abs_path, mut stats)!
+		}
+		unicorn_no_canvas_to_image {
+			return c.lint_unicorn_no_canvas_to_image(root, abs_path, mut stats)!
+		}
+		unicorn_no_blob_to_file {
+			return c.lint_unicorn_no_blob_to_file(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_observer_apis {
+			return c.lint_unicorn_prefer_observer_apis(root, abs_path, mut stats)!
+		}
+		unicorn_require_post_message_target_origin {
+			return c.lint_unicorn_require_post_message_target_origin(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_path2d {
+			return c.lint_unicorn_prefer_path2d(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -8446,13 +8463,14 @@ mut:
 	syntax_baseline int = -1
 	// rows_from_typescript: the file's rows are TypeScript's parse (parser_source.v).
 	rows_from_typescript                    bool
-	no_implicit_this                        bool // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
-	strict_null_checks                      bool // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
-	no_unchecked_indexed_access             bool // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
-	no_property_access_from_index_signature bool // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
-	exact_optional_property_types           bool // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
-	decorator_metadata                      bool // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
-	project                                 string
+	no_implicit_this                        bool   // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
+	strict_null_checks                      bool   // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
+	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
+	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
+	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
+	project                                 u64    // the project's handle, which the requests take
+	project_id                              string // its id: the path of its tsconfig
 	src                                     string
 	tokens                                  TokenEnds                          // token ends of the file (per file)
 	node_index                              treesitter.NodeIndex               // nodes of the file by kind (per file)
@@ -8620,6 +8638,9 @@ mut:
 	// from its V* nodes, while a wrapper rule runs on a snippet: their parent is none of the
 	// snippet's.
 	vue_wrap_roots map[u64]bool
+	// vue_wrap_text is where that snippet is in the file (vue_wrap.v), for the rules that compare the
+	// code with the text of the file.
+	vue_wrap_text VueWrapText
 	// regex_cache: the regular expressions a rule compiles from its options, by flags and pattern,
 	// compiled once for the whole run (cached_js_regex)
 	regex_cache map[string]jsregexp.JsRegex
@@ -8671,11 +8692,14 @@ pub fn (mut c Checker) share_declaration_asts(asts &DeclarationAsts) {
 	c.shared_asts = asts
 }
 
-pub fn new_checker(client &Client, snapshot int, project string, options CompilerOptions) !&Checker {
+// new_checker is a checker for the files of a project of the snapshot.
+pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !&Checker {
+	options := project.compiler_options()
 	mut checker := &Checker{
 		client:                                  client
 		snapshot:                                snapshot
-		project:                                 project
+		project:                                 project.handle
+		project_id:                              project.id
 		no_implicit_this:                        options.no_implicit_this_enabled()
 		strict_null_checks:                      options.strict_null_checks_enabled()
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
@@ -8807,7 +8831,8 @@ fn (mut c Checker) make_snapshot() ! {
 	for p in snap.projects {
 		if tsgo.path_key(p.id) == key || tsgo.path_key(p.config_file_name) == key {
 			c.snapshot = snap.snapshot
-			c.project = p.id
+			c.project = p.handle
+			c.project_id = p.id
 			c.snapshot_tsconfig = ''
 			c.snapshot_made = true
 			return

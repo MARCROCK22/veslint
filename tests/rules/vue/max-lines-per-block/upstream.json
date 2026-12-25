@@ -1,4 +1,4 @@
-{"rule": "vue/max-lines-per-block", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/max-lines-per-block.test.ts"],
+{"rule": "vue/max-lines-per-block", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/max-lines-per-block.test.ts"],
 "messages": {"tooManyLines":"Block has too many lines ({{lineCount}}). Maximum allowed is {{limit}}."},
 "cases": [
 {"id":"max-lines-per-block/v0","kind":"valid","code":"\n      <script>\n        console.log(1)\n      </script>\n      <template>\n        <div></div>\n      </template>\n      ","options":[{"template":1}],"parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

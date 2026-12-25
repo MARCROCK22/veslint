@@ -2,3 +2,5 @@ tests/rules/vue/no-props-shadow/cases.vue:5:7	vue/no-props-shadow	shadow	Declara
 tests/rules/vue/no-props-shadow/cases.vue:6:10	vue/no-props-shadow	shadow	Declaration of 'baz' shadows the prop with the same name.
 tests/rules/vue/no-props-shadow/cases.vue:8:7	vue/no-props-shadow	shadow	Declaration of 'fn' shadows the prop with the same name.
 tests/rules/vue/no-props-shadow/destructure/cases.vue:2:7	vue/no-props-shadow	shadow	Declaration of 'a' shadows the prop with the same name.
+tests/rules/vue/no-props-shadow/v10-14/cases.vue:3:23	vue/no-props-shadow	shadow	Declaration of 'value' shadows the prop with the same name.
+tests/rules/vue/no-props-shadow/v10-14/cases.vue:7:6	vue/no-props-shadow	shadow	Declaration of 'both' shadows the prop with the same name.

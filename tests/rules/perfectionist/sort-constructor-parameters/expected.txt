@@ -1,0 +1,21 @@
+tests/rules/perfectionist/sort-constructor-parameters/groups/cases.ts:6:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "b" (protected-parameter) to come before "z" (unknown).
+tests/rules/perfectionist/sort-constructor-parameters/groups/cases.ts:8:15	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "d" to come before "c".
+tests/rules/perfectionist/sort-constructor-parameters/groups/cases.ts:9:12	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "e" (decorated-parameter) to come before "d" (services).
+tests/rules/perfectionist/sort-constructor-parameters/groups/cases.ts:10:5	perfectionist/sort-constructor-parameters	missedSpacingBetweenConstructorParametersMembers	Missed spacing between "e" and "f".
+tests/rules/perfectionist/sort-constructor-parameters/groups/cases.ts:11:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "g" (private-readonly-parameter) to come before "f" (readonly-parameter).
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:5:26	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "c".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:8:43	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:13:38	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:16:54	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:19:42	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:22:41	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "[x, w]" to come before "{ z, y }: { z: 1; y: 2 }".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:28:13	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:32:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:47:49	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:48:26	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/newlines/cases.ts:5:5	perfectionist/sort-constructor-parameters	extraSpacingBetweenConstructorParametersMembers	Extra spacing between "b2" and "b10".
+tests/rules/perfectionist/sort-constructor-parameters/newlines/cases.ts:6:5	perfectionist/sort-constructor-parameters	missedSpacingBetweenConstructorParametersMembers	Missed spacing between "b10" and "c".
+tests/rules/perfectionist/sort-constructor-parameters/not-in-groups/cases.ts:2:45	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "b" (unknown) to come before "c" (private-parameter).
+tests/rules/perfectionist/sort-constructor-parameters/not-in-groups/cases.ts:2:56	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "a" (private-parameter) to come before "b" (unknown).
+tests/rules/perfectionist/sort-constructor-parameters/selector/cases.ts:1:33	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "bbbb" to come before "a".
+tests/rules/perfectionist/sort-constructor-parameters/selector/cases.ts:6:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "xc" to come before "xd".
