@@ -244,13 +244,13 @@ fn js_hiding(value json2.Any, hidden map[string]json2.Any, parents []string) jso
 
 fn js_hidden_value(hidden map[string]json2.Any, path []string) ?json2.Any {
 	for place, value in hidden {
-		names := place.split('.')
-		if names.len != path.len {
+		steps := place.split('.')
+		if steps.len != path.len {
 			continue
 		}
 		mut fits := true
-		for i, name in names {
-			fits = fits && (name == '*' || name == path[i])
+		for i, step in steps {
+			fits = fits && (step == '*' || step == path[i])
 		}
 		if fits {
 			return value
