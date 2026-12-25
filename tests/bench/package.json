@@ -1,1 +1,1 @@
-{"private": true, "dependencies": {"oxlint": "1.94.0", "oxlint-tsgolint": "7.0.2007", "@biomejs/biome": "2.6.8"}}
+{"private": true, "dependencies": {"oxlint": "1.99.0", "oxlint-tsgolint": "7.1.2000", "@biomejs/biome": "2.6.12"}}

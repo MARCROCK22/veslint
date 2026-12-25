@@ -21,47 +21,47 @@
 <text class="title" x="24" y="38">In the editor: 56 rules of @eslint/js and typescript-eslint recommended</text>
 <text class="sub" x="24" y="58">Median time to re-lint one large file after an edit, in a long-lived process (less is better):</text>
 <text class="sub" x="24" y="74">veslint --server, ESLint kept alive as its VS Code extension does, oxlint --lsp, Biome lsp-proxy.</text>
-<text class="sub" x="24" y="90">Intel Core i3-4150T CPU, 4 CPUs, Linux. Each panel has its own scale.</text>
-<text class="panel" x="24" y="121">zod<tspan class="sub" dx="8">src/v4/core/schemas.ts, 5,226 lines</tspan></text>
+<text class="sub" x="24" y="90">Each panel has its own scale.</text>
+<text class="panel" x="24" y="121">zod<tspan class="sub" dx="8">src/v4/core/schemas.ts, 5,226 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="146" text-anchor="end">ESLint</text>
-<path class="rest" d="M116,132h339.5113636363637a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-339.5113636363637z"/>
-<text class="value" x="467.5113636363637" y="146">327 ms</text>
+<path class="rest" d="M116,132h325.1696621135874a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-325.1696621135874z"/>
+<text class="value" x="453.1696621135874" y="146">248 ms</text>
 <text class="tool accent-text" x="106" y="174" text-anchor="end">veslint</text>
-<path class="accent" d="M116,160h36.78409090909091a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-36.78409090909091z"/>
-<text class="value" x="164.7840909090909" y="174">39 ms</text>
+<path class="accent" d="M116,160h33.771387491013655a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-33.771387491013655z"/>
+<text class="value" x="161.77138749101366" y="174">28 ms</text>
 <text class="tool" x="106" y="202" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,188h105.63352272727273a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-105.63352272727273z"/>
-<text class="value" x="233.63352272727275" y="202">104 ms</text>
+<path class="rest" d="M116,188h4.777857656362329a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-4.777857656362329z"/>
+<text class="value" x="132.77785765636233" y="202">6.6 ms</text>
 <text class="tool" x="106" y="230" text-anchor="end">Biome</text>
 <path class="rest" d="M116,216h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="230">352 ms</text>
+<text class="value" x="494" y="230">278 ms</text>
 <line class="axis" x1="116" y1="128" x2="116" y2="238"/>
-<text class="panel" x="24" y="273">recharts<tspan class="sub" dx="8">src/state/selectors/axisSelectors.ts, 2,417 lines</tspan></text>
+<text class="panel" x="24" y="273">recharts<tspan class="sub" dx="8">src/state/selectors/axisSelectors.ts, 2,417 lines (AMD EPYC 9V45, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="298" text-anchor="end">ESLint</text>
-<path class="rest" d="M116,284h155.5769104624467a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-155.5769104624467z"/>
-<text class="value" x="283.5769104624467" y="298">132 ms</text>
+<path class="rest" d="M116,284h92.74508291554184a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-92.74508291554184z"/>
+<text class="value" x="220.74508291554184" y="298">68 ms</text>
 <text class="tool accent-text" x="106" y="326" text-anchor="end">veslint</text>
-<path class="accent" d="M116,312h19.178091177435228a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-19.178091177435228z"/>
-<text class="value" x="147.17809117743522" y="326">19 ms</text>
+<path class="accent" d="M116,312h8.55688391824142a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-8.55688391824142z"/>
+<text class="value" x="136.55688391824143" y="326">8.8 ms</text>
 <text class="tool" x="106" y="354" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,340h1.9416202033453593a1.9416202033453593,1.9416202033453593 0 0 1 1.9416202033453593,1.9416202033453593v14.11675959330928a1.9416202033453593,1.9416202033453593 0 0 1 -1.9416202033453593,1.9416202033453593h-1.9416202033453593z"/>
-<text class="value" x="127.88324040669072" y="354">3.2 ms</text>
+<path class="rest" d="M116,340h1a1,1 0 0 1 1,1v16a1,1 0 0 1 -1,1h-1z"/>
+<text class="value" x="126" y="354">1.3 ms</text>
 <text class="tool" x="106" y="382" text-anchor="end">Biome</text>
 <path class="rest" d="M116,368h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="382">305 ms</text>
+<text class="value" x="494" y="382">259 ms</text>
 <line class="axis" x1="116" y1="280" x2="116" y2="390"/>
-<text class="panel" x="24" y="425">TypeScript compiler<tspan class="sub" dx="8">src/compiler/parser.ts, 10,823 lines</tspan></text>
+<text class="panel" x="24" y="425">TypeScript compiler<tspan class="sub" dx="8">src/compiler/parser.ts, 10,823 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="450" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,436h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="450">632 ms</text>
+<text class="value" x="494" y="450">497 ms</text>
 <text class="tool accent-text" x="106" y="478" text-anchor="end">veslint</text>
-<path class="accent" d="M116,464h59.04224015187471a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-59.04224015187471z"/>
-<text class="value" x="187.0422401518747" y="478">108 ms</text>
+<path class="accent" d="M116,464h55.2327829238824a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-55.2327829238824z"/>
+<text class="value" x="183.23278292388238" y="478">80 ms</text>
 <text class="tool" x="106" y="506" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,492h58.22274956494225a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-58.22274956494225z"/>
-<text class="value" x="186.22274956494226" y="506">106 ms</text>
+<path class="rest" d="M116,492h6.654450261780104a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-6.654450261780104z"/>
+<text class="value" x="134.65445026178008" y="506">14 ms</text>
 <text class="tool" x="106" y="534" text-anchor="end">Biome</text>
-<path class="rest" d="M116,520h232.8327796234773a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-232.8327796234773z"/>
-<text class="value" x="360.83277962347734" y="534">405 ms</text>
+<path class="rest" d="M116,520h226.9706000805477a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-226.9706000805477z"/>
+<text class="value" x="354.9706000805477" y="534">310 ms</text>
 <line class="axis" x1="116" y1="432" x2="116" y2="542"/>
 </svg>

@@ -3,34 +3,38 @@
 # that need types) and Biome, on the sources of real projects. Not part of
 # `make test`; the README's "Speed" section shows its results (tools/bench_chart.mjs draws them).
 #
-#   tests/bench/run.sh                     # zod, recharts and the TypeScript compiler
+#   tests/bench/run.sh                     # zod, recharts, the TypeScript compiler and the stylesheets
 #   tests/bench/run.sh zod                 # one project
+#   VESLINT=/a/veslint tests/bench/run.sh  # another veslint than the one of the checkout (a release)
 #   RUNS=10 WARMUP=2 tests/bench/run.sh    # hyperfine's runs and warmup runs (5 and 1)
 #   EDITS=20 tests/bench/run.sh            # edits timed in the editor case (10)
 #
-# Three sets of rules:
+# Four sets of rules:
 #   - syntactic: rules without type information, the ones of @eslint/js's and typescript-eslint's
 #     `recommended` that every tool has (tests/bench/syntactic-rules.json, made by
 #     tools/bench_rules.mjs: 56 of 69; Biome's names are the ones `biome migrate eslint` gives);
 #   - floating: @typescript-eslint/no-floating-promises alone, which every tool has (Biome's
 #     nursery/noFloatingPromises, which infers types itself, without TypeScript);
 #   - typed: the 23 rules of typescript-eslint's recommendedTypeChecked that need types (Biome has 3
-#     of them: it is left out).
+#     of them: it is left out);
+#   - css: the `recommended` rules of @eslint/css on published stylesheets (`stylesheets`, the packages
+#     of tests/oracles/css-corpus), which ESLint and veslint have: oxlint does not read CSS, and Biome's
+#     rules for it are others.
 # Every tool lints the same files with the same tsconfig.json (oxlint takes the tsconfig.json closest
 # to each file, so the projects are copied, with hard links, into build/bench/projects with one
 # tsconfig.json each) and its default number of threads. ESLint and veslint read the same
 # eslint.config.mjs; ESLint uses typescript-eslint's project service, veslint tsgo, oxlint tsgolint,
 # Biome its own inference.
 #
-# The editor case (tests/bench/server.py), for the sets syntactic and typed: each tool's long-lived
+# The editor case (tests/bench/server.py), for every set but floating: each tool's long-lived
 # process (veslint --server, ESLint kept alive as the VS Code extension keeps it, oxlint --lsp, Biome
 # lsp-proxy) opens one large file of the project, then the file is edited EDITS times (unsaved text)
 # and each edit is timed until its problems come back.
 #
-# It needs hyperfine, node, the projects of tests/eval_project.sh in build/eval (run it once for each),
-# the ESLint of build/eval/spider-byte (tests/eval_spider_byte.sh) and the other tools, installed in
-# build/bench by `npm ci` of tests/bench/package.json (done here when missing). It writes
-# build/bench/results/ and build/bench/results.json.
+# It needs hyperfine, node, bun and the packages of `tests/oracles/setup.sh eval css-deps css-corpus`;
+# the projects are those of tests/eval_project.sh, and the other tools those of tests/bench/package.json
+# (both installed here when missing). It writes build/bench/results/ and build/bench/results.json.
+# tests/bench/lab.sh measures a release in GitHub Actions, a machine for each project.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
@@ -41,10 +45,11 @@ WARMUP=${WARMUP:-1}
 EDITS=${EDITS:-10}
 ESLINT_DIR=$ROOT/build/eval/spider-byte/node_modules
 PROJECTS=("$@")
-[[ ${#PROJECTS[@]} -gt 0 ]] || PROJECTS=(zod recharts typescript)
+[[ ${#PROJECTS[@]} -gt 0 ]] || PROJECTS=(zod recharts typescript stylesheets)
+export VESLINT=${VESLINT:-$ROOT/veslint}
 
 command -v hyperfine > /dev/null || { echo "hyperfine is needed" >&2; exit 2; }
-[[ -x $ROOT/veslint ]] || { echo "build veslint first (make veslint)" >&2; exit 2; }
+[[ -x $VESLINT ]] || { echo "build veslint first (make veslint)" >&2; exit 2; }
 if [[ ! -x $BENCH/node_modules/.bin/oxlint ]]; then
 	mkdir -p "$BENCH"
 	cp tests/bench/package.json tests/bench/package-lock.json "$BENCH/"
@@ -56,11 +61,10 @@ export OXLINT_TSGOLINT_PATH=$BENCH/node_modules/@oxlint-tsgolint/linux-x64/tsgol
 # resolved configuration, so the timed runs (after hyperfine's warmup) reuse it, as an editor or a
 # second run does.
 export VESLINT_ESLINT_DIR=$ROOT/build/eval/spider-byte
-mkdir -p "$OUT"
+mkdir -p "$OUT" "$BENCH/projects"
 
 # The configurations of each set of rules, one per tool.
-SETS=(syntactic floating typed)
-for set in "${SETS[@]}"; do
+for set in syntactic floating typed; do
 	mkdir -p "$BENCH/configs/$set"
 	node - "$ESLINT_DIR" "$BENCH/configs/$set" "$set" "$ROOT/tests/bench/syntactic-rules.json" << 'JS'
 const { createRequire } = require('node:module');
@@ -113,12 +117,33 @@ export default [{
 `);
 JS
 done
+mkdir -p "$BENCH/configs/css"
+cat > "$BENCH/configs/css/eslint.config.mjs" << JS
+import css from '$ROOT/build/upstream/css-deps/node_modules/@eslint/css/dist/index.js';
+export default [{ files: ['**/*.css'], plugins: { css }, language: 'css/css', rules: css.configs.recommended.rules }];
+JS
+
+# The stylesheets of the packages of css-corpus, but the minified ones and the tests of a parser.
+stylesheets() {
+	local from=$ROOT/build/upstream/css-corpus/node_modules file
+	[[ -d $from ]] || { echo "build/upstream/css-corpus is missing: tests/oracles/setup.sh css-corpus" >&2; exit 2; }
+	DIR=$BENCH/projects/stylesheets
+	rm -rf "$DIR/src"
+	(cd "$from" && find . -type f -name '*.css' -not -name '*.min.css' -not -path './postcss-parser-tests/*') | while read -r file; do
+		mkdir -p "$DIR/src/$(dirname "$file")"
+		cp "$from/$file" "$DIR/src/$file"
+	done
+}
 
 # The copy of a project (hard links) whose tsconfig.json is the one tests/eval_project.sh lints it
 # with, and no other tsconfig.json under its sources.
 prepare() {
 	local project=$1 source=$ROOT/build/eval/$1 copy=$BENCH/projects/$1
-	[[ -d $source ]] || { echo "build/eval/$project is missing: run tests/eval_project.sh $project once" >&2; exit 2; }
+	if [[ $project == stylesheets ]]; then
+		stylesheets
+		return
+	fi
+	[[ -d $source ]] || PREPARE=1 "$ROOT/tests/eval_project.sh" "$project"
 	[[ -d $copy ]] || cp -al "$source" "$copy"
 	case $project in
 	zod) DIR=$copy/packages/zod ;;
@@ -140,6 +165,7 @@ edited() {
 	zod) echo src/v4/core/schemas.ts ;;
 	recharts) echo src/state/selectors/axisSelectors.ts ;;
 	typescript) echo src/compiler/parser.ts ;;
+	stylesheets) echo src/bootstrap/dist/css/bootstrap.css ;;
 	esac
 }
 
@@ -149,6 +175,7 @@ sources() {
 	zod) find src -name '*.ts' -not -name '*.test.ts' -not -path '*/tests/*' -not -path '*/benchmarks/*' | LC_ALL=C sort ;;
 	recharts) find src \( -name '*.ts' -o -name '*.tsx' \) -not -name '*.d.ts' | LC_ALL=C sort ;;
 	typescript) find src -name '*.ts' -not -path 'src/lib/*' -not -name '*.d.ts' | LC_ALL=C sort ;;
+	stylesheets) find src -type f -name '*.css' | LC_ALL=C sort ;;
 	esac
 }
 
@@ -159,20 +186,25 @@ for project in "${PROJECTS[@]}"; do
 	lines=$(cat "${FILES[@]}" | wc -l)
 	edited_file=$(edited "$project")
 	echo "{\"project\": \"$project\", \"files\": ${#FILES[@]}, \"lines\": $lines, \"edited\": \"$edited_file\", \"editedLines\": $(wc -l < "$edited_file")}" > "$OUT/$project.json"
-	for set in "${SETS[@]}"; do
+	sets=(syntactic floating typed)
+	[[ $project != stylesheets ]] || sets=(css)
+	for set in "${sets[@]}"; do
 		C=$BENCH/configs/$set
 		type_aware=--type-aware
 		[[ $set == syntactic ]] && type_aware=''
 		# The language servers read the configuration of the workspace.
-		cp "$C/biome.json" "$DIR/biome.json"
-		cp "$C/.oxlintrc.json" "$DIR/.oxlintrc.json"
+		if [[ $set != css ]]; then
+			cp "$C/biome.json" "$DIR/biome.json"
+			cp "$C/.oxlintrc.json" "$DIR/.oxlintrc.json"
+		fi
 		declare -A COMMANDS=(
 			[eslint]="node $ESLINT_DIR/eslint/bin/eslint.js --config $C/eslint.config.mjs --format json ${FILES[*]}"
-			[veslint]="$ROOT/veslint --config $C/eslint.config.mjs ${FILES[*]}"
+			[veslint]="$VESLINT --config $C/eslint.config.mjs ${FILES[*]}"
 			[oxlint]="$BIN/oxlint $type_aware -c $C/.oxlintrc.json --format json ${FILES[*]}"
 		)
-		tools=(eslint veslint oxlint)
-		if [[ $set != typed ]]; then
+		tools=(eslint veslint)
+		[[ $set == css ]] || tools+=(oxlint)
+		if [[ $set == syntactic || $set == floating ]]; then
 			COMMANDS[biome]="$BIN/biome lint --reporter=json --max-diagnostics=none ${FILES[*]}"
 			tools+=(biome)
 		fi
@@ -200,12 +232,12 @@ for project in "${PROJECTS[@]}"; do
 done
 
 # build/bench/results.json: the machine, the versions and every measure.
-node - "$ROOT" "$OUT" "$BENCH/results.json" << 'JS'
+node - "$ROOT" "$OUT" "$BENCH/results.json" "$VESLINT" << 'JS'
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const [root, out, file] = process.argv.slice(2);
+const [root, out, file, veslint] = process.argv.slice(2);
 const version = (pkg, base) => JSON.parse(fs.readFileSync(path.join(base, pkg, 'package.json'), 'utf8')).version;
 const eslint = path.join(root, 'build/eval/spider-byte/node_modules');
 const bench = path.join(root, 'build/bench/node_modules');
@@ -245,8 +277,9 @@ fs.writeFileSync(file, JSON.stringify({
   date: new Date().toISOString().slice(0, 10),
   machine: { cpu: os.cpus()[0].model, cpus: os.cpus().length, memoryGiB: Math.round(os.totalmem() / 2 ** 30), os: `${os.type()} ${os.release()}`, node: process.version },
   versions: {
-    veslint: execFileSync(path.join(root, 'veslint'), ['--version'], { encoding: 'utf8' }).trim().split(' ').pop(),
+    veslint: execFileSync(veslint, ['--version'], { encoding: 'utf8' }).trim().split(' ').pop(),
     tsgo: version('typescript', path.join(root, 'node_modules')),
+    '@eslint/css': version('@eslint/css', path.join(root, 'build/upstream/css-deps/node_modules')),
     eslint: version('eslint', eslint), 'typescript-eslint': version('typescript-eslint', eslint), typescript: version('typescript', eslint),
     oxlint: version('oxlint', bench), 'oxlint-tsgolint': version('oxlint-tsgolint', bench), biome: version('@biomejs/biome', bench),
   },

@@ -136,7 +136,7 @@ def main():
     original = open(path, encoding='utf-8').read()
     start = time.perf_counter()
     if tool == 'veslint':
-        server = Lines([os.path.join(ROOT, 'veslint'), '--server'], cwd, lambda version, text: {
+        server = Lines([os.environ.get('VESLINT', os.path.join(ROOT, 'veslint')), '--server'], cwd, lambda version, text: {
             'id': version, 'files': [file], 'config': os.path.join(config_dir, 'eslint.config.mjs'),
             'texts': {path: text}, 'fixes': False})
         server.count = lambda answer: len(answer['stdout'].splitlines())
@@ -156,8 +156,9 @@ def main():
     problems = server.lint(1, original)
     first_ms = (time.perf_counter() - start) * 1000
     edits_ms = []
+    comment = '/* edit {} */' if file.endswith('.css') else '// edit {}'
     for n in range(2, int(edits) + 2):
-        text = original + ''.join(f'\n// edit {k}' for k in range(2, n + 1)) + '\n'
+        text = original + ''.join('\n' + comment.format(k) for k in range(2, n + 1)) + '\n'
         t0 = time.perf_counter()
         problems = server.lint(n, text)
         edits_ms.append((time.perf_counter() - t0) * 1000)
