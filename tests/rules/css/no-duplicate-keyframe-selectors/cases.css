@@ -1,0 +1,17 @@
+@keyframes a { from { color: red } to { color: blue } from { color: green } }
+@keyframes b { 0% { color: red } 100% { color: blue } from { color: green } to { color: green } }
+@keyframes c { 0%, 50% { color: red } 50%, 100% { color: blue } }
+@keyframes d { 0% { color: red } 0.0% { color: blue } 00% { color: blue } +0% { color: blue } }
+@keyframes e { FROM { color: red } from { color: blue } To { color: red } to { color: red } }
+@-webkit-keyframes f { from { color: red } from { color: blue } }
+@KEYFRAMES g { from { color: red } from { color: blue } }
+@keyframes h {
+	from { color: red }
+
+	from { color: blue } from { color: blue }
+}
+@keyframes i { from, from { color: red } }
+@keyframes "j" { 50% { color: red } 50% { color: red } }
+@keyframes k { entry 0% { color: red } entry 0% { color: red } exit 0% { color: red } }
+@keyframes a { from { color: red } to { color: blue } }
+@media print { @keyframes l { 10% { color: red } 10% { color: red } } }

@@ -9,6 +9,7 @@
 #   upr RULE...      the cases of upstream.json with veslint, as RuleTester checks them
 #   upcmp RULE...    ESLint and veslint on the same cases, line by line
 #   rule RULE...     cases, pin, upr and upcmp
+#   cross K/N        tests/rules/cross.sh, every rule on every fixture, on the K-th of N parts of them
 #   tables           generates again what depends on the list of rules (schemas, names, phases…)
 #   vtest FILE...    `v test`
 #   ves ARGS...      ./veslint ARGS
@@ -71,6 +72,11 @@ build() {
 		finish 1
 	fi
 	grep -E '^time' "$out/build.txt"
+	# `make veslint` (-prod) does not build with it, where this build only warns.
+	if grep -A4 -F 'duplicate of a const name' "$out/build.txt"; then
+		echo 'FAIL   a variable has the name of a constant of its module: make veslint does not build'
+		failed=1
+	fi
 	# The warnings of the files of the branch.
 	local file
 	for file in "${v_files[@]}"; do
@@ -80,7 +86,7 @@ build() {
 }
 
 fixtures_of() { # rule: its cases files
-	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte \) \
+	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css \) \
 		-not -path '*/node_modules/*' | LC_ALL=C sort
 }
 
@@ -235,6 +241,12 @@ upstream_fixtures() { # rule: makes the directory its upstream cases are linted 
 			echo build/upstream/svelte/packages/eslint-plugin-svelte/tests/fixtures/rules
 			return
 			;;
+		css/*)
+			dir=$(mktemp -d -p "$tmp")/fixtures
+			mkdir -p "$dir"
+			echo "$dir"
+			return
+			;;
 	esac
 	dir=$(mktemp -d -p "$tmp")/fixtures
 	"$setup" "$dir" 1>&2
@@ -253,8 +265,20 @@ upr_rule() {
 	fi
 	return $code
 }
+# The packages of the clone of eslint-plugin-vue, which the generator links: ESLint's cases of vue/*
+# need them, and the wrapper rules, in veslint too, take @stylistic/eslint-plugin from there (without
+# it, ESLint core's rule).
+vue_packages() {
+	local rule
+	for rule in "$@"; do
+		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
+			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
+		fi
+	done
+}
 upr() {
 	build
+	vue_packages "$@"
 	step 'upr' each upr_rule "$@"
 }
 
@@ -284,6 +308,7 @@ upcmp_rule() {
 }
 upcmp() {
 	build
+	vue_packages "$@"
 	step 'upcmp' each upcmp_rule "$@"
 }
 
@@ -307,6 +332,11 @@ tables() {
 		tail -15 "$tmp/$script"
 	done
 	return $code
+}
+
+cross() {
+	build
+	CROSS_PART=${1:-1/1} step "cross ${1:-1/1}" tests/rules/cross.sh
 }
 
 vtest() { "$V" "${bundled[@]}" -cc gcc test "$@"; }

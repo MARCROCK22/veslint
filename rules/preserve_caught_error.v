@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `preserve-caught-error` rule of ESLint 10.15.0, with its options and its suggestions.
+// Port of the `preserve-caught-error` rule of ESLint 10.17.0, with its options and its suggestions.
 
 const pce_messages = {
 	'missingCause':           'There is no `cause` attached to the symptom error being thrown.'

@@ -26,3 +26,10 @@ const valid6 = Reflect.apply?.([].map, object, []);
 const valid7 = [].forEach(object);
 
 export {a, b, c, d, e, f, g, h, i, j, k, valid1, valid2, valid3, valid4, valid5, valid6, valid7};
+
+// 81.0.2: literals in TypeScript's wrappers.
+declare const items81: number[], item81: object;
+export const wrapped81 = [
+	([].push as Function).call(items81, 1),
+	Reflect.apply(({}).hasOwnProperty!, item81, ['key']),
+];

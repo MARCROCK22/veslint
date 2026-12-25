@@ -93,6 +93,10 @@ function createLocalOption(options: { description: string }) {
   return options;
 }
 createLocalOption({ description: '' });
+// A call for TypeScript, an ImportExpression in ESTree; TypeScript has no symbol for its callee.
+const deferred = import.defer('./options');
+const dynamic = import('./options');
 
+export { deferred, dynamic };
 export { As, Astral, AstralLong, AfterAstral, Call, Combining, CombiningLong, Empty, Escapes, EscapesLong, Limit, Local, Long };
 export { Menu, MultiLine, NonNull, Parenthesized, Plain, Remote, Template, TemplateExpression, TypeAssertion, Variable, WithOptions };

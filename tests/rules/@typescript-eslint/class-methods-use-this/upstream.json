@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/class-methods-use-this", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/class-methods-use-this/class-methods-use-this-core.test.ts","packages/eslint-plugin/tests/rules/class-methods-use-this/class-methods-use-this.test.ts"],
+{"rule": "@typescript-eslint/class-methods-use-this", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/class-methods-use-this/class-methods-use-this-core.test.ts","packages/eslint-plugin/tests/rules/class-methods-use-this/class-methods-use-this.test.ts"],
 "messages": {"missingThis":"Expected 'this' to be used by class {{name}}."},
 "cases": [
 {"id":"class-methods-use-this/class-methods-use-this-core/v0","kind":"valid","code":"class A { constructor() {} }","file":"file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":6}},

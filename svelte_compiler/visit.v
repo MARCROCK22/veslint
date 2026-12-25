@@ -10,14 +10,12 @@ fn (mut z Analyzer) walk_all() ! {
 		ast_type := ['module', 'instance', 'template'][k]
 		z.props_boxes << false
 		z.slot_sets << map[string]bool{}
-		z.state_field_maps << map[string]StateField{}
 		st := State{
 			scope:           scope
 			ast_type:        ast_type
 			fragment:        if k == 2 { ast } else { -1 }
 			props_box:       z.props_boxes.len - 1
 			component_slots: z.slot_sets.len - 1
-			state_fields:    z.state_field_maps.len - 1
 			function_depth:  z.s.scopes[scope].function_depth
 		}
 		z.path = []
@@ -36,20 +34,17 @@ fn (mut z Analyzer) visit(node int, st State) ! {
 	if z.t.typ(parent) == 'Fragment' && typ != 'Comment' && typ != 'Text' {
 		nodes := z.t.list(parent, .nodes)
 		idx := z.position_in(parent, node, nodes)
-		for i := idx - 1; i >= 0; i-- {
-			prev := nodes[i]
-			if z.t.typ(prev) == 'Comment' {
-				ignores << z.extract_svelte_ignore(z.t.nodes[prev].start + 4, z.t.text(prev,
-					.data), z.runes)
-			} else if z.t.typ(prev) != 'Text' {
-				break
-			}
-		}
+		ignores = z.template_ignores(nodes, idx - 1, if parent == z.c.fragment {
+			z.t.nodes[node].start
+		} else {
+			-1
+		})
 	} else {
+		// A Program's comments are the HTML ones before its <script>.
+		opening := if typ == 'Program' { '<!--'.len } else { '//'.len }
 		for cm in z.t.nodes[node].leading {
 			c := z.t.comments[cm]
-			ignores << z.extract_svelte_ignore(if c.start == no_pos { no_pos } else { c.start + 2 },
-				c.value, z.runes)
+			ignores << z.extract_svelte_ignore(c.start + opening, c.value, z.runes)
 		}
 	}
 	if ignores.len > 0 {
@@ -118,7 +113,7 @@ fn (mut z Analyzer) visit_node(node int, st State) ! {
 		'ExportDefaultDeclaration' { z.v_export_default(node, st)! }
 		'ExportNamedDeclaration' { z.v_export_named(node, st)! }
 		'ExportSpecifier' { z.v_export_specifier(node, st)! }
-		'ExpressionStatement' { z.v_expression_statement(node, st)! }
+		'ForOfStatement' { z.v_for_of(node, st)! }
 		'Identifier' { z.v_identifier(node, st)! }
 		'ImportDeclaration' { z.v_import(node, st)! }
 		'LabeledStatement' { z.v_labeled(node, st)! }
@@ -174,7 +169,8 @@ fn (mut z Analyzer) visit_node(node int, st State) ! {
 
 fn (mut z Analyzer) visit_function(node int, st State) ! {
 	mut s := z.copy_state(st)
-	s.function_depth = st.function_depth + 1
+	// The state's depth is the deeper one inside a derived.
+	s.function_depth = max_int(z.s.scopes[st.scope].function_depth, st.function_depth) + 1
 	s.expression = false
 	z.next(node, s)!
 }
@@ -225,40 +221,63 @@ fn (mut z Analyzer) validate_assignment(node int, argument int, st State) ! {
 			if binding >= 0 && z.s.bindings[binding].kind == 'each' {
 				return z.error_at(node, e_each_item_invalid_assignment())
 			}
+		} else if binding >= 0 && z.s.bindings[binding].kind == 'each'
+			&& z.legacy_each_assignment < 0 {
+			z.legacy_each_assignment = node
 		}
 		if binding >= 0 && z.s.bindings[binding].kind == 'snippet' {
 			return z.error_at(node, e_snippet_parameter_assignment())
 		}
 	}
 	if t.typ(argument) == 'MemberExpression' && t.typ(t.get(argument, .object)) == 'ThisExpression' {
-		prop := t.get(argument, .property)
-		name := if t.flag(argument, .computed) && t.typ(prop) != 'Literal' {
-			none
-		} else {
-			t.get_name(prop)
-		}
-		if n := name {
-			if field := z.state_field_maps[st.state_fields][n] {
-				if t.typ(field.node) == 'AssignmentExpression' && node != field.node {
-					mut i := z.path.len
-					for i > 0 {
-						i--
-						parent := z.path[i]
-						if t.typ(parent) in ['FunctionDeclaration', 'FunctionExpression',
-							'ArrowFunctionExpression'] {
-							grandparent := if i - 1 >= 0 { z.path[i - 1] } else { -1 }
-							if t.typ(grandparent) == 'MethodDefinition'
-								&& t.text(grandparent, .kind) == 'constructor'
-								&& t.nodes[node].start < t.nodes[field.node].start {
-								return z.error_at(node, e_state_field_invalid_assignment())
-							}
-							break
+		if field := z.get_state_field(st.state_fields, argument) {
+			// Not before its declaration in the constructor.
+			if t.typ(field.node) == 'AssignmentExpression' && node != field.node {
+				mut i := z.path.len
+				for i > 0 {
+					i--
+					parent := z.path[i]
+					if t.typ(parent) in ['FunctionDeclaration', 'FunctionExpression',
+						'ArrowFunctionExpression'] {
+						grandparent := if i - 1 >= 0 { z.path[i - 1] } else { -1 }
+						if t.typ(grandparent) == 'MethodDefinition'
+							&& t.text(grandparent, .kind) == 'constructor'
+							&& t.nodes[node].start < t.nodes[field.node].start {
+							return z.error_at(node, e_state_field_invalid_assignment())
 						}
+						break
 					}
 				}
 			}
 		}
 	}
+}
+
+// get_state_field (nodes.js): the state field a PropertyDefinition or a member of `this` is.
+fn (z &Analyzer) get_state_field(fields int, node int) ?StateField {
+	t := z.t
+	is_property := t.typ(node) == 'PropertyDefinition'
+	if fields < 0 || (is_property && t.flag(node, .static_)) {
+		return none
+	}
+	f := &z.state_field_maps[fields]
+	key := t.get(node, if is_property { Key.key } else { Key.property })
+	key_type := t.typ(key)
+	if key_type == 'PrivateIdentifier' {
+		return f.private[t.name(key)] or { return none }
+	}
+	if t.flag(node, .computed) {
+		if is_property {
+			if field := f.computed[node] {
+				return field
+			}
+		}
+		if key_type != 'Literal' {
+			return none
+		}
+	}
+	name := t.get_name(key) or { return none }
+	return f.public[name] or { return none }
 }
 
 fn (mut z Analyzer) validate_no_const_assignment(node int, argument int, scope int, is_binding bool) ! {
@@ -420,6 +439,22 @@ fn (mut z Analyzer) v_update(node int, st State) ! {
 	z.next(node, st)!
 }
 
+// v_for_of: a `for await` of the instance's top level assigns before the component is ready.
+fn (mut z Analyzer) v_for_of(node int, st State) ! {
+	if !z.t.flag(node, .await_) {
+		z.next(node, st)!
+		return
+	}
+	left := z.t.get(node, .left)
+	if st.ast_type == 'instance' && st.function_depth == 1
+		&& z.t.typ(left) != 'VariableDeclaration' {
+		for target in z.t.unwrap(left) {
+			z.validate_assignment(node, target, st)!
+		}
+	}
+	z.v_await(node, st)!
+}
+
 fn (mut z Analyzer) v_await(node int, st State) ! {
 	tla := st.ast_type == 'instance' && st.function_depth == 1
 	mut suspend := tla
@@ -496,15 +531,16 @@ fn (mut z Analyzer) v_call(node int, st State) ! {
 			}
 			z.props_id = t.get(parent, .id)
 		}
-		'\$state', '\$state.raw', '\$derived', '\$derived.by' {
-			valid := (t.typ(parent) == 'VariableDeclarator'
+		'\$state', '\$state.raw', '\$state.deep', '\$derived.deep', '\$derived', '\$derived.by' {
+			valid := rname == '\$state.deep' || (t.typ(parent) == 'VariableDeclarator'
 				&& t.typ(z.path_at(-3)) != 'ConstTag')
 				|| (t.typ(parent) == 'PropertyDefinition' && !t.flag(parent, .static_)
-					&& !t.flag(parent, .computed)) || z.is_class_property_assignment_at_constructor_root(parent)
+					&& t.get(parent, .value) == node)
+				|| z.is_class_property_assignment_at_constructor_root(parent)
 			if !valid {
 				return z.error_at(node, e_state_invalid_placement(rname))
 			}
-			if (rname == '\$derived' || rname == '\$derived.by') && args.len != 1 {
+			if is_derived_rune(rname) && args.len != 1 {
 				return z.error_at(node, e_rune_invalid_arguments_length(rname, 'exactly one argument'))
 			} else if args.len > 1 {
 				return z.error_at(node, e_rune_invalid_arguments_length(rname, 'zero or one arguments'))
@@ -550,10 +586,19 @@ fn (mut z Analyzer) v_call(node int, st State) ! {
 		}
 		else {}
 	}
-	if rname == '\$derived' {
+	if rname == '\$inspect' || rname == '\$inspect().with' {
+		grand_parent := z.path_at(-2)
+		is_with_callee := rname == '\$inspect' && t.typ(parent) == 'MemberExpression'
+			&& t.typ(grand_parent) == 'CallExpression' && t.get(grand_parent, .callee) == parent
+			&& z.get_rune(grand_parent, st.scope) == '\$inspect().with'
+		if !is_with_callee && t.typ(parent) != 'ExpressionStatement'
+			&& !(t.typ(parent) == 'ExpressionTag' && t.typ(grand_parent) == 'Fragment') {
+			return z.error_at(node, e_inspect_invalid_placement())
+		}
+	}
+	if rname == '\$derived' || rname == '\$derived.deep' {
 		mut s := z.copy_state(st)
 		s.function_depth = st.function_depth + 1
-		s.derived_function_depth = st.function_depth + 1
 		s.expression = true
 		z.next(node, s)!
 	} else if rname == '\$inspect' {
@@ -587,66 +632,70 @@ fn (mut z Analyzer) v_class_body(node int, st State) ! {
 		return
 	}
 	t := z.t
-	mut state_fields := map[string]StateField{}
-	mut fields := map[string][]string{}
+	mut state_fields := StateFields{}
+	mut fields := map[string]string{}
+	mut statics := map[string]string{}
+	mut private_ids := map[string]int{}
 	mut constructor := -1
 	body := t.list(node, .body)
+	for member in body {
+		key := t.get(member, .key)
+		if t.typ(key) == 'PrivateIdentifier' {
+			private_ids[t.name(key)] = member
+		}
+	}
 	for child in body {
 		typ := t.typ(child)
-		if typ == 'PropertyDefinition' && !t.flag(child, .computed) && !t.flag(child, .static_) {
-			z.class_handle(child, t.get(child, .key), t.get(child, .value), st, mut state_fields,
-				fields)!
-			key := t.get_name(t.get(child, .key)) or { '' }
-			if key !in fields {
-				fields[key] = [if t.get(child, .value) >= 0 { 'assigned_prop' } else { 'prop' }]
+		is_static := t.flag(child, .static_)
+		key := t.get(child, .key)
+		if typ == 'StaticBlock' {
+			continue
+		}
+		if typ == 'PropertyDefinition' {
+			if is_static {
 				continue
 			}
-			return z.error_at(child, e_duplicate_class_field(key))
+			z.class_handle(child, key, t.get(child, .value), st.scope, mut state_fields, fields,
+				private_ids)!
+		} else if t.text(child, .kind) == 'constructor' {
+			constructor = child
+			continue
 		}
-		if typ == 'MethodDefinition' {
-			kind := t.text(child, .kind)
-			if kind == 'constructor' {
-				constructor = child
-			} else if !t.flag(child, .computed) {
-				key := (if t.flag(child, .static_) { '@' } else { '' }) +
-					(t.get_name(t.get(child, .key)) or { 'null' })
-				if key !in fields {
-					fields[key] = [kind]
-					continue
-				}
-				mut field := fields[key]
-				if kind in field || 'prop' in field || 'assigned_prop' in field {
-					return z.error_at(child, e_duplicate_class_field(key))
-				}
-				if kind == 'get' {
-					if field.len == 1 && field[0] == 'set' {
-						field << 'get'
-						fields[key] = field
-						continue
-					}
-				} else if kind == 'set' {
-					if field.len == 1 && field[0] == 'get' {
-						field << 'set'
-						fields[key] = field
-						continue
-					}
-				} else {
-					field << kind
-					fields[key] = field
-					continue
-				}
-				return z.error_at(child, e_duplicate_class_field(key))
-			}
+		if t.flag(child, .computed) || t.typ(key) == 'PrivateIdentifier' {
+			continue
+		}
+		name := t.get_name(key) or { 'null' }
+		kind := if typ == 'MethodDefinition' {
+			t.text(child, .kind)
+		} else if t.get(child, .value) >= 0 {
+			'assigned_prop'
+		} else {
+			'prop'
+		}
+		previous := if is_static { statics[name] or { '' } } else { fields[name] or { '' } }
+		merged := if previous == ''
+			|| (kind == 'method' && previous in ['get', 'set', 'accessor']) {
+			kind
+		} else if (previous == 'get' && kind == 'set') || (previous == 'set' && kind == 'get') {
+			'accessor'
+		} else {
+			return z.error_at(child, e_duplicate_class_field(name))
+		}
+		if is_static {
+			statics[name] = merged
+		} else {
+			fields[name] = merged
 		}
 	}
 	if constructor >= 0 {
-		fbody := t.get(t.get(constructor, .value), .body)
-		for statement in t.list(fbody, .body) {
+		function := t.get(constructor, .value)
+		scope := z.s.of[function] or { st.scope }
+		for statement in t.list(t.get(function, .body), .body) {
 			if t.typ(statement) != 'ExpressionStatement' {
 				continue
 			}
 			expr := t.get(statement, .expression)
-			if t.typ(expr) != 'AssignmentExpression' {
+			if t.typ(expr) != 'AssignmentExpression' || t.text(expr, .operator) != '=' {
 				continue
 			}
 			left := t.get(expr, .left)
@@ -656,8 +705,8 @@ fn (mut z Analyzer) v_class_body(node int, st State) ! {
 			if t.flag(left, .computed) && t.typ(t.get(left, .property)) != 'Literal' {
 				continue
 			}
-			z.class_handle(expr, t.get(left, .property), t.get(expr, .right), st, mut state_fields,
-				fields)!
+			z.class_handle(expr, t.get(left, .property), t.get(expr, .right), scope, mut state_fields,
+				fields, private_ids)!
 		}
 	}
 	z.state_field_maps << state_fields
@@ -666,29 +715,44 @@ fn (mut z Analyzer) v_class_body(node int, st State) ! {
 	z.next(node, s)!
 }
 
-fn (mut z Analyzer) class_handle(node int, key int, value int, st State, mut state_fields map[string]StateField, fields map[string][]string) ! {
-	name := z.t.get_name(key) or { return }
-	rname := z.get_rune(value, st.scope)
-	if rname != '' && is_state_creation_rune(rname) {
-		if name in state_fields {
-			return z.error_at(node, e_state_field_duplicate(name))
-		}
-		k := (if z.t.typ(node) == 'AssignmentExpression' || !z.t.flag(node, .static_) {
-			''
-		} else {
-			'@'
-		}) + name
-		if field := fields[k] {
-			if !(field.len == 1 && field[0] == 'prop') {
-				return z.error_at(node, e_duplicate_class_field(k))
-			}
-		}
-		state_fields[name] = StateField{
-			node:  node
-			typ:   rname
-			value: value
-		}
+// class_handle is ClassBody.js' handle: a member whose value is a state rune is a state field.
+fn (mut z Analyzer) class_handle(node int, key int, value int, scope int, mut state_fields StateFields, fields map[string]string, private_ids map[string]int) ! {
+	t := z.t
+	rname := z.get_rune(value, scope)
+	if !is_state_creation_rune(rname) {
+		return
 	}
+	is_assignment := t.typ(node) == 'AssignmentExpression'
+	field := StateField{
+		node:  node
+		typ:   rname
+		value: value
+	}
+	if t.typ(key) == 'PrivateIdentifier' {
+		name := t.name(key)
+		if name in state_fields.private {
+			return z.error_at(node, e_state_field_duplicate('#' + name))
+		}
+		declaration := private_ids[name] or { -1 }
+		if is_assignment && declaration >= 0 && (t.typ(declaration) == 'MethodDefinition'
+			|| t.get(declaration, .value) >= 0) {
+			return z.error_at(node, e_duplicate_class_field('#' + name))
+		}
+		state_fields.private[name] = field
+		return
+	}
+	if !is_assignment && t.flag(node, .computed) {
+		state_fields.computed[node] = field
+		return
+	}
+	name := t.get_name(key) or { return }
+	if name in state_fields.public {
+		return z.error_at(node, e_state_field_duplicate(name))
+	}
+	if is_assignment && (fields[name] or { 'prop' }) != 'prop' {
+		return z.error_at(node, e_duplicate_class_field(name))
+	}
+	state_fields.public[name] = field
 }
 
 fn (mut z Analyzer) v_class_declaration(node int, st State) ! {
@@ -724,9 +788,6 @@ fn (mut z Analyzer) v_export_named(node int, st State) ! {
 	}
 	decl := t.get(node, .declaration)
 	if t.typ(decl) == 'VariableDeclaration' {
-		if z.runes && st.ast_type == 'instance' && t.text(decl, .kind) == 'let' {
-			return z.error_at(node, e_legacy_export_invalid())
-		}
 		for d in t.list(decl, .declarations) {
 			for id in t.extract_identifiers(t.get(d, .id)) {
 				b := z.s.get(st.scope, t.name(id))
@@ -741,6 +802,9 @@ fn (mut z Analyzer) v_export_named(node int, st State) ! {
 					return z.error_at(node, e_state_invalid_export())
 				}
 			}
+		}
+		if z.runes && st.ast_type == 'instance' && t.text(decl, .kind) == 'let' {
+			return z.error_at(node, e_legacy_export_invalid())
 		}
 	}
 }
@@ -759,41 +823,6 @@ fn (mut z Analyzer) v_export_specifier(node int, st State) ! {
 	} else {
 		z.validate_export(node, st.scope, local_name)!
 	}
-}
-
-fn (mut z Analyzer) v_expression_statement(node int, st State) ! {
-	t := z.t
-	expr := t.get(node, .expression)
-	if t.typ(expr) == 'NewExpression' && t.typ(t.get(expr, .callee)) == 'Identifier' {
-		args := t.list(expr, .arguments)
-		if args.len == 1 && t.typ(args[0]) == 'ObjectExpression' {
-			mut has_target := false
-			for p in t.list(args[0], .properties) {
-				key := t.get(p, .key)
-				if t.typ(p) == 'Property' && t.typ(key) == 'Identifier' && t.name(key) == 'target' {
-					has_target = true
-					break
-				}
-			}
-			if has_target {
-				b := z.s.get(st.scope, t.name(t.get(expr, .callee)))
-				if b >= 0 && z.s.bindings[b].kind == 'normal'
-					&& z.s.bindings[b].declaration_kind == 'import' {
-					decl := z.s.bindings[b].initial
-					if z.lit_value_str(t.get(decl, .source)).ends_with('.svelte') {
-						for spec in t.list(decl, .specifiers) {
-							if t.name(t.get(spec, .local)) == t.name(z.s.bindings[b].node)
-								&& t.typ(spec) == 'ImportDefaultSpecifier' {
-								z.warn(expr, w_legacy_component_creation())
-								break
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	z.next(node, st)!
 }
 
 fn (mut z Analyzer) v_identifier(node int, st State) ! {
@@ -847,7 +876,7 @@ fn (mut z Analyzer) v_identifier(node int, st State) ! {
 						return z.error_at(parent, e_rune_invalid_name(full))
 					}
 				}
-				if t.typ(parent) != 'CallExpression' {
+				if t.typ(parent) != 'CallExpression' || t.get(parent, .callee) != current {
 					return z.error_at(current, e_rune_missing_parentheses())
 				}
 			}
@@ -858,12 +887,21 @@ fn (mut z Analyzer) v_identifier(node int, st State) ! {
 		return
 	}
 	b := z.s.bindings[binding]
-	if z.runes && node != b.node && st.function_depth == z.s.scopes[b.scope].function_depth
+	binding_depth := z.s.scopes[b.scope].function_depth
+	// A declaration tag runs once, when its fragment is created: what it reads outside closures is
+	// the initial value.
+	is_declaration_tag_read := st.declaration_tag_function_depth != -1
+		&& st.function_depth == st.declaration_tag_function_depth
+		&& binding_depth <= st.declaration_tag_function_depth
+	if z.runes && node != b.node && (st.function_depth == binding_depth || is_declaration_tag_read)
 		&& ((b.kind == 'state' && (b.reassigned || (t.typ(b.initial) == 'CallExpression'
 			&& t.list(b.initial, .arguments).len == 1
 			&& t.typ(t.list(b.initial, .arguments)[0]) != 'SpreadElement'
 			&& !z.should_proxy(t.list(b.initial, .arguments)[0], st.scope))))
-			|| b.kind in ['raw_state', 'derived', 'prop', 'rest_prop'])
+			|| b.kind in ['raw_state', 'derived', 'prop', 'rest_prop']
+			|| (is_declaration_tag_read && ((b.kind == 'each'
+				&& !z.is_identity_keyed_each_binding(b.scope)) || (b.kind == 'template'
+				&& t.typ(b.initial) == 'EachBlock') || b.kind == 'snippet')))
 		&& (t.typ(parent) != 'AssignmentExpression' || t.get(parent, .left) != node)
 		&& t.typ(parent) != 'UpdateExpression' {
 		mut typ := 'closure'
@@ -874,13 +912,10 @@ fn (mut z Analyzer) v_identifier(node int, st State) ! {
 			if t.typ(p) in ['ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression'] {
 				break
 			}
-			if t.typ(p) == 'CallExpression' && k + 1 < z.path.len
-				&& z.path[k + 1] in t.list(p, .arguments) {
-				r := z.get_rune(p, st.scope)
-				if r == '\$state' || r == '\$state.raw' {
-					typ = 'derived'
-					break
-				}
+			below := if k + 1 < z.path.len { z.path[k + 1] } else { node }
+			if t.typ(p) == 'VariableDeclarator' && t.get(p, .init) == below {
+				typ = '`\$derived(...)`'
+				break
 			}
 		}
 		z.warn(node, w_state_referenced_locally(name, typ))
@@ -913,6 +948,21 @@ fn (mut z Analyzer) v_identifier(node int, st State) ! {
 	}
 }
 
+// is_identity_keyed_each_binding: the item of an each block (of the scope) whose key is the item.
+fn (z &Analyzer) is_identity_keyed_each_binding(scope int) bool {
+	t := z.t
+	for i := z.path.len - 1; i >= 0; i-- {
+		node := z.path[i]
+		if t.typ(node) == 'EachBlock' && (z.s.of[node] or { -1 }) == scope {
+			key := t.get(node, .key)
+			context := t.get(node, .context)
+			return t.typ(key) == 'Identifier' && t.typ(context) == 'Identifier'
+				&& t.name(key) == t.name(context)
+		}
+	}
+	return false
+}
+
 fn (z &Analyzer) should_proxy(node int, scope int) bool {
 	t := z.t
 	if node < 0 {
@@ -927,13 +977,14 @@ fn (z &Analyzer) should_proxy(node int, scope int) bool {
 		binding := z.s.get(scope, t.name(node))
 		if binding >= 0 {
 			b := z.s.bindings[binding]
-			if !b.reassigned && b.initial >= 0 && t.typ(b.initial) !in [
-				'FunctionDeclaration',
-				'ClassDeclaration',
-				'ImportDeclaration',
-				'EachBlock',
-				'SnippetBlock',
-			] {
+			if !b.reassigned && b.kind !in ['prop', 'bindable_prop'] && b.initial >= 0
+				&& t.typ(b.initial) !in [
+					'FunctionDeclaration',
+					'ClassDeclaration',
+					'ImportDeclaration',
+					'EachBlock',
+					'SnippetBlock',
+				] {
 				return z.should_proxy(b.initial, -1)
 			}
 		}
@@ -1067,17 +1118,38 @@ fn (mut z Analyzer) v_new(node int, st State) ! {
 		&& z.s.scopes[st.scope].function_depth > 0 {
 		z.warn(node, w_perf_avoid_inline_class())
 	}
+	z.check_component_creation(node, st.scope)
 	z.next(node, st)!
 }
 
+// check_component_creation: `new Component({ target: … })` of a default import from a `.svelte`.
+fn (mut z Analyzer) check_component_creation(node int, scope int) {
+	t := z.t
+	callee := t.get(node, .callee)
+	args := t.list(node, .arguments)
+	if t.typ(callee) != 'Identifier' || args.len != 1 || t.typ(args[0]) != 'ObjectExpression'
+		|| !t.list(args[0], .properties).any(t.typ(it) == 'Property'
+			&& t.typ(t.get(it, .key)) == 'Identifier' && t.name(t.get(it, .key)) == 'target') {
+		return
+	}
+	binding := z.s.get(scope, t.name(callee))
+	if binding < 0 {
+		return
+	}
+	b := z.s.bindings[binding]
+	if t.typ(b.initial) == 'ImportDeclaration'
+		&& z.lit_value_str(t.get(b.initial, .source)).ends_with('.svelte')
+		&& t.list(b.initial, .specifiers).any(t.typ(it) == 'ImportDefaultSpecifier'
+			&& t.get(it, .local) == b.node) {
+		z.warn(node, w_legacy_component_creation())
+	}
+}
+
 fn (mut z Analyzer) v_property_definition(node int, st State) ! {
-	name := z.t.get_name(z.t.get(node, .key)) or { '' }
-	if name != '' {
-		if field := z.state_field_maps[st.state_fields][name] {
-			if node != field.node && z.t.get(node, .value) >= 0
-				&& z.t.nodes[node].start < z.t.nodes[field.node].start {
-				return z.error_at(node, e_state_field_invalid_assignment())
-			}
+	if field := z.get_state_field(st.state_fields, node) {
+		if node != field.node && z.t.get(node, .value) >= 0
+			&& z.t.nodes[node].start < z.t.nodes[field.node].start {
+			return z.error_at(node, e_state_field_invalid_assignment())
 		}
 	}
 	z.next(node, st)!
@@ -1090,19 +1162,23 @@ fn (mut z Analyzer) v_variable_declarator(node int, st State) ! {
 	init := t.get(node, .init)
 	if z.runes {
 		rname := z.get_rune(init, st.scope)
+		// Each destructured path of a derived is evaluated synchronously.
+		if is_derived_rune(rname) && t.typ(id) != 'Identifier' && t.has_await_expression(id) {
+			return z.error_at(id, e_derived_invalid_await())
+		}
 		mut ids := []int{}
 		mut rest := []bool{}
 		t.extract_paths(id, mut ids, mut rest)
 		for p in ids {
 			z.validate_identifier_name(z.s.get(st.scope, t.name(p)), -1)!
 		}
-		if rname in ['\$state', '\$state.raw', '\$derived', '\$derived.by', '\$props'] {
+		if is_state_creation_rune(rname) || rname == '\$props' {
 			for k, p in ids {
 				b := z.s.get(st.scope, t.name(p))
 				z.s.bindings[b].kind = match rname {
-					'\$state' { 'state' }
+					'\$state', '\$state.deep' { 'state' }
 					'\$state.raw' { 'raw_state' }
-					'\$derived', '\$derived.by' { 'derived' }
+					'\$derived', '\$derived.deep', '\$derived.by' { 'derived' }
 					else {
 						if rest[k] { 'rest_prop' } else { 'prop' }
 					}

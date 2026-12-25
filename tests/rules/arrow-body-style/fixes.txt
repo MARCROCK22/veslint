@@ -10,6 +10,15 @@ tests/rules/arrow-body-style/cases.ts:16:26	arrow-body-style	unexpectedSingleBlo
 tests/rules/arrow-body-style/cases.ts:19:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	21	2
 tests/rules/arrow-body-style/cases.ts:22:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	22	30
 tests/rules/arrow-body-style/cases.ts:24:23	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	fix	376	396	('x' in a)	end	24	43
+tests/rules/arrow-body-style/cases.ts:38:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	38	30
+tests/rules/arrow-body-style/cases.ts:40:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	40	30
+tests/rules/arrow-body-style/cases.ts:42:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	fix	730	742	a	end	42	30
+tests/rules/arrow-body-style/cases.ts:45:13	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	45	25
+tests/rules/arrow-body-style/cases.ts:47:13	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	47	25
+tests/rules/arrow-body-style/cases.ts:49:13	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	49	25
+tests/rules/arrow-body-style/cases.ts:51:21	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	end	51	33
+tests/rules/arrow-body-style/cases.ts:53:13	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	fix	939	951	1	end	53	25
+tests/rules/arrow-body-style/cases.ts:55:13	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	fix	978	990	1	end	55	25
 tests/rules/arrow-body-style/never/cases.ts:4:18	arrow-body-style	unexpectedSingleBlock	Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`.	fix	72	87	1	end	6	2
 tests/rules/arrow-body-style/never/cases.ts:7:18	arrow-body-style	unexpectedEmptyBlock	Unexpected block statement surrounding arrow body; put a value of `undefined` immediately after the `=>`.	end	7	20
 tests/rules/arrow-body-style/never/cases.ts:8:18	arrow-body-style	unexpectedOtherBlock	Unexpected block statement surrounding arrow body.	end	10	2

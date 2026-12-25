@@ -3,8 +3,8 @@ module rules
 import json2
 import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent }
 
-// Port of the `no-invalid-this` rule of typescript-eslint 8.72.2, which extends the rule of ESLint
-// 10.15.0 with the same name (rules/no_invalid_this.v): `this` is also valid in a class property
+// Port of the `no-invalid-this` rule of typescript-eslint 8.77.0, which extends the rule of ESLint
+// 10.17.0 with the same name (rules/no_invalid_this.v): `this` is also valid in a class property
 // or accessor property (its key, decorators and value) and in a function with a `this` parameter.
 
 const tsnit_messages = {

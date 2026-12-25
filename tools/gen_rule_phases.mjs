@@ -106,7 +106,13 @@ async function generate(jobs) {
   fs.mkdirSync(cache, { recursive: true });
   // The directory of a rule is the one with an expected.txt, and its path is the rule's id.
   const all = fs.readdirSync('tests/rules', { recursive: true }).filter(file => !file.includes('node_modules'));
-  const rules = all.filter(file => path.basename(file) === 'expected.txt').map(file => path.dirname(file)).sort();
+  // The rules of files in other languages (css/*) are out: their findings are not in this order.
+  const isCases = file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file));
+  const rules = all
+    .filter(file => path.basename(file) === 'expected.txt')
+    .map(file => path.dirname(file))
+    .filter(rule => all.some(file => file.startsWith(`${rule}/`) && isCases(file)))
+    .sort();
   const results = {};
   const missing = [];
   for (const rule of rules) {
@@ -114,7 +120,7 @@ async function generate(jobs) {
     const hash = createHash('sha1');
     for (const file of files) hash.update(file).update(fs.readFileSync(`tests/rules/${file}`));
     const entry = `${cache}/${hash.digest('hex')}.json`;
-    const cases = files.filter(file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file))).map(file => `tests/rules/${file}`);
+    const cases = files.filter(isCases).map(file => `tests/rules/${file}`);
     if (fs.existsSync(entry)) results[rule] = JSON.parse(fs.readFileSync(entry, 'utf8'));
     else missing.push({ rule, entry, cases });
   }
@@ -132,7 +138,8 @@ async function generate(jobs) {
         const files = group.flatMap(item => item.cases);
         const out = await new Promise(resolve =>
           execFile(process.execPath, [self, '--lint', ...files], { maxBuffer: 1 << 28 }, (error, stdout, stderr) => {
-            if (error) console.error(stderr.slice(-2000));
+            // A file ESLint fails on, or the end of the process.
+            if (error || stderr !== '') console.error(stderr.slice(-2000));
             resolve(stdout);
           }),
         );
@@ -186,6 +193,13 @@ ${order.filter(type => used.has(type)).map(type => `\t'${type}',`).join('\n')}
 ]
 `,
   );
+  // A rule with findings on its fixtures reports in some event: without one, its fixtures miss a
+  // package (tests/rules/seyfert/setup.sh) or ESLint failed on them.
+  const lost = rules.filter(rule => !(rule in events) && fs.readFileSync(`tests/rules/${rule}/expected.txt`, 'utf8').trim() !== '');
+  if (lost.length > 0) {
+    console.error(`no event for ${lost.join(', ')}, which have findings on their fixtures`);
+    process.exitCode = 1;
+  }
   const several = Object.values(results).filter(({ count }) => Object.keys(count).length > 1);
   console.log(`${lines.length} rules, ${several.length} that report in several events`);
 }

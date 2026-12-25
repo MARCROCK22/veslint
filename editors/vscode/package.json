@@ -29,6 +29,7 @@
     "typescript-eslint",
     "vue",
     "svelte",
+    "css",
     "veslint"
   ],
   "main": "./extension.js",
@@ -36,7 +37,8 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact",
     "onLanguage:vue",
-    "onLanguage:svelte"
+    "onLanguage:svelte",
+    "onLanguage:css"
   ],
   "contributes": {
     "commands": [
@@ -78,7 +80,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Lint TypeScript and Vue files with veslint."
+          "description": "Lint TypeScript, Vue, Svelte and CSS files with veslint."
         },
         "veslint.path": {
           "type": "string",

@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-switch-case", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-switch-case.test.ts"],
+{"rule": "perfectionist/sort-switch-case", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-switch-case.test.ts"],
 "messages": {"unexpectedSwitchCaseOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-switch-case/v0","kind":"valid","code":"switch(x) {\n}","options":[{}],"file":"file.ts","tsconfig":null},

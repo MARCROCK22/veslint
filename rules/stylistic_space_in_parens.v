@@ -68,8 +68,8 @@ fn (mut c Checker) lint_stylistic_space_in_parens(root C.vt_node, abs_path strin
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := sinp_options(c.rule_options(stylistic_space_in_parens))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	tokens := c.un_tokens(t).all
+	t, file_tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
+	tokens := file_tokens.all
 	for i, token in tokens {
 		opening := c.sinp_is_paren(token, '(')
 		if !opening && !c.sinp_is_paren(token, ')') {
@@ -111,7 +111,7 @@ fn (mut c Checker) lint_stylistic_space_in_parens(root C.vt_node, abs_path strin
 // sinp_is_paren ports isOpeningParenToken and isClosingParenToken: a Punctuator token (a JSXText
 // token is not one).
 fn (c &Checker) sinp_is_paren(token SourceToken, paren string) bool {
-	return c.token_is(token, paren) && node_kind(token.node) != 'jsx_text'
+	return c.token_is(token, paren) && (c.is_svelte() || node_kind(token.node) != 'jsx_text')
 }
 
 // sinp_value is the `value` of a token or a comment: the text of a comment without its

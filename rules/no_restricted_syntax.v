@@ -4,7 +4,7 @@ import esquery
 import json2
 import time
 
-// Port of the `no-restricted-syntax` rule of ESLint 10.15.0: each option is a selector, run on the
+// Port of the `no-restricted-syntax` rule of ESLint 10.17.0: each option is a selector, run on the
 // ESTree of the file by the esquery module the way ESLint's traverser runs listeners.
 
 const nrsx_messages = {
@@ -53,6 +53,16 @@ fn (mut c Checker) lint_no_restricted_syntax(root C.vt_node, abs_path string, mu
 	opts := nrsx_options(c.rule_options(no_restricted_syntax))!
 	mut findings := []Finding{}
 	if opts.selectors.len == 0 {
+		return findings
+	}
+	if c.is_svelte() {
+		for m in svelte_selector_matches(c.svelte.doc, c.sv_steps(), opts.selectors)! {
+			stats.checked++
+			findings << c.sv_report_ref(m.node, 'restrictedSyntax', {
+				'message': opts.messages[m.selector]
+			})
+		}
+		stats.eval_ms += ms(sw.elapsed())
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }

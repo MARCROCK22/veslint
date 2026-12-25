@@ -38,38 +38,42 @@ fn (z &Analyzer) rv_global_like(v RelView) bool {
 }
 
 struct Pruner {
-mut:
-	seen        []int
 	nesting_sel int
 	any_sel     int
 }
 
 fn (mut z Analyzer) prune() {
-	mut p := Pruner{
+	p := Pruner{
 		nesting_sel: z.t.new_node('NestingSelector', -1, -1)
 		any_sel:     z.t.new_node('TypeSelector', -1, -1)
 	}
 	z.t.set_str(p.nesting_sel, .name, '&')
 	z.t.set_str(p.any_sel, .name, '*')
-	z.prune_visit(z.c.css, mut p)
+	z.prune_visit(z.c.css, p)
 }
 
-fn (mut z Analyzer) prune_visit(node int, mut p Pruner) {
+fn (mut z Analyzer) prune_visit(node int, p Pruner) {
 	t := z.t
 	match t.typ(node) {
 		'Rule' {
 			if z.css_global_block[node] {
-				z.prune_visit(t.get(node, .prelude), mut p)
+				z.prune_visit(t.get(node, .prelude), p)
 				return
 			}
 		}
 		'ComplexSelector' {
 			selectors := z.get_relative_selectors(node, p)
+			rule := z.css_rule[node] or { -1 }
+			// Global and ICSS export rules do not depend on an element in this component.
+			if z.every_is_global(selectors, 0, selectors.len, rule) {
+				z.css_used[node] = true
+			}
 			for element in z.elements {
-				p.seen.clear()
-				if z.apply_selector(selectors, z.css_rule[node] or { -1 }, element, true, 0,
-					selectors.len, mut p)
-				{
+				// Elements rendered through <svelte:head> are not style-scopable.
+				if z.path_of(element).any(t.typ(it) == 'SvelteHead') {
+					continue
+				}
+				if z.apply_selector(selectors, rule, element, true, 0, selectors.len, p) {
 					z.css_used[node] = true
 				}
 			}
@@ -78,7 +82,7 @@ fn (mut z Analyzer) prune_visit(node int, mut p Pruner) {
 		else {}
 	}
 	for ch in t.children(node) {
-		z.prune_visit(ch, mut p)
+		z.prune_visit(ch, p)
 	}
 }
 
@@ -164,7 +168,7 @@ fn (z &Analyzer) truncate(node int) []RelView {
 	return out
 }
 
-fn (mut z Analyzer) apply_selector(rels []RelView, rule int, element int, backward bool, from int, to int, mut p Pruner) bool {
+fn (mut z Analyzer) apply_selector(rels []RelView, rule int, element int, backward bool, from int, to int, p Pruner) bool {
 	if from >= to {
 		return false
 	}
@@ -172,8 +176,8 @@ fn (mut z Analyzer) apply_selector(rels []RelView, rule int, element int, backwa
 	rel := rels[selector_index]
 	rest_from := if backward { from } else { from + 1 }
 	rest_to := if backward { to - 1 } else { to }
-	matched := z.relative_selector_might_apply_to_node(rel, rule, element, backward, mut p)
-		&& z.apply_combinator(rel, rels, rest_from, rest_to, rule, element, backward, mut p)
+	matched := z.relative_selector_might_apply_to_node(rel, rule, element, backward, p)
+		&& z.apply_combinator(rel, rels, rest_from, rest_to, rule, element, backward, p)
 	if matched {
 		if rel.base >= 0 && !z.is_outer_global(rel.base) {
 			z.sel_scoped[rel.base] = true
@@ -183,7 +187,7 @@ fn (mut z Analyzer) apply_selector(rels []RelView, rule int, element int, backwa
 	return matched
 }
 
-fn (mut z Analyzer) apply_combinator(rel RelView, rels []RelView, from int, to int, rule int, node int, backward bool, mut p Pruner) bool {
+fn (mut z Analyzer) apply_combinator(rel RelView, rels []RelView, from int, to int, rule int, node int, backward bool, p Pruner) bool {
 	comb := if !backward {
 		if from < to { rels[from].comb } else { -1 }
 	} else {
@@ -205,7 +209,7 @@ fn (mut z Analyzer) apply_combinator(rel RelView, rels []RelView, from int, to i
 			}
 			mut parent_matched := false
 			for parent in parents {
-				if z.apply_selector(rels, rule, parent, backward, from, to, mut p) {
+				if z.apply_selector(rels, rule, parent, backward, from, to, p) {
 					parent_matched = true
 				}
 			}
@@ -221,7 +225,7 @@ fn (mut z Analyzer) apply_combinator(rel RelView, rels []RelView, from int, to i
 					if to - from == 1 && z.rv_global(rels[from]) {
 						sibling_matched = true
 					}
-				} else if z.apply_selector(rels, rule, sib, backward, from, to, mut p) {
+				} else if z.apply_selector(rels, rule, sib, backward, from, to, p) {
 					sibling_matched = true
 				}
 			}
@@ -283,7 +287,7 @@ fn (z &Analyzer) prune_is_global(sel RelView, rule int) bool {
 	return explicitly_global || sel.sels.len == 0
 }
 
-fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int, element int, backward bool, mut p Pruner) bool {
+fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int, element int, backward bool, p Pruner) bool {
 	t := z.t
 	mut include_self := -1
 	for selector in rel.sels {
@@ -333,7 +337,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 						sels: first.sels
 					}
 					including << rest
-					if z.apply_selector(including, rule, element, false, 0, including.len, mut p) {
+					if z.apply_selector(including, rule, element, false, 0, including.len, p) {
 						z.css_used[complex] = true
 						matched = true
 					}
@@ -354,7 +358,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 					}
 				}
 				excluding << rest
-				if z.apply_selector(excluding, rule, element, false, 0, excluding.len, mut p) {
+				if z.apply_selector(excluding, rule, element, false, 0, excluding.len, p) {
 					z.css_used[complex] = true
 					matched = true
 				}
@@ -377,7 +381,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 				if name == 'global' && args >= 0 && rel.sels.len == 1 {
 					complex := t.list(args, .children)[0]
 					views := t.list(complex, .children).map(z.rv(it))
-					return z.apply_selector(views, rule, element, true, 0, views.len, mut p)
+					return z.apply_selector(views, rule, element, true, 0, views.len, p)
 				}
 				if name == 'global' && args < 0 {
 					return true
@@ -408,8 +412,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 						if relative.len == 0 {
 							z.css_used[complex] = true
 							matched = true
-						} else if z.apply_selector(relative, rule, element, true, 0, relative.len, mut
-							p)
+						} else if z.apply_selector(relative, rule, element, true, 0, relative.len, p)
 						{
 							z.css_used[complex] = true
 							matched = true
@@ -463,7 +466,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 				parent := z.css_parent[rule] or { -1 }
 				for complex in t.list(t.get(parent, .prelude), .children) {
 					views := z.get_relative_selectors(complex, p)
-					if z.apply_selector(views, parent, element, backward, 0, views.len, mut p)
+					if z.apply_selector(views, parent, element, backward, 0, views.len, p)
 						|| t.list(complex, .children).all(z.prune_is_global(z.rv(it), parent)) {
 						z.css_used[complex] = true
 						matched = true

@@ -1,4 +1,4 @@
-{"rule": "vue/order-in-components", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/order-in-components.test.ts"],
+{"rule": "vue/order-in-components", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/order-in-components.test.ts"],
 "messages": {"order":"The \"{{name}}\" property should be above the \"{{firstUnorderedPropertyName}}\" property on line {{line}}.","reorderWithSideEffects":"Manually move \"{{name}}\" property above \"{{firstUnorderedPropertyName}}\" property on line {{line}} (might break side effects)."},
 "cases": [
 {"id":"order-in-components/v0","kind":"valid","code":"\n        export default {\n          name: 'app',\n          props: {\n            propA: Number,\n          },\n          ...a,\n          data () {\n            return {\n              msg: 'Welcome to Your Vue.js App'\n            }\n          },\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"js"},

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/explicit-length-check` rule of eslint-plugin-unicorn 79.0.0, with its option,
+// Port of the `unicorn/explicit-length-check` rule of eslint-plugin-unicorn 81.0.2, with its option,
 // fix and suggestion.
 
 const uelc_messages = {
@@ -23,8 +23,8 @@ fn uelc_compare(t &estree.EsTree, node int, operator string, value f64, right bo
 	return node >= 0 && t.typ(node) == .binary_expression
 		&& (t.string_of(node, .operator) or { '' }) == operator
 		&& un_is_numeric_literal_of(t, t.node(node, if right { estree.Key.right } else { .left }) or {
-		-1
-	}, value)
+			-1
+		}, value)
 }
 
 // uelc_length_check ports getLengthCheckNode: the comparison of the length with 0 or 1 around it
@@ -149,12 +149,12 @@ fn (c &Checker) uelc_comparison_needs_parens(t &estree.EsTree, tokens &SourceTok
 fn (mut c Checker) lint_unicorn_explicit_length_check(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	non_zero_style := uelc_options(c.rule_options(unicorn_explicit_length_check))!
-	mut findings := []Finding{}
+	mut findings := c.vue_wrap_template(unicorn_explicit_length_check, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for length in 0 .. t.nodes.len {
-		if t.typ(length) != .member_expression {
+		if t.typ(length) != .member_expression || !t.visits(length) {
 			continue
 		}
 		stats.checked++
@@ -225,8 +225,10 @@ fn (mut c Checker) lint_unicorn_explicit_length_check(root C.vt_node, abs_path s
 			message_id: if is_zero { 'zero' } else { 'non-zero' }
 			data:       data
 		}
-		// The whole comparison is rebuilt from the member alone: a comment in it would be lost.
-		if un_has_comment_in_range(tokens, t.nodes[node].start, t.nodes[node].end) {
+		// The whole comparison is rebuilt from the member alone: a comment in it would be lost. The fix
+		// of a statement of a Vue template aborts.
+		if un_has_comment_in_range(tokens, t.nodes[node].start, t.nodes[node].end)
+			|| c.unb_is_in_vue_template_statement(t, node) {
 			findings << finding
 			continue
 		}

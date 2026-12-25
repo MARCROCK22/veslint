@@ -1,0 +1,13 @@
+tests/rules/css/font-family-fallbacks/cases.css:1:18	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:3:18	css/font-family-fallbacks	useGenericFont	Use a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:4:43	css/font-family-fallbacks	useGenericFont	Use a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:6:11	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:6:61	css/font-family-fallbacks	useGenericFont	Use a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:7:11	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:9:100	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:11:33	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:11:59	css/font-family-fallbacks	useGenericFont	Use a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:12:18	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:13:27	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:13:39	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.
+tests/rules/css/font-family-fallbacks/cases.css:14:18	css/font-family-fallbacks	useGenericFont	Use a generic font last.

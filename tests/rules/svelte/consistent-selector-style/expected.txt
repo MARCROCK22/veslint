@@ -16,6 +16,34 @@ tests/rules/svelte/consistent-selector-style/cases.svelte:48:2	svelte/consistent
 tests/rules/svelte/consistent-selector-style/cases.svelte:49:2	svelte/consistent-selector-style	idShouldBeType	Selector should select by element type instead of ID
 tests/rules/svelte/consistent-selector-style/cases.svelte:51:2	svelte/consistent-selector-style	classShouldBeType	Selector should select by element type instead of class
 tests/rules/svelte/consistent-selector-style/cases.svelte:52:2	svelte/consistent-selector-style	classShouldBeType	Selector should select by element type instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:6:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:7:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:8:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:9:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:11:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:12:30	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:13:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:13:50	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:15:4	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments-scss/cases.svelte:15:20	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:7:7	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:8:11	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:9:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:10:27	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:11:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:12:11	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:13:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:15:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:17:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:17:13	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:18:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:18:22	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:19:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:19:21	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:20:41	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:21:6	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:22:3	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
+tests/rules/svelte/consistent-selector-style/comments/cases.svelte:23:2	svelte/consistent-selector-style	classShouldBeId	Selector should select by ID instead of class
 tests/rules/svelte/consistent-selector-style/options/cases.svelte:12:2	svelte/consistent-selector-style	idShouldBeClass	Selector should select by class instead of ID
 tests/rules/svelte/consistent-selector-style/options/cases.svelte:13:2	svelte/consistent-selector-style	typeShouldBeClass	Selector should select by class instead of element type
 tests/rules/svelte/consistent-selector-style/options/cases.svelte:14:2	svelte/consistent-selector-style	typeShouldBeClass	Selector should select by class instead of element type

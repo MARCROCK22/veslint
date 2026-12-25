@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-v-for-template-key-on-child` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-v-for-template-key-on-child` rule of eslint-plugin-vue 10.14.0 (no options):
 // in a <template v-for> whose own `:key` does not use a variable of the `v-for`, the `:key` of a
 // child element (without v-if, v-else-if, v-else or v-for) that uses one.
 

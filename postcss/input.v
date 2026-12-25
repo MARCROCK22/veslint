@@ -1,7 +1,7 @@
 module postcss
 
 // A port of the parts of postcss 8.5.33, postcss-safe-parser 7.1.0, postcss-scss 4.0.9 and
-// postcss-selector-parser 7.2.1 that eslint-plugin-svelte 3.24.1 and svelte-eslint-parser 1.10.1
+// postcss-selector-parser 7.2.1 that eslint-plugin-svelte 3.24.1 and svelte-eslint-parser 1.13.0
 // use: the tokenizers, the parsers (with the safe parser and the template tokenizer of
 // eslint-plugin-svelte's css-utils) and the selector parser. The text is a string of UTF-16 code
 // units, as in JavaScript: every offset, length and column is one of those units, and the

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/order-in-components` rule of eslint-plugin-vue 10.12.1 (option `order`): a
+// Port of the `vue/order-in-components` rule of eslint-plugin-vue 10.14.0 (option `order`): a
 // property of a Vue object (or of defineOptions) that comes after one the order puts later, with
 // the fix that moves it above that one, or a suggestion when a property in between may have side
 // effects.

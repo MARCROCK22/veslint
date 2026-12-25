@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// Names made from file names, as eslint-plugin-unicorn 79.0.0 makes them: camelCase of
+// Names made from file names, as eslint-plugin-unicorn 81.0.2 makes them: camelCase of
 // change-case 5.4.4 and isIdentifierName (identifier-regex 1.1.0 without reserved words). They run
 // the same regular expressions, in the `u` mode, with veslint's port of V8's.
 

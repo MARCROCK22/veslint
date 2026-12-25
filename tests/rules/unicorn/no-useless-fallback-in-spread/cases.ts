@@ -21,3 +21,13 @@ const k3 = [...(foo as unknown as unknown[] || [])];
 const k4 = { ...({} || foo) };
 const k5 = Object.assign({}, foo || {});
 export { a1, a2, a3, a4, a5, a6, a7, b1, b2, k1, k2, k3, k4, k5 };
+
+// 81.0.2: parentheses, sequences and comments around the value that stays.
+declare const maybe81: { a: number } | undefined, other81: { a: number };
+export const spreads81 = [
+	{ ...((maybe81) ?? {}) },
+	{ ...((other81, maybe81) || {}) },
+	{ .../* keep */(maybe81 ?? {}) },
+	{ ...(maybe81 /* keep */ ?? {}) },
+	{ ...(maybe81 ?? {}) as { a: number } },
+];

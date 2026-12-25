@@ -1,0 +1,14 @@
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:1:55	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:2:55	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:2:77	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'to' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:3:39	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '50%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:5:36	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:5:75	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'to' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:6:44	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:7:36	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:11:2	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:11:23	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:13:22	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:14:37	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '50%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:15:40	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'entry 0%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/cases.css:17:50	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '10%' found within keyframe block.

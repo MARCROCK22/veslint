@@ -1,4 +1,4 @@
-{"rule": "vue/script-indent", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/script-indent.test.ts"],
+{"rule": "vue/script-indent", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/script-indent.test.ts"],
 "messages": {},
 "cases": [
 {"id":"script-indent/v0","kind":"valid","code":"<!--call-expression-04.vue-->\n<script>\nf(1, 2,\n  3, 4)\nfoo(1, 2,\n    3, 4)\n</script>\n","filename":"call-expression-04.vue","parser":"vue-eslint-parser","parserOptions":{"parser":"espree"},"languageOptions":{"ecmaVersion":2022,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -1,6 +1,6 @@
-<!-- The `extends` of a type parameter of the `generics` attribute has the `loc` of the `=` that
-svelte-eslint-parser writes in its place, a column after its range: first in its line, the rule
-reports it with any indentation, and its fix takes the line break before it. -->
+<!-- svelte-eslint-parser writes a `=` in the place of the `extends` of a type parameter of the
+`generics` attribute and moves its token back to the keyword: first in its line, the rule reports
+it only when its indentation is wrong. -->
 <script lang="ts" generics="
     T
     extends string,

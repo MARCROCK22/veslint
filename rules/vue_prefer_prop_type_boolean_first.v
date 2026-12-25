@@ -3,12 +3,12 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-prop-type-boolean-first` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/prefer-prop-type-boolean-first` rule of eslint-plugin-vue 10.14.0 (no
 // options): a `Boolean` that is not the first type of a prop (the array of an object prop, or of
 // its `type`), with the suggestion that moves it first.
 
 const vue_prefer_prop_type_boolean_first_messages = {
-	'shouldBeFirst': 'Type `Boolean` should be at first in prop types.'
+	'shouldBeFirst': 'Type `Boolean` should be first in prop types.'
 	'moveToFirst':   'Move `Boolean` to be first in prop types.'
 }
 

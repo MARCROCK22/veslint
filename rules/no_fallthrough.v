@@ -7,7 +7,7 @@ import jsregexp
 import time
 import treesitter { node_kind, node_parent, node_start }
 
-// Port of the `no-fallthrough` rule of ESLint 10.15.0, on the code path events of the codepath
+// Port of the `no-fallthrough` rule of ESLint 10.17.0, on the code path events of the codepath
 // module.
 
 const nft_messages = {

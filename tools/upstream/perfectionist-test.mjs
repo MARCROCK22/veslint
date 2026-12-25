@@ -1,5 +1,5 @@
 // Stands in for eslint-vitest-rule-tester 3.1.0 while tools/gen_upstream_cases.mjs loads the test
-// files of eslint-plugin-perfectionist v5.13.0: `createRuleTester({name, rule, languageOptions})`
+// files of eslint-plugin-perfectionist v5.14.0: `createRuleTester({name, rule, languageOptions})`
 // gives `valid(…)` and `invalid(…)`, which record their case (normalized as the tester's
 // normalizeTestCase and normalizeCaseError do: a string error is a messageId, the case's
 // `parserOptions` and `parser` go to its languageOptions, options that are not a list are the one
@@ -7,6 +7,18 @@
 // tester of these tests makes up to 10 more passes of fixes after the first (`recursive`), and the
 // output it checks is the last one. Without a parser a case is espree's (JavaScript).
 export const recorded = (globalThis.__veslintRecorded ??= []);
+
+// The compiler options of test/rules/mock-read-closest-ts-config-by-path-with.ts, which the rule
+// reads in place of those of a tsconfig.json: a case linted with `emitDecoratorMetadata` says so
+// (sort-modules), and goes to a directory of the fixtures whose tsconfig.json has it.
+let mockedCompilerOptions = {};
+export function mockReadClosestTsConfigByPathWith(compilerOptions) {
+  mockedCompilerOptions = compilerOptions;
+}
+
+// The options of the parser that espree reads: sort-jsx-props gives it those of
+// typescript-eslint's parser too, and the parser itself.
+const ESPREE_OPTIONS = ['ecmaFeatures', 'ecmaVersion', 'sourceType'];
 
 function normalizeCase(c) {
   const test = typeof c === 'string' ? { code: c } : { ...c };
@@ -27,6 +39,9 @@ function normalizeCase(c) {
   } else if (test.errors !== undefined && typeof test.errors !== 'number') {
     test.errors = [typeof test.errors === 'string' ? { messageId: test.errors } : test.errors];
   }
+  if (mockedCompilerOptions.emitDecoratorMetadata && test.options?.some(option => option?.tsconfig?.rootDir)) {
+    test.emitDecoratorMetadata = true;
+  }
   if (typeof test.output === 'function' || typeof test.errors === 'function') {
     throw new Error(`a case with an output or errors function (a snapshot) is not handled: ${test.code}`);
   }
@@ -37,6 +52,11 @@ export function createRuleTester(options) {
   const languageOptions = { ...options.languageOptions };
   if (options.parser) languageOptions.parser = options.parser;
   if (options.parserOptions) languageOptions.parserOptions = { ...options.parserOptions, ...languageOptions.parserOptions };
+  if (!languageOptions.parser && languageOptions.parserOptions) {
+    languageOptions.parserOptions = Object.fromEntries(
+      Object.entries(languageOptions.parserOptions).filter(([key]) => ESPREE_OPTIONS.includes(key)),
+    );
+  }
   const run = {
     name: options.name,
     rule: options.rule,

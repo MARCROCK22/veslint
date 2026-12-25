@@ -1,4 +1,4 @@
-{"rule": "vue/require-emit-validator", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-emit-validator.test.ts"],
+{"rule": "vue/require-emit-validator", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-emit-validator.test.ts"],
 "messages": {"missing":"Emit \"{{name}}\" should define at least its validator function.","skipped":"Emit \"{{name}}\" should not skip validation, or you may define a validator function with no parameters.","emptyValidation":"Replace with a validator function with no parameters."},
 "cases": [
 {"id":"require-emit-validator/v0","kind":"valid","code":"\n        export default {\n          ...foo,\n          emits: {\n            ...test(),\n            foo: (payload) => typeof payload === 'object'\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

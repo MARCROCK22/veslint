@@ -1,4 +1,4 @@
-// Generates svelte_compiler/tables.v, the data of the Svelte 5.56.0 compiler that
+// Generates svelte_compiler/tables.v, the data of the Svelte 5.63.0 compiler that
 // svelte_compiler/ ports: the messages of src/compiler/warnings.js and errors.js (one V function
 // per code, its message built as the generated JavaScript builds it), the warning codes, the
 // a11y constants (src/compiler/phases/2-analyze/visitors/shared/a11y/constants.js with the
@@ -28,55 +28,63 @@ const vName = n => (V_RESERVED.has(n) ? n + '_' : n);
 
 // ---------------------------------------------------------------------------------------------
 // Messages: each exported function of warnings.js / errors.js calls w(node, code, message) or
-// e(node, code, message) with a template literal, possibly after `const x = …;` statements.
+// e(node, code, message) with a template literal over the members of its `values` parameter
+// (`values?.x !== undefined ? … : …` where a member is optional). Their names, in the order of the
+// `@param {{ "x": string; "y"?: string }} values` before it, are the parameters of the V function;
+// '' stands for an absent one.
 
-function vExpr(node, locals) {
+function vExpr(node) {
   switch (node.type) {
     case 'TemplateLiteral': {
       const parts = [];
       node.quasis.forEach((quasi, i) => {
         if (quasi.value.cooked) parts.push(q(quasi.value.cooked));
-        if (i < node.expressions.length) parts.push(vExpr(node.expressions[i], locals));
+        if (i < node.expressions.length) parts.push(vExpr(node.expressions[i]));
       });
       return parts.length ? parts.join(' + ') : "''";
     }
     case 'Literal':
       return q(node.value);
-    case 'Identifier':
-      if (locals.has(node.name)) return `(${locals.get(node.name)})`;
-      return vName(node.name);
-    case 'ConditionalExpression':
-      if (node.test.type !== 'Identifier') throw new Error('test ' + node.test.type);
-      return `(if ${vExpr(node.test, locals)} != '' { ${vExpr(node.consequent, locals)} } else { ${vExpr(node.alternate, locals)} })`;
+    case 'MemberExpression':
+    case 'ChainExpression':
+      return vName(valueName(node));
+    case 'ConditionalExpression': {
+      const { test } = node;
+      if (test.type !== 'BinaryExpression' || test.operator !== '!==' || test.right.name !== 'undefined') throw new Error('test ' + test.type);
+      return `(if ${vExpr(test.left)} != '' { ${vExpr(node.consequent)} } else { ${vExpr(node.alternate)} })`;
+    }
     default:
       throw new Error('unsupported ' + node.type);
   }
 }
 
+// valueName is the x of `values.x` or `values?.x`.
+function valueName(node) {
+  const member = node.type === 'ChainExpression' ? node.expression : node;
+  if (member.type !== 'MemberExpression' || member.computed || member.object.name !== 'values') throw new Error('not a member of values');
+  return member.property.name;
+}
+
 function messages(file, callee, prefix) {
   const src = fs.readFileSync(path.join(SVELTE, 'src/compiler', file), 'utf8');
-  const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module' });
+  const comments = [];
+  const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module', onComment: comments });
   const out = [];
   for (const st of ast.body) {
     if (st.type !== 'ExportNamedDeclaration' || st.declaration?.type !== 'FunctionDeclaration') continue;
     const fn = st.declaration;
-    const params = fn.params.slice(1).map(p => vName(p.name));
-    const locals = new Map();
-    let call = null;
-    for (const s of fn.body.body) {
-      if (s.type === 'VariableDeclaration') {
-        for (const d of s.declarations) locals.set(d.id.name, vExpr(d.init, locals));
-      } else if (s.type === 'ExpressionStatement' && s.expression.type === 'CallExpression' && s.expression.callee.name === callee) {
-        call = s.expression;
-      }
-    }
+    const call = fn.body.body.find(s => s.type === 'ExpressionStatement' && s.expression.type === 'CallExpression' && s.expression.callee.name === callee)?.expression;
     if (!call) throw new Error('no call in ' + fn.id.name);
+    const doc = comments.findLast(c => c.end <= st.start).value;
+    const typ = /@param \{(.*)\} values/.exec(doc);
+    if (!typ) throw new Error('no type of values in ' + fn.id.name);
+    const params = [...typ[1].matchAll(/"(\w+)"\??:/g)].map(m => vName(m[1]));
     const code = call.arguments[1].value;
     const sig = params.map(p => `${p} string`).join(', ');
     out.push(`fn ${prefix}_${fn.id.name}(${sig}) Diag {`);
     out.push('\treturn Diag{');
     out.push(`\t\tcode:    ${q(code)}`);
-    out.push(`\t\tmessage: ${vExpr(call.arguments[2], locals)}`);
+    out.push(`\t\tmessage: ${vExpr(call.arguments[2])}`);
     out.push('\t}', '}', '');
   }
   return out;
@@ -128,6 +136,9 @@ lines.push(`const svg_elements = ${list(constArray(utilsSrc, 'SVG_ELEMENTS'))}`,
 lines.push(`const mathml_elements = ${list(constArray(utilsSrc, 'MATHML_ELEMENTS'))}`, '');
 lines.push(`const reserved_words = ${list(constArray(utilsSrc, 'RESERVED_WORDS'))}`, '');
 lines.push(`const rune_names = ${list(utils.RUNES)}`, '');
+lines.push(`const state_creation_runes = ${list(constArray(utilsSrc, 'STATE_CREATION_RUNES'))}`, '');
+lines.push(`const passive_events = ${list(constArray(utilsSrc, 'PASSIVE_EVENTS'))}`, '');
+lines.push(`const non_static_properties = ${list(constArray(utilsSrc, 'NON_STATIC_PROPERTIES'))}`, '');
 lines.push(`const content_editable_bindings = ${list(constArray(utilsSrc, 'CONTENT_EDITABLE_BINDINGS'))}`, '');
 
 // Binding properties.

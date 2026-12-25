@@ -8,7 +8,7 @@ import time
 import treesitter
 import tsparse
 
-// Port of the `import-x/no-duplicates` rule of eslint-plugin-import-x 4.20.1, with its options and its
+// Port of the `import-x/no-duplicates` rule of eslint-plugin-import-x 4.20.4, with its options and its
 // fixes.
 
 const ix_no_duplicates_messages = {
@@ -328,6 +328,54 @@ fn ix_is_type_import(t &estree.EsTree, node int) bool {
 	return t.string_of(node, .import_kind) or { '' } == 'type'
 }
 
+// ix_only_imports_types ports isTypeOnlyImport: `import type {a}` or `import {type a, type b}`.
+fn ix_only_imports_types(t &estree.EsTree, node int) bool {
+	specifiers := ix_specifiers(t, node)
+	return ix_is_type_import(t, node)
+		|| (specifiers.len > 0
+			&& specifiers.all(t.typ(it) == .import_specifier && ix_is_type_import(t, it)))
+}
+
+// ix_split_side_effects ports splitSideEffectImports: `import './foo'` next to nothing but imports of
+// types is what loads the module, unless `import * as ns` loads it too.
+fn ix_split_side_effects(t &estree.EsTree, groups []IxGroup, loaded []int) []IxGroup {
+	mut out := []IxGroup{}
+	for group in groups {
+		side_effects := group.nodes.filter(!ix_is_type_import(t, it)
+			&& ix_specifiers(t, it).len == 0 && it !in loaded)
+		rest := group.nodes.filter(it !in side_effects)
+		if rest.all(ix_only_imports_types(t, it)) {
+			out << IxGroup{group.name, side_effects}
+			out << IxGroup{group.name, rest}
+		} else {
+			out << group
+		}
+	}
+	return out
+}
+
+// ix_loaded_by_namespace ports getLoadedByNamespace: the imports of every module `import * as ns` loads.
+// Both maps are split together, as the name of a module depends on the other imports of its file.
+fn (mut c Checker) ix_loaded_by_namespace(t &estree.EsTree, o &IxNoDuplicates, known &IxModuleMap) []int {
+	mut merged := []IxGroup{}
+	for group in known.maps[ix_namespaces] {
+		mut nodes := group.nodes.clone()
+		for other in known.maps[ix_imported] {
+			if other.name == group.name {
+				nodes << other.nodes
+			}
+		}
+		merged << IxGroup{group.name, nodes}
+	}
+	mut out := []int{}
+	for group in o.split_whitelisted(t, c.ix_split_declared(t, o, merged)) {
+		if group.nodes.any(ix_has_namespace(t, it) && !ix_is_type_only(t, it)) {
+			out << group.nodes
+		}
+	}
+	return out
+}
+
 // ix_import_map ports getImportMap.
 fn ix_import_map(t &estree.EsTree, node int, prefer_inline bool) int {
 	specifiers := ix_specifiers(t, node)
@@ -595,7 +643,7 @@ fn (f &IxDuplicateFixer) import_fix(nodes []int) []Fix {
 			needs_comma = true
 		}
 	}
-	if merged.len > 0 && inline && ix_is_type_import(t, first) {
+	if (merged.len > 0 || adds_default) && inline && ix_is_type_import(t, first) {
 		// `import type {a} from './foo'` → `import {type a} from './foo'`
 		for token in f.tokens.inside(f.start(first), f.end(first), false) {
 			if token.kind == .identifier && f.src[token.start..token.end] == 'type' {
@@ -824,7 +872,12 @@ fn (mut c Checker) lint_import_x_no_duplicates(root C.vt_node, abs_path string, 
 			if groups.len == 0 {
 				continue
 			}
-			for group in options.split_whitelisted(t, c.ix_split_declared(t, options, groups)) {
+			mut split := options.split_whitelisted(t, c.ix_split_declared(t, options, groups))
+			if which == ix_imported {
+				split = ix_split_side_effects(t, split, c.ix_loaded_by_namespace(t, options,
+					known))
+			}
+			for group in split {
 				if group.nodes.len < 2 {
 					continue
 				}

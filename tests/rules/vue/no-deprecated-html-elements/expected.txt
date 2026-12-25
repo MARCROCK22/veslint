@@ -1,0 +1,10 @@
+tests/rules/vue/no-deprecated-html-elements/cases.vue:3:5	vue/no-deprecated-html-elements	unexpected	The `<font>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:4:5	vue/no-deprecated-html-elements	unexpected	The `<center>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:11:5	vue/no-deprecated-html-elements	unexpected	The `<blink>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:13:39	vue/no-deprecated-html-elements	unexpected	The `<font>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:16:7	vue/no-deprecated-html-elements	unexpected	The `<strike>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:16:15	vue/no-deprecated-html-elements	unexpected	The `<big>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/cases.vue:18:5	vue/no-deprecated-html-elements	unexpected	The `<param>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/ignores/cases.vue:4:5	vue/no-deprecated-html-elements	unexpected	The `<center>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/ignores/cases.vue:16:7	vue/no-deprecated-html-elements	unexpected	The `<strike>` element is deprecated.
+tests/rules/vue/no-deprecated-html-elements/ignores/cases.vue:18:5	vue/no-deprecated-html-elements	unexpected	The `<param>` element is deprecated.

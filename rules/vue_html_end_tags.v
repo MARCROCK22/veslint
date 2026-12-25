@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/html-end-tags` rule of eslint-plugin-vue 10.12.1 (no options): the start tag of
+// Port of the `vue/html-end-tags` rule of eslint-plugin-vue 10.14.0 (no options): the start tag of
 // an element that is not void, not self-closing and has no end tag, fixed by an end tag after the
 // element; nothing when the document has an `eof-*` parse error (hasInvalidEOF).
 
 const vhet_messages = {
-	'missingEndTag': "'<{{name}}>' should have end tag."
+	'missingEndTag': "'<{{name}}>' should have an end tag."
 }
 
 fn (mut c Checker) lint_vue_html_end_tags(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

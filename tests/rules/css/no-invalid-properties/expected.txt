@@ -1,0 +1,32 @@
+tests/rules/css/no-invalid-properties/cases.css:2:17	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.
+tests/rules/css/no-invalid-properties/cases.css:2:40	css/no-invalid-properties	unknownProperty	Unknown property '-webkit-foo' found.
+tests/rules/css/no-invalid-properties/cases.css:3:12	css/no-invalid-properties	invalidPropertyValue	Invalid value 'foo' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:3:24	css/no-invalid-properties	invalidPropertyValue	Invalid value '10' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.
+tests/rules/css/no-invalid-properties/cases.css:3:40	css/no-invalid-properties	invalidPropertyValue	Invalid value '10px 20px' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.
+tests/rules/css/no-invalid-properties/cases.css:3:95	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px 2px 3px 4px 5px' for property 'margin'. Expected <'margin-top'>{1,4}.
+tests/rules/css/no-invalid-properties/cases.css:4:29	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:4:80	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.
+tests/rules/css/no-invalid-properties/cases.css:5:16	css/no-invalid-properties	unknownVar	Can't validate with unknown variable '--undefined'.
+tests/rules/css/no-invalid-properties/cases.css:5:67	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:7:21	css/no-invalid-properties	unknownVar	Can't validate with unknown variable '--nope'.
+tests/rules/css/no-invalid-properties/cases.css:8:65	css/no-invalid-properties	invalidPropertyValue	Invalid value 'initial red' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:9:29	css/no-invalid-properties	invalidPropertyValue	Invalid value 'gird' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.
+tests/rules/css/no-invalid-properties/cases.css:10:72	css/no-invalid-properties	invalidPropertyValue	Invalid value 'translate(red)' for property 'transform'. Expected none | <transform-list>.
+tests/rules/css/no-invalid-properties/cases.css:11:102	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px red blue' for property 'background'. Expected <bg-layer>#? , <final-bg-layer>.
+tests/rules/css/no-invalid-properties/cases.css:12:60	css/no-invalid-properties	invalidPropertyValue	Invalid value 'bold' for property 'font'. Expected [ [ <'font-style'> || <font-variant-css2> || <'font-weight'> || <font-width-css3> ]? <'font-size'> [ / <'line-height'> ]? <'font-family'># ] | <system-family-name> | <-non-standard-font>.
+tests/rules/css/no-invalid-properties/cases.css:13:33	css/no-invalid-properties	invalidPropertyValue	Invalid value '1' for property '$x'. Expected <length> | <percentage>.
+tests/rules/css/no-invalid-properties/cases.css:14:72	css/no-invalid-properties	invalidPropertyValue	Invalid value 'opacity 3px' for property 'transition'. Expected <single-transition>#.
+tests/rules/css/no-invalid-properties/cases.css:15:12	css/no-invalid-properties	invalidPropertyValue	Invalid value 'attr(data-x px)' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.
+tests/rules/css/no-invalid-properties/cases.css:17:20	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.
+tests/rules/css/no-invalid-properties/cases.css:17:39	css/no-invalid-properties	unknownProperty	Unknown property 'widht' found.
+tests/rules/css/no-invalid-properties/cases.css:19:35	css/no-invalid-properties	unknownProperty	Unknown property 'opacitty' found.
+tests/rules/css/no-invalid-properties/cases.css:20:28	css/no-invalid-properties	unknownProperty	Unknown property 'foo' found.
+tests/rules/css/no-invalid-properties/cases.css:21:29	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.
+tests/rules/css/no-invalid-properties/cases.css:21:48	css/no-invalid-properties	invalidPropertyValue	Invalid value '😀' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:22:44	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red blue' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/cases.css:26:3	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'margin'. Expected <'margin-top'>{1,4}.
+tests/rules/css/no-invalid-properties/cases.css:31:12	css/no-invalid-properties	invalidPropertyValue	Invalid value '' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/unknown-variables/cases.css:2:54	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.
+tests/rules/css/no-invalid-properties/unknown-variables/cases.css:2:80	css/no-invalid-properties	invalidPropertyValue	Invalid value 'blue' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/unknown-variables/cases.css:2:93	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px' for property 'color'. Expected <color>.
+tests/rules/css/no-invalid-properties/unknown-variables/cases.css:3:59	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.

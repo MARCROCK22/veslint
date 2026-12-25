@@ -1,156 +1,444 @@
+blocks.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
+blocks.svelte:14:14	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "Not_camel(2)" to come before "old".	fix	269	286	Not_camel(2), old	end	14	26
+blocks.svelte:14:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	14	25
+blocks.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
+blocks.svelte:16:1	@stylistic/max-len	max	This line has a length of 87. Maximum allowed is 80.	end	16	85
+blocks.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+blocks.svelte:16:38	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	40
+blocks.svelte:16:47	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `New_value` must match one of the following formats: camelCase	end	16	56
+blocks.svelte:16:58	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	60
+blocks.svelte:16:61	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	376	376	\n	end	16	62
+blocks.svelte:16:61	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	376	376	\n	end	16	63
+blocks.svelte:16:63	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `old` from inside a function.	end	16	66
+blocks.svelte:16:79	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	394	394	\n	end	16	80
+blocks.svelte:16:80	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	394	394	\n	end	16	81
+blocks.svelte:16:81	vue/max-len	max	This line has a length of 85. Maximum allowed is 80.	end	16	86
+blocks.svelte:18:19	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	426	429	"a"	end	18	22
+blocks.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	19	1
+blocks.svelte:2:1	@stylistic/brace-style	nextLineOpen	Opening curly brace does not appear on the same line as controlling statement.	fix	18	19	 	end	2	2
+blocks.svelte:2:1	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	20	20	\n	end	3	2
+blocks.svelte:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	21	22	    	end	3	2
+blocks.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+blocks.svelte:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	39	40	    	end	4	2
+blocks.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+blocks.svelte:4:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	60	60	\n	end	5	1
+blocks.svelte:6:1	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	63	63	\n	end	6	2
+blocks.svelte:6:1	@stylistic/brace-style	nextLineOpen	Opening curly brace does not appear on the same line as controlling statement.	fix	61	62	 	end	6	2
+blocks.svelte:6:1	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	63	63	\n	end	6	3
+blocks.svelte:6:15	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	76	79	"x"	end	6	18
+blocks.svelte:6:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	83	83	\n	end	6	23
+blocks.svelte:6:21	no-lone-blocks	redundantNestedBlock	Nested block is redundant.	end	6	42
+blocks.svelte:6:23	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	6	40
+blocks.svelte:6:35	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	96	99	"y"	end	6	38
+blocks.svelte:6:40	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	102	102	\n	end	6	41
+blocks.svelte:6:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	104	104	\n	end	6	43
+blocks.svelte:6:43	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	104	104	\n	end	6	44
+blocks.svelte:7:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	7	13
+blocks.svelte:7:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	7	13
+blocks.svelte:8:10	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `Not_camel` must match one of the following formats: camelCase	end	8	19
+blocks.svelte:8:19	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	137	137	 	end	8	20
+blocks.svelte:8:20	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `Some_arg` must match one of the following formats: camelCase	end	8	36
+blocks.svelte:8:46	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	165	165	\n	end	8	47
+blocks.svelte:8:46	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	165	165	\n	end	8	48
+blocks.svelte:8:48	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	8	64
+blocks.svelte:8:64	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	183	183	\n	end	8	65
+blocks.svelte:8:65	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	183	183	\n	end	8	66
 bom.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	6	1
 bom.svelte:1:1	unicode-bom	unexpected	Unexpected Unicode BOM (Byte Order Mark).	fix	-1	0	
+bom.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 bom.svelte:2:6	prefer-const	useConst	'bom' is never reassigned. Use 'const' instead.	fix	20	32	const bom = 1;	end	2	9
 bom.svelte:5:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	13
 bom.svelte:5:9	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	52	54	===	end	5	11
+comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
+comments.svelte:10:14	@stylistic/semi	missingSemi	Missing semicolon.	fix	309	309	;	end	10	15
+comments.svelte:10:15	@stylistic/line-comment-position	above	Expected comment to be above code.	end	10	26
+comments.svelte:10:6	prefer-const	useConst	'last' is never reassigned. Use 'const' instead.	fix	297	321	const last = 3 // the last	end	10	10
+comments.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
+comments.svelte:15:2	@stylistic/lines-around-comment	before	Expected line before comment.	fix	374	374	\n	end	16	12
+comments.svelte:15:2	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.	fix	377	377	\n\t *	end	15	4
+comments.svelte:16:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.	fix	386	387	\t * 	end	16	12
+comments.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+comments.svelte:16:10	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.	fix	394	397	\n\t */	end	16	12
+comments.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
+comments.svelte:17:15	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	17	17
+comments.svelte:17:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	416	416	\n	end	18	3
+comments.svelte:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	417	419	\t    	end	18	3
+comments.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	3
+comments.svelte:18:3	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.	fix	419	462	/*\n\t\t * e.detail is a number\n\t\t * and so is this\n\t\t */	end	19	20
+comments.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	443	445	\t    	end	19	3
+comments.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	3
+comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	31	1
+comments.svelte:1:26	@stylistic/keyword-spacing	expectedBefore	Expected space(s) before "export".	fix	25	25	 	end	1	32
+comments.svelte:1:26	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	49
+comments.svelte:1:26	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	49
+comments.svelte:1:49	@stylistic/semi	missingSemi	Missing semicolon.	fix	48	48	;	end	1	50
+comments.svelte:1:50	@stylistic/line-comment-position	above	Expected comment to be above code.	end	1	65
+comments.svelte:20:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	463	465	\t    	end	20	3
+comments.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	3
+comments.svelte:20:3	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	20	9
+comments.svelte:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	475	477	\t    	end	21	3
+comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	3
+comments.svelte:21:22	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	498	498	\n	end	22	2
+comments.svelte:21:3	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	21	19
+comments.svelte:21:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .preventDefault on an `any` value.	end	21	19
+comments.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
+comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
+comments.svelte:25:2	@stylistic/lines-around-comment	before	Expected line before comment.	fix	540	540	\n	end	25	12
+comments.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
+comments.svelte:26:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	7
+comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
+comments.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
+comments.svelte:28:10	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `value` from inside a function.	end	28	15
+comments.svelte:28:6	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	28	8
+comments.svelte:28:9	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	582	593	value = v	end	28	10
+comments.svelte:3:5	@stylistic/line-comment-position	above	Expected comment to be above code.	end	3	15
+comments.svelte:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 4.	fix	118	122	  	end	4	5
+comments.svelte:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 5.	fix	147	152	      	end	5	6
+comments.svelte:5:6	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	146	154	 =\n     	end	5	7
+comments.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+comments.svelte:8:1	@stylistic/max-len	max	This line has a length of 84. Maximum allowed is 80.	end	8	82
+comments.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+comments.svelte:8:33	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	216	218	""	end	8	35
+comments.svelte:8:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	219	220		end	8	37
+comments.svelte:8:41	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	224	225		end	8	42
+comments.svelte:8:42	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'items' found.	fix	225	230	"items"	end	8	53
+comments.svelte:8:54	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	236	237	\n	end	8	59
+comments.svelte:8:54	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'value' found.	fix	237	242	"value"	end	8	68
+comments.svelte:8:68	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	251	252		end	8	69
+comments.svelte:8:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	190	191		end	8	8
+comments.svelte:8:8	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	8	13
+comments.svelte:8:81	vue/max-len	max	This line has a length of 82. Maximum allowed is 80.	end	8	83
+comments.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
+continued.svelte:12:15	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	270	271		end	12	16
+continued.svelte:12:16	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'all' found.	fix	271	274	"all"	end	12	28
+continued.svelte:12:28	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	283	284		end	12	29
+continued.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
+continued.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+continued.svelte:2:13	prefer-const	useConst	'total' is never reassigned. Use 'const' instead.	fix	34	47	const total = 1	end	2	18
+continued.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	22
+continued.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	22
+continued.svelte:2:22	@stylistic/semi	missingSemi	Missing semicolon.	fix	47	47	;	end	3	1
+continued.svelte:2:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	2	22
+continued.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+continued.svelte:6:15	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	92	92	 	end	6	16
+continued.svelte:6:18	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	96	96	\n	end	6	19
+continued.svelte:6:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	96	96	\n	end	6	20
+continued.svelte:6:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	118	121	())	end	6	44
+continued.svelte:6:2	@typescript-eslint/no-confusing-void-expression	invalidVoidExpr	Placing a void expression inside another expression is forbidden. Move it to its own statement instead.	end	6	44
+continued.svelte:6:2	@typescript-eslint/no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	7	8
+continued.svelte:6:20	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	6	39
+continued.svelte:6:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	6	15
+continued.svelte:6:39	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	117	117	\n	end	6	40
+continued.svelte:6:40	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	117	117	\n	end	6	41
+continued.svelte:6:44	@stylistic/template-tag-spacing	unexpected	Unexpected space between template tag and template literal.	fix	121	123		end	7	2
+continued.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+continued.svelte:7:2	no-unexpected-multiline	taggedTemplate	Unexpected newline between template tag and template literal.	end	7	3
+continued.svelte:7:8	@stylistic/semi	missingSemi	Missing semicolon.	fix	129	129	;	end	8	1
+continued.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+continued.svelte:8:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	146	147		end	8	18
+continued.svelte:8:18	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'all' found.	fix	147	150	"all"	end	8	31
+continued.svelte:8:31	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	160	161		end	8	32
+continued.svelte:8:33	@stylistic/semi	missingSemi	Missing semicolon.	fix	162	162	;	end	8	34
+continued.svelte:8:34	@stylistic/line-comment-position	above	Expected comment to be above code.	end	8	47
+continued.svelte:8:7	@typescript-eslint/consistent-type-definitions	interfaceOverType	Use an `interface` instead of a `type`.	fix	131	176	interface Totals { all: number[] }	end	8	13
 counter.svelte.ts:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	331	332	    	end	10	2
+counter.svelte.ts:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 counter.svelte.ts:11:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	336	337	    	end	11	2
+counter.svelte.ts:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
 counter.svelte.ts:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2 tabs.	fix	346	348	        	end	12	3
+counter.svelte.ts:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	3
 counter.svelte.ts:12:12	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	357	357	 	end	12	13
+counter.svelte.ts:12:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	361	361	\n	end	13	4
 counter.svelte.ts:12:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'count' found.	fix	352	357	"count"	end	14	4
 counter.svelte.ts:12:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	12
 counter.svelte.ts:13:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 3 tabs.	fix	362	365	            	end	13	4
+counter.svelte.ts:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	4
+counter.svelte.ts:13:17	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	381	381	\n	end	14	3
 counter.svelte.ts:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2 tabs.	fix	379	381	        	end	14	3
+counter.svelte.ts:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	3
 counter.svelte.ts:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2 tabs.	fix	384	386	        	end	15	3
+counter.svelte.ts:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	3
 counter.svelte.ts:15:27	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	408	414	++\n\t}	end	15	28
 counter.svelte.ts:15:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'increment' found.	fix	386	395	"increment"	end	15	27
 counter.svelte.ts:15:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	15	14
 counter.svelte.ts:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	412	413	    	end	16	2
+counter.svelte.ts:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+counter.svelte.ts:16:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	416	416	\n	end	17	1
+counter.svelte.ts:2:1	@stylistic/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	2	90
+counter.svelte.ts:2:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.	fix	1	133	/*\n * A Svelte module: runes are globals, and typescript-eslint type-checks them through the\n * declarations svelte-eslint-parser adds.\n */	end	3	43
 counter.svelte.ts:2:81	vue/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	2	90
 counter.svelte.ts:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	17	2
 counter.svelte.ts:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	17	2
 counter.svelte.ts:4:30	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	163	163	 	end	4	31
+counter.svelte.ts:4:48	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	182	182	\n	end	5	2
 counter.svelte.ts:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	30
 counter.svelte.ts:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	30
 counter.svelte.ts:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	183	184	    	end	5	2
+counter.svelte.ts:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 counter.svelte.ts:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	213	214	    	end	6	2
+counter.svelte.ts:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
 counter.svelte.ts:6:35	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	6	36
 counter.svelte.ts:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	251	252	    	end	7	2
+counter.svelte.ts:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 counter.svelte.ts:7:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	272	275	"x"	end	7	25
 counter.svelte.ts:7:6	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	7	12
 counter.svelte.ts:7:6	prefer-const	useConst	'unused' is never reassigned. Use 'const' instead.	fix	252	277	const unused = $state('x');	end	7	12
 counter.svelte.ts:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	278	279	    	end	8	2
+counter.svelte.ts:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+counter.svelte.ts:8:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	294	294	\n	end	9	3
 counter.svelte.ts:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2 tabs.	fix	295	297	        	end	9	3
+counter.svelte.ts:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	3
 counter.svelte.ts:9:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	315	317	===	end	9	23
 counter.svelte.ts:9:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	25
 counter.svelte.ts:9:26	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	320	321	\n	end	9	27
+counter.svelte.ts:9:36	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	332	332	\n	end	10	2
 crlf.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
+crlf.svelte:1:19	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	18	20	\n	end	2	1
+crlf.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+crlf.svelte:2:14	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	33	35	\n	end	3	1
 crlf.svelte:2:14	@stylistic/semi	missingSemi	Missing semicolon.	fix	33	33	;	end	3	1
 crlf.svelte:2:6	prefer-const	useConst	'crlf' is never reassigned. Use 'const' instead.	fix	21	33	const crlf = 1	end	2	10
+crlf.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 crlf.svelte:3:19	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	53	55	===	end	3	21
 crlf.svelte:3:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	3	23
+crlf.svelte:3:23	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	57	59	\n	end	4	1
 crlf.svelte:3:23	@stylistic/semi	missingSemi	Missing semicolon.	fix	57	57	;	end	4	1
 crlf.svelte:3:6	prefer-const	useConst	'other' is never reassigned. Use 'const' instead.	fix	36	57	const other = crlf == 1	end	3	11
+crlf.svelte:4:10	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	68	70	\n	end	5	1
+crlf.svelte:5:1	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	70	72	\n	end	6	1
 crlf.svelte:6:12	@typescript-eslint/no-unnecessary-boolean-literal-compare	direct	This expression unnecessarily compares a boolean value to a boolean instead of using it directly.	fix	83	96	other	end	6	25
 crlf.svelte:6:18	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	89	91	===	end	6	20
+crlf.svelte:6:30	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	101	103	\n	end	7	1
 directives.svelte:12:26	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	290	292	===	end	12	28
 directives.svelte:12:29	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	12	30
 directives.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
 directives.svelte:2:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	2	36
 directives.svelte:2:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	2	36
+directives.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+directives.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 directives.svelte:3:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	3	16
 directives.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	29
 directives.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	29
+directives.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+directives.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 directives.svelte:5:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	25
 directives.svelte:6:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	6	28
 directives.svelte:6:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	6	28
+directives.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
 directives.svelte:7:0	@eslint-community/eslint-comments/no-unlimited-disable	unexpected	Unexpected unlimited 'eslint-disable-line' comment. Specify some rule names to disable.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
+directives.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 directives.svelte:8:6	prefer-const	useConst	'third' is never reassigned. Use 'const' instead.	fix	205	219	const third = 3;	end	8	11
+each.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
+each.svelte:11:1	@stylistic/max-len	max	This line has a length of 99. Maximum allowed is 80.	end	11	97
+each.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
+each.svelte:11:74	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	11	76
+each.svelte:11:77	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	388	404	last = item.id	end	11	78
+each.svelte:11:78	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `last` from inside a function.	end	11	82
+each.svelte:11:81	vue/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	11	98
+each.svelte:13:23	@stylistic/comma-spacing	missing	A space is required after ','.	fix	440	440	 	end	13	24
+each.svelte:13:23	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	438	439		end	13	24
+each.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+each.svelte:16:15	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	500	501		end	16	16
+each.svelte:16:29	@stylistic/comma-spacing	missing	A space is required after ','.	fix	515	515	 	end	16	30
+each.svelte:16:42	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	527	528		end	16	43
+each.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
+each.svelte:17:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	17	28
+each.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
+each.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	21	1
+each.svelte:20:14	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '(' and ''total''	fix	611	612		end	20	15
+each.svelte:20:14	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	611	612		end	20	15
+each.svelte:20:15	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	612	619	"total"	end	20	22
+each.svelte:20:22	@stylistic/comma-spacing	missing	A space is required after ','.	fix	620	620	 	end	20	23
+each.svelte:20:23	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	620	620	\n	end	20	23
+each.svelte:20:28	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'total' and ')'	fix	625	626		end	20	29
+each.svelte:20:28	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	625	626		end	20	29
+each.svelte:20:38	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.	suggestion	no-useless-template-literals/suggestion	Use `String(unit)` instead.	635	644	String(unit)	end	20	47
+each.svelte:20:39	@typescript-eslint/no-unnecessary-template-expression	noUnnecessaryTemplateExpression	Template literal expression is unnecessary and can be simplified.	fix	635	644	unit	end	20	46
+each.svelte:2:1	@stylistic/max-len	max	This line has a length of 108. Maximum allowed is 80.	end	2	106
+each.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+each.svelte:2:22	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	40	41		end	2	23
+each.svelte:2:27	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	45	46		end	2	28
+each.svelte:2:28	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'items' found.	fix	46	51	"items"	end	2	66
+each.svelte:2:36	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	54	55		end	2	37
+each.svelte:2:37	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	55	57	"id"	end	2	48
+each.svelte:2:49	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	66	67	\n	end	2	53
+each.svelte:2:49	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	67	71	"name"	end	2	61
+each.svelte:2:61	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	79	80		end	2	62
+each.svelte:2:67	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	84	85	\n	end	2	72
+each.svelte:2:67	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'pairs' found.	fix	85	90	"pairs"	end	2	92
+each.svelte:2:81	vue/max-len	max	This line has a length of 106. Maximum allowed is 80.	end	2	107
+each.svelte:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	27	28		end	2	10
+each.svelte:2:92	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	110	111		end	2	93
+each.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+each.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+each.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
+each.svelte:5:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	5	21
+each.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+each.svelte:6:15	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	227	231	"px"	end	6	19
+each.svelte:9:21	@stylistic/comma-spacing	missing	A space is required after ','.	fix	265	265	 	end	9	22
+each.svelte:9:29	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	272	273		end	9	30
+each.svelte:9:37	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	280	281		end	9	38
 generics.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	10	1
 generics.svelte:1:40	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	39	40		end	1	41
 generics.svelte:1:41	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	40	42	"id"	end	1	51
 generics.svelte:1:51	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	50	51		end	1	52
+generics.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+generics.svelte:2:14	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "pick" to come before "rows".	fix	74	84	pick, rows	end	2	18
 generics.svelte:2:14	prefer-const	useConst	'pick' is never reassigned. Use 'const' instead.	fix	68	134	const { rows, pick }: { rows: T[]; pick: (row: T) => U } = $props();	end	2	18
 generics.svelte:2:18	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	84	85		end	2	19
 generics.svelte:2:23	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	89	90		end	2	24
 generics.svelte:2:24	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'rows' found.	fix	90	94	"rows"	end	2	34
 generics.svelte:2:35	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	100	101	\n	end	2	39
 generics.svelte:2:35	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'pick' found.	fix	101	105	"pick"	end	2	54
+generics.svelte:2:35	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "pick" to come before "rows".	fix	90	120	pick: (row: T) => U; rows: T[];	end	2	54
 generics.svelte:2:42	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	2	48
 generics.svelte:2:54	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	120	121		end	2	55
 generics.svelte:2:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	73	74		end	2	8
 generics.svelte:2:8	prefer-const	useConst	'rows' is never reassigned. Use 'const' instead.	fix	68	134	const { rows, pick }: { rows: T[]; pick: (row: T) => U } = $props();	end	2	12
+generics.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+generics.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 generics.svelte:7:23	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	25
 generics.svelte:7:26	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	241	257	selected = row	end	7	27
+generics.svelte:7:27	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `selected` from inside a function.	end	7	35
 lang-mixed.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
+lang-mixed.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+lang-mixed.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 lang-mixed.svelte:3:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	26
 lang-mixed.svelte:3:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	26
 lang-mixed.svelte:3:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	3	26
+lang-mixed.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 lang-mixed.svelte:4:2	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	4	33
 lang-mixed.svelte:4:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	4	33
 lang-upper.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
+lang-upper.svelte:2:1	@stylistic/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	2	95
+lang-upper.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 lang-upper.svelte:2:81	vue/max-len	max	This line has a length of 95. Maximum allowed is 80.	end	2	96
+lang-upper.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 lang-upper.svelte:3:6	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	124	132		end	3	23
+lang-upper.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 lang-upper.svelte:4:16	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	153	160	"count"	end	4	23
 lang-upper.svelte:7:22	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	24
+lang-upper.svelte:7:25	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	7	30
+legacy.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 legacy.svelte:10:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	25
+legacy.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
 legacy.svelte:11:18	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	11	19
+legacy.svelte:11:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	248	248	\n	end	12	3
 legacy.svelte:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	249	251	\t    	end	12	3
+legacy.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	3
 legacy.svelte:12:15	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	263	269	"many"	end	12	21
+legacy.svelte:12:23	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	273	273	\n	end	13	2
+legacy.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+legacy.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
 legacy.svelte:14:14	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	288	289		end	14	15
 legacy.svelte:14:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	281	282		end	14	8
+legacy.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 legacy.svelte:16:17	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	319	319	 	end	16	18
 legacy.svelte:16:2	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	17
+legacy.svelte:16:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	323	323	\n	end	17	3
 legacy.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	324	326	\t    	end	17	3
+legacy.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	3
 legacy.svelte:17:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	17	14
+legacy.svelte:17:3	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	17	9
 legacy.svelte:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	339	341	\t    	end	18	3
+legacy.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	3
+legacy.svelte:18:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	361	361	\n	end	19	2
+legacy.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	2
 legacy.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	24	1
+legacy.svelte:22:1	@stylistic/max-len	max	This line has a length of 85. Maximum allowed is 80.	end	22	86
 legacy.svelte:22:81	vue/max-len	max	This line has a length of 85. Maximum allowed is 80.	end	22	86
+legacy.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 legacy.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	28	29		end	2	11
 legacy.svelte:2:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	37	38		end	2	20
 legacy.svelte:2:27	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	59	"svelte/store"	end	2	41
 legacy.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to module 'svelte/store'.	end	2	41
+legacy.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 legacy.svelte:4:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	4	26
 legacy.svelte:4:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	26
 legacy.svelte:4:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	4	26
+legacy.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 legacy.svelte:5:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	5	28
 legacy.svelte:5:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	28
 legacy.svelte:5:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	108	114	"none"	end	5	27
 legacy.svelte:5:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	5	28
+legacy.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+legacy.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 legacy.svelte:7:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	26
 legacy.svelte:7:6	prefer-const	useConst	'written' is never reassigned. Use 'const' instead.	fix	134	160	const written = writable(0);	end	7	13
+legacy.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 module.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	12	1
+module.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 module.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	39
 module.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	39
 module.svelte:2:25	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	60	61		end	2	26
 module.svelte:2:26	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'counter' found.	fix	61	68	"counter"	end	2	36
 module.svelte:2:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	71	72		end	2	37
+module.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 module.svelte:3:2	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	3	14
 module.svelte:3:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	3	14
+module.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 module.svelte:7:6	prefer-const	useConst	'local' is never reassigned. Use 'const' instead.	fix	120	153	const local = shared.counter + old;	end	7	11
+module.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 module.svelte:8:19	@stylistic/semi	missingSemi	Missing semicolon.	fix	172	172	;	end	9	1
 module.svelte:8:6	prefer-const	useConst	'other' is never reassigned. Use 'const' instead.	fix	155	172	const other = local	end	8	11
+runes.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 runes.svelte:10:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	34
 runes.svelte:10:6	prefer-const	useConst	'doubled' is never reassigned. Use 'const' instead.	fix	202	236	const doubled = $derived(count * 2);	end	10	13
+runes.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
 runes.svelte:11:6	prefer-const	useConst	'total' is never reassigned. Use 'const' instead.	fix	238	300	const total = $derived.by<number>(() => items.length + doubled);	end	11	11
+runes.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
 runes.svelte:12:20	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	320	327	"world"	end	12	27
+runes.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
 runes.svelte:13:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	13	23
 runes.svelte:13:6	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	13	12
 runes.svelte:13:6	prefer-const	useConst	'unused' is never reassigned. Use 'const' instead.	fix	331	354	const unused = $state(1);	end	13	12
+runes.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
 runes.svelte:14:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	14	26
+runes.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+runes.svelte:16:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	400	400	\n	end	17	3
 runes.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	401	403	\t    	end	17	3
+runes.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	3
 runes.svelte:17:21	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	421	422	\n	end	17	22
+runes.svelte:17:29	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	431	431	\n	end	18	2
+runes.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
 runes.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	56	1
+runes.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
 runes.svelte:20:18	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	453	453	 	end	20	19
 runes.svelte:20:19	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	20	36
+runes.svelte:20:44	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	480	480	\n	end	21	3
 runes.svelte:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	481	483	\t    	end	21	3
+runes.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	3
 runes.svelte:21:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	21	20
 runes.svelte:21:3	operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).	fix	483	500	count += 1	end	21	20
+runes.svelte:21:3	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	21	8
 runes.svelte:22:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	502	504	\t    	end	22	3
+runes.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	3
 runes.svelte:22:21	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	22	22
 runes.svelte:22:3	operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).	fix	504	523	$store += 1	end	22	22
 runes.svelte:23:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	525	527	\t    	end	23	3
+runes.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	3
 runes.svelte:23:28	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	552	554	===	end	23	30
 runes.svelte:23:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	23	32
+runes.svelte:23:34	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	560	560	\n	end	24	2
+runes.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
+runes.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
 runes.svelte:26:2	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	21
 runes.svelte:26:2	@typescript-eslint/require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	564	570		end	26	21
+runes.svelte:26:2	perfectionist/sort-modules	unexpectedModulesOrder	Expected "load" to come before "onClick".	fix	437	616	async function load() {\n\t\treturn { status: 200 };\n\t}\n\n\tfunction onClick(event: MouseEvent): void {\n\t\tcount = count + 1;\n\t\t$store = $store + 1;\n\t\tconsole.log(event.button == 0);\n\t}	end	28	3
 runes.svelte:26:21	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	583	583	 	end	26	22
+runes.svelte:26:24	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	587	587	\n	end	27	3
 runes.svelte:27:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	588	590	\t    	end	27	3
+runes.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	3
 runes.svelte:27:11	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	598	599		end	27	12
 runes.svelte:27:12	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'status' found.	fix	599	605	"status"	end	27	23
 runes.svelte:27:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	610	611		end	27	24
+runes.svelte:27:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	615	615	\n	end	28	2
+runes.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
+runes.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 runes.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	28	29		end	2	11
 runes.svelte:2:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	37	38		end	2	20
 runes.svelte:2:27	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	59	"svelte/store"	end	2	41
@@ -159,29 +447,168 @@ runes.svelte:31:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 
 runes.svelte:33:38	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.	fix	739	756	items.length === 0	end	33	55
 runes.svelte:33:51	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	752	754	===	end	33	53
 runes.svelte:33:54	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	33	55
+runes.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
+runes.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	36	2
+runes.svelte:38:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	38	2
 runes.svelte:40:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	40	15
 runes.svelte:40:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	40	28
+runes.svelte:41:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	41	2
 runes.svelte:42:17	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	983	985	===	end	42	19
 runes.svelte:42:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	42	21
+runes.svelte:43:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	43	2
+runes.svelte:46:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	46	2
+runes.svelte:48:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	48	2
+runes.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+runes.svelte:50:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	50	2
+runes.svelte:53:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	53	2
 runes.svelte:55:14	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1232	1235	"a"	end	55	17
 runes.svelte:55:18	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1236	1237	\n	end	55	19
 runes.svelte:55:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	55	20
 runes.svelte:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	81	83	\t    	end	5	3
+runes.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	3
 runes.svelte:5:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'title' found.	fix	83	88	"title"	end	5	17
 runes.svelte:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	98	100	\t    	end	6	3
+runes.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	3
 runes.svelte:6:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'count' found.	fix	100	105	"count"	end	6	18
+runes.svelte:6:3	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "count" to come before "title".	fix	83	134	count?: number;\n\t\titems: string[];\n\t\ttitle: string;	end	6	18
 runes.svelte:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	116	118	\t    	end	7	3
+runes.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	3
 runes.svelte:7:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'items' found.	fix	118	123	"items"	end	7	19
+runes.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+runes.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
+runes.svelte:9:15	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "count" to come before "title".	fix	145	179	count = $bindable(0), items, title	end	9	35
 runes.svelte:9:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	34
 runes.svelte:9:37	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	9	42
 runes.svelte:9:42	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	179	180		end	9	43
 runes.svelte:9:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	144	145		end	9	8
 runes.svelte:9:8	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	13
+same-line.svelte:1:1	@stylistic/max-len	max	This line has a length of 112. Maximum allowed is 80.	end	1	113
+same-line.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
+same-line.svelte:1:104	@stylistic/semi	missingSemi	Missing semicolon.	fix	103	103	;	end	1	105
+same-line.svelte:1:19	@stylistic/keyword-spacing	expectedBefore	Expected space(s) before "let".	fix	18	18	 	end	1	22
+same-line.svelte:1:38	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	1	39
+same-line.svelte:1:40	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	40	40	 	end	1	41
+same-line.svelte:1:75	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	1	82
+same-line.svelte:1:75	@typescript-eslint/no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	1	82
+same-line.svelte:1:75	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.	fix	74	80	'1'	end	1	81
+same-line.svelte:1:76	@typescript-eslint/no-unnecessary-template-expression	noUnnecessaryTemplateExpression	Template literal expression is unnecessary and can be simplified.	fix	75	79	1	end	1	80
+same-line.svelte:1:78	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	1	79
+same-line.svelte:1:81	vue/max-len	max	This line has a length of 112. Maximum allowed is 80.	end	1	113
+same-line.svelte:1:83	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	104
+same-line.svelte:1:83	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	104
+same-line.svelte:3:21	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	3	23
+same-line.svelte:3:24	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	138	138	\n	end	3	25
+same-line.svelte:3:24	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	138	138	\n	end	3	26
+same-line.svelte:3:26	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	3	31
+same-line.svelte:3:41	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	3	54
+same-line.svelte:3:41	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	3	46
+same-line.svelte:3:54	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	168	168	\n	end	3	55
+same-line.svelte:3:54	@stylistic/semi	missingSemi	Missing semicolon.	fix	167	167	;	end	3	55
+same-line.svelte:3:55	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	168	168	\n	end	3	56
+same-line.svelte:4:28	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	30
+same-line.svelte:4:31	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	219	219	\n	end	4	32
+same-line.svelte:4:31	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	219	219	\n	end	4	33
+same-line.svelte:4:33	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	4	38
+same-line.svelte:4:41	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	4	42
+same-line.svelte:4:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	230	230	\n	end	4	43
+same-line.svelte:4:42	@stylistic/semi	missingSemi	Missing semicolon.	fix	229	229	;	end	4	43
+same-line.svelte:4:43	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	230	230	\n	end	4	44
+tag-comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
+tag-comments.svelte:10:2	@stylistic/spaced-comment	expectedSpaceAfter	Expected space or tab after '/*' in comment.	fix	231	231	 	end	10	11
+tag-comments.svelte:11:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	11	21
+tag-comments.svelte:11:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	11	21
+tag-comments.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
+tag-comments.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
+tag-comments.svelte:12:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpectError	Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.	suggestion	replaceTsIgnoreWithTsExpectError	Replace "@ts-ignore" with "@ts-expect-error".	261	274	// @ts-expect-error	end	12	15
+tag-comments.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+tag-comments.svelte:13:2	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:disable"	fix	275	294		end	13	19
+tag-comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+tag-comments.svelte:14:7	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	14	8
+tag-comments.svelte:14:7	vue/no-irregular-whitespace	disallow	Irregular whitespace not allowed.	end	14	8
+tag-comments.svelte:15:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	15	61
+tag-comments.svelte:15:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	15	61
+tag-comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
+tag-comments.svelte:15:2	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-alert' or 'no-restricted-globals').	fix	316	375	 	warning
+tag-comments.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+tag-comments.svelte:16:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	16
+tag-comments.svelte:16:17	@typescript-eslint/no-confusing-void-expression	invalidVoidExprArrow	Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.	fix	391	403	 { alert(name); }	end	16	28
+tag-comments.svelte:17:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	17	33
+tag-comments.svelte:17:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	17	33
+tag-comments.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
+tag-comments.svelte:17:2	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console').	fix	406	437	 	warning
+tag-comments.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
+tag-comments.svelte:18:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	18	16
+tag-comments.svelte:18:17	@typescript-eslint/no-confusing-void-expression	invalidVoidExprArrow	Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.	fix	453	472	 { console.log('a b'); }	end	18	35
+tag-comments.svelte:18:29	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	466	471	"a b"	end	18	34
+tag-comments.svelte:18:29	unicorn/prefer-escaped-irregular-whitespace	prefer-escaped-irregular-whitespace	Prefer escape sequences for irregular whitespace characters.	fix	466	471	'a\\u{A0}b'	end	18	34
+tag-comments.svelte:19:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	19	32
+tag-comments.svelte:19:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	19	32
+tag-comments.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	2
+tag-comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	29	1
+tag-comments.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
+tag-comments.svelte:20:13	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	20	15
+tag-comments.svelte:20:16	@typescript-eslint/no-confusing-void-expression	invalidVoidExprArrow	Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.	fix	520	540	 { console.log(tagged); }	end	20	35
+tag-comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
+tag-comments.svelte:24:2	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	3
+tag-comments.svelte:24:4	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	5
+tag-comments.svelte:27:10	@stylistic/multiline-ternary	expectedConsAlt	Expected newline between consequent and alternate of ternary expression.	fix	582	583	\n	end	27	17
+tag-comments.svelte:27:10	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	575	582	"shown"	end	27	17
+tag-comments.svelte:27:20	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	585	593	"hidden"	end	27	28
+tag-comments.svelte:27:3	@stylistic/multiline-ternary	expectedTestCons	Expected newline between test and consequent of ternary expression.	fix	572	573	\n	end	27	7
+tag-comments.svelte:28:30	no-warning-comments	unexpectedComment	Unexpected 'fixme' comment: 'FIXME'.	end	28	41
+tag-comments.svelte:28:5	@stylistic/spaced-comment	expectedSpaceAfter	Expected space or tab after '/*' in comment.	fix	610	610	 	end	28	18
+tag-comments.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+tag-comments.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+tag-comments.svelte:3:12	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	86	87		end	3	13
+tag-comments.svelte:3:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	91	92		end	3	18
+tag-comments.svelte:3:18	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	92	96	"name"	end	3	30
+tag-comments.svelte:3:30	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	104	105		end	3	31
+tag-comments.svelte:3:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	81	82		end	3	8
+tag-comments.svelte:3:8	prefer-const	useConst	'name' is never reassigned. Use 'const' instead.	fix	76	118	const { name }: { name: string } = $props();	end	3	12
+tag-comments.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	63
+tag-comments.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	63
+tag-comments.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+tag-comments.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+tag-comments.svelte:8:2	no-warning-comments	unexpectedComment	Unexpected 'todo' comment: 'TODO: a label'.	end	8	18
+tag-comments.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
+tag-comments.svelte:9:2	@stylistic/spaced-comment	expectedSpaceAfter	Expected space or tab after '//' in comment.	fix	222	222	 	end	9	9
+template-first.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
+template-first.svelte:11:2	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.	fix	166	166	\n
+template-first.svelte:11:24	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	157	165	"./util"	end	11	32
+template-first.svelte:11:24	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	11	32
+template-first.svelte:11:9	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	11	18
+template-first.svelte:11:9	import-x/no-namespace	noNamespace	Unexpected namespace import.	end	11	18
+template-first.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
+template-first.svelte:12:6	no-useless-assignment	unnecessaryAssignment	The value assigned to 'first' is not used in subsequent statements.	end	12	11
+template-first.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+template-first.svelte:13:6	prefer-const	useConst	'second' is never reassigned. Use 'const' instead.	fix	184	199	const second = 2;	end	13	12
+template-first.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+template-first.svelte:14:22	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	222	222	\n	end	14	23
+template-first.svelte:14:23	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	222	222	\n	end	14	24
+template-first.svelte:14:5	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	205	205	\n	end	14	6
+template-first.svelte:14:5	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	205	205	\n	end	14	7
+template-first.svelte:14:7	no-useless-assignment	unnecessaryAssignment	The value assigned to 'first' is not used in subsequent statements.	end	14	12
+template-first.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	16	1
+template-first.svelte:1:5	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	1	10
+template-first.svelte:2:19	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	34	35		end	2	20
+template-first.svelte:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	35	35	    	end	3	1
+template-first.svelte:3:1	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'util' was used before it was defined.	end	3	5
+template-first.svelte:3:5	@stylistic/list-style	shouldWrap	Should have line break between 'util' and ')'	fix	39	39	\n	end	3	5
+template-first.svelte:5:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	5	7
+template-first.svelte:6:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	74	75	  	end	6	2
+template-first.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+template-first.svelte:6:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	6	8
+template-first.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+template-first.svelte:7:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	7	8
+template-first.svelte:9:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'util' was used before it was defined.	end	9	6
 template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
 template-only.svelte:1:22	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	21	23	===	end	1	24
+template-only.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 unicode.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
+unicode.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 unicode.svelte:2:13	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	31	41	"naïve 😀"	end	2	23
 unicode.svelte:2:6	prefer-const	useConst	'café' is never reassigned. Use 'const' instead.	fix	20	42	const café = 'naïve 😀';	end	2	10
+unicode.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 unicode.svelte:3:19	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	61	63	===	end	3	21
 unicode.svelte:3:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	64	68	"😀"	end	3	26
 unicode.svelte:3:6	prefer-const	useConst	'emoji' is never reassigned. Use 'const' instead.	fix	44	69	const emoji = café == '😀';	end	3	11

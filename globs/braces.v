@@ -1,6 +1,6 @@
 module globs
 
-// The brace expansion of minimatch 11.0.8: brace-expansion 5.0.13 (`a{b,c}` gives `ab` and `ac`).
+// The brace expansion of minimatch 11.0.22: brace-expansion 5.1.6 (`a{b,c}` gives `ab` and `ac`).
 
 // The most patterns a pattern gives, the most characters they have together and how deep the sets
 // nest (EXPANSION_MAX, EXPANSION_MAX_LENGTH and EXPANSION_MAX_DEPTH). Its limit of steps, which
@@ -17,6 +17,8 @@ const escaped_open = '\x00O\x00'
 const escaped_close = '\x00C\x00'
 const escaped_comma = '\x00M\x00'
 const escaped_period = '\x00P\x00'
+// The `}` of `{a},b}` that is not the end of the set.
+const rewritten_close = '\x00R\x00'
 
 // brace_expand ports braceExpand of minimatch: the patterns without braces a pattern stands for,
 // each one once.
@@ -35,7 +37,7 @@ pub fn brace_expand(pattern string) []string {
 	mut seen := map[string]bool{}
 	for expanded in expand_braces(text, 0, true) {
 		plain := expanded.replace(escaped_slash, '\\').replace(escaped_open, '{').replace(escaped_close,
-			'}').replace(escaped_comma, ',').replace(escaped_period, '.')
+			'}').replace(rewritten_close, '}').replace(escaped_comma, ',').replace(escaped_period, '.')
 		if plain !in seen {
 			seen[plain] = true
 			out << plain
@@ -151,6 +153,103 @@ fn comma_parts(body string) []string {
 	return parts
 }
 
+// LiteralBody is what the text of a group that is neither a set nor a sequence has.
+enum LiteralBody {
+	plain           // nothing to expand
+	sequence        // `..` outside its own groups: the group closes at its `}` and is only text
+	nested_sequence // a sequence in one of its groups
+}
+
+struct LiteralGroup {
+	start  int
+	dollar bool // it comes after a `$`
+mut:
+	has_child bool
+	has_dots  bool // `..`, not before its end
+	expands   bool // a sequence in it does
+}
+
+// literal_body ports scanLiteralBody; `levels` is how deep a sequence may be.
+fn literal_body(body string, levels int) LiteralBody {
+	if !body.contains('..') {
+		return .plain
+	}
+	mut groups := []LiteralGroup{}
+	mut nested := false
+	for i := 0; i < body.len; i++ {
+		c := body[i]
+		if c == `{` {
+			if groups.len > 0 {
+				groups[groups.len - 1].has_child = true
+			}
+			groups << LiteralGroup{
+				start:  i
+				dollar: i > 0 && body[i - 1] == `$`
+			}
+		} else if c == `}` {
+			if groups.len == 0 {
+				continue
+			}
+			group := groups.pop()
+			expands := if group.dollar {
+				false
+			} else if group.has_child {
+				!group.has_dots && group.expands
+			} else {
+				group.has_dots && groups.len + 1 <= levels
+					&& is_sequence(body[group.start + 1..i])
+			}
+			if expands {
+				if groups.len > 0 {
+					groups[groups.len - 1].expands = true
+				} else {
+					nested = true
+				}
+			}
+		} else if separates(body, i) {
+			if groups.len > 0 {
+				groups[groups.len - 1].has_dots = true
+			} else if i + 2 < body.len {
+				return .sequence
+			}
+		}
+	}
+	return if nested { .nested_sequence } else { .plain }
+}
+
+// separates tells whether the `..` of a sequence is at `at`: not one before the end of its group.
+fn separates(text string, at int) bool {
+	rest := text[at..]
+	return rest.starts_with('..') && !rest.starts_with('..}') && !rest[2..].starts_with(rewritten_close)
+}
+
+// later_close ports runsPast: where the group before `text` ends for Bash, when it is not at its own `}`
+// but at a later one, with a `,` or a `..` before it.
+fn later_close(text string) ?int {
+	mut depth := 0
+	mut separated := false
+	for i, c in text {
+		if c == `{` {
+			depth++
+		} else if c == `}` {
+			if depth > 0 {
+				depth--
+			} else if separated {
+				return i
+			}
+		} else if depth == 0 && (c == `,` || separates(text, i)) {
+			separated = true
+		}
+	}
+	return none
+}
+
+// plain_length is how long the text is with its escaped characters as they were.
+fn plain_length(text string) int {
+	// Each one is three long, two of them these.
+	return text.len - text.count('\x00')
+}
+
 // combine is each of `prefixes`, `middle` and each of `values`, up to the limits.
 fn combine(prefixes []string, middle string, values []string, drop_empties bool) []string {
 	mut out := []string{}
@@ -162,11 +261,11 @@ fn combine(prefixes []string, middle string, values []string, drop_empties bool)
 				continue
 			}
 			expanded := start + value
-			if out.len >= expansion_max || length + expanded.len > expansion_max_length {
+			length += plain_length(expanded)
+			if out.len >= expansion_max || length > expansion_max_length {
 				return out
 			}
 			out << expanded
-			length += expanded.len
 		}
 	}
 	return out
@@ -191,9 +290,16 @@ fn sequence_parts(body string) ?([]string, bool) {
 	return none
 }
 
-// is_integer is `/^-?\d+$/`.
+fn is_sequence(body string) bool {
+	if parts, _ := sequence_parts(body) {
+		return parts.len > 0
+	}
+	return false
+}
+
+// is_integer is `/^[-+]?\d+$/`.
 fn is_integer(text string) bool {
-	digits := text.trim_string_left('-')
+	digits := if text != '' && text[0] in [`-`, `+`] { text[1..] } else { text }
 	return digits != '' && digits.bytes().all(it.is_digit())
 }
 
@@ -205,16 +311,18 @@ fn is_padded(text string) bool {
 
 // sequence_values ports expandSequence.
 fn sequence_values(parts []string, numeric bool) []string {
-	first := if numeric { parts[0].i64() } else { i64(parts[0][0]) }
-	last := if numeric { parts[1].i64() } else { i64(parts[1][0]) }
-	mut step := if parts.len == 3 { parts[2].i64() } else { i64(1) }
+	numbers := parts.map(it.trim_string_left('+').i64())
+	first := if numeric { numbers[0] } else { i64(parts[0][0]) }
+	last := if numeric { numbers[1] } else { i64(parts[1][0]) }
+	mut step := if parts.len == 3 { numbers[2] } else { i64(1) }
 	if step < 0 {
 		step = -step
 	}
 	if step == 0 {
 		step = 1
 	}
-	padded := parts.any(is_padded(it))
+	// `{1..10..02}` is `1 3 5 7 9`: the step does not say how wide they are.
+	padded := is_padded(parts[0]) || is_padded(parts[1])
 	width := if parts[0].len > parts[1].len { parts[0].len } else { parts[1].len }
 	mut out := []string{}
 	mut length := 0
@@ -250,16 +358,23 @@ fn expand_braces(text string, depth int, is_top bool) []string {
 	mut top := is_top
 	mut rest := text
 	mut done := ['']
+	// Text for before the next set: a group with nothing to expand, as in `{a}{1..3}`.
+	mut pending := ''
 	mut rewrites := 0
 	mut drop_empties := false
 	mut first_group := true
 	for {
-		open, close := balanced_braces(rest) or { return combine(done, rest, [''], drop_empties) }
-		before := rest[..open]
+		open, close := balanced_braces(rest) or {
+			return combine(done, pending + rest, [''], drop_empties)
+		}
+		before := pending + rest[..open]
 		body := rest[open + 1..close]
+		group := rest[open..close + 1]
 		after := rest[close + 1..]
-		if before.ends_with('$') {
-			done = combine(done, rest[..close + 1], [''], drop_empties && after == '')
+		drops := drop_empties && after == ''
+		if open > 0 && rest[open - 1] == `$` {
+			done = combine(done, before + group, [''], drops)
+			pending = ''
 			first_group = false
 			if after == '' {
 				break
@@ -274,15 +389,39 @@ fn expand_braces(text string, depth int, is_top bool) []string {
 			numeric = is_numeric
 		}
 		if sequence.len == 0 && !body.contains(',') {
-			if rewrites < expansion_max_rewrites && comma_set_follows(after) {
-				// `{a},b}`: the first `}` is a character of the set.
-				rewrites++
-				rest = rest[..close] + escaped_close + after
-				top = true
-				continue
+			kind := literal_body(body, expansion_max_depth - depth)
+			if after != '' && kind != .sequence {
+				if rewrites < expansion_max_rewrites && comma_set_follows(after) {
+					// `{a},b}`: the first `}` is a character of the set.
+					rewrites++
+					rest = rest[..close] + rewritten_close + after
+					top = true
+					continue
+				}
+				if past := later_close(after) {
+					// `{a}..{1..2}}`: the group ends there, and nothing in it expands.
+					pending = before + group + after[..past + 1]
+					rest = after[past + 1..]
+					first_group = false
+					continue
+				}
 			}
-			return combine(done, rest, [''], drop_empties)
+			first_group = false
+			if kind == .nested_sequence {
+				// `{a{1..2}}` is `{a1} {a2}`.
+				inner := expand_braces(body, depth + 1, false).map('{' + it + '}')
+				done = combine(done, before, inner, drops)
+				pending = ''
+				if after == '' {
+					break
+				}
+			} else {
+				pending = before + group
+			}
+			rest = after
+			continue
 		}
+		pending = ''
 		if first_group {
 			drop_empties = top && sequence.len == 0
 			first_group = false
@@ -304,14 +443,19 @@ fn expand_braces(text string, depth int, is_top bool) []string {
 					continue
 				}
 			}
+			// The empty ones that are not going to be there do not count for the limit.
+			skips := drop_empties && after == '' && before == '' && done.all(it == '')
 			mut length := 0
 			members: for member in members {
 				for value in expand_braces(member, depth + 1, false) {
-					if values.len >= expansion_max || length + value.len > expansion_max_length {
+					if skips && value == '' {
+						continue
+					}
+					length += plain_length(value)
+					if values.len >= expansion_max || length > expansion_max_length {
 						break members
 					}
 					values << value
-					length += value.len
 				}
 			}
 		}

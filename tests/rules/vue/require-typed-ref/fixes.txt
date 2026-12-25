@@ -1,5 +1,9 @@
-tests/rules/vue/require-typed-ref/cases.vue:3:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise created variable will not be typechecked.	end	3	16
-tests/rules/vue/require-typed-ref/cases.vue:4:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise created variable will not be typechecked.	end	4	20
-tests/rules/vue/require-typed-ref/cases.vue:5:11	vue/require-typed-ref	noType	Specify type parameter for `shallowRef` function, otherwise created variable will not be typechecked.	end	5	32
-tests/rules/vue/require-typed-ref/cases.vue:14:18	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise created variable will not be typechecked.	end	14	23
-tests/rules/vue/require-typed-ref/plain/cases.ts:2:18	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise created variable will not be typechecked.	end	2	23
+tests/rules/vue/require-typed-ref/cases.vue:3:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	3	16
+tests/rules/vue/require-typed-ref/cases.vue:4:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	4	20
+tests/rules/vue/require-typed-ref/cases.vue:5:11	vue/require-typed-ref	noType	Specify type parameter for `shallowRef` function, otherwise the created variable will not be type-checked.	end	5	32
+tests/rules/vue/require-typed-ref/cases.vue:14:18	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	14	23
+tests/rules/vue/require-typed-ref/plain/cases.ts:2:18	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	2	23
+tests/rules/vue/require-typed-ref/v10-14-file/cases.tsx:2:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	2	16
+tests/rules/vue/require-typed-ref/v10-14-file/cases.tsx:3:11	vue/require-typed-ref	noType	Specify type parameter for `shallowRef` function, otherwise the created variable will not be type-checked.	end	3	27
+tests/rules/vue/require-typed-ref/v10-14-tsx/cases.vue:3:11	vue/require-typed-ref	noType	Specify type parameter for `ref` function, otherwise the created variable will not be type-checked.	end	3	16
+tests/rules/vue/require-typed-ref/v10-14-tsx/cases.vue:4:11	vue/require-typed-ref	noType	Specify type parameter for `shallowRef` function, otherwise the created variable will not be type-checked.	end	4	27

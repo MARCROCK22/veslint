@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/v-if-else-key` rule of eslint-plugin-vue 10.12.1: a custom component used more
+// Port of the `vue/v-if-else-key` rule of eslint-plugin-vue 10.14.0: a custom component used more
 // than once with v-if / v-else-if / v-else in the same scope (the elements between two custom
 // components without a condition), whose element is in the conditional family of its parent and
 // has no `key`: reported at its start tag, fixed by a `key="<kebab-name>-<n>"` after its name.

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-useless-error-capture-stack-trace` rule of eslint-plugin-unicorn 79.0.0
+// Port of the `unicorn/no-useless-error-capture-stack-trace` rule of eslint-plugin-unicorn 81.0.2
 // (it has no options), with its fix.
 
 const unuecst_messages = {
@@ -51,11 +51,11 @@ fn (mut c Checker) lint_unicorn_no_useless_error_capture_stack_trace(root C.vt_n
 		if !c.unuecst_builtin_subclass(root, t, class)
 			|| !unuecst_class_constructor(t, this_scopes.last(), class)
 			|| !un_is_method_call(t, node,
-			objects:          ['Error']
-			methods:          ['captureStackTrace']
-			arguments_length: 2
-			optional_member:  false
-		) {
+				objects:          ['Error']
+				methods:          ['captureStackTrace']
+				arguments_length: 2
+				optional_member:  false
+			) {
 			continue
 		}
 		object := t.node(t.node(node, .callee) or { continue }, .object) or { continue }

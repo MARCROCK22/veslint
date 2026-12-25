@@ -1,4 +1,4 @@
-{"rule": "vue/no-required-prop-with-default", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-required-prop-with-default.test.ts"],
+{"rule": "vue/no-required-prop-with-default", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-required-prop-with-default.test.ts"],
 "messages": {"requireOptional":"Prop \"{{ key }}\" should be optional.","fixRequiredProp":"Change this prop to be optional."},
 "cases": [
 {"id":"no-required-prop-with-default/v0","kind":"valid","code":"\n        <script setup lang=\"ts\">\n          interface TestPropType {\n            name?: string\n            age?: number\n          }\n          const props = withDefaults(\n            defineProps<TestPropType>(),\n            {\n              name: \"World\",\n            }\n          );\n        </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","parserOptions":{"parser":"@typescript-eslint/parser"},"languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"ts"},

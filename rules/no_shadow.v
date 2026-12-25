@@ -5,7 +5,7 @@ import offsets
 import time
 import treesitter { has_child_kind, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-shadow` rule of typescript-eslint 8.72.2, with its options `allow`,
+// Port of the `no-shadow` rule of typescript-eslint 8.77.0, with its options `allow`,
 // `builtinGlobals`, `hoist`, `ignoreFunctionTypeParameterNameValueShadow`,
 // `ignoreOnInitialization` and `ignoreTypeValueShadow`.
 
@@ -425,7 +425,9 @@ fn (c &Checker) nsh_is_in_tdz(variable ScopeVariable, shadowed ScopeVariable, o 
 	if variable.defs.len == 0 || shadowed.defs.len == 0 {
 		return false
 	}
-	if c.identifier_end(variable.defs[0].name) >= node_start(shadowed.defs[0].name) {
+	// At the file's offsets: the lint code has the `generics` attribute of a .svelte file after the script.
+	if c.file_offset(c.identifier_end(variable.defs[0].name), true) >= c.file_offset(node_start(shadowed.defs[0].name),
+		false) {
 		return false
 	}
 	outer := node_kind(shadowed.defs[0].node)

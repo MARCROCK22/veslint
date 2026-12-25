@@ -1,6 +1,6 @@
 // node tests/rules/upstream_eslint.mjs FIXTURES OUT rule-id...
 //
-// Runs ESLint 10.15.0 with typescript-eslint 8.72.2 (build/eval) on the cases of
+// Runs ESLint 10.17.0 with typescript-eslint 8.77.0 (build/eval) on the cases of
 // tests/rules/<rule>/upstream.json the way typescript-eslint's RuleTester runs its tests: the
 // fixtures directory FIXTURES is one program, the case is the text of its file, parserOptions
 // default to ecmaVersion "latest" and sourceType "module", and unused disable directives are
@@ -36,7 +36,7 @@ const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@sli
 const seyfert = fs.existsSync(SEYFERT_PLUGIN) ? require(SEYFERT_PLUGIN).plugin : null;
 const unicorn = (await import(require.resolve('eslint-plugin-unicorn'))).default;
 const stylistic = (await import(require.resolve('@stylistic/eslint-plugin'))).default;
-// eslint-plugin-perfectionist 5.13.0, outside build/eval (tests/upstream/README.md).
+// eslint-plugin-perfectionist 5.14.0, outside build/eval (tests/upstream/README.md).
 const perfectionist = (await import(path.join(ROOT, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
 // The rules of @marcrock22/eslintcf (`marcrock/*`), as build/eval has them.
 const marcrock = (await import(path.join(NM, '@marcrock22/eslint/dist/rules/_.js'))).default;
@@ -47,9 +47,16 @@ const promise = createRequire(path.join(ROOT, 'build/upstream/plugins-new/packag
 // eslint-plugin-regexp 3.3.3, outside build/eval (tests/upstream/README.md).
 const regexp = createRequire(path.join(ROOT, 'build/upstream/plugins-new/package.json'))('eslint-plugin-regexp');
 
+// @eslint/css 2.0.1, outside build/eval (tests/upstream/README.md).
+const CSS_PLUGIN = path.join(ROOT, 'build/upstream/css-deps/node_modules/@eslint/css/dist/index.js');
+const css = fs.existsSync(CSS_PLUGIN) ? (await import(CSS_PLUGIN)).default : null;
+
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 
 const isImportX = rule => rule.startsWith('import-x/');
+// The rules of @eslint/css: their cases are .css files in the language css/css, run by ESLint's
+// RuleTester (without `linterOptions`).
+const isCss = rule => rule.startsWith('css/');
 // The rules of eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y.
 const isReact = rule => /^(?:react|react-hooks|jsx-a11y)\//.test(rule);
 
@@ -70,6 +77,10 @@ function pluginOf(rule) {
   if (rule.startsWith('promise/')) return ['promise', promise, rule.slice('promise/'.length)];
   if (rule.startsWith('regexp/')) return ['regexp', regexp, rule.slice('regexp/'.length)];
   if (isImportX(rule)) return ['import-x', importX, rule.slice('import-x/'.length)];
+  if (isCss(rule)) {
+    if (!css) throw new Error(`missing ${CSS_PLUGIN}: see tests/upstream/README.md`);
+    return ['css', css, rule.slice('css/'.length)];
+  }
   const react = isReact(rule) ? rule.slice(0, rule.indexOf('/')) : '';
   if (react) return [react, reactPlugins[react], rule.slice(react.length + 1)];
   return ['@typescript-eslint', tseslint.plugin, rule.replace('@typescript-eslint/', '')];
@@ -130,6 +141,18 @@ function configOf(rule, c, root, defaults = {}) {
   if (c.via === 'project') parserOptions.project = path.join(FIXTURES, c.tsconfig);
   else if (c.via === 'service' || c.via === 'default') parserOptions.projectService = c.projectService ?? true;
   const [prefix, plugin] = pluginOf(rule);
+  if (isCss(rule)) {
+    return [
+      {
+        files: ['**/*.css'],
+        plugins: { css },
+        language: 'css/css',
+        languageOptions: c.languageOptions ?? {},
+        linterOptions: { reportUnusedDisableDirectives: 0 },
+        rules: { [rule]: ['error', ...(c.options ?? [])] },
+      },
+    ];
+  }
   return [
     {
       // A pattern that matches every file does not make ESLint lint one: name the extensions.

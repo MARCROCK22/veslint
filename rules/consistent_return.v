@@ -5,8 +5,8 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, children, has_child_kind, named_children, node_field, node_kind, node_parent, nodes_of_kind, nodes_of_kinds, node_start, position_of }
 
-// Port of the `consistent-return` rule of typescript-eslint 8.72.2, which extends the rule of
-// ESLint 10.15.0 with the same name, with its `treatUndefinedAsUnspecified` option. Whether the
+// Port of the `consistent-return` rule of typescript-eslint 8.77.0, which extends the rule of
+// ESLint 10.17.0 with the same name, with its `treatUndefinedAsUnspecified` option. Whether the
 // end of a function is reachable is that of ESLint's code path analysis (code_path.v).
 
 const cr_messages = {
@@ -227,10 +227,10 @@ fn (c &Checker) cr_is_class_constructor(function C.vt_node) bool {
 	return node_kind(parent) == 'class_body' && c.pfa_is_constructor(function)
 }
 
-// CrOwner is the ESTree parent of a function when it is a Property, a MethodDefinition or a
-// PropertyDefinition, as ESLint's getFunctionNameWithKind looks at it.
+// CrOwner is the ESTree parent of a function when it is a Property, a MethodDefinition, a
+// PropertyDefinition or an AccessorProperty, as ESLint's getFunctionNameWithKind looks at it.
 struct CrOwner {
-	kind       string // 'method' (MethodDefinition), 'property' (Property), 'field' (PropertyDefinition) or ''
+	kind       string // 'method' (MethodDefinition), 'property' (Property), 'field' (PropertyDefinition, AccessorProperty) or ''
 	member     C.vt_node
 	key        ?C.vt_node
 	is_method  bool   // a method of an object literal, not an accessor (Property.method)
@@ -271,11 +271,6 @@ fn (c &Checker) cr_owner(function C.vt_node) CrOwner {
 			}
 		}
 		'public_field_definition' {
-			// An `accessor` field is an AccessorProperty, which getFunctionNameWithKind does not
-			// look at.
-			if has_child_kind(parent, 'accessor') {
-				return CrOwner{}
-			}
 			key := node_field(parent, 'name')
 			return CrOwner{
 				kind:       'field'

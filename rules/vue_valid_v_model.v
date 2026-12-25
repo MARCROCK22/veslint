@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/valid-v-model` rule of eslint-plugin-vue 10.12.1: a `v-model` on an element that
+// Port of the `vue/valid-v-model` rule of eslint-plugin-vue 10.14.0: a `v-model` on an element that
 // does not support it, on a file input, with an argument or a modifier other than lazy, number
 // and trim (not on a custom component), without a value, whose value is an optional chain, not a
 // left-hand side or a member of a possibly null object, or the iteration variable itself.
@@ -13,7 +13,7 @@ const vvmod_messages = {
 	'unexpectedInputFile':               "'v-model' directives don't support 'file' input type."
 	'unexpectedArgument':                "'v-model' directives require no argument."
 	'unexpectedModifier':                "'v-model' directives don't support the modifier '{{name}}'."
-	'missingValue':                      "'v-model' directives require that attribute value."
+	'missingValue':                      "'v-model' directives require an attribute value."
 	'unexpectedOptionalChaining':        "Optional chaining cannot appear in 'v-model' directives."
 	'unexpectedNonLhsExpression':        "'v-model' directives require the attribute value which is valid as LHS."
 	'unexpectedNullObject':              "'v-model' directive has potential null object property access."

@@ -49,7 +49,7 @@ fn test_symbol_and_signature_requests() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	ast := c.source_file_ast(s, project, file) or { panic(err) }
 
@@ -82,7 +82,7 @@ fn test_symbol_and_signature_requests() {
 	// getSignatureFromDeclaration: its declaration, `this` parameter, type parameters and the
 	// flags and value declarations of its parameters.
 	f_decl := api_test_handle(ast, 'function f(this: object, a: number, ...rest: string[]) {}',
-		'function f(this: object, a: number, ...rest: string[]) {}', 264)
+		'function f(this: object, a: number, ...rest: string[]) {}', 263)
 	f_sig := c.signature_from_declaration(s, project, f_decl) or { panic(err) }
 	assert f_sig.id != 0
 	assert f_sig.declaration == f_decl
@@ -90,8 +90,8 @@ fn test_symbol_and_signature_requests() {
 	assert f_sig.type_parameters.len == 0
 	f_params := c.parameters_of_signature(s, project, f_sig.id) or { panic(err) }
 	assert f_params.map(it.name) == ['a', 'rest']
-	assert handle_kind(f_params[1].value_declaration) == 171 // SyntaxKind.Parameter
-	g_decl := api_test_handle(ast, 'function g<T>(a?: T) {}', 'function g<T>(a?: T) {}', 264)
+	assert handle_kind(f_params[1].value_declaration) == 170 // SyntaxKind.Parameter
+	g_decl := api_test_handle(ast, 'function g<T>(a?: T) {}', 'function g<T>(a?: T) {}', 263)
 	g_sig := c.signature_from_declaration(s, project, g_decl) or { panic(err) }
 	assert g_sig.type_parameters.len == 1
 	assert g_sig.this_parameter == 0
@@ -140,7 +140,7 @@ fn test_type_details() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	ast := c.source_file_ast(s, project, file) or { panic(err) }
 	mut handles := []string{}
@@ -328,7 +328,7 @@ fn test_alias_and_shorthand_requests() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	tree := c.source_file_ast(s, project, file) or { panic(err) }.tree
 	imports := c.source_file_ast(s, project, importer) or { panic(err) }.tree

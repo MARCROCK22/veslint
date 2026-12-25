@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `import-x/avoid-barrel-files` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/avoid-barrel-files` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_avoid_barrel_files_messages = {
 	'avoidBarrel': 'Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.'
@@ -23,35 +23,60 @@ fn (s IxSurface) is_barrel(amount f64) bool {
 	return s.exports > s.declarations && f64(s.exports) > amount
 }
 
-// ix_binds_name ports bindsName: `{}`, `[,]` and `{ a: {} }` bind nothing.
-fn ix_binds_name(t &estree.EsTree, node int) bool {
+// ix_count_bindings ports countBindings: how many names a pattern binds. `{}`, `[,]` and `{ a: {} }`
+// bind none.
+fn ix_count_bindings(t &estree.EsTree, node int) int {
 	if node < 0 {
-		return false
+		return 0
 	}
-	return match t.typ(node) {
+	mut count := 0
+	match t.typ(node) {
 		.identifier {
-			true
+			count = 1
 		}
 		.object_pattern {
-			(t.list(node, .properties) or { []int{} }).any(ix_binds_name(t, prm_child(t, it, if t.typ(it) == .rest_element {
-				estree.Key.argument
-			} else {
-				estree.Key.value
-			})))
+			for property in t.list(node, .properties) or { []int{} } {
+				count += ix_count_bindings(t, prm_child(t, property, if t.typ(property) == .rest_element {
+					estree.Key.argument
+				} else {
+					estree.Key.value
+				}))
+			}
 		}
 		.array_pattern {
-			(t.list(node, .elements) or { []int{} }).any(ix_binds_name(t, it))
+			for element in t.list(node, .elements) or { []int{} } {
+				count += ix_count_bindings(t, element)
+			}
 		}
 		.assignment_pattern {
-			ix_binds_name(t, prm_child(t, node, .left))
+			count = ix_count_bindings(t, prm_child(t, node, .left))
 		}
 		.rest_element {
-			ix_binds_name(t, prm_child(t, node, .argument))
+			count = ix_count_bindings(t, prm_child(t, node, .argument))
 		}
-		else {
-			false
-		}
+		else {}
 	}
+	return count
+}
+
+// ix_count_variables ports countVariableBindings.
+fn ix_count_variables(t &estree.EsTree, declaration int) int {
+	mut count := 0
+	for declarator in t.list(declaration, .declarations) or { []int{} } {
+		count += ix_count_bindings(t, prm_child(t, declarator, .id))
+	}
+	return count
+}
+
+// ix_is_passed_through tells whether the value of a property is a binding of somewhere else, whatever
+// wraps it that does not make another value.
+fn ix_is_passed_through(t &estree.EsTree, node int) bool {
+	mut value := node
+	for t.typ(value) in [.chain_expression, .ts_as_expression, .ts_satisfies_expression,
+		.ts_non_null_expression, .ts_type_assertion, .ts_instantiation_expression] {
+		value = prm_child(t, value, .expression)
+	}
+	return t.typ(value) in [.identifier, .member_expression]
 }
 
 // ix_statement_surface ports countStatement.
@@ -64,9 +89,8 @@ fn ix_statement_surface(t &estree.EsTree, node int) IxSurface {
 			if declaration >= 0 {
 				match t.typ(declaration) {
 					.variable_declaration {
-						declarators := t.list(declaration, .declarations) or { []int{} }
-						surface.declarations = declarators.len
-						surface.exports = declarators.filter(ix_binds_name(t, prm_child(t, it, .id))).len
+						surface.declarations = ix_count_variables(t, declaration)
+						surface.exports = surface.declarations
 					}
 					.ts_import_equals_declaration {
 						surface.exports = 1
@@ -102,15 +126,17 @@ fn ix_statement_surface(t &estree.EsTree, node int) IxSurface {
 				.function_declaration, .class_declaration { IxSurface{1, 1} }
 				.call_expression { IxSurface{0, 1} }
 				.object_expression {
-					IxSurface{(t.list(declaration, .properties) or {
-						[]int{}
-					}).len, 0}
+					// A property that is not a binding of somewhere else is the module's own.
+					properties := t.list(declaration, .properties) or { []int{} }
+					own := properties.filter(t.typ(it) == .property
+						&& !ix_is_passed_through(t, prm_child(t, it, .value)))
+					IxSurface{properties.len, own.len}
 				}
 				else { IxSurface{1, 0} }
 			}
 		}
 		.variable_declaration {
-			return IxSurface{0, (t.list(node, .declarations) or { []int{} }).len}
+			return IxSurface{0, ix_count_variables(t, node)}
 		}
 		.function_declaration, .ts_declare_function, .class_declaration, .ts_enum_declaration,
 		.ts_module_declaration, .ts_type_alias_declaration, .ts_interface_declaration {

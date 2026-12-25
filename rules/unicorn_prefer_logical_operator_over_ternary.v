@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-logical-operator-over-ternary` rule of eslint-plugin-unicorn 79.0.0
+// Port of the `unicorn/prefer-logical-operator-over-ternary` rule of eslint-plugin-unicorn 81.0.2
 // (it has no options), with its suggestions. It reads types through withTypeInformation and isBoolean
 // (utils/is-boolean.js). The fix of a boolean ternary (`a ? true : b` to `Boolean(a) || b`) is only
 // given outside TypeScript files (canFixBooleanTernary), so never in veslint; it is ported anyway.
@@ -63,15 +63,6 @@ fn uploot_bool_int(value bool) int {
 	return if value { 1 } else { 0 }
 }
 
-// uploot_is_const_assertion ports isConstAssertion: the `const` of `as const`.
-fn uploot_is_const_assertion(t &estree.EsTree, node int) bool {
-	if node < 0 || t.typ(node) != .ts_type_reference {
-		return false
-	}
-	name := t.node(node, .type_name) or { return false }
-	return t.typ(name) == .identifier && (t.string_of(name, .name) or { '' }) == 'const'
-}
-
 // uploot_constant_variable_definition ports getConstantVariableDefinition: the only definition of
 // the variable of the identifier, a `const` of it with an initializer declared before it in the
 // same function (not in a `switch`).
@@ -127,10 +118,9 @@ fn (mut c Checker) uploot_boolean_constant_value(t &estree.EsTree, n int, mut ct
 			node = t.node(node, .expression) or { return none }
 			continue
 		}
-		if t.typ(node) in [.ts_as_expression, .ts_type_assertion] {
-			annotation := t.node(node, .type_annotation) or { -1 }
-			if !uploot_is_const_assertion(t, annotation) {
-				annotations << annotation
+		if unb_is_type_assertion(t, node) {
+			if !unb_is_const_assertion(t, node) {
+				annotations << t.node(node, .type_annotation) or { -1 }
 			}
 			node = t.node(node, .expression) or { return none }
 			continue
@@ -223,6 +213,26 @@ fn (mut c Checker) uploot_boolean_ternary_problem(t &estree.EsTree, tokens &Sour
 		}
 	}
 	return true, finding
+}
+
+// uploot_boolean_context_ternary_problem ports getBooleanContextTernaryProblem: `if (a ? b : null)`,
+// a ternary in a boolean context with one nullish branch. There is no fix in a TypeScript file
+// (canFixBooleanTernary).
+fn (mut c Checker) uploot_boolean_context_ternary_problem(t &estree.EsTree, conditional int, ctx &UnbTypeContext) ?Finding {
+	if !c.unb_is_boolean_context(ctx.root, t, conditional) {
+		return none
+	}
+	consequent := t.node(conditional, .consequent)?
+	alternate := t.node(conditional, .alternate)?
+	is_consequent_nullish := c.unb_is_null_literal(t, consequent) || un_is_undefined(t, consequent)
+	is_alternate_nullish := c.unb_is_null_literal(t, alternate) || un_is_undefined(t, alternate)
+	if is_consequent_nullish == is_alternate_nullish {
+		return none
+	}
+	return Finding{
+		stmt:       c.es_tree_position(t, conditional)
+		message_id: 'prefer-logical-operator-over-ternary/error'
+	}
 }
 
 // uploot_optional_chain_text ports getOptionalChainText: the member expression with `?.` (or
@@ -358,6 +368,9 @@ fn (mut c Checker) uploot_check(t &estree.EsTree, tokens &SourceTokens, node int
 	has_nullish_problem, nullish_problem := c.uploot_nullish_ternary_problem(t, tokens, node)!
 	if has_nullish_problem {
 		return true, nullish_problem
+	}
+	if problem := c.uploot_boolean_context_ternary_problem(t, node, ctx) {
+		return true, problem
 	}
 	// `foo ? foo : bar`
 	if c.unb_is_same_node(t, test, consequent) {

@@ -5,7 +5,7 @@ import json2
 import time
 
 // Port of the `unicorn/no-array-reverse` and `unicorn/no-array-sort` rules of eslint-plugin-unicorn
-// 79.0.0 (rules/shared/no-array-mutate-rule.js), with their option and suggestions.
+// 81.0.2 (rules/shared/no-array-mutate-rule.js), with their option and suggestions.
 
 const unar_messages = {
 	'error':                          'Use `Array#toReversed()` instead of `Array#reverse()`.'
@@ -43,7 +43,11 @@ fn (mut c Checker) lint_unicorn_no_array_sort(root C.vt_node, abs_path string, m
 
 fn un_no_array_mutate_predicate(t &estree.EsTree, node int, method string) bool {
 	if method == 'reverse' {
-		return un_is_method_call(t, node, methods: ['reverse'], arguments_length: 0, optional_call: false)
+		return un_is_method_call(t, node,
+			methods:          ['reverse']
+			arguments_length: 0
+			optional_call:    false
+		)
 	}
 	if !un_is_method_call(t, node, methods: ['sort'], maximum_arguments: 1, optional_call: false) {
 		return false
@@ -75,7 +79,11 @@ fn (mut c Checker) un_no_array_mutate(root C.vt_node, abs_path string, mut stats
 			&& elements[0] >= 0 && t.typ(elements[0]) == .spread_element
 		if allow_expression_statement && !spread_and_mutate {
 			parent := t.nodes[node].parent
-			statement := if t.typ(parent) == .chain_expression { t.nodes[parent].parent } else { parent }
+			statement := if t.typ(parent) == .chain_expression {
+				t.nodes[parent].parent
+			} else {
+				parent
+			}
 			if t.typ(statement) == .expression_statement {
 				continue
 			}

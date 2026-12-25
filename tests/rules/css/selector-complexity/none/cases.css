@@ -1,0 +1,15 @@
+a b > c + d ~ e { color: red }
+#a #b .c .d[x][y^="z"]:hover:focus::before * * { color: red }
+a, #a#b, .x .y .z, *, ns|a, *|* { color: red }
+a:not(.b, #c d):is(e f, g):where(h):has(> i) { color: red }
+a::part(x)::after, input::placeholder, p::first-line { color: red }
+a[href], a[HREF="x" i], a[data-x~="y"], a[ns|x|="y"], a[x$=y], a[x*=y] { color: red }
+.a.b.c.d, a.b#c[d]:e::f { color: red }
+a { & b { color: red } &.c { color: red } > d { color: red } + e f { color: red } }
+@media print { a b c d e f { color: red } }
+@scope (.a .b) to (.c > .d) { :scope e { color: red } }
+@keyframes k { from { color: red } 50% { color: red } }
+:root:root:root, :nth-child(2n + 1 of a b c), :host(.x), ::slotted(.y z) { color: red }
+/* 😀 */ .é😀 b, a:hover:hover:hover { color: red }
+a>b, c+d, e~f, g
+ h { color: red }

@@ -5,7 +5,7 @@ import time
 import tsgo { SymbolResponse, TypeResponse }
 import treesitter { Ident, children, first_named_child, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-unsafe-assignment` rule of typescript-eslint 8.72.2 (it has no options). Limits
+// Port of the `no-unsafe-assignment` rule of typescript-eslint 8.77.0 (it has no options). Limits
 // of the port: internals.md, "Rules" section.
 
 const nua_messages = {
@@ -161,14 +161,9 @@ fn (c &Checker) collect_assignments(root C.vt_node) ([]Assignment, []C.vt_node) 
 				}
 			}
 			'object' {
-				// The `{ type: 'json' }` of an import attribute is a list of ImportAttribute nodes
-				// in ESTree, not an ObjectExpression.
-				if parent := node_parent(node) {
-					if node_kind(parent) == 'import_attribute' {
-						continue
-					}
+				if !is_import_attributes(node) {
+					out << object_assignments(node)
 				}
-				out << object_assignments(node)
 			}
 			'jsx_attribute' {
 				// `JSXAttribute[value != null]` whose value is a JSXExpressionContainer with an

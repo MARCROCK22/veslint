@@ -51,7 +51,7 @@ fn (d &Document) json_error(mut b strings.Builder, e ParseError) {
 		// typescript-eslint's error: positions in the pre-virtual code.
 		u := pre_u16_offset(d, e.pre_index)
 		line, col := ts_line_column(d.pre_u16, u)
-		b.write_string('{"fatal":{"ts":true,"code":${estree.quote(d.pre_u16)},"message":${estree.quote(e.message)},"index":${u},"lineNumber":${line},"column":${col}}}')
+		b.write_string('{"fatal":{"ts":true,"code":${estree.quote(d.pre_u16)},"message":${estree.quote(e.message)},"index":${u},"lineNumber":${line},"column":${col},"sourceLines":${json_bool(d.inserted_line_breaks)}}}')
 		return
 	}
 	u := if e.index < 0 { e.index } else { d.utf16(e.index) }
@@ -126,9 +126,7 @@ fn (d &Document) json_tokens(mut b strings.Builder, tokens []Token) {
 		}
 		b.write_string('{"type":${estree.quote(t.typ)},"value":${estree.quote(t.value)},')
 		b.write_string('"range":[${d.utf16(t.start)},${d.utf16(t.end)}],"loc":')
-		ls := if t.loc_start >= 0 { t.loc_start } else { t.start }
-		le := if t.loc_end >= 0 { t.loc_end } else { t.end }
-		d.json_loc(mut b, ls, le)
+		d.json_loc(mut b, t.start, t.end)
 		b.write_u8(`}`)
 	}
 	b.write_u8(`]`)

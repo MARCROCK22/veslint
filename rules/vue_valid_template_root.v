@@ -2,13 +2,13 @@ module rules
 
 import time
 
-// Port of the `vue/valid-template-root` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/valid-template-root` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `<template src>` with content (each child whose text is not blank), or a `<template>` without
 // it.
 
 const vue_valid_template_root_messages = {
 	'emptySrc': "The template root with 'src' attribute is required to be empty."
-	'noChild':  'The template requires child element.'
+	'noChild':  'The template requires a child element.'
 }
 
 fn (mut c Checker) lint_vue_valid_template_root(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

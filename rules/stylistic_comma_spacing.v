@@ -36,8 +36,7 @@ fn (mut c Checker) lint_stylistic_comma_spacing(root C.vt_node, abs_path string,
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := scmsp_options(c.rule_options(stylistic_comma_spacing))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	tokens := c.un_tokens(t)
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
 	// The starts of the commas whose space before (ignoredBeforeTokens) or after
 	// (ignoredAfterTokens) is not checked.
 	mut ignored_before := map[int]bool{}
@@ -90,7 +89,7 @@ fn (mut c Checker) lint_stylistic_comma_spacing(root C.vt_node, abs_path string,
 
 // scmsp_is_comma ports isCommaToken: a `,` punctuator, not the text of a JSX element.
 fn (c &Checker) scmsp_is_comma(token SourceToken) bool {
-	return c.token_is(token, ',') && node_kind(token.node) != 'jsx_text'
+	return c.token_is(token, ',') && (c.is_svelte() || node_kind(token.node) != 'jsx_text')
 }
 
 // scmsp_ignore_null_elements ports addNullElementsToIgnoreList: the comma after a hole is not

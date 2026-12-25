@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { node_field, nodes_of_kind, position_of }
 
-// Port of the `require-array-sort-compare` rule of typescript-eslint 8.72.2, with its
+// Port of the `require-array-sort-compare` rule of typescript-eslint 8.77.0, with its
 // `ignoreStringArrays` option.
 
 const rasc_messages = {

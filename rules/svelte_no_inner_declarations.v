@@ -9,8 +9,12 @@ import json2
 // every file.
 
 fn svnid_options(options []json2.Any) !NidOptions {
-	return nid_options(options) or {
+	o := nid_options(options) or {
 		return error(err.msg().replace('`${no_inner_declarations}`', '`${svelte_no_inner_declarations}`'))
+	}
+	return NidOptions{
+		...o
+		script_in_program: true
 	}
 }
 

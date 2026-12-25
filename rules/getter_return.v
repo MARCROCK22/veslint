@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `getter-return` rule of ESLint 10.15.0, on the code path events of the codepath
+// Port of the `getter-return` rule of ESLint 10.17.0, on the code path events of the codepath
 // module.
 
 const gr_messages = {

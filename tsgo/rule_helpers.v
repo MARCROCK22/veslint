@@ -28,12 +28,12 @@ pub:
 // of `steps` after those of the groups before it, stopping at the first that reports. For each
 // group: 0 when none reports, else the number of the step that reports (1 for the first) times 4
 // plus the message: 1 for `unbound`, 2 for `unboundWithoutThisAnnotation`.
-pub fn (mut c Client) unbound_method_checks(snapshot int, project string, ignore_static bool, groups []int, steps []UnboundMethodStep) ![]int {
+pub fn (mut c Client) unbound_method_checks(snapshot int, project u64, ignore_static bool, groups []int, steps []UnboundMethodStep) ![]int {
 	mut b := strings.new_builder(128 + steps.len * 40)
 	b.write_string('{"snapshot":')
 	b.write_decimal(snapshot)
 	b.write_string(',"project":')
-	b.write_string(json_text(project))
+	b.write_decimal(i64(project))
 	b.write_string(',"ignoreStatic":')
 	b.write_string(if ignore_static { 'true' } else { 'false' })
 	b.write_string(',"groups":[')
@@ -76,8 +76,8 @@ pub fn (mut c Client) unbound_method_checks(snapshot int, project string, ignore
 
 // type_contains tells whether the type contains a type with one of the TypeFlags `flags`
 // (typescript-eslint's typeContains, as no-unnecessary-type-assertion walks it).
-pub fn (mut c Client) type_contains(snapshot int, project string, type_id int, flags u32) !bool {
-	answer := c.request('veslint/typeContains', '{"snapshot":${snapshot},"project":${json_text(project)},"type":${type_id},"flags":${flags}}')!
+pub fn (mut c Client) type_contains(snapshot int, project u64, type_id int, flags u32) !bool {
+	answer := c.request('veslint/typeContains', '{"snapshot":${snapshot},"project":${project},"type":${type_id},"flags":${flags}}')!
 	return match answer {
 		'true' { true }
 		'false' { false }
@@ -88,8 +88,8 @@ pub fn (mut c Client) type_contains(snapshot int, project string, type_id int, f
 // to_string_like_from_object is isToStringLikeFromObject of no-base-to-string for a type: 0 when
 // unknown, 1 when its toString and the others are those of the Object interface, 2 when one is
 // user-defined.
-pub fn (mut c Client) to_string_like_from_object(snapshot int, project string, type_id int) !int {
-	answer := c.request('veslint/toStringLikeFromObject', '{"snapshot":${snapshot},"project":${json_text(project)},"type":${type_id}}')!
+pub fn (mut c Client) to_string_like_from_object(snapshot int, project u64, type_id int) !int {
+	answer := c.request('veslint/toStringLikeFromObject', '{"snapshot":${snapshot},"project":${project},"type":${type_id}}')!
 	return match answer {
 		'0' { 0 }
 		'1' { 1 }
@@ -100,16 +100,16 @@ pub fn (mut c Client) to_string_like_from_object(snapshot int, project string, t
 
 // find_property is the first property of the type, in the order of getPropertiesOfType, whose
 // name is `name` (escaped as the API escapes the names of properties); the null symbol when none.
-pub fn (mut c Client) find_property(snapshot int, project string, type_id int, name string) !SymbolResponse {
-	return c.symbol_request(snapshot, 'veslint/findProperty', '{"snapshot":${snapshot},"project":${json_text(project)},"type":${type_id},"name":${json_text(name)}}')!
+pub fn (mut c Client) find_property(snapshot int, project u64, type_id int, name string) !SymbolResponse {
+	return c.symbol_request(snapshot, 'veslint/findProperty', '{"snapshot":${snapshot},"project":${project},"type":${type_id},"name":${json_text(name)}}')!
 }
 
 // builtin_symbol_leaf is the step of isBuiltinSymbolLike on a type that is not a union, an
 // intersection or a type parameter, and has a symbol (builtinSymbolLeaf in
 // tsgo/inproc/api_rules.go): 0 when the symbol does not count, 1 when it is one of `names` declared
 // in a default library, 2 with its base types when it is a class or an interface.
-pub fn (mut c Client) builtin_symbol_leaf(snapshot int, project string, type_id int, names []string) !(int, []TypeResponse) {
-	answer := c.request('veslint/builtinSymbolLeaf', '{"snapshot":${snapshot},"project":${json_text(project)},"type":${type_id},"names":[${names.map(json_text(it)).join(',')}]}')!
+pub fn (mut c Client) builtin_symbol_leaf(snapshot int, project u64, type_id int, names []string) !(int, []TypeResponse) {
+	answer := c.request('veslint/builtinSymbolLeaf', '{"snapshot":${snapshot},"project":${project},"type":${type_id},"names":[${names.map(json_text(it)).join(',')}]}')!
 	match answer {
 		'0' {
 			return 0, []TypeResponse{}

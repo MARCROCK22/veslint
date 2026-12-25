@@ -5,7 +5,7 @@ import json2
 import time
 import vue
 
-// Port of the `vue/no-mutating-props` rule of eslint-plugin-vue 10.12.1 (option shallowOnly,
+// Port of the `vue/no-mutating-props` rule of eslint-plugin-vue 10.14.0 (option shallowOnly,
 // default false): a mutation (assignment, update, delete, a mutating array method, Object.assign)
 // of a prop or of a member of it: through `this` in a Vue object, the props parameter of a setup
 // function (and the variables destructured from it), the variable of defineProps (and those

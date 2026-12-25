@@ -1,6 +1,6 @@
 module svelte_compiler
 
-// The AST the Svelte 5.56.0 compiler analyzes (`compile()` after `parse` and
+// The AST the Svelte 5.63.0 compiler analyzes (`compile()` after `parse` and
 // remove_typescript_nodes): the template nodes, the JavaScript of the scripts and template
 // expressions (acorn's ESTree, TypeScript removed), and the nodes of the <style> (its own CSS
 // parser), in one arena. Nodes refer to each other by index (-1: null). Properties are kept as
@@ -65,6 +65,7 @@ pub enum Key as u8 {
 	prefix
 	optional
 	async
+	await_
 	generator
 	delegate
 	raw

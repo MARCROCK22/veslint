@@ -21,7 +21,12 @@ import tsgo
 // configuration file, a JSON file with the files to lint (absolute paths) and the mode: `lookup`
 // when no `--config` was given (a directory to lint), where ESLint finds the configuration of each
 // file as the eslint command does (the closest eslint.config.* from the file's directory up), and
-// the given file is only where `eslint` and typescript-eslint are resolved from. A configuration
+// the given file is only where `eslint` and typescript-eslint are resolved from. The JSON may have
+// `others` too, the files of the directories that ESLint lints only in a language of their own (CSS,
+// JSON, Markdown…), as one text: they are looked at only when the configuration has a language that is
+// not JavaScript's, and the .css files in the language of @eslint/css are then in the result, after the
+// files (css_files.v). `apart` are the .css files among them whose closest eslint.config.* is not that
+// of any of the files (with `lookup`): only looking at them loads it. A configuration
 // ESLint does not take gives `error`: what the eslint command prints for it (getErrorMessage of
 // bin/eslint.js), which is the text of the message template of the error or, without one, its
 // message (the command prints the stack too).
@@ -39,7 +44,9 @@ const [, cwd, configPath, listPath, mode, inputsPath] = process.argv;
 const writeResult = process.stdout.write.bind(process.stdout);
 console.log = console.info = console.debug = console.error;
 process.stdout.write = process.stderr.write.bind(process.stderr);
-const { files } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+const { files, others: [list] = [], apart = [] } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+// A project may have thousands of them and no language for them: the text is not even split then.
+const others = () => (list === undefined ? [] : list.split('\\0').sort());
 // With `inputsPath`, what the resolution read is written there for the cache of resolved
 // configurations (config_cache.v): the files read through fs, the modules loaded (in bun,
 // require.cache has the ES modules too) and the environment variables read, with their values.
@@ -211,6 +218,70 @@ const readSettings = async given => {
   }
   return settings;
 };
+// The configurations ESLint loads, each a ConfigArray, to know the languages they have.
+const configArrays = [];
+try {
+  const fromEslint = createRequire(createRequire(path.join(process.cwd(), 'veslint.js')).resolve('eslint/package.json'));
+  const { ConfigArray } = fromEslint('@eslint/config-array');
+  const { normalize } = ConfigArray.prototype;
+  ConfigArray.prototype.normalize = function (...given) {
+    configArrays.push(this);
+    return normalize.apply(this, given);
+  };
+} catch {}
+// The languages those configurations give to some files, without JavaScript's.
+const otherLanguages = () => {
+  const names = configArrays.flatMap(array => array.map(element => element?.language));
+  return new Set(names.filter(name => typeof name === 'string' && !['js/js', '@/js'].includes(name)));
+};
+// The language of a configuration, by the name its plugin has there; `css` when it is the one of
+// @eslint/css.
+const languageOf = config => {
+  for (const [namespace, plugin] of Object.entries(config.plugins ?? {})) {
+    for (const [name, language] of Object.entries(plugin?.languages ?? {})) {
+      if (namespace === '@' || language !== config.language) continue;
+      const css = name === 'css' && (plugin.meta?.name === '@eslint/css' || language.constructor?.name === 'CSSLanguage');
+      return { namespace, name: namespace + '/' + name, css };
+    }
+  }
+  return { namespace: 'js', name: 'js/js', css: false };
+};
+// The closest eslint.config.* from a directory up, the one ESLint finds for its files.
+const closestConfigs = new Map();
+const closestConfig = dir => {
+  if (!closestConfigs.has(dir)) {
+    const names = ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'].map(extension => path.join(dir, 'eslint.config.' + extension));
+    const parent = path.dirname(dir);
+    closestConfigs.set(dir, names.find(name => fs.existsSync(name)) ?? (parent === dir ? '' : closestConfig(parent)));
+  }
+  return closestConfigs.get(dir);
+};
+// A customSyntax as data: what css-tree's fork reads of it, with true in the place of a function.
+const syntaxData = value => {
+  if (typeof value === 'function') return true;
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(syntaxData);
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, syntaxData(item)]));
+};
+const syntaxKeys = ['generic', 'cssWideKeywords', 'units', 'types', 'properties', 'atrules', 'parseContext', 'scope', 'features', 'atrule', 'pseudo', 'node', 'tokenize'];
+// The configuration of a .css file: `css` is the name of the plugin of @eslint/css in it.
+const cssConfig = (config, language) => {
+  const { tolerant, customSyntax } = config.languageOptions ?? {};
+  const languageOptions = {};
+  if (tolerant !== undefined) languageOptions.tolerant = tolerant;
+  if (customSyntax) {
+    languageOptions.customSyntax = Object.fromEntries(syntaxKeys.filter(key => key in customSyntax).map(key => [key, syntaxData(customSyntax[key])]));
+  }
+  const names = Object.entries(config.plugins ?? {}).filter(([namespace]) => namespace !== '@');
+  return {
+    css: language.namespace,
+    language: language.name,
+    rules: config.rules ?? {},
+    linterOptions: config.linterOptions ?? {},
+    languageOptions,
+    pluginRules: names.flatMap(([namespace, plugin]) => Object.keys(plugin?.rules ?? {}).map(name => namespace + '/' + name)),
+  };
+};
 try {
 const eslint = new ESLint(mode === 'lookup' ? { cwd } : { cwd, overrideConfigFile: configPath });
 const configs = [];
@@ -232,6 +303,56 @@ const finite = (key, value) => (value === Infinity ? Number.MAX_VALUE : value ==
 const parts = [];
 const partIndexes = new Map();
 const fileParts = [];
+// With reportUnusedInlineConfigs, ESLint compares the options of a configuration comment, on
+// top of the default options of the rule, with the configured ones.
+const addRuleDefaults = (config, part) => {
+  const unusedInline = config.linterOptions?.reportUnusedInlineConfigs;
+  if (!unusedInline || unusedInline === 'off') return;
+  const withDefaults = (id, rule) => {
+    const defaults = rule?.meta?.defaultOptions;
+    if (Array.isArray(defaults) && defaults.length > 0) {
+      ruleDefaults[id] = defaults;
+      part.ruleDefaults[id] = JSON.stringify(defaults, finite);
+    }
+  };
+  for (const [name, rule] of builtinRules) withDefaults(name, rule);
+  for (const [namespace, plugin] of Object.entries(config.plugins ?? {})) {
+    if (namespace === '@') continue;
+    for (const [name, rule] of Object.entries(plugin?.rules ?? {})) withDefaults(namespace + '/' + name, rule);
+  }
+};
+const configIndex = slim => {
+  const key = JSON.stringify(slim, finite);
+  if (!indexes.has(key)) {
+    indexes.set(key, configs.length);
+    configs.push(slim);
+  }
+  return indexes.get(key);
+};
+const addPart = part => {
+  if (!inputsPath) return;
+  const partKey = JSON.stringify(part);
+  if (!partIndexes.has(partKey)) {
+    partIndexes.set(partKey, parts.length);
+    parts.push(part);
+  }
+  fileParts.push(partIndexes.get(partKey));
+};
+// A file that is not one of the kinds veslint lints as TypeScript: one in the language of
+// @eslint/css has its configuration, and one in any other language only the name of it.
+const addOther = (file, config) => {
+  const language = languageOf(config);
+  if (!language.css) {
+    out.push({ path: file, language: language.name });
+    fileParts.push(-1);
+    return language.name;
+  }
+  const part = { pluginRules: [], typescriptEslint: false, ruleDefaults: {} };
+  addRuleDefaults(config, part);
+  out.push({ path: file, config: configIndex(cssConfig(config, language)) });
+  addPart(part);
+  return language.name;
+};
 for (const file of files) {
   const config = (await eslint.isPathIgnored(file)) ? undefined : await eslint.calculateConfigForFile(file);
   if (!config) {
@@ -239,6 +360,10 @@ for (const file of files) {
     const [result] = await eslint.lintText('', { filePath: file, warnIgnored: true });
     out.push({ path: file, message: result?.messages[0]?.message ?? 'File ignored.' });
     fileParts.push(-1);
+    continue;
+  }
+  if (!/\\.(?:[cm]?ts|tsx|vue|svelte)$/i.test(file)) {
+    addOther(file, config);
     continue;
   }
   const part = { pluginRules: [], typescriptEslint: false, ruleDefaults: {} };
@@ -250,23 +375,7 @@ for (const file of files) {
       part.pluginRules.push(namespace + '/' + name);
     }
   }
-  // With reportUnusedInlineConfigs, ESLint compares the options of a configuration comment, on
-  // top of the default options of the rule, with the configured ones.
-  const unusedInline = config.linterOptions?.reportUnusedInlineConfigs;
-  if (unusedInline && unusedInline !== 'off') {
-    const withDefaults = (id, rule) => {
-      const defaults = rule?.meta?.defaultOptions;
-      if (Array.isArray(defaults) && defaults.length > 0) {
-        ruleDefaults[id] = defaults;
-        part.ruleDefaults[id] = JSON.stringify(defaults, finite);
-      }
-    };
-    for (const [name, rule] of builtinRules) withDefaults(name, rule);
-    for (const [namespace, plugin] of Object.entries(config.plugins ?? {})) {
-      if (namespace === '@') continue;
-      for (const [name, rule] of Object.entries(plugin?.rules ?? {})) withDefaults(namespace + '/' + name, rule);
-    }
-  }
+  addRuleDefaults(config, part);
   // How typescript-eslint gets the types (createParseSettings of typescript-estree): the project
   // service, or the programs of `project` (or the ones given in `programs`); and, of the other
   // parser options, the ones typescript-eslint's parser gives its scope manager, and
@@ -350,12 +459,7 @@ for (const file of files) {
       }
     }
   }
-  const key = JSON.stringify(slim, finite);
-  if (!indexes.has(key)) {
-    indexes.set(key, configs.length);
-    configs.push(slim);
-  }
-  const entry = { path: file, config: indexes.get(key) };
+  const entry = { path: file, config: configIndex(slim) };
   if (defaultProject) entry.defaultProject = true;
   // A function as parserOptions.svelteConfig.compilerOptions.runes, which JSON leaves out of the
   // configuration: svelte-eslint-parser (isRunesAsParseContext, with parserOptions.filePath)
@@ -372,13 +476,37 @@ for (const file of files) {
     }
   }
   out.push(entry);
-  if (inputsPath) {
-    const partKey = JSON.stringify(part);
-    if (!partIndexes.has(partKey)) {
-      partIndexes.set(partKey, parts.length);
-      parts.push(part);
+  addPart(part);
+}
+// The files of a directory with a language of their own: only when some configuration has a language
+// that is not JavaScript's (or there is no way to know), or the .css files `apart`, whose
+// configuration nothing has loaded yet.
+const isCss = file => file.toLowerCase().endsWith('.css');
+const searched = files.length === 0 || configArrays.length === 0 || otherLanguages().size > 0;
+const found = [];
+const seenLanguages = new Set();
+const addFound = async file => {
+  const config = (await eslint.isPathIgnored(file)) ? undefined : await eslint.calculateConfigForFile(file);
+  if (!config || languageOf(config).name === 'js/js') return;
+  found.push(file);
+  seenLanguages.add(addOther(file, config));
+};
+for (const file of searched ? others().filter(isCss) : apart) await addFound(file);
+// Of the files in a language veslint does not have, one of each language is enough to say so.
+const languages = otherLanguages();
+if (languages.size > 0) {
+  const looked = [...files, ...(searched ? others().filter(isCss) : apart)];
+  const used = new Set(mode === 'lookup' ? looked.map(file => closestConfig(path.dirname(file))) : []);
+  const known = file => mode !== 'lookup' || used.has(closestConfig(path.dirname(file)));
+  for (const file of others().filter(file => !isCss(file) && known(file))) {
+    if ([...languages].every(name => name.endsWith('/css') || seenLanguages.has(name))) break;
+    const count = seenLanguages.size;
+    await addFound(file);
+    if (seenLanguages.size === count && found.at(-1) === file) {
+      found.pop();
+      out.pop();
+      fileParts.pop();
     }
-    fileParts.push(partIndexes.get(partKey));
   }
 }
 const result = { eslint: ESLint.version, pluginRules: [...pluginRules].sort(), typescriptEslint, configs, files: out };
@@ -388,7 +516,9 @@ if (Object.keys(ruleDefaults).length > 0) {
 writeResult(JSON.stringify(result, finite));
 if (inputsPath) {
   const modules = Object.keys(require.cache).map(key => key.split('?')[0]).filter(key => path.isAbsolute(key));
-  fs.writeFileSync(inputsPath, JSON.stringify({ files: [...new Set([...modules, ...reads])], env: envRead, parts, fileParts }));
+  const inputs = { files: [...new Set([...modules, ...reads])], env: envRead, parts, fileParts };
+  if (searched || found.length > 0 || otherLanguages().size > 0) inputs.others = found;
+  fs.writeFileSync(inputsPath, JSON.stringify(inputs));
 }
 } catch (error) {
   // An error of ESLint about the configuration has a message template, or names the key that is
@@ -440,6 +570,12 @@ struct ConfigEntry {
 	allow_default_project []string
 	default_project       string
 	default_project_limit int = default_project_file_limit
+	// The configuration of .css files (css_config_entry): what it says of the language, why veslint
+	// cannot lint them with it ('' when it can), and the rules of the plugins it has, when ESLint
+	// resolved it.
+	css          rules.CssOptions
+	css_problem  string
+	plugin_rules []string
 }
 
 // root_dir is the tsconfigRootDir of a configuration.
@@ -562,7 +698,7 @@ fn uses_project_programs(config map[string]json2.Any) bool {
 
 // single_run_program_root ports the options part of when typescript-estree takes a file of the
 // project service from a Program made for its tsconfig in a single run
-// (useSingleRunProgramForProjectService and inferSingleRun of typescript-estree 8.72.2): with
+// (useSingleRunProgramForProjectService and inferSingleRun of typescript-estree 8.77.0): with
 // the project service, no `allowDefaultProject`, no `extraFileExtensions` and no `programs`,
 // unless `TSESTREE_SINGLE_RUN` is "false", or `disallowAutomaticSingleRunInference`
 // without `TSESTREE_SINGLE_RUN` "true" (is_single_run decides the rest). It gives the
@@ -742,12 +878,31 @@ struct LoadedConfig {
 	default_project map[string]bool
 	// What to say of a configuration that is taken with a part of it left out.
 	warning string
+	// The files (absolute paths) that ESLint lints with the configuration and veslint does not, and
+	// what to say of them (css_files.v).
+	unlinted map[string]bool
+	notices  []string
 }
 
-// lints_none tells whether ESLint lints none of `files` (they are ignored, or no configuration is
-// for them): there are no rules then, and the result is ESLint's message for each one.
+// linted_others are the ones of `others` (load_config_with) that are linted: their absolute paths.
+fn (l &LoadedConfig) linted_others(others []FilePath) map[string]bool {
+	mut linted := map[string]bool{}
+	if l.configs.any(it.css.plugin != '') {
+		for file in others {
+			if file.abs in l.file_config {
+				linted[file.abs] = true
+			}
+		}
+	}
+	return linted
+}
+
+// lints_none tells whether none of `files` is linted: ESLint does not (they are ignored, or no
+// configuration is for them) or veslint does not (`unlinted`). There are no rules then, and the result
+// is ESLint's message for each one of the first.
 fn (l &LoadedConfig) lints_none(files []string) bool {
-	return files.len > 0 && files.all(os.abs_path(it) in l.file_notes)
+	return (files.len > 0 || l.unlinted.len > 0)
+		&& files.all(os.abs_path(it) in l.file_notes || os.abs_path(it) in l.unlinted)
 }
 
 // service_patterns are the allowDefaultProject patterns of the project service typescript-eslint
@@ -800,20 +955,29 @@ fn tsconfig_root_dir(config map[string]json2.Any) string {
 
 fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 	entry := l.configs[index]
+	css := entry.css.plugin != ''
 	return rules.LintConfig{
 		rules:                entry.setup.rules.map(rules.RuleSetting{
 			name:     it.name
 			severity: if it.error { 2 } else { 1 }
 			options:  it.options
 		})
-		places:               rules.rule_places(entry.all_rules)
+		places:               if css {
+			rules.css_rule_places(entry.all_rules, entry.css.plugin)
+		} else {
+			rules.rule_places(entry.all_rules)
+		}
 		base_options:         entry.setup.base_options
 		off_problems:         entry.setup.off_problems
 		other_active:         entry.setup.ignored
 		only_rule:            l.only_rule
-		plugin_rules:         l.plugin_rules
+		plugin_rules:         if css { entry.plugin_rules } else { l.plugin_rules }
 		strict_plugins:       l.strict_plugins
-		typescript_eslint:    l.typescript_eslint
+		typescript_eslint:    if css && l.strict_plugins {
+			entry.plugin_rules.any(it.starts_with(typescript_eslint_prefix))
+		} else {
+			l.typescript_eslint
+		}
 		plugins:              entry.plugins
 		report_unused:        entry.report_unused
 		report_unused_inline: entry.report_unused_inline
@@ -826,6 +990,7 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 		project_programs:     entry.project_programs
 		program_ast:          entry.types in [.service, .project]
 		no_program:           entry.types == .none
+		css:                  entry.css
 	}
 }
 
@@ -836,31 +1001,33 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 // The server's requests take the resolution of their files out of a cached resolution of more
 // files when there is one, and out of the resolutions the server keeps in `memo` (resolve_cached).
 fn load_config_for(path string, files []string, mut memo ResolutionMemo) !LoadedConfig {
-	return load_config_resolving(path, files, false, true, mut memo)
+	return load_config_resolving(path, files, []FilePath{}, false, true, mut memo)
 }
 
 // load_config_with is load_config_for; with `lookup`, `path` is an ESLint configuration file that
 // was found, not given, and ESLint finds the configuration of each file itself (see
-// eslint_resolver).
-fn load_config_with(path string, files []string, lookup bool) !LoadedConfig {
+// eslint_resolver). `others` are the files of the directories of the run that ESLint lints only in
+// another language, which has to be in the configuration (css_files.v): the ones veslint lints with it
+// are then in `file_config`.
+fn load_config_with(path string, files []string, others []FilePath, lookup bool) !LoadedConfig {
 	mut memo := ResolutionMemo{}
-	return load_config_resolving(path, files, lookup, false, mut memo)
+	return load_config_resolving(path, files, others, lookup, false, mut memo)
 }
 
 // load_config_resolving is load_config_with; `reuse` is resolve_cached's.
-fn load_config_resolving(path string, files []string, lookup bool, reuse bool, mut memo ResolutionMemo) !LoadedConfig {
+fn load_config_resolving(path string, files []string, others []FilePath, lookup bool, reuse bool, mut memo ResolutionMemo) !LoadedConfig {
 	if os.file_ext(path) in eslint_config_extensions {
 		if !os.is_file(path) {
 			return error('cannot read ${path}')
 		}
-		resolved := resolve_cached(os.abs_path(path), files.map(os.abs_path(it)), lookup, reuse, mut
-			memo)!
+		resolved := resolve_cached(os.abs_path(path), files.map(os.abs_path(it)), others.map(it.abs),
+			lookup, reuse, mut memo)!
 		// What loaded_from_resolved makes of a resolution depends on it and on the files and the
 		// configuration as given (the directory of the process does not change).
 		if kept := memo.loaded_config(resolved, path, files) {
 			return kept
 		}
-		loaded := loaded_from_resolved(resolved, path, os.dir(os.abs_path(path)), files)!
+		loaded := loaded_from_resolved(resolved, path, os.dir(os.abs_path(path)), files, others)!
 		memo.keep_loaded(resolved, path, files, loaded)
 		return loaded
 	}
@@ -869,26 +1036,33 @@ fn load_config_resolving(path string, files []string, lookup bool, reuse bool, m
 		return error('${path}: not valid JSON (${err.msg()})')
 	}
 	if root is map[string]json2.Any && 'configs' in root && 'files' in root {
-		return loaded_from_resolved(text, path, os.dir(os.abs_path(path)), files)!
+		return loaded_from_resolved(text, path, os.dir(os.abs_path(path)), files, others)!
 	}
-	return json_configuration(root, path, files)!
+	return json_configuration(root, path, files, others)!
 }
 
 // resolve_with_bun runs the resolver with bun. `eslint` is resolved from the directory of the
 // configuration (the project's own ESLint), or from VESLINT_ESLINT_DIR when it is set.
-fn resolve_with_bun(config_path string, files []string, lookup bool) !string {
-	return resolve_with_bun_inputs(config_path, files, lookup, '')
+fn resolve_with_bun(config_path string, files []string, others []string, lookup bool) !string {
+	return resolve_with_bun_inputs(config_path, files, others, lookup, '')
 }
 
 // resolve_with_bun_inputs is resolve_with_bun; with `inputs_path`, the resolver writes there what
 // the resolution read (see eslint_resolver).
-fn resolve_with_bun_inputs(config_path string, files []string, lookup bool, inputs_path string) !string {
+fn resolve_with_bun_inputs(config_path string, files []string, others []string, lookup bool, inputs_path string) !string {
 	bun := os.find_abs_path_of_executable('bun') or {
 		return error('reading ${config_path} needs `bun` in PATH: an ESLint configuration is JavaScript, and ESLint itself resolves it. Without bun, pass a resolved JSON (see --print-config)')
 	}
 	list_path := os.join_path(os.temp_dir(), 'veslint-files-${os.getpid()}.json')
-	request := {
+	mut request := {
 		'files': files
+	}
+	if others.len > 0 {
+		request['others'] = [others.join('\0')]
+		if lookup {
+			mut lookups := FlatConfigs{}
+			request['apart'] = lookups.css_apart(files, others)
+		}
 	}
 	os.write_file(list_path, json2.encode(request)) or {
 		return error('cannot write ${list_path}: ${err.msg()}')
@@ -918,8 +1092,10 @@ fn resolve_with_bun_inputs(config_path string, files []string, lookup bool, inpu
 // `files` (each with its `path` and either the index of its `config`, with, for a .svelte file,
 // `svelteConfigRunes` when the resolver called a runes function for it, or ESLint's `message` for
 // a file it does not lint) and `pluginRules`. A relative `path` is relative to `base_dir`, the
-// directory of the configuration or of the saved JSON.
-fn loaded_from_resolved(text string, path string, base_dir string, files []string) !LoadedConfig {
+// directory of the configuration or of the saved JSON. The configuration of .css files has `css`, the
+// name of the plugin of @eslint/css in it, and a file in another language has the name of its
+// `language` and no configuration (css_files.v).
+fn loaded_from_resolved(text string, path string, base_dir string, files []string, others []FilePath) !LoadedConfig {
 	root := json2.decode[json2.Any](text) or {
 		return error('${path}: the resolved configuration is not valid JSON (${err.msg()})')
 	}
@@ -934,6 +1110,10 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	mut configs := []ConfigEntry{}
 	for item in (object['configs'] or { json2.Any([]json2.Any{}) }).as_array() {
 		config := item.as_map()
+		if plugin := config['css'] {
+			configs << css_config_entry(config, path, plugin.str(), true)!
+			continue
+		}
 		section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 		linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 		typing := type_options(config, base_dir, .none)
@@ -974,9 +1154,20 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	mut file_notes := map[string]string{}
 	mut file_runes := map[string]json2.Any{}
 	mut default_project := map[string]bool{}
-	for file in files {
-		abs := os.abs_path(file)
+	mut unlinted := Unlinted{}
+	mut all := files.map(FilePath{it, os.abs_path(it)})
+	if others.len > 0 && (configs.any(it.css.plugin != '')
+		|| by_path.values().any('language' in it.as_map())) {
+		mut listed := others.clone()
+		listed.sort(a.path < b.path)
+		all << listed
+	}
+	for i, given in all {
+		file, abs := given.path, given.abs
 		item := by_path[abs] or {
+			if i >= files.len {
+				continue
+			}
 			return error('${path}: ${file} is not in the resolved configuration (its relative paths start at ${base_dir}); print it again with --print-config and save it inside the project')
 		}
 		entry := item.as_map()
@@ -984,9 +1175,17 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 			file_notes[abs] = message.str()
 			continue
 		}
+		if language := entry['language'] {
+			unlinted.add_language(file, abs, language.str())
+			continue
+		}
 		index := (entry['config'] or { json2.Any(i64(-1)) }).int()
 		if index < 0 || index >= configs.len {
 			return error('${path}: ${file} has no configuration in the resolved configuration')
+		}
+		if configs[index].css_problem != '' {
+			unlinted.add_syntax(file, abs, configs[index].css_problem)
+			continue
 		}
 		file_config[abs] = index
 		if runes := entry['svelteConfigRunes'] {
@@ -1007,6 +1206,8 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 		typescript_eslint: (object['typescriptEslint'] or { json2.Any(true) }).bool()
 		rule_defaults:     (object['ruleDefaults'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 		resolved:          portable_resolved(object, base_dir)
+		unlinted:          unlinted.files
+		notices:           unlinted.notices
 	}
 }
 
@@ -1133,6 +1334,14 @@ fn linter_severity(value json2.Any) int {
 fn only_rule_config(loaded LoadedConfig, rule string) LoadedConfig {
 	mut configs := []ConfigEntry{cap: loaded.configs.len}
 	for entry in loaded.configs {
+		if (entry.css.plugin != '') != rules.is_css_rule(rule) {
+			// The configuration of files the rule is not for.
+			configs << ConfigEntry{
+				...entry
+				setup: RuleSetup{}
+			}
+			continue
+		}
 		mut chosen := entry.setup.rules.filter(it.name == rule)
 		if chosen.len == 0 {
 			chosen = [
@@ -1152,7 +1361,7 @@ fn only_rule_config(loaded LoadedConfig, rule string) LoadedConfig {
 			}
 		}
 	}
-	if configs.len == 0 {
+	if configs.all(it.setup.rules.len == 0) {
 		// Every file is one the configuration does not lint: their notes say so.
 		configs << ConfigEntry{
 			setup: RuleSetup{

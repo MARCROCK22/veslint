@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `prefer-exponentiation-operator` rule of ESLint 10.15.0, with its fix (it has no
+// Port of the `prefer-exponentiation-operator` rule of ESLint 10.17.0, with its fix (it has no
 // options).
 
 const peo_messages = {

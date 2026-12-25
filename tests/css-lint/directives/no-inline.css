@@ -1,0 +1,5 @@
+/* eslint css/no-important: "error" */
+/* eslint-disable */
+a { color: red !important; }
+/* eslint-enable */
+b { } /* eslint-disable-line css/no-empty-blocks */

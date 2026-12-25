@@ -4,7 +4,7 @@ import estree
 import jsregexp
 
 // The matcher of esquery 1.7.0 (generateMatcher, inPath, sibling, adjacent, nthChild) with the
-// options ESLint 10.15.0 gives it (lib/linter/source-code-traverser.js): typescript-eslint's
+// options ESLint 10.17.0 gives it (lib/linter/source-code-traverser.js): typescript-eslint's
 // visitor keys, the JavaScript language's matchesSelectorClass for the classes, and `type` as the
 // key of the node type.
 
@@ -29,7 +29,7 @@ fn match_sel(t &estree.EsTree, node int, sel &Selector, ancestry []int) !bool {
 			return true
 		}
 		.identifier {
-			return js_lower(sel.value) == js_lower(t.typ(node).type_name())
+			return js_lower(sel.value) == js_lower(t.type_name(node))
 		}
 		.exact_node {
 			return ancestry.len == 0
@@ -125,7 +125,14 @@ fn has_visit(t &estree.EsTree, v int, a []int, sels []Selector) !bool {
 			return true
 		}
 	}
-	children := t.children(v)
+	mut children := t.children(v)
+	for p in t.foreign_props_of(v) {
+		if p.prop.kind == .node {
+			children << p.prop.idx
+		} else if p.prop.kind == .list {
+			children << t.lists[p.prop.idx].filter(it >= 0)
+		}
+	}
 	if children.len == 0 {
 		return false
 	}
@@ -168,6 +175,11 @@ fn in_path(t &estree.EsTree, node int, current JVal, path []string, from int) bo
 // list_props are the arrays among the visitor keys of a node (getVisitorKeys, then the arrays).
 fn list_props(t &estree.EsTree, parent int) [][]int {
 	mut out := [][]int{}
+	for p in t.foreign_props_of(parent) {
+		if p.prop.kind == .list {
+			out << t.lists[p.prop.idx]
+		}
+	}
 	for key in estree.keys_of(t.typ(parent)) {
 		if items := t.list(parent, key) {
 			out << items
@@ -235,7 +247,7 @@ fn nth_child(t &estree.EsTree, node int, ancestry []int, nth f64) bool {
 
 // match_class ports matchesSelectorClass of ESLint's JavaScript language (lib/languages/js).
 fn match_class(t &estree.EsTree, node int, name string, ancestry []int) !bool {
-	typ := t.typ(node).type_name()
+	typ := t.type_name(node)
 	lower := js_lower(name)
 	if lower in ['statement', 'declaration'] {
 		if lower == 'statement' && typ.ends_with('Statement') {
@@ -304,7 +316,7 @@ fn match_attribute(t &estree.EsTree, node int, sel &Selector) !bool {
 }
 
 // js_lower ports String.prototype.toLowerCase.
-fn js_lower(s string) string {
+pub fn js_lower(s string) string {
 	if s.bytes().all(it < 0x80) {
 		return s.to_lower()
 	}

@@ -4,7 +4,7 @@ import estree
 import math
 import time
 
-// Port of the `vue/return-in-emits-validator` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/return-in-emits-validator` rule of eslint-plugin-vue 10.14.0 (no options): a
 // validator function of an object `emits` (of a Vue object or of defineEmits) that cannot return
 // a truthy value.
 

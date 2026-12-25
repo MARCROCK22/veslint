@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-v-on-number-modifiers` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-v-on-number-modifiers` rule of eslint-plugin-vue 10.14.0 (no
 // options): the first modifier of a `v-on` that is a safe integer for Number() (`.13`, `.0x0d`),
 // unless it is 0 to 9, fixed to the name of its key (keycode-to-key.ts) when it has one.
 
 const vndvonum_messages = {
-	'numberModifierIsDeprecated': "'KeyboardEvent.keyCode' modifier on 'v-on' directive is deprecated. Using 'KeyboardEvent.key' instead."
+	'numberModifierIsDeprecated': "'KeyboardEvent.keyCode' modifier on 'v-on' directive is deprecated. Use 'KeyboardEvent.key' instead."
 }
 
 // vndvonum_safe_integer is Number.isSafeInteger(Number(text)).

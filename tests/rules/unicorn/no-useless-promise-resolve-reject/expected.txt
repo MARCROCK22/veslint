@@ -15,3 +15,10 @@ tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:21:36	unicorn/no-
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:22:30	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:23:30	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:24:40	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `yield Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:37:72	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:38:83	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:39:60	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:40:73	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:41:73	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `yield Promise.reject(error)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:42:43	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:44:36	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.

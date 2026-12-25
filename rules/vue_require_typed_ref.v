@@ -3,13 +3,13 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-typed-ref` rule of eslint-plugin-vue 10.12.1 (no options): a `ref()`
+// Port of the `vue/require-typed-ref` rule of eslint-plugin-vue 10.14.0 (no options): a `ref()`
 // or `shallowRef()` of the composition API without a type argument and without a value (or with
-// null or undefined), outside a typed position, in a .ts or .mts file or a .vue file with a
-// `lang="ts"` script.
+// null or undefined), outside a typed position, in a TypeScript file or a .vue file with a
+// `lang="ts"` or `lang="tsx"` script.
 
 const vue_require_typed_ref_messages = {
-	'noType': 'Specify type parameter for `{{name}}` function, otherwise created variable will not be typechecked.'
+	'noType': 'Specify type parameter for `{{name}}` function, otherwise the created variable will not be type-checked.'
 }
 
 fn (mut c Checker) lint_vue_require_typed_ref(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -17,22 +17,9 @@ fn (mut c Checker) lint_vue_require_typed_ref(root C.vt_node, abs_path string, m
 	mut findings := []Finding{}
 	s := c.vue_script(root, abs_path) or { return findings }
 	filename := s.filename
-	is_vue_file := filename.ends_with('.vue') || filename.ends_with('.jsx')
-		|| filename.ends_with('.tsx')
-	is_ts_file := filename.ends_with('.ts') || filename.ends_with('.tsx')
-		|| filename.ends_with('.mts')
-	if !is_vue_file && !is_ts_file {
+	if !(filename.ends_with('.ts') || filename.ends_with('.tsx') || filename.ends_with('.mts'))
+		&& (!c.is_vue() || !c.vue.doc.top_elements('script').any(c.vue_is_ts_script(it))) {
 		return findings
-	}
-	if is_vue_file {
-		// A .jsx or .tsx file has no document fragment.
-		if !c.is_vue() {
-			return findings
-		}
-		scripts := c.vue.doc.top_elements('script')
-		if scripts.all(!c.vue_has_attribute(it, 'lang', 'ts')) {
-			return findings
-		}
 	}
 	t := c.es_tree(root, abs_path) or { return findings }
 	for d in c.vue_composition_api_calls(root, t, vx6r_define_names) {

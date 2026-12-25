@@ -1,0 +1,7 @@
+@import "a.css";
+@import "a.css";
+@import url(a.css);
+@import "b.css"; @import "b.css"; @import "b.css";
+@import "c.css" screen;
+@import "c.css" print;
+a { }
