@@ -629,6 +629,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_options_parameter { upopp_options(options)! }
 		unicorn_no_unnecessary_parameters { unparams_options(options)! }
 		unicorn_no_unnecessary_polyfills { unnup_check_options(options)! }
+		unicorn_prefer_minimal_ternary { upmint_options(options)! }
+		unicorn_logical_assignment_operators { lao_options(options)! }
+		unicorn_operator_assignment { oa_never(options)! }
+		unicorn_no_break_in_nested_loop { unbinl_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
@@ -698,7 +702,8 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 	// ESLint merges the options of its core rules with deepMergeArrays, which keeps the options
 	// past the defaults (`curly`'s "consistent"); createRule of @stylistic keeps them too.
 	stylistic := name.starts_with('@stylistic/')
-	if (!name.contains('/') || stylistic) && options.len > merged.len {
+	if (!name.contains('/') || stylistic || name == unicorn_logical_assignment_operators)
+		&& options.len > merged.len {
 		// One by one: `<<` of an array would add it as one value (json2.Any has arrays). The
 		// slice is taken before the loop: V evaluates `options[merged.len..]` again on every
 		// iteration (tests/v-bugs/13-for-in-slice-start-reevaluated).
@@ -711,8 +716,9 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 	if reads {
 		// A rule takes as many options as it has defaults for, and at least one; the schema of a
 		// rule of ESLint core limits its options (`curly` has a second one without a default).
-		// The core rule that init-declarations extends takes a second option.
-		limit := if name == init_declarations {
+		// The core rules that init-declarations and unicorn's logical-assignment-operators extend take
+		// a second option.
+		limit := if name in [init_declarations, unicorn_logical_assignment_operators] {
 			2
 		} else if defaults.len > 1 {
 			defaults.len

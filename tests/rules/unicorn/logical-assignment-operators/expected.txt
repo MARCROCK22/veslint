@@ -1,0 +1,49 @@
+tests/rules/unicorn/logical-assignment-operators/cases.ts:3:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:4:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (??=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:5:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (&&=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:6:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:7:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:8:1	unicorn/logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:9:1	unicorn/logical-assignment-operators	logical	Logical expression can be replaced with an assignment (&&=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:10:1	unicorn/logical-assignment-operators	logical	Logical expression can be replaced with an assignment (??=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:11:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:12:1	unicorn/logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:13:1	unicorn/logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/cases.ts:18:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:3:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:4:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:7:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:8:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:9:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:10:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:11:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:15:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:16:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:17:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:18:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:19:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:21:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:22:1	unicorn/logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator &&=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:23:1	unicorn/logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator &&=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:24:1	unicorn/logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:25:1	unicorn/logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:26:1	unicorn/logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:31:8	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:32:8	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:34:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:36:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:40:5	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/if/cases.ts:41:5	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/never/cases.ts:3:1	unicorn/logical-assignment-operators	unexpected	Unexpected logical operator assignment (||=) shorthand.
+tests/rules/unicorn/logical-assignment-operators/never/cases.ts:4:1	unicorn/logical-assignment-operators	unexpected	Unexpected logical operator assignment (??=) shorthand.
+tests/rules/unicorn/logical-assignment-operators/never/cases.ts:5:1	unicorn/logical-assignment-operators	unexpected	Unexpected logical operator assignment (&&=) shorthand.
+tests/rules/unicorn/logical-assignment-operators/never/cases.ts:6:1	unicorn/logical-assignment-operators	unexpected	Unexpected logical operator assignment (||=) shorthand.
+tests/rules/unicorn/logical-assignment-operators/never/cases.ts:7:1	unicorn/logical-assignment-operators	unexpected	Unexpected logical operator assignment (||=) shorthand.
+tests/rules/unicorn/logical-assignment-operators/svelte/cases.svelte:3:3	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/svelte/cases.svelte:8:3	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/svelte/cases.svelte:11:3	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/svelte/cases.svelte:13:26	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/svelte/cases.svelte:14:26	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/vue/cases.vue:3:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/vue/cases.vue:8:1	unicorn/logical-assignment-operators	ifNullish	'if' statement can be replaced with a logical operator assignment with operator ||= or ??=.
+tests/rules/unicorn/logical-assignment-operators/vue/cases.vue:12:1	unicorn/logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).

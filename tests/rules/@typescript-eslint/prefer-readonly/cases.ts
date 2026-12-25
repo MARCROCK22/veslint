@@ -287,5 +287,8 @@ class WithComments {
   private /* before */ commented = 1;
   private
   multiline = 1;
+  private trailing = 1 /* before the semicolon */;
+  private last: number = 1 // at the end of the line
+  ;
 }
 export { Basic, Destructuring, Parameters, ParameterOnlyInConstructor, Decorated, Statics, Inheritance, Outer, Expression, Generic, Union, Abstract, Overloaded, ConstructorNested, WithComments };

@@ -602,8 +602,8 @@ fn (c &Checker) rx_replace_range_report(range RxReplaceRange, message_id string,
 		return finding
 	}
 	lines := offsets.line_starts(c.src)
-	line, column := c.line_column(lines, range.start)
-	end_line, end_column := c.line_column(lines, range.end)
+	line, column := c.rx_line_column(lines, range.start)
+	end_line, end_column := c.rx_line_column(lines, range.end)
 	return Finding{
 		...finding
 		line_loc:         true
@@ -879,4 +879,13 @@ fn rx_units_index(haystack []u16, needle []u16) ?int {
 		}
 	}
 	return none
+}
+
+// rx_line_column is sourceCode.getLocFromIndex of a byte offset, its line and column from 1: in the
+// lines of the text, which in a .vue file are not those of its nodes (line_column).
+fn (c &Checker) rx_line_column(lines offsets.LineStarts, offset int) (int, int) {
+	if c.is_vue() {
+		return lines.line_index(offset) + 1, utf16_column(c.src, offset) + 1
+	}
+	return c.line_column(lines, offset)
 }

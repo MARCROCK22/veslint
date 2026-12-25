@@ -439,21 +439,27 @@ unicorn-jsdoc-types.svelte:8:26	unicorn/prefer-string-repeat	prefer-string-repea
 unicorn-jsdoc-types.svelte:8:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	8	44
 unicorn-jsdoc-types.svelte:8:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	8	44
 unicorn-jsdoc-types.svelte:8:34	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	119	127	'\\t'.repeat(3)	end	8	42
-unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	102	25
-unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	102	25
-unicorn-script-kind.svelte:102:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	102	46
-unicorn-script-kind.svelte:102:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	106	4
-unicorn-script-kind.svelte:102:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	106	4
-unicorn-script-kind.svelte:102:33	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	1750	1750	 	end	102	33
-unicorn-script-kind.svelte:102:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	1750	1754	"size"	end	102	45
-unicorn-script-kind.svelte:102:45	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	1762	1762	 	end	102	45
-unicorn-script-kind.svelte:109:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	109	17
+unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	102	26
+unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	102	26
+unicorn-script-kind.svelte:102:27	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	102	57
+unicorn-script-kind.svelte:102:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	108	4
+unicorn-script-kind.svelte:102:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	108	4
+unicorn-script-kind.svelte:105:30	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	105	31
 unicorn-script-kind.svelte:10:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	10	12
 unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	12
 unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	290	290	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	290	290	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	290	290	protected 	end	10	11
+unicorn-script-kind.svelte:110:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	110	25
+unicorn-script-kind.svelte:110:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	110	25
+unicorn-script-kind.svelte:110:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	110	46
+unicorn-script-kind.svelte:110:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	114	4
+unicorn-script-kind.svelte:110:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	114	4
+unicorn-script-kind.svelte:110:33	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	2024	2024	 	end	110	33
+unicorn-script-kind.svelte:110:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	2024	2028	"size"	end	110	45
+unicorn-script-kind.svelte:110:45	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	2036	2036	 	end	110	45
+unicorn-script-kind.svelte:117:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	117	17
 unicorn-script-kind.svelte:16:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	16	24
 unicorn-script-kind.svelte:16:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	24
-unicorn-script-kind.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	110	1
+unicorn-script-kind.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	118	1
 unicorn-script-kind.svelte:24:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	38	4
 unicorn-script-kind.svelte:24:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	38	4
 unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	14

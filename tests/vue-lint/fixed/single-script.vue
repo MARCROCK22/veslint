@@ -10,9 +10,5 @@ async function later (): Promise<number> {
 }
 const msg = "hello";
 later();
-export default {data () {
-
-    return { msg };
-
-}};
+export default {data: () => ({msg})};
 </script>

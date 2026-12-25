@@ -1,0 +1,50 @@
+declare let a: number, b: number, c: number, ñ: number;
+declare const box: { x: number; y: { z: number } };
+declare const list: number[];
+a += a + b;
+a += b + a;
+a -= a - b;
+a -= b - a;
+a *= a * b;
+a *= b * a;
+a /= a / b;
+a %= a % b;
+a **= a ** b;
+a <<= a << b;
+a >>= a >> b;
+a >>>= a >>> b;
+a &= b & a;
+a |= b | a;
+a ^= b ^ a;
+a += a - b;
+a = a + b;
+a += (a + b);
+a += a + (b ? 1 : 2);
+a += (b ? 1 : 2) + a;
+a += a + (b * c);
+a *= a * (b + c);
+a += a + (b << c);
+a *= (b, c) * a;
+a += a + b + c;
+a += b + c + a;
+a += (a as number) + b;
+a! += a + b;
+ñ += ñ + /* gone */ b;
+ñ += ñ + (/* gone */ b);
+ñ += ñ + (/* kept */ b | c);
+ñ += ñ /* gone */ + b;
+box.x += box.x + b;
+box.x += box['x'] + b;
+box['x'] += box[`x`] + b;
+box.y.z += box.y.z + b;
+list[a] += list[a] + b;
+list[a + 1] += list[a + 1] + b;
+list[0] += list[0x0] + b;
+list[a++] += list[a++] + b;
+const inner = (a += a + b);
+class K {
+  #x = 1;
+  add() {
+    this.#x += this.#x + 1;
+  }
+}

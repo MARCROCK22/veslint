@@ -155,11 +155,12 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 					continue
 				}
 				mut finding := Finding{
-					stmt:       c.es_tree_position(t, exported.node)
-					message_id: 'error'
-					data:       {
+					stmt:        c.es_tree_position(t, exported.node)
+					message_id:  'error'
+					data:        {
 						'exported': exported.text
 					}
+					fix_in_file: c.is_svelte()
 				}
 				// The fix removes the import and export declarations, a comment in them would be
 				// dropped.
@@ -174,7 +175,7 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 					fixes := c.upef_fix(t, tree, tokens, item.imported, exported, export_declarations) or {
 						[]Fix{}
 					}
-					has_fix, fix := c.merge_fixes(fixes)!
+					has_fix, fix := c.upef_merge_fixes(t, fixes)!
 					if has_fix {
 						// A live re-export can expose a snapshot binding early in a module cycle.
 						if !has_unused_import && t.typ(exported.node) == .export_specifier {
@@ -202,6 +203,25 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// upef_merge_fixes merges the fixes in the file: what goes at the end of the Program goes at the end of a
+// .svelte file, after its template.
+fn (c &Checker) upef_merge_fixes(t &estree.EsTree, fixes []Fix) !(bool, Fix) {
+	if !c.is_svelte() {
+		return c.merge_fixes(fixes)
+	}
+	doc := c.svelte.doc
+	program_end := t.nodes[t.root].end
+	mut moved := []Fix{cap: fixes.len}
+	for fix in fixes {
+		if fix.start == program_end && fix.end == program_end {
+			moved << fix_insert_at(doc.src.len, fix.text)
+		} else {
+			moved << svelte_move_fix(doc, fix) or { return false, Fix{} }
+		}
+	}
+	return merge_fixes_in(doc.src, moved)
 }
 
 // upef_specifier_name ports getSpecifierName.

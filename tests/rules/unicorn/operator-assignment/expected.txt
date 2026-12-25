@@ -1,0 +1,27 @@
+tests/rules/unicorn/operator-assignment/cases.ts:3:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:5:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (*=).
+tests/rules/unicorn/operator-assignment/cases.ts:6:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:7:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:8:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:9:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:10:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:15:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:16:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:17:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:20:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:21:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:22:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:23:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:24:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:25:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:35:16	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/cases.ts:36:17	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/never/cases.ts:2:1	unicorn/operator-assignment	unexpected	Unexpected operator assignment (+=) shorthand.
+tests/rules/unicorn/operator-assignment/never/cases.ts:3:1	unicorn/operator-assignment	unexpected	Unexpected operator assignment (-=) shorthand.
+tests/rules/unicorn/operator-assignment/never/cases.ts:6:1	unicorn/operator-assignment	unexpected	Unexpected operator assignment (+=) shorthand.
+tests/rules/unicorn/operator-assignment/svelte/cases.svelte:3:3	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/svelte/cases.svelte:8:3	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/svelte/cases.svelte:10:25	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/svelte/cases.svelte:11:26	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/vue/cases.vue:4:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).
+tests/rules/unicorn/operator-assignment/vue/cases.vue:5:1	unicorn/operator-assignment	replaced	Assignment (=) can be replaced with operator assignment (+=).

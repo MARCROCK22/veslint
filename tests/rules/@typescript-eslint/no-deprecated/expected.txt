@@ -157,3 +157,4 @@ tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:44:12	@types
 tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:45:16	@typescript-eslint/no-deprecated	deprecatedWithReason	`class` is deprecated. Use className.
 tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:47:14	@typescript-eslint/no-deprecated	deprecatedWithReason	`text` is deprecated. Use label.
 tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:48:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`OldButton` is deprecated. Use NewButton.
+tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:52:27	@typescript-eslint/no-deprecated	deprecatedWithReason	`OldButton` is deprecated. Use NewButton.

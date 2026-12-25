@@ -1,6 +1,6 @@
 module rules
 
-import treesitter { has_child_kind, node_field, node_kind, node_parent }
+import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start }
 import vue
 
 // What vue-eslint-parser adds to the scopes of a .vue file with a <script setup>
@@ -24,6 +24,12 @@ pub:
 	// after the other script (-1 otherwise): see vue_detach_setup_scopes.
 	block_start int = -1
 	block_end   int = -1
+}
+
+// VueSetupSpan is a range of the code of a <script setup>.
+struct VueSetupSpan {
+	start int
+	end   int
 }
 
 fn vue_scope_setup(doc &vue.Document) VueScopeSetup {
@@ -59,6 +65,88 @@ fn (mut b ScopeBuilder) vue_detach_setup_scopes(setup VueScopeSetup) {
 	}
 	b.tree.scopes[upper].children = b.tree.scopes[upper].children.filter(!(b.tree.scopes[it].start >= setup.block_start
 		&& b.tree.scopes[it].end <= setup.block_end))
+	// A variable of both scripts has the definitions of the <script> first, wherever it is in the file.
+	for v in b.tree.scopes[upper].variables {
+		defs := b.tree.variables[v].defs
+		if defs.len < 2 || defs.len != b.tree.variables[v].identifiers.len {
+			continue
+		}
+		mut sorted := []ScopeDefinition{cap: defs.len}
+		for order in 0 .. 4 {
+			sorted << defs.filter(b.vue_setup_order(it, setup) == order)
+		}
+		b.tree.variables[v].defs = sorted
+		b.tree.variables[v].identifiers = sorted.map(it.name)
+	}
+}
+
+// vue_setup_order is where a definition goes in the code vue-eslint-parser gives to the parser: that of
+// the <script>, the imports of the <script setup>, and its block, whose `var`s are defined before the
+// variables of the block are moved.
+fn (b &ScopeBuilder) vue_setup_order(def ScopeDefinition, setup VueScopeSetup) int {
+	start := node_start(def.name)
+	if start < setup.block_start || start >= setup.block_end {
+		return 0
+	}
+	if !b.in_vue_block(def.name) {
+		return 1
+	}
+	return if def.parent_kind == 'var' { 2 } else { 3 }
+}
+
+// vue_setup_block is the code of a <script setup> that vue-eslint-parser parses as a block after the
+// other <script>: all but its imports, its `export … from` and its `export default`, which go out of
+// the block. Empty without another <script>.
+fn vue_setup_block(root C.vt_node, setup VueScopeSetup) []VueSetupSpan {
+	if setup.block_start < 0 {
+		return []VueSetupSpan{}
+	}
+	mut block := []VueSetupSpan{}
+	mut from := setup.block_start
+	for statement in named_children(root) {
+		if node_start(statement) < setup.block_start || node_end(statement) > setup.block_end {
+			continue
+		}
+		out := match node_kind(statement) {
+			'import_statement' {
+				true
+			}
+			'export_statement' {
+				node_field(statement, 'source') != none || has_child_kind(statement, 'default')
+			}
+			else {
+				false
+			}
+		}
+		if out {
+			block << VueSetupSpan{from, node_start(statement)}
+			from = node_end(statement)
+		}
+	}
+	block << VueSetupSpan{from, setup.block_end}
+	return block
+}
+
+// vue_hidden_in_setup: the code out of that block does not see what the block declares (its `var`s are
+// of the module). The variable `v` of the program's scope `s` has the definitions of both, as
+// remapScope leaves it: whether the reference has none of them it can resolve to.
+fn (b &ScopeBuilder) vue_hidden_in_setup(s int, ref ScopeReference, v int) bool {
+	variable := b.tree.variables[v]
+	if variable.defs.len == 0 || node_kind(b.tree.scopes[s].block) != 'program'
+		|| b.in_vue_block(ref.identifier) {
+		return false
+	}
+	seen := ScopeVariable{
+		...variable
+		defs: variable.defs.filter(it.parent_kind == 'var' || !b.in_vue_block(it.name))
+	}
+	return seen.defs.len == 0 || !((ref.type_ref && seen.is_type_variable())
+		|| (ref.value_ref && seen.is_value_variable()))
+}
+
+fn (b &ScopeBuilder) in_vue_block(n C.vt_node) bool {
+	start := node_start(n)
+	return b.vue_block.any(it.start <= start && start < it.end)
 }
 
 // vue_script_setup_scope ports analyzeUsedInTemplateVariables and analyzeScriptSetupVariables.

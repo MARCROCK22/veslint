@@ -544,6 +544,25 @@ fn (s &NuvState) nuv_is_after_last_used_arg(v int) bool {
 	return true
 }
 
+// nuv_name_end is `loc.start.column + name.length`, where the report on a name ends: before the end of
+// an identifier with escapes.
+fn (c &Checker) nuv_name_end(id C.vt_node) int {
+	text := c.text(id)
+	if !text.contains('\\') {
+		return node_end(id)
+	}
+	mut left := utf16_length_of(c.identifier_name(id))
+	mut end := node_start(id)
+	for r in text.runes() {
+		if left <= 0 {
+			break
+		}
+		left -= if r > 0xffff { 2 } else { 1 }
+		end += r.length_in_bytes()
+	}
+	return end
+}
+
 // nuv_report ports the rule's report: at the last write of the variable made from its variable
 // scope, or else at its first identifier; an unused one, with the fix or the suggestion of an
 // import or the suggestion of an interface or a type alias. A used one (reported for its name, or
@@ -567,7 +586,7 @@ fn (mut c Checker) nuv_report(mut s NuvState, v int, message_id string, data map
 		}
 	}
 	mut finding := Finding{
-		stmt:       position_of(id)
+		stmt:       c.position_range(node_start(id), c.nuv_name_end(id))
 		message_id: message_id
 		data:       data
 	}

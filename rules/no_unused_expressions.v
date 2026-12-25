@@ -62,6 +62,14 @@ fn (mut c Checker) lint_no_unused_expressions(root C.vt_node, abs_path string, m
 		if nuex_in_prologue(statement, true) && !(in_script && c.svelte.doc.before_script) {
 			continue
 		}
+		if node_kind(expression) == 'string' && c.is_svelte() {
+			// The body of a `$:` statement, which svelte-eslint-parser has parsed in a function.
+			if parent := node_parent(statement) {
+				if c.is_svelte_reactive_statement(parent) {
+					continue
+				}
+			}
+		}
 		if !c.nuex_is_disallowed(expression, o, 0) {
 			continue
 		}
