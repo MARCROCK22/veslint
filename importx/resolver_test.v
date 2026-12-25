@@ -5,7 +5,9 @@ import os
 
 // What the resolvers find in random trees of packages: tests/resolver_cases.json has unrs-resolver's
 // answers (tools/gen_resolver_cases.mjs) and tests/module_cases.json the ones of the plugin itself
-// with its settings (tools/gen_module_cases.mjs). RESOLVER_CASES and MODULE_CASES name other files.
+// with its settings (tools/gen_module_cases.mjs); tests/other_resolver_cases.json has the ones with the
+// other published resolvers (tools/gen_other_resolver_cases.mjs). RESOLVER_CASES, MODULE_CASES and
+// OTHER_RESOLVER_CASES name other files.
 
 fn case_map(value json2.Any) map[string]json2.Any {
 	return if value is map[string]json2.Any { value.clone() } else { map[string]json2.Any{} }
@@ -36,7 +38,7 @@ fn write_case_tree(tree map[string]json2.Any, root string) {
 	for name, text in case_map(tree['files'] or { panic('no files') }) {
 		path := os.join_path(root, name)
 		os.mkdir_all(os.dir(path)) or { panic(err) }
-		os.write_file(path, text.str()) or { panic(err) }
+		os.write_file(path, text.str().replace('<root>', root)) or { panic(err) }
 	}
 	for name, target in case_map(tree['links'] or { panic('no links') }) {
 		path := os.join_path(root, name)
@@ -157,4 +159,8 @@ fn test_enhanced_resolver() {
 
 fn test_settings() {
 	check_trees('MODULE_CASES', 'module_cases.json', module_problems)!
+}
+
+fn test_other_resolvers() {
+	check_trees('OTHER_RESOLVER_CASES', 'other_resolver_cases.json', module_problems)!
 }

@@ -164,7 +164,7 @@ fn main() {
 		return
 	}
 	if opts.print_config {
-		println(opts.loaded.resolved)
+		println(opts.loaded.printed_configuration())
 		return
 	}
 	if opts.ignored.len > 0 {
@@ -183,7 +183,7 @@ fn main() {
 	}
 	problems := run(opts, timeout) or {
 		eprintln('veslint: ${err.msg()}')
-		exit(1)
+		exit(if err is rules.LintThrow { 2 } else { 1 })
 	}
 	if problems > 0 {
 		exit(1)
@@ -860,14 +860,16 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		} else if project_override != '' {
 			project_override
 		} else {
-			find_tsconfig(abs_path) or {
+			file_tsconfig(abs_path, opts.loaded.config_entry(abs_path)) or {
 				if is_vue || is_svelte {
-					return err
+					find_tsconfig(abs_path)!
+				} else {
+					found, message := without_tsconfig(abs_path, opts.loaded, lint_configs) or {
+						return err
+					}
+					fatal = message
+					found
 				}
-				found, message := without_tsconfig(abs_path, opts.loaded, lint_configs,
-					opts.files.map(os.abs_path(it))) or { return err }
-				fatal = message
-				found
 			}
 		}
 		for t in named {
@@ -971,7 +973,9 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 	mut outcomes := map[int]FileOutcome{}
 	mut failed_at := files.len
 	mut failure := ''
+	mut thrown := false
 	mut fixed_files := 0
+	mut originals := []OriginalFile{}
 	mut stats := rules.Stats{}
 	for i, r in results {
 		for index, outcome in r.outcomes {
@@ -980,8 +984,10 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
 		bench.tsgo_requests += r.requests
 		bench.tsgo_ms += r.tsgo_ms
@@ -998,9 +1004,17 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
+	}
+	if thrown {
+		undo_fixes(originals)
+		return IError(rules.LintThrow{
+			text: failure
+		})
 	}
 	// The reports in the order of the files, up to the first that failed, as one worker gives them.
 	mut problems := 0

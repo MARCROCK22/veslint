@@ -165,6 +165,9 @@ pub fn (mut l CssLinter) lint_file(config LintConfig, src string, path string, m
 	}
 	stats.parse_ms += ms(sw.elapsed())
 	inline := file.inline_config(config)
+	if thrown := loading_throw(inline.rules, config, inline.added, path) {
+		return IError(thrown)
+	}
 	mut severities := map[string]int{}
 	for setting in inline.rules {
 		if !uncss_is_rule(setting.name) {

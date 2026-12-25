@@ -345,6 +345,7 @@ fn (mut c Checker) lint_no_deprecated(root C.vt_node, abs_path string, mut stats
 		name, static_name, at := c.ndep_reported_name(chk)
 		if o.allow.len > 0 {
 			t := c.node_type(chk.node) or { TypeResponse{} }
+			c.visiting(chk.node)
 			if (!t.is_null() && c.type_matches_some_specifier(t, o.allow)!)
 				|| c.value_matches_some_specifier(static_name, o.allow, t)! {
 				continue
@@ -369,6 +370,7 @@ fn (mut c Checker) lint_no_deprecated(root C.vt_node, abs_path string, mut stats
 		if !reason.found {
 			continue
 		}
+		c.visiting(m.object)
 		if o.allow.len > 0 && c.type_matches_some_specifier(owner, o.allow)! {
 			continue
 		}
@@ -412,6 +414,7 @@ fn (mut c Checker) ndep_check_object_literal_property(p NdepLiteralProperty, o N
 	if !reason.found {
 		return
 	}
+	c.visiting(p.property)
 	if o.allow.len > 0 && c.type_matches_some_specifier(owner, o.allow)! {
 		return
 	}

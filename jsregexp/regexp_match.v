@@ -128,7 +128,7 @@ mut:
 // rejects and for the constructs this matcher does not support.
 pub fn regexp_compile(pattern string) !RegexpProgram {
 	units := utf16_units(pattern)
-	regexp_new(units, 'u') or { return error('invalid regular expression /${pattern}/u') }
+	regexp_new(units, 'u') or { return error(regexp_error(pattern, 'u')) }
 	src := regexp_chars(units, .unicode)
 	mut p := RxParser{
 		src:   src

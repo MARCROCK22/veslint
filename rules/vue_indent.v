@@ -1522,6 +1522,15 @@ fn (mut c Checker) lint_vue_html_indent(root C.vt_node, abs_path string, mut sta
 	}
 	sw := time.new_stopwatch()
 	opts := vind_options(c.rule_options(vue_html_indent), 1)
+	for source in opts.ignores {
+		// vue-eslint-parser parses them when the rule goes through the template, at the Program.
+		esquery.parse(source) or {
+			c.visiting_program(root)
+			return IError(NodeThrow{
+				message: err.msg()
+			})
+		}
+	}
 	ignores := vind_parse_ignores(opts.ignores)!
 	doc := c.vue.doc
 	mut x := new_vind_ctx(doc, opts, new_vind_store(doc, doc.tokens, doc.comments, false))

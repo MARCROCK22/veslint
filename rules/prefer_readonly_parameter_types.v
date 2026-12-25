@@ -52,6 +52,7 @@ fn (mut c Checker) lint_prefer_readonly_parameter_types(root C.vt_node, abs_path
 	options := prpt_options(c.rule_options(prefer_readonly_parameter_types))!
 	mut sw := time.new_stopwatch()
 	mut parameters := []PrptParameter{}
+	mut functions := []C.vt_node{} // of each parameter
 	mut spans := []Span{}
 	for function in c.nodes_of_kinds(root, prpt_function_kinds, []string{}) {
 		if c.svelte_wrapper_statement(function) {
@@ -60,6 +61,7 @@ fn (mut c Checker) lint_prefer_readonly_parameter_types(root C.vt_node, abs_path
 		}
 		for parameter in prpt_parameters(function, options) {
 			parameters << parameter
+			functions << function
 			// A parameter that is only its name has the range of that name, whose type is the
 			// same.
 			spans << if parameter.is_type {
@@ -73,8 +75,9 @@ fn (mut c Checker) lint_prefer_readonly_parameter_types(root C.vt_node, abs_path
 	stats.types_ms += ms(sw.elapsed())
 	sw.restart()
 	mut findings := []Finding{}
-	for parameter in parameters {
+	for i, parameter in parameters {
 		t := c.node_type(parameter.type_node) or { continue }
+		c.visiting(functions[i])
 		if !c.is_type_readonly(t, options.readonlyness, c.prpt_annotation(parameter)!)!
 			&& !c.is_type_branded_literal_like(t)! {
 			findings << Finding{

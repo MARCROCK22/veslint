@@ -185,22 +185,27 @@ pub fn (mut r Resolver) package_name(file string) string {
 	return found.name()
 }
 
-// is_external_path ports isExternalPath.
+// is_external_path ports isExternalPath. A resolver may answer with a name (`node:fs`), which is a path of
+// the directory ESLint runs in for path.relative.
 fn (mut r Resolver) is_external_path(path string, file string) bool {
 	if path == '' {
 		return false
 	}
-	own := r.package_path_for(file, path)
-	if is_outside(own, path) {
+	at := resolve(r.cwd, path)
+	own := r.package_path_for(file, at)
+	if is_outside(own, at) {
 		return true
 	}
-	return r.folders.any(!is_outside(resolve(own, it), path))
+	return r.folders.any(!is_outside(resolve(own, it), at))
 }
 
 // is_internal_path ports isInternalPath.
 fn (mut r Resolver) is_internal_path(path string, file string) bool {
-	return path != ''
-		&& !relative(r.package_path_for(file, path), path).starts_with('../')
+	if path == '' {
+		return false
+	}
+	at := resolve(r.cwd, path)
+	return !relative(r.package_path_for(file, at), at).starts_with('../')
 }
 
 // kind ports typeTest: the kind of the module `name` of `file`, which is at `path` ('' for one of node or

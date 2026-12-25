@@ -16,11 +16,12 @@ pub struct Package {
 pub:
 	path string
 	dir  string
-	// data is the object of the file, empty for another value; valid is false when it is not JSON, and
-	// bom tells of a BOM, which only some readers take.
-	data  map[string]json2.Any
-	valid bool
-	bom   bool
+	// data is the object of the file, empty for another value (object is false); valid is false when it is
+	// not JSON, and bom tells of a BOM, which only some readers take.
+	data   map[string]json2.Any
+	object bool
+	valid  bool
+	bom    bool
 }
 
 // name is the `name` of the package, '' when it has no string there.
@@ -97,6 +98,7 @@ pub fn (mut f Files) package_at(file string) ?&Package {
 	if f.is_file(file) {
 		text := os.read_file(file) or { '' }
 		mut data := map[string]json2.Any{}
+		mut object := false
 		mut valid := false
 		// json2 takes an empty text as an empty object.
 		if text.trim_space() != '' {
@@ -104,15 +106,17 @@ pub fn (mut f Files) package_at(file string) ?&Package {
 				valid = true
 				if value is map[string]json2.Any {
 					data = value.clone()
+					object = true
 				}
 			}
 		}
 		found = &Package{
-			path:  file
-			dir:   dirname(file)
-			data:  data
-			valid: valid
-			bom:   text.starts_with('\xef\xbb\xbf')
+			path:   file
+			dir:    dirname(file)
+			data:   data
+			object: object
+			valid:  valid
+			bom:    text.starts_with('\xef\xbb\xbf')
 		}
 	}
 	f.packages[file] = found

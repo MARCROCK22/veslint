@@ -1,5 +1,6 @@
 module main
 
+import offsets
 import os
 import time
 
@@ -25,6 +26,15 @@ mut:
 	injected      int
 	injected_name string
 	limit         time.Duration = fix_write_limit
+	originals     []OriginalFile
+}
+
+// OriginalFile is a file --fix wrote, as it was: ESLint only writes once every file is linted, so when a
+// rule throws in one it has written none.
+struct OriginalFile {
+	path string
+	text string
+	bom  bool
 }
 
 fn new_fix_writer() FixWriter {
@@ -41,6 +51,28 @@ fn new_fix_writer() FixWriter {
 		w.limit = limit.int() * time.millisecond
 	}
 	return w
+}
+
+// keep keeps a file about to be written for the first time, whose text is `text`.
+fn (mut w FixWriter) keep(path string, text string, bom bool) {
+	if text.contains('\ufffd') {
+		// It may be in the place of bytes that are not UTF-8.
+		if raw := os.read_file(path) {
+			w.originals << OriginalFile{path, raw, false}
+			return
+		}
+	}
+	w.originals << OriginalFile{path, text, bom}
+}
+
+// undo_fixes writes the files as they were.
+fn undo_fixes(files []OriginalFile) {
+	mut w := new_fix_writer()
+	for f in files {
+		w.write(f.path, if f.bom { offsets.utf8_bom + f.text } else { f.text }) or {
+			eprintln('error: ${f.path}: its fixes are not undone: ${err.msg()}')
+		}
+	}
 }
 
 // write writes `text` over the file at `path`, trying again with a growing pause (10 ms, doubled

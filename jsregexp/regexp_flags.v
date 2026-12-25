@@ -10,12 +10,12 @@ pub:
 	unicode bool
 }
 
-// js_regex_new ports `new RegExp(pattern, flags)`: an error when V8 throws (also for a repeated
-// flag), or when the matcher does not support the pattern. The flags `d`, `g` and `y` change
+// js_regex_new ports `new RegExp(pattern, flags)`: V8's error when it throws (also for a repeated
+// flag), or an error when the matcher does not support the pattern. The flags `d`, `g` and `y` change
 // nothing here: what they do is up to the caller.
 pub fn js_regex_new(pattern string, flags string) !JsRegex {
 	units := utf16_units(pattern)
-	regexp_new(units, flags) or { return error('Invalid regular expression: /${pattern}/${flags}') }
+	regexp_new(units, flags) or { return error(regexp_error(pattern, flags)) }
 	icase := flags.contains('i')
 	multiline := flags.contains('m')
 	dot_all := flags.contains('s')

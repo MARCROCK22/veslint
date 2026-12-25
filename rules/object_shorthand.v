@@ -41,9 +41,7 @@ fn os_options(options []json2.Any) !OsOptions {
 	pattern := o.values['methodsIgnorePattern'] or { json2.Any('') }
 	mut program := ?jsregexp.RegexpProgram(none)
 	if pattern is string && pattern.str() != '' {
-		program = jsregexp.regexp_compile(pattern.str()) or {
-			return error('`methodsIgnorePattern` of `${object_shorthand}` is not a valid regular expression')
-		}
+		program = jsregexp.regexp_compile(pattern.str())!
 	}
 	return OsOptions{
 		apply:                        apply.str()
