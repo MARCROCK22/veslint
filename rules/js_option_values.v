@@ -214,6 +214,16 @@ const js_hidden_defaults = {
 // js_no_limit is a limit nothing is over: no number is over undefined.
 const js_no_limit = i64(max_int)
 
+// js_hidden_defaults_of are those of a rule, or those of all the rules of its plugin.
+fn js_hidden_defaults_of(name string) map[string]json2.Any {
+	for key in [name, name.all_before('/') + '/*'] {
+		if hidden := js_hidden_defaults[key] {
+			return hidden.clone()
+		}
+	}
+	return map[string]json2.Any{}
+}
+
 // js_hiding is an option with those values in the place of the properties that are undefined.
 fn js_hiding(value json2.Any, hidden map[string]json2.Any, parents []string) json2.Any {
 	if !js_is_object(value) || js_class_of(value) != '' {
@@ -258,9 +268,7 @@ fn js_rule_options(name string, options []json2.Any) []json2.Any {
 		return options
 	}
 	defaults := decoded_default_options(name)
-	hidden := js_hidden_defaults[name] or {
-		js_hidden_defaults[name.all_before('/') + '/*'] or { map[string]json2.Any{} }
-	}
+	hidden := js_hidden_defaults_of(name)
 	given := if hidden.len > 0 { options.map(js_hiding(it, hidden, [])) } else { options }
 	mut merged := options_over_meta_defaults(vue_wrap_schema_name(name), given)
 	for merged.len > 0 && js_is_undefined(merged.last()) {
