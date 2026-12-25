@@ -1,18 +1,6 @@
 --- a/parser.go
 +++ b/parser.go
-@@ -1899,7 +1899,11 @@
- 	if isTypeHeritageClause(isInterface, kind) {
- 		parseElement = (*Parser).parseTypeHeritageClauseElement
- 	}
-+	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier
- 	types := p.parseDelimitedList(PCHeritageClauseElement, parseElement)
-+	if kind == ast.KindImplementsKeyword { // veslint: see parseType
-+		p.statementHasAwaitIdentifier = saveHasAwaitIdentifier
-+	}
- 	return p.checkJSSyntax(p.finishNode(p.factory.NewHeritageClause(kind, types), pos))
- }
- 
-@@ -2187,11 +2191,13 @@
+@@ -2187,11 +2187,13 @@
  }
  
  func (p *Parser) parseInterfaceDeclaration(pos int, jsdoc jsdocScannerInfo, modifiers *ast.ModifierList) *ast.Node {
@@ -26,7 +14,7 @@
  	result := p.finishNode(p.factory.NewInterfaceDeclaration(modifiers, name, typeParameters, heritageClauses, members), pos)
  	p.withJSDoc(result, jsdoc)
  	p.checkJSSyntax(result)
-@@ -2199,6 +2205,7 @@
+@@ -2199,6 +2201,7 @@
  }
  
  func (p *Parser) parseTypeAliasDeclaration(pos int, jsdoc jsdocScannerInfo, modifiers *ast.ModifierList) *ast.Node {
@@ -34,7 +22,7 @@
  	p.parseExpected(ast.KindTypeKeyword)
  	if p.hasPrecedingLineBreak() {
  		p.parseErrorAtCurrentToken(diagnostics.Line_break_not_permitted_here)
-@@ -2213,6 +2220,7 @@
+@@ -2213,6 +2216,7 @@
  		typeNode = p.parseType()
  	}
  	p.parseSemicolon()
@@ -42,7 +30,7 @@
  	result := p.finishNode(p.factory.NewTypeAliasDeclaration(modifiers, name, typeParameters, typeNode), pos)
  	p.withJSDoc(result, jsdoc)
  	p.checkJSSyntax(result)
-@@ -2738,6 +2746,10 @@
+@@ -2738,6 +2742,10 @@
  // TYPES
  
  func (p *Parser) parseType() *ast.TypeNode {
@@ -53,7 +41,7 @@
  	saveContextFlags := p.contextFlags
  	p.setContextFlags(ast.NodeFlagsTypeExcludesFlags, false)
  	var typeNode *ast.TypeNode
-@@ -2759,6 +2771,7 @@
+@@ -2759,6 +2767,7 @@
  		}
  	}
  	p.contextFlags = saveContextFlags
@@ -61,7 +49,7 @@
  	return typeNode
  }
  
-@@ -2812,11 +2825,8 @@
+@@ -2812,11 +2821,8 @@
  }
  
  func (p *Parser) parseTypeOperatorOrHigher() *ast.TypeNode {
@@ -75,7 +63,7 @@
  	operator := p.token
  	switch operator {
  	case ast.KindKeyOfKeyword, ast.KindUniqueKeyword, ast.KindReadonlyKeyword:
-@@ -3371,7 +3381,10 @@
+@@ -3371,7 +3377,10 @@
  
  func (p *Parser) parseTypeParameters() *ast.NodeList {
  	if p.token == ast.KindLessThanToken {
@@ -87,7 +75,7 @@
  	}
  	return nil
  }
-@@ -3598,7 +3611,9 @@
+@@ -3598,7 +3607,9 @@
  func (p *Parser) parsePropertyName() *ast.Node {
  	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier
  	prop := p.parsePropertyNameWorker(true /*allowComputedPropertyNames*/)
@@ -98,7 +86,7 @@
  	return prop
  }
  
-@@ -4278,11 +4293,13 @@
+@@ -4278,11 +4289,13 @@
  	// and consumes anything.
  	pos := p.nodePos()
  	jsdoc := p.jsdocScannerInfo()
@@ -112,7 +100,7 @@
  		return p.parseSimpleArrowFunctionExpression(pos, expr, allowReturnTypeInArrowFunction, jsdoc, nil /*asyncModifier*/)
  	}
  	// Now see if we might be in cases '2' or '3'.
-@@ -4634,8 +4651,10 @@
+@@ -4634,8 +4647,10 @@
  	saveContextFlags := p.contextFlags
  	p.setContextFlags(ast.NodeFlagsAwaitContext, isAsync)
  	p.setContextFlags(ast.NodeFlagsYieldContext, false)
@@ -123,7 +111,7 @@
  	return node
  }
  
-@@ -4738,7 +4757,6 @@
+@@ -4738,7 +4753,6 @@
  }
  
  func (p *Parser) parseBinaryExpressionRest(precedence ast.OperatorPrecedence, leftOperand *ast.Expression, pos int) *ast.Expression {
@@ -131,7 +119,7 @@
  	for {
  		// We either have a binary operator here, or we're finished.  We call
  		// reScanGreaterToken so that we merge token sequences like > and = into >=
-@@ -4768,9 +4786,8 @@
+@@ -4768,9 +4782,8 @@
  		if !shouldConsumeBinaryOperator(operator, newPrecedence, precedence) {
  			break
  		}
@@ -143,7 +131,7 @@
  		if operator == ast.KindInKeyword && p.inDisallowInContext() {
  			break
  		}
-@@ -4784,48 +4801,20 @@
+@@ -4784,48 +4797,20 @@
  				break
  			} else {
  				p.nextToken()
@@ -198,7 +186,7 @@
  		}
  	}
  	return leftOperand
-@@ -5177,13 +5166,7 @@
+@@ -5177,13 +5162,7 @@
  }
  
  func (p *Parser) parseJsxIdentifierName() *ast.Node {
@@ -213,7 +201,7 @@
  	return p.parseIdentifierNameErrorOnUnicodeEscapeSequence()
  }
  
-@@ -5424,6 +5407,8 @@
+@@ -5424,6 +5403,8 @@
  		startPos := p.nodePos()
  		typeArguments := p.tryParseTypeArgumentsInExpression()
  		if typeArguments != nil {
@@ -222,7 +210,7 @@
  			if p.isTemplateStartOfTaggedTemplate() {
  				// A template following `super<...>` parses as a tagged template whose tag is a recovered
  				// `super.` property access. End the property access at `super` with a missing identifier
-@@ -5435,7 +5420,6 @@
+@@ -5435,7 +5416,6 @@
  				access := p.finishNodeWithEnd(p.factory.NewPropertyAccessExpression(expression, nil /*questionDotToken*/, name, ast.NodeFlagsNone), pos, startPos)
  				return p.parseTaggedTemplateRest(pos, access, nil /*questionDotToken*/, typeArguments)
  			}
