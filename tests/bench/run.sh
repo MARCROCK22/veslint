@@ -8,6 +8,8 @@
 #   VESLINT=/a/veslint tests/bench/run.sh  # another veslint than the one of the checkout (a release)
 #   RUNS=10 WARMUP=2 tests/bench/run.sh    # hyperfine's runs and warmup runs (5 and 1)
 #   EDITS=20 tests/bench/run.sh            # edits timed in the editor case (10)
+#   PREPARE=1 tests/bench/run.sh zod       # only the configurations, the project and its list of files
+#                                          # (build/bench/results/zod.files), for tests/bench/profile.sh
 #
 # Four sets of rules:
 #   - syntactic: rules without type information, the ones of @eslint/js's and typescript-eslint's
@@ -48,8 +50,8 @@ PROJECTS=("$@")
 [[ ${#PROJECTS[@]} -gt 0 ]] || PROJECTS=(zod recharts typescript stylesheets)
 export VESLINT=${VESLINT:-$ROOT/veslint}
 
-command -v hyperfine > /dev/null || { echo "hyperfine is needed" >&2; exit 2; }
-[[ -x $VESLINT ]] || { echo "build veslint first (make veslint)" >&2; exit 2; }
+[[ -n ${PREPARE:-} ]] || command -v hyperfine > /dev/null || { echo "hyperfine is needed" >&2; exit 2; }
+[[ -n ${PREPARE:-} || -x $VESLINT ]] || { echo "build veslint first (make veslint)" >&2; exit 2; }
 if [[ ! -x $BENCH/node_modules/.bin/oxlint ]]; then
 	mkdir -p "$BENCH"
 	cp tests/bench/package.json tests/bench/package-lock.json "$BENCH/"
@@ -183,6 +185,11 @@ for project in "${PROJECTS[@]}"; do
 	prepare "$project"
 	cd "$DIR"
 	mapfile -t FILES < <(sources "$project")
+	if [[ -n ${PREPARE:-} ]]; then
+		printf '%s\n' "$DIR" "${FILES[@]}" > "$OUT/$project.files"
+		cd "$ROOT"
+		continue
+	fi
 	lines=$(cat "${FILES[@]}" | wc -l)
 	edited_file=$(edited "$project")
 	echo "{\"project\": \"$project\", \"files\": ${#FILES[@]}, \"lines\": $lines, \"edited\": \"$edited_file\", \"editedLines\": $(wc -l < "$edited_file")}" > "$OUT/$project.json"
@@ -230,6 +237,7 @@ for project in "${PROJECTS[@]}"; do
 	done
 	cd "$ROOT"
 done
+[[ -z ${PREPARE:-} ]] || exit 0
 
 # build/bench/results.json: the machine, the versions and every measure.
 node - "$ROOT" "$OUT" "$BENCH/results.json" "$VESLINT" << 'JS'
