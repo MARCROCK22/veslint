@@ -17,8 +17,7 @@ fn (mut c Checker) lint_unicorn_no_computed_property_existence_check(root C.vt_n
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := c.un_ctx(root, t, tokens, abs_path)
-	receivers := [unc_map_options(), unc_set_options(), unc_weak_map_options(),
-		unc_weak_set_options()]
+	receivers := [unc_map_options(), unc_set_options(), unc_weak_map_options(), unc_weak_set_options()]
 	for node in 0 .. t.nodes.len {
 		mut object := -1
 		mut property := -1
@@ -122,8 +121,8 @@ fn (mut c Checker) uncompexist_is_existence_check(mut ctx UnCtx, node int) bool 
 	return !(un_is_type(t, assignment, .assignment_expression)
 		&& (t.string_of(assignment, .operator) or { '' }) == '='
 		&& c.uncompexist_is_same_property(ctx, unb_unwrap_chain_and_ts(t, t.node(assignment, .left) or {
-		return true
-	}), node))
+			return true
+		}), node))
 }
 
 // uncompexist_suggest ports getSuggestion: the finding with it.
@@ -135,16 +134,15 @@ fn (mut c Checker) uncompexist_suggest(ctx &UnCtx, finding Finding, node int, ob
 		|| unb_outermost_chain_and_ts(t, node) != node || unb_has_optional_chain_element(t, node)
 		|| unb_has_optional_chain_element(t, object) || unb_has_optional_chain_element(t, property)
 		|| (t.typ(node) == .binary_expression
-		&& (t.typ(object) !in simple || t.typ(property) !in simple))
+			&& (t.typ(object) !in simple || t.typ(property) !in simple))
 		|| c.unb_would_remove_comments(tokens, unb_node_range(t, node), [
-		c.unb_parenthesized_range(t, tokens, object),
-		c.unb_parenthesized_range(t, tokens, property),
-	], false) {
+			c.unb_parenthesized_range(t, tokens, object),
+			c.unb_parenthesized_range(t, tokens, property),
+		], false) {
 		return finding
 	}
 	mut fixes := c.unb_fix_space_around_keyword(t, tokens, node)
-	fixes << fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Object.hasOwn(${c.unb_call_argument_text(t,
-		tokens, object)}, ${c.unb_call_argument_text(t, tokens, property)})')
+	fixes << fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Object.hasOwn(${c.unb_call_argument_text(t, tokens, object)}, ${c.unb_call_argument_text(t, tokens, property)})')
 	return c.uncollections_suggest(finding, 'no-computed-property-existence-check/suggestion', map[string]string{},
 		fixes)
 }

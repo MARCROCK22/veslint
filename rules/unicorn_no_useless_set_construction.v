@@ -163,9 +163,9 @@ fn (c &Checker) unusetcon_fix(ctx &UnCtx, node int, replacement int) ?Fix {
 	callee_parent := t.nodes[callee].parent
 	if !c.un_is_parenthesized(t, tokens, replacement)
 		&& (c.unb_should_add_parens_to_expression_start(t, tokens, replacement, node)
-		|| (is_member_object && c.unb_member_object_needs_parens(t, tokens, replacement, node))
-		|| (un_is_type(t, callee_parent, .new_expression)
-		&& t.node(callee_parent, .callee) or { -1 } == callee)) {
+			|| (is_member_object && c.unb_member_object_needs_parens(t, tokens, replacement, node))
+			|| (un_is_type(t, callee_parent, .new_expression)
+				&& t.node(callee_parent, .callee) or { -1 } == callee)) {
 		text = '(${text})'
 	}
 	// Removing `new Set` can expose a leading parenthesis to the preceding statement.

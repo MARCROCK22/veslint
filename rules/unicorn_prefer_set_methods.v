@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import time
 
 // Port of the `unicorn/prefer-set-methods` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
@@ -124,7 +123,11 @@ fn (mut c Checker) upsetmeth_union(ctx &UnCtx, array int) string {
 			text += '.union(${c.un_parenthesized_text(t, tokens, argument)})'
 		}
 	}
-	return if c.unb_is_in_unparenthesized_new_callee(t, tokens, parent) { '(${text})' } else { text }
+	return if c.unb_is_in_unparenthesized_new_callee(t, tokens, parent) {
+		'(${text})'
+	} else {
+		text
+	}
 }
 
 // upsetmeth_spread_set ports getSingleSpreadSetArgument: `set` of `[...set]`, -1 for none.
@@ -213,8 +216,7 @@ fn (mut c Checker) upsetmeth_operation_problem(mut ctx UnCtx, node int, replaced
 		return none
 	}
 	operation := c.upsetmeth_callback_operation(mut ctx, un_argument_at(t, node, 0))?
-	mut text := '${c.unb_member_object_text(t, tokens, set, replaced)}.${operation.method}(${c.un_parenthesized_text(t,
-		tokens, operation.other_set)})'
+	mut text := '${c.unb_member_object_text(t, tokens, set, replaced)}.${operation.method}(${c.un_parenthesized_text(t, tokens, operation.other_set)})'
 	if c.unb_is_in_unparenthesized_new_callee(t, tokens, replaced) {
 		text = '(${text})'
 	}
@@ -234,8 +236,7 @@ fn (mut c Checker) upsetmeth_operation_problem(mut ctx UnCtx, node int, replaced
 fn (mut c Checker) upsetmeth_predicate_problem(ctx &UnCtx, node int, set int, other_set int, method string, negated bool) Finding {
 	t := ctx.t
 	tokens := ctx.tokens
-	mut text := '${c.unb_member_object_text(t, tokens, set, if negated { set } else { node })}.${method}(${c.un_parenthesized_text(t,
-		tokens, other_set)})'
+	mut text := '${c.unb_member_object_text(t, tokens, set, if negated { set } else { node })}.${method}(${c.un_parenthesized_text(t, tokens, other_set)})'
 	if negated {
 		text = '!${text}'
 		if c.unb_should_add_parens_to_unary_replacement(t, tokens, node) {
@@ -268,7 +269,7 @@ fn (mut c Checker) upsetmeth_call(mut ctx UnCtx, node int) ?Finding {
 	parent := t.nodes[outer].parent
 	if parent >= 0 && t.typ(parent) in [.call_expression, .new_expression]
 		&& (t.node(parent, .callee) or { -1 } == outer
-		|| outer in (t.list(parent, .arguments) or { []int{} })) {
+			|| outer in (t.list(parent, .arguments) or { []int{} })) {
 		return none
 	}
 	return c.upsetmeth_operation_problem(mut ctx, node, node)

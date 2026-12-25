@@ -1,11 +1,9 @@
 module rules
 
-import estree
 import tsgo { TypeResponse, handle_path }
 
-// The helpers of eslint-plugin-unicorn 81.0.2 that only its rules about collections and iterators use:
-// rules/utils/builtin-collection-type.js and isComparableStaticValue of
-// rules/utils/get-duplicate-array-elements.js.
+// The helpers of eslint-plugin-unicorn 81.0.2 that only its rules about collections and iterators use
+// (rules/utils/builtin-collection-type.js), and what their ports share.
 
 const uncollections_map_types = ['Map', 'ReadonlyMap']
 const uncollections_set_types = ['Set', 'ReadonlySet']
@@ -199,17 +197,6 @@ fn (mut c Checker) uncollections_types_from_syntax(mut ctx UnCtx, node int, mut 
 	}
 }
 
-// uncollections_is_comparable_static_value ports isComparableStaticValue: a primitive.
-fn uncollections_is_comparable_static_value(value JsAny) bool {
-	return value.kind in [.undefined_, .null_, .boolean_, .number_, .string_, .bigint_, .symbol_]
-}
-
-// uncollections_same_value_zero is SameValueZero of two primitives: `===`, and NaN is NaN.
-fn uncollections_same_value_zero(a JsAny, b JsAny) bool {
-	return stv_strict_equal(a, b)
-		|| (a.kind == .number_ && b.kind == .number_ && a.number != a.number && b.number != b.number)
-}
-
 // uncollections_comment_safe ports getCommentSafeProblem: the problem without its fix and suggestions
 // when they would remove a comment of the range that is outside the preserved ones.
 fn (c &Checker) uncollections_comment_safe(tokens &SourceTokens, finding Finding, replaced UnbRange, preserved []UnbRange) Finding {
@@ -250,4 +237,22 @@ fn (c &Checker) uncollections_suggest(finding Finding, message_id string, data m
 		...finding
 		suggestions: suggestions
 	}
+}
+
+// uncollections_is_external_module: the checker has a symbol for the file (`getSymbolAtLocation` of the
+// Program), which it has for a module.
+fn (mut c Checker) uncollections_is_external_module(t &estree.EsTree, abs_path string) bool {
+	for statement in t.list(t.root, .body) or { return false } {
+		if t.typ(statement) in [.import_declaration, .export_all_declaration,
+			.export_default_declaration, .export_named_declaration, .ts_export_assignment] {
+			return true
+		}
+	}
+	// `moduleDetection`, the format of the package, `import x = require()` or `import.meta`.
+	tree := c.declaration_ast(abs_path) or { return false }
+	if tree.node_kind(1) != ndep_kind_source_file {
+		return false
+	}
+	symbols := c.name_symbols([tree.node_handle(1)]) or { return false }
+	return !symbols[0].is_null()
 }

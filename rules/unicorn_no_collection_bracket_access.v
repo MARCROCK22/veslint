@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import time
 
 // Port of the `unicorn/no-collection-bracket-access` rule of eslint-plugin-unicorn 81.0.2 (it has no
@@ -95,7 +94,7 @@ fn (mut c Checker) lint_unicorn_no_collection_bracket_access(root C.vt_node, abs
 		findings << c.uncolba_problem(ctx, node, object, property, collection)
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }
 
 // uncolba_has is `Reflect.has(collection.prototype, value)` of a string or symbol.

@@ -25,7 +25,9 @@ fn (mut c Checker) lint_unicorn_no_mismatched_map_key(root C.vt_node, abs_path s
 		// In `map.has(a) && map.get(b)` the access is the other operand.
 		test := match t.typ(node) {
 			.logical_expression { t.node(node, .left) or { continue } }
-			.conditional_expression, .if_statement, .while_statement { unmismap_guard_test(t, node) }
+			.conditional_expression, .if_statement, .while_statement {
+				unmismap_guard_test(t, node)
+			}
 			else { continue }
 		}
 		stats.checked++
@@ -188,7 +190,7 @@ fn unmismap_has_call(t &estree.EsTree, from int) bool {
 // unmismap_comparable_value ports getComparableStaticValue.
 fn (mut c Checker) unmismap_comparable_value(mut ctx UnCtx, node int) ?JsAny {
 	result := c.un_static_value_if_no_side_effects(mut ctx, unb_unwrap_ts(ctx.t, node))?
-	return if uncollections_is_comparable_static_value(result.value) { result.value } else { none }
+	return if unc_is_comparable_static_value(result.value) { result.value } else { none }
 }
 
 // unmismap_is_reference ports isReference of utils/comparison.js.
@@ -204,7 +206,7 @@ fn (mut c Checker) unmismap_are_different_keys(mut ctx UnCtx, left int, right in
 	}
 	if left_value := c.unmismap_comparable_value(mut ctx, left) {
 		if right_value := c.unmismap_comparable_value(mut ctx, right) {
-			return !uncollections_same_value_zero(left_value, right_value)
+			return !stv_same_value_zero(left_value, right_value)
 		}
 	}
 	return unmismap_is_reference(t, left) && unmismap_is_reference(t, right)
