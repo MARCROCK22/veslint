@@ -1191,6 +1191,12 @@ pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
 pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
 pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
 pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const unicorn_no_collection_bracket_access = 'unicorn/no-collection-bracket-access'
+pub const unicorn_no_computed_property_existence_check = 'unicorn/no-computed-property-existence-check'
+pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
+pub const unicorn_no_object_methods_with_collections = 'unicorn/no-object-methods-with-collections'
+pub const unicorn_no_useless_set_construction = 'unicorn/no-useless-set-construction'
+pub const unicorn_prefer_set_methods = 'unicorn/prefer-set-methods'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1567,7 +1573,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+	stylistic_jsx_wrap_multilines, unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction, unicorn_prefer_set_methods]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -3099,6 +3105,12 @@ pub const default_options = {
 	stylistic_jsx_shorthand_fragment:                       '[]'
 	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
 	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	unicorn_no_collection_bracket_access: '[]'
+	unicorn_no_computed_property_existence_check: '[]'
+	unicorn_no_mismatched_map_key: '[]'
+	unicorn_no_object_methods_with_collections: '[]'
+	unicorn_no_useless_set_construction: '[]'
+	unicorn_prefer_set_methods: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4490,6 +4502,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_jsx_shorthand_fragment { sjsf_messages }
 		stylistic_jsx_tag_spacing { sjts_messages }
 		stylistic_jsx_wrap_multilines { sjwm_messages }
+		unicorn_no_collection_bracket_access { uncolba_messages }
+		unicorn_no_computed_property_existence_check { uncompexist_messages }
+		unicorn_no_mismatched_map_key { unmismap_messages }
+		unicorn_no_object_methods_with_collections { unobjcol_messages }
+		unicorn_no_useless_set_construction { unusetcon_messages }
+		unicorn_prefer_set_methods { upsetmeth_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8391,6 +8409,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_jsx_wrap_multilines {
 			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		unicorn_no_collection_bracket_access {
+			return c.lint_unicorn_no_collection_bracket_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_computed_property_existence_check {
+			return c.lint_unicorn_no_computed_property_existence_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_mismatched_map_key {
+			return c.lint_unicorn_no_mismatched_map_key(root, abs_path, mut stats)!
+		}
+		unicorn_no_object_methods_with_collections {
+			return c.lint_unicorn_no_object_methods_with_collections(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_set_construction {
+			return c.lint_unicorn_no_useless_set_construction(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_methods {
+			return c.lint_unicorn_prefer_set_methods(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
