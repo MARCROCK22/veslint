@@ -477,12 +477,12 @@ function normalize(run, raw, kind, index, prefix, source) {
     : (test.filename ?? (parserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts'));
   // A case of unicorn's tests (or of @marcrock22/eslintcf's) with `allowDefaultProject` lints a file
   // of no tsconfig.json, linted by the default project of the project service: the fixtures'
-  // tsconfig.json has file.ts, so it is
-  // default-project.ts here (a file of the fixtures that no tsconfig.json includes), linted with the
-  // options of `defaultProject` (tsconfig.json of the fixtures) like a seyfert one (`via: default`).
+  // tsconfig.json has file.ts and react.tsx, so it is default-project.ts or default-project.tsx here
+  // (files of the fixtures that no tsconfig.json includes), linted with the options of
+  // `defaultProject` (tsconfig.json of the fixtures) like a seyfert one (`via: default`).
   const unicornDefault = Boolean((source?.unicorn || source?.marcrock) && isObject(parserOptions.projectService)
-    && parserOptions.projectService.allowDefaultProject && filename === 'file.ts');
-  if (unicornDefault) filename = 'default-project.ts';
+    && parserOptions.projectService.allowDefaultProject && ['file.ts', 'react.tsx'].includes(filename));
+  if (unicornDefault) filename = `default-project${path.extname(filename)}`;
   if (unicornDefault && UNICORN_DOM_TESTS.has(prefix.split('/')[0])) {
     const libDom = { defaultProject: 'lib-dom/tsconfig.json' };
     parserOptions.projectService = { ...libDom, ...parserOptions.projectService, ...libDom };
@@ -548,11 +548,12 @@ function normalize(run, raw, kind, index, prefix, source) {
   // tsconfigRootDir, when it is not the fixtures directory itself.
   if (tsconfig && path.resolve(root) !== fixtures && !unicornDefault && !source.regexp) out.root = fixtureRelative(path.resolve(root));
   if (isObject(projectService)) out.projectService = projectService;
-  // An `allowDefaultProject` that names file.ts itself (or `file.*`) names the renamed file.
+  // An `allowDefaultProject` that names file.ts and file.tsx themselves (or `file.*`) names the renamed
+  // files, both in every case: the project service keeps the patterns of the first one.
   if (unicornDefault && Array.isArray(projectService.allowDefaultProject)) {
     out.projectService = {
       ...projectService,
-      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob === 'file.ts' || glob === 'file.*' ? 'default-project.ts' : glob),
+      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob.replace(/^file(?=\.(?:tsx?|\*)$)/, 'default-project')),
     };
   }
   if (source?.unicorn && otherParserOptions.parser) otherParserOptions.parser = unicornParserNames(otherParserOptions.parser);
@@ -1520,13 +1521,15 @@ function unicornSnapshotExpectation(run, test, source) {
   // The default project with the types of the DOM (UNICORN_DOM_TESTS).
   if (languageOptions.parserOptions?.projectService) {
     const defaultProject = UNICORN_DOM_TESTS.has(name) ? path.join(ROOT, 'tests/upstream/fixtures/lib-dom/tsconfig.json') : undefined;
-    const { projectService } = languageOptions.parserOptions;
-    const serviceKey = JSON.stringify([defaultProject, projectService]);
-    if (serviceKey !== snapshotProjectService) languageOptions.parser.clearCaches();
-    snapshotProjectService = serviceKey;
     if (defaultProject) {
+      const { projectService } = languageOptions.parserOptions;
       languageOptions.parserOptions = { ...languageOptions.parserOptions, projectService: { defaultProject, ...projectService } };
     }
+    // Its options are those of the first case that asks for one: another for other options
+    // (`defaultProject`, `allowDefaultProject`).
+    const projectService = JSON.stringify(languageOptions.parserOptions.projectService);
+    if (projectService !== snapshotProjectService) languageOptions.parser.clearCaches();
+    snapshotProjectService = projectService;
   }
   // `parserOptions: {sourceType: 'script'}` of a case: its snapshot was taken with the code parsed as
   // a script (ESLint 10.17.0 passes languageOptions.sourceType, `module` by default, over it).

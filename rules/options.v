@@ -616,6 +616,9 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_at { upat_options(options)! }
 		unicorn_prefer_includes_over_repeated_comparisons { uincrep_options(options)! }
 		unicorn_iteration_fallback_style { uifs_options(options)! }
+		unicorn_prefer_continue { upcon_options(options)! }
+		unicorn_prefer_early_return { upear_options(options)! }
+		unicorn_prefer_combined_guards { upcog_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
