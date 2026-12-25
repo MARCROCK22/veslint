@@ -1411,6 +1411,11 @@ pub const unicorn_prefer_options_parameter = 'unicorn/prefer-options-parameter'
 pub const unicorn_no_object_as_default_parameter = 'unicorn/no-object-as-default-parameter'
 pub const unicorn_no_unnecessary_parameters = 'unicorn/no-unnecessary-parameters'
 pub const unicorn_no_unnecessary_default_arguments = 'unicorn/no-unnecessary-default-arguments'
+pub const unicorn_consistent_destructuring = 'unicorn/consistent-destructuring'
+pub const unicorn_prefer_single_object_destructuring = 'unicorn/prefer-single-object-destructuring'
+pub const unicorn_prefer_object_destructuring_defaults = 'unicorn/prefer-object-destructuring-defaults'
+pub const unicorn_no_unreadable_object_destructuring = 'unicorn/no-unreadable-object-destructuring'
+pub const unicorn_consistent_conditional_object_spread = 'unicorn/consistent-conditional-object-spread'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1877,7 +1882,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
-	unicorn_no_unnecessary_default_arguments]
+	unicorn_no_unnecessary_default_arguments, unicorn_consistent_destructuring,
+	unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults,
+	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2260,7 +2267,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
 	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
-	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter]
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
+	unicorn_consistent_destructuring, unicorn_prefer_single_object_destructuring,
+	unicorn_prefer_object_destructuring_defaults, unicorn_no_unreadable_object_destructuring,
+	unicorn_consistent_conditional_object_spread]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3679,6 +3689,11 @@ pub const default_options = {
 	unicorn_no_object_as_default_parameter:                 '[]'
 	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
 	unicorn_no_unnecessary_default_arguments:               '[]'
+	unicorn_consistent_destructuring:                       '[]'
+	unicorn_prefer_single_object_destructuring:             '[]'
+	unicorn_prefer_object_destructuring_defaults:           '[]'
+	unicorn_no_unreadable_object_destructuring:             '[]'
+	unicorn_consistent_conditional_object_spread:           '["logical"]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5304,6 +5319,11 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_object_as_default_parameter { unoadp_messages }
 		unicorn_no_unnecessary_parameters { unparams_messages }
 		unicorn_no_unnecessary_default_arguments { unuda_messages }
+		unicorn_consistent_destructuring { uncdestr_messages }
+		unicorn_prefer_single_object_destructuring { upsod_messages }
+		unicorn_prefer_object_destructuring_defaults { upodd_messages }
+		unicorn_no_unreadable_object_destructuring { unuod_messages }
+		unicorn_consistent_conditional_object_spread { unccos_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9833,6 +9853,21 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_unnecessary_default_arguments {
 			return c.lint_unicorn_no_unnecessary_default_arguments(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_destructuring {
+			return c.lint_unicorn_consistent_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_object_destructuring {
+			return c.lint_unicorn_prefer_single_object_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_destructuring_defaults {
+			return c.lint_unicorn_prefer_object_destructuring_defaults(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_object_destructuring {
+			return c.lint_unicorn_no_unreadable_object_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_conditional_object_spread {
+			return c.lint_unicorn_consistent_conditional_object_spread(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
