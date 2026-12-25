@@ -85,7 +85,7 @@ fn (mut c Checker) uncem_target(root C.vt_node, t &estree.EsTree, expression int
 	}
 	receiver := un_unwrap_ts_expression(t, unclasses_child(t, target, .object))
 	if !un_is_type(t, receiver, .identifier)
-		|| c.unclasses_static_property_name(t, target) or { '' } != 'message'
+		|| c.unc_static_property_name(t, target) or { '' } != 'message'
 		|| c.uncem_variable(root, t, receiver) != v {
 		return -1
 	}

@@ -149,6 +149,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		no_explicit_any { nea_options(options)! }
 		unicorn_prefer_single_call { upsg_options(options)! }
 		unicorn_no_immediate_mutation { unim_options(options)! }
+		unicorn_no_useless_spread { unus_options(options)! }
+		unicorn_custom_error_definition { ucedf_options(options)! }
 		unicorn_prefer_export_from { upef_options(options)! }
 		unicorn_relative_url_style { rus_options(options)! }
 		stylistic_array_bracket_spacing { sabs_options(options)! }
@@ -555,7 +557,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_padded_blocks { spbl_options(options)! }
 		stylistic_padding_line_between_statements { spls_options(options)! }
 		stylistic_wrap_iife { swif_options(options)! }
-		unicorn_prefer_add_event_listener { unevael_options(options)! }
+		unicorn_no_array_reduce { unared_options(options)! }
 		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
 		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
 		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }
@@ -597,6 +599,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_prefer_add_event_listener { unevael_options(options)! }
 		unicorn_explicit_timer_delay { unevetd_options(options)! }
 		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
 		else {

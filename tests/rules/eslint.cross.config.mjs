@@ -71,7 +71,7 @@ export default [
     rules: Object.fromEntries(ported.map(rule => [rule, required[rule] ? ['error', ...required[rule]] : 'error'])),
   },
   // The .svelte fixtures (of the svelte/* rules), as a Svelte project reads them: svelte-eslint-parser
-  // 1.10.1 with typescript-eslint's parser and eslint-plugin-svelte 3.24.1's processor.
+  // 1.13.0 with typescript-eslint's parser and eslint-plugin-svelte 3.24.1's processor.
   {
     files: ['**/cases.svelte'],
     languageOptions: {

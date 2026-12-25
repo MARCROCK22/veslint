@@ -1,0 +1,1 @@
+<script>let { items } = $props();</script>{#each items as item, i}{const a = item}{const b = i}{a}{b}{/each}{#each items as item (item)}{const a = item}{a}{/each}{#each items as { k } (k)}{const a = k}{a}{/each}

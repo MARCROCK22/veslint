@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/no-console-spaces` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/no-console-spaces` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const uncs_messages = {
@@ -13,6 +13,8 @@ fn (mut c Checker) lint_unicorn_no_console_spaces(root C.vt_node, abs_path strin
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
+	tokens := c.un_tokens(t)
+	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .call_expression {
 			continue
@@ -21,7 +23,7 @@ fn (mut c Checker) lint_unicorn_no_console_spaces(root C.vt_node, abs_path strin
 		if !un_is_method_call(t, node,
 			objects:           ['console']
 			methods:           ['log', 'debug', 'info', 'warn', 'error']
-			minimum_arguments: 1
+			minimum_arguments: 2
 			optional_call:     false
 			optional_member:   false
 		) {
@@ -31,6 +33,9 @@ fn (mut c Checker) lint_unicorn_no_console_spaces(root C.vt_node, abs_path strin
 			continue
 		}, .name) or { continue }
 		args := t.list(node, .arguments) or { continue }
+		if c.uncs_has_format_substitution(mut ctx, args[0]) {
+			continue
+		}
 		for index, argument in args {
 			if !un_is_string_literal(t, argument) && t.typ(argument) != .template_literal {
 				continue
@@ -50,6 +55,33 @@ fn (mut c Checker) lint_unicorn_no_console_spaces(root C.vt_node, abs_path strin
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncs_has_format_substitution ports hasFormatSubstitution: a format specifier substitutes an
+// argument without inserting a space (`%%` only escapes a percent sign).
+fn (mut c Checker) uncs_has_format_substitution(mut ctx UnCtx, from int) bool {
+	t := ctx.t
+	node := unb_unwrap_ts(t, from)
+	value := un_static_string_value(t, node) or {
+		result := c.un_static_value_for_control_flow(mut ctx, node) or { StaticValue{} }
+		if !result.found || result.value.kind != .string_ {
+			// An interpolation can itself supply part of a format specifier.
+			return t.typ(node) == .template_literal
+		}
+		stv_units_string(result.value.units)
+	}
+	// `/%[%Ocdfijos]/g`
+	mut i := 0
+	for i + 1 < value.len {
+		if value[i] == `%` && value[i + 1] in [`%`, `O`, `c`, `d`, `f`, `i`, `j`, `o`, `s`] {
+			if value[i + 1] != `%` {
+				return true
+			}
+			i++
+		}
+		i++
+	}
+	return false
 }
 
 fn (c &Checker) uncs_problem(index int, method string, position string) Finding {

@@ -55,6 +55,16 @@ fn (mut c Checker) lint_no_restricted_syntax(root C.vt_node, abs_path string, mu
 	if opts.selectors.len == 0 {
 		return findings
 	}
+	if c.is_svelte() {
+		for m in svelte_selector_matches(c.svelte.doc, c.sv_steps(), opts.selectors)! {
+			stats.checked++
+			findings << c.sv_report_ref(m.node, 'restrictedSyntax', {
+				'message': opts.messages[m.selector]
+			})
+		}
+		stats.eval_ms += ms(sw.elapsed())
+		return findings
+	}
 	t := c.es_tree(root, abs_path) or { return findings }
 	// A selector given twice is one listener, with the message of the last one.
 	for m in esquery.run(t, opts.selectors)! {

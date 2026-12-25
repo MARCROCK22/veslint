@@ -3,7 +3,6 @@ module rules
 import json2
 import jsregexp
 import time
-import treesitter { position_of }
 
 // Port of the `no-warning-comments` rule of ESLint 10.17.0.
 
@@ -68,9 +67,9 @@ fn (mut c Checker) lint_no_warning_comments(root C.vt_node, abs_path string, mut
 		programs << jsregexp.regexp_compile('(?i:${prefix}${nwc_escape(term)}${suffix})') or { none }
 	}
 	mut findings := []Finding{}
-	for comment in c.nodes_of_kinds(root, ['comment'], []) {
+	for comment in c.comment_places(root) {
 		stats.checked++
-		text := c.text(comment)
+		text := c.src[comment.start_byte..comment.end_byte]
 		if text.starts_with('#!') {
 			continue
 		}
@@ -100,7 +99,7 @@ fn (mut c Checker) lint_no_warning_comments(root C.vt_node, abs_path string, mut
 				}
 			}
 			findings << Finding{
-				stmt:       position_of(comment)
+				stmt:       comment
 				message_id: 'unexpectedComment'
 				data:       {
 					'matchedTerm': term

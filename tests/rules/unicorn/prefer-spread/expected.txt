@@ -47,11 +47,9 @@ tests/rules/unicorn/prefer-spread/cases.ts:120:29	unicorn/prefer-spread	array-sl
 tests/rules/unicorn/prefer-spread/cases.ts:121:25	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.
 tests/rules/unicorn/prefer-spread/cases.ts:122:23	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.
 tests/rules/unicorn/prefer-spread/cases.ts:124:22	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.
-tests/rules/unicorn/prefer-spread/cases.ts:129:6	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.
 tests/rules/unicorn/prefer-spread/cases.ts:138:25	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.
 tests/rules/unicorn/prefer-spread/cases.ts:139:13	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.
 tests/rules/unicorn/prefer-spread/cases.ts:140:33	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.
-tests/rules/unicorn/prefer-spread/cases.ts:144:6	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.
 tests/rules/unicorn/prefer-spread/cases.ts:150:1	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.
 tests/rules/unicorn/prefer-spread/cases.ts:152:8	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.
 tests/rules/unicorn/prefer-spread/cases.ts:157:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.
@@ -60,3 +58,7 @@ tests/rules/unicorn/prefer-spread/cases.ts:169:2	unicorn/prefer-spread	for-of	Pr
 tests/rules/unicorn/prefer-spread/cases.ts:184:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.
 tests/rules/unicorn/prefer-spread/cases.ts:192:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.
 tests/rules/unicorn/prefer-spread/cases.ts:240:1	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.
+tests/rules/unicorn/prefer-spread/cases.ts:248:3	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.
+tests/rules/unicorn/prefer-spread/cases.ts:250:3	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.
+tests/rules/unicorn/prefer-spread/svelte/cases.svelte:4:3	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.
+tests/rules/unicorn/prefer-spread/svelte/cases.svelte:14:3	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.

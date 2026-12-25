@@ -41,3 +41,11 @@ const vec = new Vec();
 const k10 = new Set(vec.toArray());
 const k11 = { a: [...it.toArray()] }.a;
 export { a1, a2, a3, a4, a5, a6, a7, a8, b1, b2, g1, b3, b4, b5, b6, b7, c1, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11 };
+
+// 81.0.2: a parenthesized optional chain throws where `new Set(undefined)` does not.
+export function iterators81(source: { iterator: IteratorObject<string>; getIterator?(): IteratorObject<number> } | undefined, fallback: IteratorObject<string>) {
+	new Set((source?.iterator)!.toArray());
+	new Uint8Array((source?.getIterator?.())!.toArray());
+	new Set((source?.iterator as IteratorObject<string>).toArray());
+	new Set((source?.iterator ?? fallback).toArray());
+}

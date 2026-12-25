@@ -4,7 +4,7 @@ import estree
 import regexpp
 import time
 
-// Port of the `unicorn/prefer-string-replace-all` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-string-replace-all` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes. Patterns are read with regexpp/ where the plugin uses regjsparser
 // 0.13.4: upsra_parse turns regexpp's tree into the one regjsparser gives (its node types and
 // value kinds, its greedy three-digit octal escapes, `\k<name>` as a reference without named
@@ -52,6 +52,8 @@ mut:
 	body       []int
 	min        f64
 	max        f64
+	// characterClass: one of its strings, at any depth, is empty (`[\q{}]`, `[a--[\q{b|}]]`).
+	empty_string bool
 }
 
 struct UpsraTree {
@@ -264,13 +266,18 @@ fn (mut p UpsraParser) node(i int) ?int {
 		}
 		.character_class {
 			return p.add(UpsraNode{
-				typ:      .character_class
-				negative: n.negate
-				body:     p.elements(n.elements, true)?
+				typ:          .character_class
+				negative:     n.negate
+				body:         p.elements(n.elements, true)?
+				empty_string: p.has_empty_string(i)
 			})
 		}
 		.expression_character_class {
-			return p.add(UpsraNode{ typ: .character_class, negative: n.negate })
+			return p.add(UpsraNode{
+				typ:          .character_class
+				negative:     n.negate
+				empty_string: p.has_empty_string(i)
+			})
 		}
 		.character {
 			body := p.elements([i], p.ast.nodes[n.parent].kind !in [.alternative, .quantifier])?
@@ -288,7 +295,30 @@ fn (mut p UpsraParser) node(i int) ?int {
 	}
 }
 
-// upsra_parse ports parseRegExpLiteral: the tree regjsparser gives for the pattern of a regular
+// has_empty_string: the class has an empty string in a `\q{…}`, also in the operands of its set
+// operations.
+fn (p &UpsraParser) has_empty_string(i int) bool {
+	n := p.ast.nodes[i]
+	return match n.kind {
+		.class_string_disjunction {
+			n.alternatives.any(p.ast.nodes[it].elements.len == 0)
+		}
+		.character_class {
+			n.elements.any(p.has_empty_string(it))
+		}
+		.expression_character_class {
+			p.has_empty_string(n.expression)
+		}
+		.class_intersection, .class_subtraction {
+			p.has_empty_string(n.left) || p.has_empty_string(n.right)
+		}
+		else {
+			false
+		}
+	}
+}
+
+// upsra_parse ports parseRegExp (shared/regexp-ast.js): the tree regjsparser gives for the pattern of a regular
 // expression literal, none where it fails.
 fn upsra_parse(info estree.RegexInfo) ?UpsraTree {
 	unicode := info.flags.contains('u') || info.flags.contains('v')
@@ -399,49 +429,30 @@ fn upsra_pattern_replacement(t &estree.EsTree, node int) ?string {
 	return regexpp.utf16_to_wtf8([u16(`'`)]) + regexpp.utf16_to_wtf8(replacement) + "'"
 }
 
-// upsra_minimum_consumed_length ports getMinimumConsumedLength.
-fn upsra_minimum_consumed_length(tree &UpsraTree, node int) f64 {
+// upsra_can_match_empty ports canRegExpMatchEmpty (shared/regexp-ast.js): the pattern can consume
+// zero characters.
+fn upsra_can_match_empty(tree &UpsraTree, node int) bool {
 	n := tree.nodes[node]
 	return match n.typ {
-		.anchor, .reference {
-			0
-		}
-		.value, .dot, .character_class, .class_escape {
-			1
-		}
-		.alternative {
-			upsra_body_minimum_length(tree, n.body)
+		.alternative, .group_ignore, .group_normal {
+			n.body.all(upsra_can_match_empty(tree, it))
 		}
 		.disjunction {
-			mut minimum := upsra_minimum_consumed_length(tree, n.body[0])
-			for child in n.body[1..] {
-				length := upsra_minimum_consumed_length(tree, child)
-				if length < minimum {
-					minimum = length
-				}
-			}
-			minimum
+			n.body.any(upsra_can_match_empty(tree, it))
+		}
+		.character_class {
+			n.empty_string
 		}
 		.quantifier {
-			n.min * upsra_body_minimum_length(tree, n.body)
+			n.min == 0 || n.body.all(upsra_can_match_empty(tree, it))
 		}
-		.group_ignore {
-			upsra_body_minimum_length(tree, n.body)
+		.value, .dot, .class_escape, .other {
+			false
 		}
-		else {
-			// A lookaround consumes nothing.
-			0
+		.anchor, .reference, .lookaround {
+			true
 		}
 	}
-}
-
-// upsra_body_minimum_length ports getBodyMinimumLength.
-fn upsra_body_minimum_length(tree &UpsraTree, body []int) f64 {
-	mut length := f64(0)
-	for node in body {
-		length += upsra_minimum_consumed_length(tree, node)
-	}
-	return length
 }
 
 // upsra_regexp_literal_with_global_flag ports getRegExpLiteralWithGlobalFlag: the text of a
@@ -456,8 +467,7 @@ fn upsra_regexp_literal_with_global_flag(t &estree.EsTree, node int) ?string {
 		return none
 	}
 	tree := upsra_parse(info)?
-	if tree.nodes.any(it.typ == .group_normal)
-		|| upsra_minimum_consumed_length(&tree, tree.root) == 0 {
+	if tree.nodes.any(it.typ == .group_normal) || upsra_can_match_empty(&tree, tree.root) {
 		return none
 	}
 	flags := if info.flags.contains('g') { info.flags } else { 'g${info.flags}' }

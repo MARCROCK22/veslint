@@ -29,3 +29,12 @@ const k5 = Set([] as never);
 const k6 = new Set;
 const k7 = new Set(...[[]] as [never[]]);
 export { a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, b1, b2, k1, k2, k3, k4, k5, k6, k7 };
+
+// 81.0.2: the fallback of a value that may be nullish, by its type, and comments.
+export function collections81(values?: Iterable<object>, list?: readonly object[], entries?: [string, number][]) {
+	new WeakSet(values ?? []);
+	new WeakSet(list ?? []);
+	new Set((/* keep */ list) ?? []);
+	new Map(entries ?? [/* keep */]);
+	new Map(entries ?? []);
+}

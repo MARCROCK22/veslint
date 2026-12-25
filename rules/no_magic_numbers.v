@@ -227,7 +227,9 @@ fn (mut c Checker) nmag_core_literal(t &estree.EsTree, node int, node_value Nmag
 	}
 	if ptyp == .variable_declarator {
 		declaration := t.nodes[parent].parent
-		if o.enforce_const && (t.string_of(declaration, .kind) or { '' }) != 'const' {
+		// The declarator of a `{@const}` is in no declaration.
+		if o.enforce_const && ((t.string_of(declaration, .kind) or { '' }) != 'const'
+			|| c.svelte_wrapper_es_statement(t, declaration)) {
 			return Finding{
 				stmt:       c.es_tree_position(t, full)
 				message_id: 'useConst'

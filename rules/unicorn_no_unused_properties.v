@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-unused-properties` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/no-unused-properties` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options): the properties of an object literal (or of the type literal of an annotation) held by
 // a variable that are never read through it.
 
@@ -241,7 +241,7 @@ fn unup_next_reference(t &estree.EsTree, reference UnupReference, key int) ?Unup
 			property := t.node(parent, .property) or { -1 }
 			if (grandparent >= 0 && t.typ(grandparent) == .assignment_expression)
 				|| (grandparent >= 0 && t.typ(grandparent) == .call_expression
-				&& (t.node(grandparent, .callee) or { -1 }) == parent)
+					&& (t.node(grandparent, .callee) or { -1 }) == parent)
 				|| (property >= 0 && unup_is_dynamic_key(t, parent, property))
 				|| unup_property_keys_equal(t, property, key) {
 				return UnupReference{
@@ -300,9 +300,11 @@ fn (mut c Checker) unup_report_object(t &estree.EsTree, node int, references []U
 			}
 		}
 		if next_references.len == 0 {
-			name := unup_key_name(t, key) or { JsValue{
-				kind: .undefined_
-			} }
+			name := unup_key_name(t, key) or {
+				JsValue{
+					kind: .undefined_
+				}
+			}
 			findings << Finding{
 				stmt:       c.es_tree_position(t, property)
 				message_id: 'no-unused-properties'
@@ -319,7 +321,9 @@ fn (mut c Checker) unup_report_object(t &estree.EsTree, node int, references []U
 // unup_display_name is the key name as ESLint puts it in the message (String(value)).
 fn unup_display_name(name JsValue) string {
 	return match name.kind {
-		.undefined_ { if name.boolean { name.text } else { 'undefined' } }
+		.undefined_ {
+			if name.boolean { name.text } else { 'undefined' }
+		}
 		.null_ { 'null' }
 		.boolean_ { name.boolean.str() }
 		.number_ { js_number_to_string(name.number) }

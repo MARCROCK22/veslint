@@ -4,15 +4,13 @@ module svelte
 // scopes, variables and references of typescript-eslint's analysis of the pre-virtual code
 // (scope.v; the virtual code's render function, declarations and `$:`/`$derived` wrappers are
 // merged away upstream, which gives the same tree), without what the restore removes (the
-// wrappers' `__$ctx__` and `Array`, the typings of block params and snippet params, the
-// snippets' `return`, the preparation scripts of `{:then}`), with the scopes of the blocks
-// registered to the Svelte nodes, and the edits of src/parser/analyze-scope.ts and index.ts:
+// wrappers' `__$ctx__` and `Array`, every typing, the snippets' `return`, the statements that only
+// feed types), with the scopes of the blocks registered to the Svelte nodes, and the edits of
+// src/parser/analyze-scope.ts and index.ts:
 // the Svelte globals in the global scope, `$store` references resolved to the store variable,
 // `$: x = …` variables, the virtual references of props, of write-only stores and of snippets.
-// A variable's references are in the order of their resolution (the order the analysis gives).
-// Open (tests/svelte/known.txt): where upstream puts the references of the typings of `use:`
-// (shifted virtual positions), and the order of a through list when the virtual code's
-// declarations (`$props`, `$$props`…) are removed before the render function is merged.
+// A variable's references are in the order of their resolution (the order the analysis gives), and the
+// references of the scopes in the order the removal of the virtual code leaves them.
 
 pub struct SScope {
 pub mut:
@@ -94,11 +92,11 @@ fn (c &Conv) in_user_text(p int) bool {
 
 // build_scope builds Document.scope from the analysis of the pre-virtual code (pre_starts: the
 // pre offsets of the ESTree nodes before the restore moved them to the file).
-fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptLet) {
+fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int) {
 	mut doc := c.doc
 	mut info := ScopeInfo{}
 	// Scopes made by the parser's own text are removed with their content, but those of the
-	// lets (registered to the Svelte blocks) and of the typings of typed expressions.
+	// lets (registered to the Svelte blocks).
 	mut block_of := map[int]int{} // es block node -> Svelte node
 	for l in c.lets {
 		if l.matched < 0 {
@@ -122,21 +120,6 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 	}
 	mut keep := []bool{len: an.scopes.len, init: true}
 	mut new_index := []int{len: an.scopes.len, init: -1}
-	// The scopes of the conditional, function, mapped and constructor types of the typings go
-	// with their references (extractTypeNodeScopes + removeScope).
-	mut scope_of_block := map[int]int{}
-	for k, sc in an.scopes {
-		if sc.block !in scope_of_block {
-			scope_of_block[sc.block] = k
-		}
-	}
-	for l in typed_lets {
-		if l.matched < 0 {
-			continue
-		}
-		tsas := c.es_node(l.matched, .expression)
-		c.mark_type_scopes(c.es_node(tsas, .type_annotation), scope_of_block, mut keep)
-	}
 	for k, s in an.scopes {
 		if k < 2 {
 			continue
@@ -146,7 +129,7 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 			continue
 		}
 		start := pre_starts[s.block]
-		if !c.in_user_text(start) && s.block !in block_of && !c.in_typing(start, typed_lets) {
+		if !c.in_user_text(start) && s.block !in block_of {
 			keep[k] = false
 		}
 	}
@@ -203,16 +186,14 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 		}
 		info.scopes[si].variables << info.variables.len - 1
 	}
-	// References: those of the parser's text go (`Array`, typings of params), but those of
-	// the typings of typed expressions (kept upstream, at shifted positions).
+	// References: those of the parser's text go (`Array`, the typings).
 	mut ref_index := []int{len: an.refs.len, init: -1}
 	for k, r in an.refs {
 		from := new_index[r.from]
 		if from < 0 {
 			continue
 		}
-		p := pre_starts[r.id]
-		if !c.in_user_text(p) && !c.in_typing(p, typed_lets) {
+		if !c.in_user_text(pre_starts[r.id]) {
 			continue
 		}
 		ref_index[k] = info.references.len
@@ -226,9 +207,13 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 			is_type:    r.type_
 			is_value:   r.value
 		}
-		info.scopes[from].references << info.references.len - 1
 		if resolved >= 0 {
 			info.variables[resolved].references << info.references.len - 1
+		}
+	}
+	for k, list in c.scope_references(an, pre_starts) {
+		if new_index[k] >= 0 {
+			info.scopes[new_index[k]].references = list.filter(ref_index[it] >= 0).map(ref_index[it])
 		}
 	}
 	// The implicit lib variables that are used, in the global scope's order.
@@ -271,25 +256,145 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 	c.scope_edits()
 }
 
-// in_typing: the offset is in the typing of a typed expression (`(e)as (typing);`).
-fn (c &Conv) in_typing(p int, typed []ScriptLet) bool {
-	// The typed lets are in pre order: the last one starting at or before p.
-	mut lo := 0
-	mut hi := typed.len
-	for lo < hi {
-		mid := (lo + hi) / 2
-		if typed[mid].start <= p {
-			lo = mid + 1
-		} else {
-			hi = mid
+// each_keys_scope is what addEachBlockKey does to the scopes: the key of an {#each} sees the item and
+// the index, but not the declarations of the body, such as {@const}: a reference to one of them is
+// resolved in the scopes above.
+fn (c &Conv) each_keys_scope(mut an Analyzer, pre_starts []int) {
+	for l in c.lets {
+		if l.setter != .each_key || l.kind != .expression {
+			continue
+		}
+		start := l.segments[0].pre_start
+		end := start + l.segments[0].len
+		each := c.lets.filter(it.kind == .each_block && it.target == l.target)
+		if each.len == 0 {
+			continue
+		}
+		mut scope := -1
+		for k, sc in an.scopes {
+			if sc.block == each[0].scope_node {
+				scope = k
+			}
+		}
+		if scope < 0 {
+			continue
+		}
+		position := fn [an, pre_starts] (r int) int {
+			return pre_starts[an.refs[r].id]
+		}
+		for v in an.scopes[scope].variables {
+			variable := an.vars[v]
+			// (The parameters are in the text that opens the let.)
+			if variable.defs.any(it.name >= 0 && pre_starts[it.name] < each[0].head_end) {
+				continue
+			}
+			for r in variable.references {
+				if position(r) < start || position(r) >= end {
+					continue
+				}
+				an.vars[v].references = an.vars[v].references.filter(it != r)
+				an.refs[r].resolved = -1
+				an.scopes[scope].through = insert_by(an.scopes[scope].through, r, position)
+				mut upper := an.scopes[scope].upper
+				for upper >= 0 {
+					if an.resolve(upper, r) {
+						if an.refs[r].resolved >= 0 {
+							found := an.refs[r].resolved
+							references := an.vars[found].references.filter(it != r)
+							an.vars[found].references = insert_by(references, r, position)
+						}
+						break
+					}
+					an.scopes[upper].through = insert_by(an.scopes[upper].through, r, position)
+					upper = an.scopes[upper].upper
+				}
+			}
 		}
 	}
-	if lo == 0 {
-		return false
+}
+
+// removed_declarations_scope is what removeIdentifierVariable does to the declarations of the virtual
+// code (stores, `$$props`, runes): the references go to the `through` of the module scope and the
+// global scope, by their position.
+fn (c &Conv) removed_declarations_scope(mut an Analyzer, pre_starts []int) {
+	for name in c.declared_names {
+		references := an.scopes[1].through.filter(an.name_of(an.refs[it].id) == name)
+		position := fn [an, pre_starts] (r int) int {
+			return pre_starts[an.refs[r].id]
+		}
+		for scope in [1, 0] {
+			an.scopes[scope].through = add_elements_sorted(an.scopes[scope].through.filter(it !in references),
+				references, position)
+		}
 	}
-	l := typed[lo - 1]
-	s := l.segments[0]
-	return p >= s.pre_start + s.len && p < l.end
+}
+
+// scope_references are the references of each scope of the analysis, with those of the functions of the
+// virtual code merged in (removeFunctionScope).
+fn (c &Conv) scope_references(an &Analyzer, pre_starts []int) [][]int {
+	mut out := [][]int{len: an.scopes.len}
+	for k, r in an.refs {
+		out[r.from] << k
+	}
+	position := fn [an, pre_starts] (r int) int {
+		return pre_starts[an.refs[r].id]
+	}
+	mut groups := [][]int{len: c.merged_functions.len}
+	for i, f in c.merged_functions {
+		groups[i] = out[f.scope].filter(position(it) >= f.start && position(it) < f.end)
+		out[f.scope] = out[f.scope].filter(position(it) < f.start || position(it) >= f.end)
+	}
+	for i, f in c.merged_functions {
+		out[f.scope] = add_elements_sorted(out[f.scope], groups[i], position)
+	}
+	return out
+}
+
+// sorted_last_index_by is sortedLastIndex.
+fn sorted_last_index_by(list []int, target int, position fn (i int) int) int {
+	mut lower := 0
+	mut upper := list.len
+	for lower < upper {
+		mid := (lower + upper) / 2
+		at := position(list[mid])
+		if at < target {
+			lower = mid + 1
+		} else if at > target {
+			upper = mid
+		} else {
+			return mid + 1
+		}
+	}
+	return upper
+}
+
+// insert_by is addElementToSortedArray.
+fn insert_by(list []int, element int, position fn (i int) int) []int {
+	mut out := list.clone()
+	out.insert(sorted_last_index_by(list, position(element), position), element)
+	return out
+}
+
+// add_elements_sorted is addElementsToSortedArray (the list may not be sorted).
+fn add_elements_sorted(list []int, elements []int, position fn (i int) int) []int {
+	mut out := list.clone()
+	if elements.len == 0 {
+		return out
+	}
+	mut last := position(elements[0])
+	mut index := sorted_last_index_by(out, last, position)
+	for element in elements {
+		at := position(element)
+		if last > at {
+			index = sorted_last_index_by(out, at, position)
+		}
+		for index < out.len && position(out[index]) <= at {
+			index++
+		}
+		out.insert(index, element)
+		last = at
+	}
+	return out
 }
 
 // scope_edits are svelte-eslint-parser's edits after the restore (index.ts parseAsSvelte):
@@ -299,6 +404,7 @@ fn (mut c Conv) scope_edits() {
 	c.reactive_scope()
 	c.store_scope()
 	c.snippets_scope()
+	c.doc.rune_reference = c.has_rune_reference()
 	c.add_global_variables()
 }
 
@@ -578,32 +684,6 @@ fn (mut c Conv) add_global_variables() {
 	}
 }
 
-// mark_type_scopes is extractTypeNodeScopes: the scopes a typing's type nodes make.
-fn (c &Conv) mark_type_scopes(n int, scope_of_block map[int]int, mut keep []bool) {
-	if n < 0 {
-		return
-	}
-	typ := c.doc.es.nodes[n].typ
-	match typ {
-		.ts_conditional_type {
-			if s := scope_of_block[n] {
-				keep[s] = false
-			}
-			c.mark_type_scopes(c.es_node(n, .false_type), scope_of_block, mut keep)
-		}
-		.ts_function_type, .ts_mapped_type, .ts_constructor_type {
-			if s := scope_of_block[n] {
-				keep[s] = false
-			}
-		}
-		else {
-			for ch in c.doc.es.children(n) {
-				c.mark_type_scopes(ch, scope_of_block, mut keep)
-			}
-		}
-	}
-}
-
 // props_scope is analyzePropsScope for a script element: a virtual reference to each exported
 // variable and `$bindable()` prop.
 fn (mut c Conv) props_scope(script int) {
@@ -738,14 +818,20 @@ fn (mut c Conv) add_prop_reference(id int) {
 }
 
 fn (c &Conv) var_position(v int) int {
+	id := c.first_id(v)
+	return if id >= 0 { c.doc.es.nodes[id].start } else { 0 }
+}
+
+// first_id is getFirstId: the identifier that tells where a variable goes, -1 when it has none.
+fn (c &Conv) first_id(v int) int {
 	variable := c.doc.scope.variables[v]
 	if variable.defs.len > 0 && variable.defs[0].name >= 0 {
-		return c.doc.es.nodes[variable.defs[0].name].start
+		return variable.defs[0].name
 	}
 	if variable.references.len > 0 {
-		return c.doc.es.nodes[c.doc.scope.references[variable.references[0]].identifier].start
+		return c.doc.scope.references[variable.references[0]].identifier
 	}
-	return 0
+	return -1
 }
 
 // sorted_insert is addElementsToSortedArray: each element goes after the items whose position
@@ -812,8 +898,10 @@ fn (mut c Conv) merge_order(pre_starts []int) {
 		}
 	}
 	if vextra.len > 0 {
-		c.doc.scope.scopes[1].variables = c.sorted_insert(vbase, vextra, fn [c] (i int) int {
-			return c.var_position(i)
+		// (By their positions in the virtual code, where the snippets are after the rest.)
+		c.doc.scope.scopes[1].variables = c.sorted_insert(vbase, vextra, fn [c, pre_starts] (i int) int {
+			id := c.first_id(i)
+			return if id >= 0 { pre_starts[id] } else { 0 }
 		})
 	}
 }

@@ -39,10 +39,18 @@ fn (mut c Checker) lint_consistent_type_definitions(root C.vt_node, abs_path str
 				continue
 			}
 			checked++
+			mut fixes := c.ctd_interface_fixes(node, name, literal)
+			if fixes.len > 0 {
+				// The last one goes up to the end of the declaration.
+				fixes[fixes.len - 1] = Fix{
+					...fixes[fixes.len - 1]
+					end: c.svelte_statement_end(root, fixes[fixes.len - 1].end)
+				}
+			}
 			findings << c.with_fixes(Finding{
 				stmt:       position_of(name)
 				message_id: 'interfaceOverType'
-			}, c.ctd_interface_fixes(node, name, literal))!
+			}, fixes)!
 		}
 	} else {
 		// TSInterfaceDeclaration, reported at its id; not fixed in `declare global {}`.

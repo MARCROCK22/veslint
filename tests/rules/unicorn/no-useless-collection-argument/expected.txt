@@ -13,3 +13,7 @@ tests/rules/unicorn/no-useless-collection-argument/cases.ts:16:21	unicorn/no-use
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:17:31	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:20:20	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:21:39	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:36:22	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:37:31	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:38:21	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:39:21	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.

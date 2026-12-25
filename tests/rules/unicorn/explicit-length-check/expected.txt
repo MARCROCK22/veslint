@@ -25,3 +25,69 @@ tests/rules/unicorn/explicit-length-check/cases.ts:53:5	unicorn/explicit-length-
 tests/rules/unicorn/explicit-length-check/cases.ts:56:1	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
 tests/rules/unicorn/explicit-length-check/not-equal/cases.ts:4:5	unicorn/explicit-length-check	non-zero	Use `.length !== 0` when checking length is not zero.
 tests/rules/unicorn/explicit-length-check/not-equal/cases.ts:5:12	unicorn/explicit-length-check	non-zero	Use `.length !== 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:2:12	unicorn/explicit-length-check	non-zero	Use `.length !== 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:2:29	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:2:48	unicorn/explicit-length-check	non-zero	Use `.length !== 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:4:1	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:4:22	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:5:20	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue-not-equal/cases.vue:12:14	unicorn/explicit-length-check	non-zero	Use `.length !== 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:5:17	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:7:10	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:10:7	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:11:25	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:15:12	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:16:17	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:16:34	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:16:64	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:16:83	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:17:17	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:18:21	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:22:15	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:22:40	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:23:21	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:23:62	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:24:15	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:24:50	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:25:15	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:25:51	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:26:15	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:26:46	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:28:1	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:30:1	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:32:1	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:34:1	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:36:1	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:37:19	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:37:56	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:39:1	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:40:27	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:41:27	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:42:14	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:43:14	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:44:14	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:45:25	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:46:15	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:48:14	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:49:14	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:50:14	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:51:21	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:51:72	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:52:20	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:53:58	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:53:82	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:54:23	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:55:27	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:55:54	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:56:28	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:57:10	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:57:36	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:57:66	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:57:99	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:58:10	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:58:40	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:58:65	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:59:10	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:59:50	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:59:85	unicorn/explicit-length-check	non-zero	Use `.length > 0` when checking length is not zero.
+tests/rules/unicorn/explicit-length-check/vue/cases.vue:60:23	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.

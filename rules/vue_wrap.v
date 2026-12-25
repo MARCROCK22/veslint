@@ -70,7 +70,20 @@ mut:
 struct VueWrapText {
 	file    string
 	snippet &vue.Snippet = unsafe { nil }
+	// container is the first byte of the VExpressionContainer the snippet is in: the quote of an
+	// attribute's value, or the `{` of a `{{ }}`.
+	container u8
+	// global_scope: the rule sees the scopes ESLint has for a node of the template, only the global
+	// one (scope_tree).
+	global_scope bool
+	// The range of the Program, in the file.
+	program_start int
+	program_end   int
 }
+
+// vue_wrap_boolean_value is what EsTree.foreign has for the parent of an expression that is the whole
+// value of a `v-if`, `v-else-if` or `v-show`: ESLint's is a VExpressionContainer.
+const vue_wrap_boolean_value = 'VExpressionContainer (boolean)'
 
 // vue_wrap_source is `sourceCode.text.slice(start, end)` for a rule that also runs on the snippets of
 // the template: the file's text, where the character references of an attribute value or of a
@@ -85,6 +98,71 @@ fn (c &Checker) vue_wrap_source(start int, end int) string {
 	return if to > from { c.vue_wrap_text.file[from..to] } else { '' }
 }
 
+// vue_wrap_merge_fixes is merge_fixes on a snippet: the text between the fixes is the file's too.
+fn (c &Checker) vue_wrap_merge_fixes(fixes []Fix) !(bool, Fix) {
+	s := c.vue_wrap_text.snippet
+	has_fix, merged := merge_fixes_in(c.vue_wrap_text.file, fixes.map(vue_wrap_move_fix(it, s)))!
+	if !has_fix {
+		return false, Fix{}
+	}
+	mut start, mut end := fixes[0].start, fixes[0].end
+	for fix in fixes {
+		start = if fix.start < start { fix.start } else { start }
+		end = if fix.end > end { fix.end } else { end }
+	}
+	return true, Fix{
+		start: start
+		end:   end
+		text:  merged.text
+	}
+}
+
+// vue_wrap_containers are, by snippet, the VExpressionContainer of the template it is in.
+fn (mut c Checker) vue_wrap_containers() map[int]int {
+	if !c.vue.has_wrap_containers {
+		mut out := map[int]int{}
+		mut stack := []int{}
+		for step in c.vue_template_steps() {
+			n := step.node
+			if n.kind == .vnode {
+				if c.vue.doc.nodes[n.v].typ != .v_expression_container {
+					continue
+				}
+				if step.leave {
+					stack.pop()
+				} else {
+					stack << n.v
+				}
+			} else if n.kind == .estree && stack.len > 0 && n.snippet !in out {
+				out[n.snippet] = stack.last()
+			}
+		}
+		c.vue.wrap_containers = out
+		c.vue.has_wrap_containers = true
+	}
+	return c.vue.wrap_containers
+}
+
+// vue_wrap_parent_type is the type of the parent the expressions of a snippet have in the container
+// (vue_wrap_boolean_value for a boolean attribute's).
+fn vue_wrap_parent_type(doc &vue.Document, container int) string {
+	node := &doc.nodes[container]
+	if node.expression.kind == .vnode {
+		return doc.nodes[node.expression.node].typ.type_name()
+	}
+	if node.parent >= 0 {
+		attribute := &doc.nodes[node.parent]
+		if attribute.typ == .v_attribute && attribute.directive && attribute.value == container
+			&& attribute.key >= 0 && doc.nodes[attribute.key].typ == .v_directive_key {
+			name := doc.nodes[attribute.key].dir_name
+			if name >= 0 && doc.nodes[name].raw_name in ['if', 'else-if', 'show'] {
+				return vue_wrap_boolean_value
+			}
+		}
+	}
+	return node.typ.type_name()
+}
+
 // VueWrapSaved is the Checker's file state while a base rule runs on a snippet.
 struct VueWrapSaved {
 	src                   string
@@ -97,6 +175,7 @@ struct VueWrapSaved {
 	file_code_paths       codepath.Analysis
 	file_code_paths_built bool
 	file_scopes           &ScopeTree = unsafe { nil }
+	file_unb              UnbFile
 	vue                   VueView
 	has_options           bool
 	options               []json2.Any
@@ -288,6 +367,7 @@ fn (mut c Checker) vue_wrap_save(base string) VueWrapSaved {
 		file_code_paths:       c.file_code_paths
 		file_code_paths_built: c.file_code_paths_built
 		file_scopes:           c.file_scopes
+		file_unb:              c.file_unb
 		vue:                   c.vue
 		has_options:           base in c.options
 		options:               c.options[base] or { []json2.Any{} }
@@ -305,6 +385,7 @@ fn (mut c Checker) vue_wrap_restore(base string, saved VueWrapSaved) {
 	c.file_code_paths = saved.file_code_paths
 	c.file_code_paths_built = saved.file_code_paths_built
 	c.file_scopes = saved.file_scopes
+	c.file_unb = saved.file_unb
 	c.vue = saved.vue
 	c.vue_wrap_core = false
 	c.vue_wrap_roots = map[u64]bool{}
@@ -477,6 +558,9 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		map[int][]int{}
 	}
 	html_quotes := if rule == vue_quote_props { c.vue_wrap_html_quotes() } else { map[int]u8{} }
+	// The rules of eslint-plugin-unicorn that run on the template too (vue_wrap_template).
+	own := w.base == rule
+	containers := if own { c.vue_wrap_containers() } else { map[int]int{} }
 	mut out := []Finding{}
 	for ws in snippets {
 		s := &doc.snippets[ws.snippet]
@@ -518,6 +602,11 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 			parent: -1
 		}
 		es.visit << false
+		container := containers[ws.snippet] or { -1 }
+		if container >= 0 {
+			es.foreign = map[int]string{}
+			es.foreign[inert] = vue_wrap_parent_type(doc, container)
+		}
 		tokens, code := cached.tokens, cached.code
 		// The tokens of the template in the snippet: a report outside them is on the wrapper.
 		content_start := if tokens.all.len > 0 { tokens.all[0].start } else { 0 }
@@ -533,12 +622,17 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.file_code_paths = codepath.Analysis{}
 		c.file_code_paths_built = false
 		c.file_scopes = unsafe { nil }
+		c.file_unb = UnbFile{}
 		c.vue = VueView{}
 		c.vue_wrap_core = core
 		c.vue_wrap_roots = roots
 		c.vue_wrap_text = VueWrapText{
-			file:    doc.src
-			snippet: s
+			file:          doc.src
+			snippet:       s
+			container:     if container >= 0 { doc.src[doc.nodes[container].start] } else { u8(0) }
+			global_scope:  own
+			program_start: doc.script.program_start
+			program_end:   doc.script.program_end
 		}
 		c.options[w.base] = options
 		mut found := []Finding{}

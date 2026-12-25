@@ -1,7 +1,7 @@
 module svelte
 
 fn test_extract_empty_script() {
-	sc := split_document('<script lang="javascript"></script>\n\n<style lang="scss"></style>\n')
+	sc := split_document('<script lang="javascript"></script>\n\n<style lang="scss"></style>\n', true)
 	assert sc.blocks.len == 2
 	assert sc.blocks[0].content_s == 26
 	assert sc.blocks[0].content_e == 26

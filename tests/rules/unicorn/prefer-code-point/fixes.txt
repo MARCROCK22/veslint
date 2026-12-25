@@ -10,3 +10,11 @@ tests/rules/unicorn/prefer-code-point/cases.ts:21:18	unicorn/prefer-code-point	e
 tests/rules/unicorn/prefer-code-point/cases.ts:22:25	unicorn/prefer-code-point	error/charCodeAt	Prefer `String#codePointAt()` over `String#charCodeAt()`.	end	22	35
 tests/rules/unicorn/prefer-code-point/cases.ts:23:18	unicorn/prefer-code-point	error/charCodeAt	Prefer `String#codePointAt()` over `String#charCodeAt()`.	suggestion	suggestion/codePointAt	Use `String#codePointAt()`.	730	740	codePointAt	end	23	28
 tests/rules/unicorn/prefer-code-point/cases.ts:24:18	unicorn/prefer-code-point	error/charCodeAt	Prefer `String#codePointAt()` over `String#charCodeAt()`.	suggestion	suggestion/codePointAt	Use `String#codePointAt()`.	771	781	codePointAt	end	24	28
+tests/rules/unicorn/prefer-code-point/cases.ts:27:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	end	27	20
+tests/rules/unicorn/prefer-code-point/cases.ts:28:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	end	28	20
+tests/rules/unicorn/prefer-code-point/cases.ts:29:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	end	29	20
+tests/rules/unicorn/prefer-code-point/cases.ts:30:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	end	30	20
+tests/rules/unicorn/prefer-code-point/cases.ts:31:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	suggestion	suggestion/fromCodePoint	Use `String.fromCodePoint()`.	1023	1035	fromCodePoint	end	31	20
+tests/rules/unicorn/prefer-code-point/cases.ts:32:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	suggestion	suggestion/fromCodePoint	Use `String.fromCodePoint()`.	1053	1065	fromCodePoint	end	32	20
+tests/rules/unicorn/prefer-code-point/cases.ts:33:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	end	33	20
+tests/rules/unicorn/prefer-code-point/cases.ts:34:8	unicorn/prefer-code-point	error/fromCharCode	Prefer `String.fromCodePoint()` over `String.fromCharCode()`.	suggestion	suggestion/fromCodePoint	Use `String.fromCodePoint()`.	1126	1138	fromCodePoint	end	34	20

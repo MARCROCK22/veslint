@@ -98,8 +98,9 @@ fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 			}
 			key := node_key(node.ts)
 			if previous := c.file_es_by_ts[key] {
-				// The child made from the same node replaces its parent.
-				if t.nodes[i].parent != previous {
+				// The child made from the same node replaces its parent, but for the last text of a
+				// template literal.
+				if node.parent != previous || node.typ == .template_element {
 					continue
 				}
 			}

@@ -10,3 +10,11 @@ tests/rules/unicorn/no-await-expression-member/cases.ts:15:41	unicorn/no-await-e
 tests/rules/unicorn/no-await-expression-member/cases.ts:16:23	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
 tests/rules/unicorn/no-await-expression-member/cases.ts:17:43	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
 tests/rules/unicorn/no-await-expression-member/cases.ts:18:69	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:29:31	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:30:34	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:31:33	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:32:38	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:33:29	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:34:48	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:38:44	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.
+tests/rules/unicorn/no-await-expression-member/cases.ts:39:47	unicorn/no-await-expression-member	no-await-expression-member	Do not access a member directly from an await expression.

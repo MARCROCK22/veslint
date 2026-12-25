@@ -1,7 +1,6 @@
 module svelte_compiler
 
-import math
-import strconv
+import svelte
 
 // Helpers of src/compiler/utils/ast.js, is-reference and src/utils.js.
 
@@ -164,13 +163,13 @@ fn (t &Tree) unwrap_optional(node int) int {
 	return if t.typ(node) == 'ChainExpression' { t.get(node, .expression) } else { node }
 }
 
-// has_await_expression: an `await` outside nested functions.
+// has_await_expression: an `await` (or a `for await`) outside nested functions.
 fn (t &Tree) has_await_expression(node int) bool {
 	if node < 0 {
 		return false
 	}
 	typ := t.typ(node)
-	if typ == 'AwaitExpression' {
+	if typ == 'AwaitExpression' || (typ == 'ForOfStatement' && t.flag(node, .await_)) {
 		return true
 	}
 	if typ in ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'] {
@@ -198,7 +197,7 @@ fn (t &Tree) get_name(node int) ?string {
 fn (t &Tree) lit_string(node int) string {
 	return match t.lit_kind(node) {
 		.string { t.text(node, .value) }
-		.number { js_number_string(t.lit_num(node)) }
+		.number { svelte.js_number_string(t.lit_num(node)) }
 		.boolean {
 			if t.flag(node, .value) { 'true' } else { 'false' }
 		}
@@ -290,7 +289,16 @@ fn is_rune(name string) bool {
 }
 
 fn is_state_creation_rune(name string) bool {
-	return name in ['$state', '$state.raw', '$derived', '$derived.by']
+	return name in state_creation_runes
+}
+
+// is_derived_rune: `$derived`, `$derived.by` or `$derived.deep`.
+fn is_derived_rune(name string) bool {
+	return is_state_creation_rune(name) && name.starts_with('$derived')
+}
+
+fn max_int(a int, b int) int {
+	return if a > b { a } else { b }
 }
 
 fn is_reserved(word string) bool {
@@ -320,41 +328,4 @@ fn (t &Tree) is_custom_element_node(node int) bool {
 // is_component_node (nodes.js).
 fn (t &Tree) is_component_node(node int) bool {
 	return t.typ(node) in ['Component', 'SvelteComponent', 'SvelteSelf']
-}
-
-// js_number_string ports ECMAScript Number::toString(10) from the shortest digits that keep the
-// value (as rules/literals.v js_number_to_string).
-fn js_number_string(x f64) string {
-	if math.is_nan(x) {
-		return 'NaN'
-	}
-	if x == 0 {
-		return '0'
-	}
-	if x < 0 {
-		return '-' + js_number_string(-x)
-	}
-	if math.is_inf(x, 1) {
-		return 'Infinity'
-	}
-	sci := strconv.ftoa_64(x)
-	mantissa, exponent := sci.split_once('e') or { return sci }
-	digits := mantissa.replace('.', '')
-	k := digits.len
-	n := exponent.int() + 1
-	if k <= n && n <= 21 {
-		return digits + '0'.repeat(n - k)
-	}
-	if 0 < n && n <= 21 {
-		return '${digits[..n]}.${digits[n..]}'
-	}
-	if -6 < n && n <= 0 {
-		return '0.${'0'.repeat(-n)}${digits}'
-	}
-	sign := if n - 1 < 0 { '-' } else { '+' }
-	e := math.abs(n - 1)
-	if k == 1 {
-		return '${digits}e${sign}${e}'
-	}
-	return '${digits[..1]}.${digits[1..]}e${sign}${e}'
 }

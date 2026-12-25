@@ -4,8 +4,8 @@ module jsregexp
 // set of code points and of strings that are not one code point; ignoring case, every operand gets
 // the code points of the case classes of its members before the operations, which gives the same as
 // MaybeSimpleCaseFolding of the specification. V8, which this follows, does not do it for `\p{ASCII}`
-// nor for the strings of one character of `\q{…}`. There is no data for the properties of strings
-// (`\p{RGI_Emoji}`): compiling a pattern with one fails.
+// nor for the strings of one character of `\q{…}`, which it only folds. There is no data for the
+// properties of strings (`\p{RGI_Emoji}`): compiling a pattern with one fails.
 
 struct RxClassSet {
 mut:
@@ -113,8 +113,9 @@ fn (mut p RxParser) class_v_strings() RxClassSet {
 		p.pos++
 		if c == `|` || c == `}` {
 			if text.len == 1 {
-				// V8 does not add the case classes of a string of one character.
-				set.ranges << [text[0], text[0]]
+				// V8 folds a string of one character and does not add its case class.
+				c1 := if p.icase { rx_simple_fold(text[0]) } else { text[0] }
+				set.ranges << [c1, c1]
 			} else {
 				set.strings << text
 			}

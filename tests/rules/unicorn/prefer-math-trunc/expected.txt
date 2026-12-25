@@ -18,3 +18,5 @@ tests/rules/unicorn/prefer-math-trunc/cases.ts:34:12	unicorn/prefer-math-trunc	e
 tests/rules/unicorn/prefer-math-trunc/cases.ts:35:12	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.
 tests/rules/unicorn/prefer-math-trunc/cases.ts:36:12	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.
 tests/rules/unicorn/prefer-math-trunc/cases.ts:37:12	unicorn/prefer-math-trunc	error-bitwise	Use `Math.trunc` instead of `| 0`.
+tests/rules/unicorn/prefer-math-trunc/cases.ts:47:2	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.
+tests/rules/unicorn/prefer-math-trunc/cases.ts:48:2	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.

@@ -11,6 +11,7 @@ tests/rules/unicorn/prefer-switch/cases.ts:123:1	unicorn/prefer-switch	prefer-sw
 tests/rules/unicorn/prefer-switch/cases.ts:130:1	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
 tests/rules/unicorn/prefer-switch/cases.ts:137:1	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
 tests/rules/unicorn/prefer-switch/cases.ts:144:1	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
+tests/rules/unicorn/prefer-switch/cases.ts:163:2	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
 tests/rules/unicorn/prefer-switch/do-nothing/cases.ts:9:1	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
 tests/rules/unicorn/prefer-switch/do-nothing/cases.ts:18:1	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.
 tests/rules/unicorn/prefer-switch/do-nothing/cases.ts:22:3	unicorn/prefer-switch	prefer-switch	Use `switch` instead of multiple `else-if`.

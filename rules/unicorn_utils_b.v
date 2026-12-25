@@ -6,6 +6,7 @@ import jsregexp
 import regexpp
 import treesitter
 import tsgo { SignatureResponse, SymbolResponse, TypeResponse, handle_index, handle_path }
+import vue
 
 // Helpers of eslint-plugin-unicorn 81.0.2 (rules/utils, rules/fix, rules/ast and rules/shared), with
 // those of unicorn_utils.v, unicorn_utils_types.v and unicorn_utils_c.v. Offsets are bytes of the
@@ -46,7 +47,7 @@ fn (c &Checker) unb_is_disable_or_enable_directive(comment SourceToken) bool {
 		return false
 	}
 	// A multi-line `eslint-disable-line` is a problem, not a directive.
-	if label == 'eslint-disable-line' && c.src[comment.start..comment.end].contains_any('\n\r  ') {
+	if label == 'eslint-disable-line' && es_has_line_break(c.src[comment.start..comment.end]) {
 		return false
 	}
 	return true
@@ -108,6 +109,34 @@ fn (c &Checker) unb_linebreak() string {
 	return '\n'
 }
 
+// unb_template_snippet is the piece of a Vue template the rule runs on (checkVueTemplate), none when it
+// runs on the file. There getTokenStore(context, node) is not the sourceCode.
+fn (c &Checker) unb_template_snippet() ?&vue.Snippet {
+	if c.vue_wrap_text.snippet == unsafe { nil } {
+		return none
+	}
+	return c.vue_wrap_text.snippet
+}
+
+// unb_is_in_vue_template_statement ports isInVueTemplateStatement: the node is in a statement of the
+// template (of an `@event`, or of the body of a function), where the fixers do not go.
+fn (c &Checker) unb_is_in_vue_template_statement(t &estree.EsTree, node int) bool {
+	if c.vue_wrap_text.snippet == unsafe { nil } {
+		return false
+	}
+	mut current := node
+	for current >= 0 {
+		if t.typ(current) == .block_statement {
+			return true
+		}
+		current = t.nodes[current].parent
+		if name := t.foreign[current] {
+			return name == 'VOnExpression'
+		}
+	}
+	return false
+}
+
 // unb_needs_semicolon ports needsSemicolon (utils/needs-semicolon.js): whether code that
 // starts with `code` and goes right after the token `before` needs a `;` first. An empty `code`
 // never does; none is any code.
@@ -121,6 +150,16 @@ fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, befo
 	value := c.token_text(token)
 	if token.kind == .punctuator && value == ';' {
 		return false
+	}
+	if s := c.unb_template_snippet() {
+		// The nodes of a Vue template are not in the Program: the node at a token of it is the Program
+		// itself, if its range has the token (a template between two scripts), or none.
+		at := s.file_offset(token.start)
+		return c.vue_wrap_text.program_start <= at && at < c.vue_wrap_text.program_end
+			&& ((token.kind == .punctuator && value in [']', ')'])
+				|| token.kind in [.string_, .null_, .boolean, .numeric, .regular_expression,
+					.identifier]
+				|| (token.kind == .template && value.ends_with('`')))
 	}
 	// Parser wrapper tokens have no node.
 	last_block := un_node_by_range_index(t, token.start) or { return false }
@@ -442,7 +481,8 @@ fn (c &Checker) unb_switch_call_to_new(t &estree.EsTree, tokens &SourceTokens, n
 // when the parser has no program (LanguageOptions.type_information) or tsgo has no type for it.
 // The rule must not be in untyped_rules.
 fn (mut c Checker) unb_type_of(t &estree.EsTree, node int, abs_path string, mut stats Stats) ?TypeResponse {
-	if !c.scope_setup.type_information {
+	// TypeScript has no type for the expressions of a Vue template.
+	if !c.scope_setup.type_information || c.vue_wrap_text.snippet != unsafe { nil } {
 		return none
 	}
 	ts := t.ts_node(node) or { return none }
@@ -990,6 +1030,18 @@ fn (c &Checker) unb_should_add_parens_to_expression_statement_expression(t &estr
 		&& c.unb_starts_with_declaration_like_token(t, tokens, node)
 }
 
+// unb_is_in_svelte_text is isSvelteTextInterpolation(node.parent): the node is the expression of a
+// `{expression}` in the text of a .svelte file.
+fn (c &Checker) unb_is_in_svelte_text(t &estree.EsTree, node int) bool {
+	if !c.is_svelte() || (t.foreign[t.nodes[node].parent] or { '' }) != 'SvelteMustacheTag' {
+		return false
+	}
+	doc := c.svelte.doc
+	tag := &doc.nodes[doc.lint_parents[t.nodes[node].start] or { return false }]
+	return tag.kind == 'text' && (tag.parent < 0
+		|| doc.nodes[tag.parent].typ !in [.attribute, .style_directive])
+}
+
 // unb_should_add_parens_to_expression_start ports shouldAddParenthesesToExpressionStart: moving
 // `expression` to where `replacement` is would expose a block or declaration prefix (`let [` in a
 // `for` initializer too). A `-1` replacement is the expression itself.
@@ -1006,6 +1058,11 @@ fn (c &Checker) unb_should_add_parens_to_expression_start(t &estree.EsTree, toke
 			return false
 		}
 		parent := t.nodes[node].parent
+		if starts_with_regexp && c.unb_is_in_svelte_text(t, node) {
+			// `{/a/.test(b)}` would close a block.
+			before := tokens.before(t.nodes[node].start, true) or { return true }
+			return !before.is_comment()
+		}
 		if t.typ(parent) == .arrow_function_expression && t.node(parent, .body) or { -1 } == node {
 			return value == '{'
 		}
@@ -5500,6 +5557,9 @@ fn (mut c Checker) unb_is_boolean_ts_type(t TypeResponse) !bool {
 
 // unb_symbol_at ports checker.getSymbolAtLocation for a node of the file.
 fn (mut c Checker) unb_symbol_at(t &estree.EsTree, node int, mut ctx UnbTypeContext) ?SymbolResponse {
+	if c.vue_wrap_text.snippet != unsafe { nil } {
+		return none
+	}
 	ts := t.ts_node(node)?
 	c.resolve_node_types([ts], ctx.abs_path, mut ctx.stats) or { return none }
 	symbols := c.name_symbols([c.nodes.handle(node_key(ts))?]) or { return none }
@@ -6573,7 +6633,8 @@ fn unb_should_add_parens_to_await_argument(t &estree.EsTree, node int) bool {
 }
 
 // unb_sibling ports getSiblingNode (utils/get-sibling-node.js): the node `offset` places away in
-// the first list of its parent that holds it, -1 for none.
+// the first list of its parent that holds it, -1 for none. In a .svelte file each <script> is a parent
+// of its own, and a statement that wraps the template's code is beside none.
 fn unb_sibling(t &estree.EsTree, node int, offset int) int {
 	parent := t.nodes[node].parent
 	if parent < 0 {
@@ -6584,10 +6645,21 @@ fn unb_sibling(t &estree.EsTree, node int, offset int) int {
 		index := list.index(node)
 		if index >= 0 {
 			next := index + offset
-			return if next >= 0 && next < list.len { list[next] } else { -1 }
+			return if next >= 0 && next < list.len && t.in_one_list(node, list[next]) {
+				list[next]
+			} else {
+				-1
+			}
 		}
 	}
 	return -1
+}
+
+// unb_is_in_program: the parent of the node is the Program (`node.parent.type === 'Program'`). In a
+// .svelte file it is never so: a statement of a <script> is in a SvelteScriptElement.
+fn unb_is_in_program(t &estree.EsTree, node int) bool {
+	parent := t.nodes[node].parent
+	return parent >= 0 && t.typ(parent) == .program && t.statement_owners.len == 0
 }
 
 // unb_last_trailing_comment_on_same_line ports getLastTrailingCommentOnSameLine (utils/
@@ -6608,7 +6680,7 @@ fn (c &Checker) unb_last_trailing_comment_on_same_line(t &estree.EsTree, tokens 
 // unb_is_const_enum_reference ports isConstEnumReference (utils/is-const-enum-reference.js): with
 // type information, the node references a `const enum` (through an alias).
 fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
-	if !c.scope_setup.type_information {
+	if !c.scope_setup.type_information || c.vue_wrap_text.snippet != unsafe { nil } {
 		return false
 	}
 	ts := t.ts_node(node) or { return false }
@@ -6636,15 +6708,21 @@ fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut c
 struct UnbMinimalOptions {
 	check_varying_base           bool
 	check_computed_member_access bool
+	check_nested_ternaries       bool // only of prefer-ternary
 }
 
 // unb_minimal_options reads the options object of minimalTernaryOptionsSchema (its defaults are
 // false).
 fn unb_minimal_options(rule string, options []json2.Any) !UnbMinimalOptions {
-	o := option_object(rule, options, ['checkVaryingBase', 'checkComputedMemberAccess'])!
+	mut names_ := ['checkVaryingBase', 'checkComputedMemberAccess']
+	if rule == unicorn_prefer_ternary {
+		names_ << 'checkNestedTernaries'
+	}
+	o := option_object(rule, options, names_)!
 	return UnbMinimalOptions{
 		check_varying_base:           o.bool_value('checkVaryingBase')!
 		check_computed_member_access: o.bool_value('checkComputedMemberAccess')!
+		check_nested_ternaries:       o.bool_value('checkNestedTernaries')!
 	}
 }
 

@@ -6,3 +6,8 @@ tests/rules/unicorn/require-module-attributes/cases.ts:6:33	unicorn/require-modu
 tests/rules/unicorn/require-module-attributes/cases.ts:7:29	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	fix	222	226	 	end	7	31
 tests/rules/unicorn/require-module-attributes/cases.ts:8:37	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	fix	255	269	    	end	8	39
 tests/rules/unicorn/require-module-attributes/cases.ts:9:37	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	fix	302	311	 	end	9	39
+tests/rules/unicorn/require-module-attributes/cases.ts:17:26	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	fix	638	656	    	end	17	28
+tests/rules/unicorn/require-module-attributes/cases.ts:18:26	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	fix	670	688	    	end	18	28
+tests/rules/unicorn/require-module-attributes/cases.ts:20:50	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	end	20	52
+tests/rules/unicorn/require-module-attributes/cases.ts:21:36	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	end	21	38
+tests/rules/unicorn/require-module-attributes/cases.ts:22:35	unicorn/require-module-attributes	require-module-attributes	import expression with empty attribute list is not allowed.	end	22	37
