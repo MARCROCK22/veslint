@@ -35,8 +35,13 @@ tests/rules/unicorn/no-error-property-assignment/cases.ts:96:5	unicorn/no-error-
 tests/rules/unicorn/no-error-property-assignment/cases.ts:104:20	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
 tests/rules/unicorn/no-error-property-assignment/cases.ts:109:20	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
 tests/rules/unicorn/no-error-property-assignment/cases.ts:111:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
-tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:3:10	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
-tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:12:10	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
-tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:19:62	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:7:11	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:12:11	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `stack` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:21:11	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `stack` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:25:62	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
 tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:3:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
-tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:12:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:7:9	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:9:7	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:12:9	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `stack` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:18:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:21:9	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `stack` on a built-in error.
