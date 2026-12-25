@@ -65,7 +65,7 @@ fn (mut c Checker) lint_object_shorthand(root C.vt_node, abs_path string, mut st
 			methods_with_super[node_key(method)] = true
 		}
 	}
-	for object in c.nodes_of_kinds(root, ['object'], []) {
+	for object in c.nodes_of_kinds(root, ['object'], []).filter(!is_import_attributes(it)) {
 		stats.checked++
 		properties := named_children(object).filter(node_kind(it) in ['pair', 'method_definition',
 			'shorthand_property_identifier', 'spread_element'])
