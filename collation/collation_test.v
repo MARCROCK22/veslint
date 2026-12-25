@@ -325,3 +325,20 @@ fn test_the_error_of_a_locale() {
 		assert new_collator(locales.split(',')).range_error == message, locales
 	}
 }
+
+// What Node answers where the order of ICU depends on where the comparison starts and on its table for Latin.
+fn test_pairs_that_are_not_in_one_order() {
+	for locale, pairs in {
+		'tr':      [['Ç', 'ć\u0327', '1'], ['ç\u035e', 'Ĉ\u0327\u093c', '1'], ['ć\u0327', 'd', '-1']]
+		'az':      [['Ç', 'ć\u0327', '1']]
+		'de':      [['Ç', 'ć\u0327', '-1']]
+		'en-u-kn': [['𝟎𝟎', '𝟎', '1'], ['𝟎𝟎', '0', '0'], ['𝟎', '0', '0'], ['००', '०', '0']]
+		'da-u-kn': [['००', '०', '1'], ['00', '0', '0']]
+		'ja-u-kn': [['８３', '８Z', '1'], ['８３', '９', '1'], ['००', '०', '1']]
+	} {
+		collator := new_collator([locale])
+		for pair in pairs {
+			assert collator.compare(pair[0], pair[1]).str() == pair[2], '${locale}: ${pair}'
+		}
+	}
+}

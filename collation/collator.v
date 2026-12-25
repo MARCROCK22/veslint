@@ -240,6 +240,13 @@ fn (c &Collator) fast_mapping(elements []u64) ?[]u64 {
 	mut primaries := []u64{cap: 2}
 	for element in used {
 		primary := element >> primary_shift
+		if primary == 0 {
+			// The accent of a letter.
+			if primaries[0] < numeric_primary || (element >> 16) & 0xffff == 0 {
+				return none
+			}
+			continue
+		}
 		// The table ends with the Latin letters.
 		if primary >= tables().single(0x3b1)[0] >> primary_shift {
 			return none
@@ -247,9 +254,7 @@ fn (c &Collator) fast_mapping(elements []u64) ?[]u64 {
 		if primary < numeric_primary && (element & 0xffffc000) != (common_st & 0xffffc000) {
 			return none
 		}
-		if primary != 0 {
-			primaries << primary
-		}
+		primaries << primary
 	}
 	if primaries.len == 2 && (primaries[0] < numeric_primary) != (primaries[1] < numeric_primary) {
 		return none
