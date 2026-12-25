@@ -58,6 +58,10 @@ tests/rules/unicorn/prefer-at/cases.ts:130:5	unicorn/prefer-at	get-last-function
 tests/rules/unicorn/prefer-at/cases.ts:131:12	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
 tests/rules/unicorn/prefer-at/cases.ts:133:1	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
 tests/rules/unicorn/prefer-at/cases.ts:134:30	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:5:26	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:8:51	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:11:66	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:14:86	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
 tests/rules/unicorn/prefer-at/options/cases.ts:14:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
 tests/rules/unicorn/prefer-at/options/cases.ts:15:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
 tests/rules/unicorn/prefer-at/options/cases.ts:16:12	unicorn/prefer-at	index	Prefer `.at(…)` over index access.

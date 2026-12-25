@@ -23,6 +23,8 @@ tests/rules/unicorn/prefer-array-from-range/cases.ts:36:11	unicorn/prefer-array-
 tests/rules/unicorn/prefer-array-from-range/cases.ts:37:20	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
 tests/rules/unicorn/prefer-array-from-range/cases.ts:38:29	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
 tests/rules/unicorn/prefer-array-from-range/cases.ts:53:5	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
+tests/rules/unicorn/prefer-array-from-range/node-tests/cases.ts:3:7	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
+tests/rules/unicorn/prefer-array-from-range/node-tests/cases.ts:4:8	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
 tests/rules/unicorn/prefer-array-from-range/svelte/cases.svelte:2:27	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
 tests/rules/unicorn/prefer-array-from-range/svelte/cases.svelte:7:17	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.
 tests/rules/unicorn/prefer-array-from-range/svelte/cases.svelte:10:18	unicorn/prefer-array-from-range	prefer-array-from-range	Prefer `Array.from({length}, …)` when creating range arrays.

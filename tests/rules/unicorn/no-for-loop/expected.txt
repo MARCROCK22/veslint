@@ -39,6 +39,11 @@ tests/rules/unicorn/no-for-loop/cases.ts:153:1	unicorn/no-for-loop	no-for-loop	U
 tests/rules/unicorn/no-for-loop/cases.ts:157:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/cases.ts:160:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/cases.ts:164:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:5:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:14:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:17:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:20:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:23:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:3:5	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:12:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:16:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.

@@ -22,6 +22,9 @@ tests/rules/unicorn/prefer-array-iterable-methods/cases.ts:29:49	unicorn/prefer-
 tests/rules/unicorn/prefer-array-iterable-methods/cases.ts:30:56	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
 tests/rules/unicorn/prefer-array-iterable-methods/cases.ts:46:37	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
 tests/rules/unicorn/prefer-array-iterable-methods/cases.ts:49:31	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
+tests/rules/unicorn/prefer-array-iterable-methods/node-tests/cases.ts:5:57	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
+tests/rules/unicorn/prefer-array-iterable-methods/node-tests/cases.ts:6:44	unicorn/prefer-array-iterable-methods	unused-value	Prefer `Array#keys()` over `Array#entries()` when the value is unused.
+tests/rules/unicorn/prefer-array-iterable-methods/node-tests/cases.ts:7:77	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
 tests/rules/unicorn/prefer-array-iterable-methods/svelte/cases.svelte:3:39	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.
 tests/rules/unicorn/prefer-array-iterable-methods/svelte/cases.svelte:8:38	unicorn/prefer-array-iterable-methods	unused-value	Prefer `Array#keys()` over `Array#entries()` when the value is unused.
 tests/rules/unicorn/prefer-array-iterable-methods/svelte/cases.svelte:12:62	unicorn/prefer-array-iterable-methods	unused-index	Prefer iterating the array directly over `Array#entries()` when the index is unused.

@@ -39,6 +39,11 @@ tests/rules/unicorn/no-for-loop/cases.ts:153:1	unicorn/no-for-loop	no-for-loop	U
 tests/rules/unicorn/no-for-loop/cases.ts:157:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	157	43
 tests/rules/unicorn/no-for-loop/cases.ts:160:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	4161	4227	const element of array) {\n  	end	160	39
 tests/rules/unicorn/no-for-loop/cases.ts:164:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	164	39
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:5:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	145	252	const element of array) {\n    calls.push(0) // keep\n    ;	end	5	53
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:14:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	14	140
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:17:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	17	140
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:20:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	20	140
+tests/rules/unicorn/no-for-loop/node-tests/cases.ts:23:90	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	end	23	140
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:3:5	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	79	141	const element of array) {\n      console.log(element	end	3	43
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:12:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	269	331	const [i, item] of items.entries()) {	end	12	41
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:16:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	369	425	const element of own) {\n    console.log(element	end	16	39
