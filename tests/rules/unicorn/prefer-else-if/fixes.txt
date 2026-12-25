@@ -1,0 +1,43 @@
+tests/rules/unicorn/prefer-else-if/cases.ts:9:1	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	289	289	else 	end	11	2
+tests/rules/unicorn/prefer-else-if/cases.ts:17:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	361	361	else 	end	19	3
+tests/rules/unicorn/prefer-else-if/cases.ts:25:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	433	433	else 	end	27	3
+tests/rules/unicorn/prefer-else-if/cases.ts:30:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	484	484	else 	end	30	19
+tests/rules/unicorn/prefer-else-if/cases.ts:31:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	503	503	else 	end	31	19
+tests/rules/unicorn/prefer-else-if/cases.ts:38:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	584	584	else 	end	42	3
+tests/rules/unicorn/prefer-else-if/cases.ts:69:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	870	870	else 	end	71	3
+tests/rules/unicorn/prefer-else-if/cases.ts:78:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	993	993	else 	end	80	3
+tests/rules/unicorn/prefer-else-if/cases.ts:96:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1160	1160	else 	end	98	3
+tests/rules/unicorn/prefer-else-if/cases.ts:101:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1212	1212	else 	end	101	25
+tests/rules/unicorn/prefer-else-if/cases.ts:102:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1237	1237	else 	end	102	19
+tests/rules/unicorn/prefer-else-if/cases.ts:103:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1256	1256	else 	end	103	17
+tests/rules/unicorn/prefer-else-if/cases.ts:104:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1273	1273	else 	end	104	18
+tests/rules/unicorn/prefer-else-if/cases.ts:105:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1291	1291	else 	end	105	20
+tests/rules/unicorn/prefer-else-if/cases.ts:106:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1311	1311	else 	end	106	22
+tests/rules/unicorn/prefer-else-if/cases.ts:107:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1333	1333	else 	end	107	20
+tests/rules/unicorn/prefer-else-if/cases.ts:110:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1379	1379	else 	end	110	22
+tests/rules/unicorn/prefer-else-if/cases.ts:117:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	1484	1484	else 	end	119	3
+tests/rules/unicorn/prefer-else-if/cases.ts:158:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	1991	1991	else 	end	160	3
+tests/rules/unicorn/prefer-else-if/cases.ts:163:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2061	2061	else 	end	163	29
+tests/rules/unicorn/prefer-else-if/cases.ts:166:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2127	2127	else 	end	166	28
+tests/rules/unicorn/prefer-else-if/cases.ts:178:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2357	2357	else 	end	180	3
+tests/rules/unicorn/prefer-else-if/cases.ts:186:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2423	2423	else 	end	186	21
+tests/rules/unicorn/prefer-else-if/cases.ts:195:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2549	2549	else 	end	195	24
+tests/rules/unicorn/prefer-else-if/cases.ts:198:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2601	2601	else 	end	198	25
+tests/rules/unicorn/prefer-else-if/cases.ts:201:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	2652	2652	else 	end	201	21
+tests/rules/unicorn/prefer-else-if/cases.ts:204:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	2690	2690	else 	end	204	21
+tests/rules/unicorn/prefer-else-if/cases.ts:225:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	2988	2988	else 	end	225	27
+tests/rules/unicorn/prefer-else-if/cases.ts:248:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	3534	3534	else 	end	248	28
+tests/rules/unicorn/prefer-else-if/cases.ts:253:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	end	253	19
+tests/rules/unicorn/prefer-else-if/cases.ts:258:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	end	258	19
+tests/rules/unicorn/prefer-else-if/cases.ts:263:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	3743	3743	else 	end	263	19
+tests/rules/unicorn/prefer-else-if/cases.ts:267:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	3810	3810	else 	end	267	19
+tests/rules/unicorn/prefer-else-if/cases.ts:280:4	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	4009	4009	else 	end	280	21
+tests/rules/unicorn/prefer-else-if/cases.ts:288:3	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	4104	4104	else 	end	288	20
+tests/rules/unicorn/prefer-else-if/cases.ts:292:3	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	4166	4166	else 	end	292	30
+tests/rules/unicorn/prefer-else-if/cases.ts:295:3	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	4223	4223	else 	end	295	21
+tests/rules/unicorn/prefer-else-if/crlf/cases.ts:7:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	77	77	else 	end	9	3
+tests/rules/unicorn/prefer-else-if/svelte/cases.svelte:23:5	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	311	311	else 	end	25	6
+tests/rules/unicorn/prefer-else-if/svelte/cases.svelte:29:52	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	405	405	else 	end	29	77
+tests/rules/unicorn/prefer-else-if/vue/cases.vue:6:1	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	67	67	else 	end	8	2
+tests/rules/unicorn/prefer-else-if/vue/cases.vue:11:1	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	fix	127	127	else 	end	13	2
+tests/rules/unicorn/prefer-else-if/vue/cases.vue:19:2	unicorn/prefer-else-if	prefer-else-if	Prefer `else if` over an adjacent `if` with a related condition.	suggestion	suggestion	Insert `else` before this `if`.	226	226	else 	end	21	3
