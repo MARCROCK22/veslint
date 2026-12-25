@@ -50,7 +50,7 @@ const jsonTypes = ['array', 'boolean', 'integer', 'null', 'number', 'object', 's
 const supported = new Set(['type', 'enum', 'const', 'maximum', 'minimum', 'properties', 'additionalProperties', 'required', 'items',
   'additionalItems', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'minProperties',
   'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum',
-  'dependencies', 'if', 'then', 'else']);
+  'dependencies', 'propertyNames', 'format', 'if', 'then', 'else']);
 const annotations = new Set(['description', 'title', '$defs', 'definitions',
   // Not a keyword: react-hooks/exhaustive-deps has this option beside `properties` too, and ajv
   // ignores it there.
@@ -90,6 +90,11 @@ export function checkSchema(schema, where, defaultOptions = undefined, valuePath
           if (!jsonTypes.includes(type)) {
             throw new Error(`${at}: unknown type ${JSON.stringify(type)}`);
           }
+        }
+        break;
+      case 'format':
+        if (value !== 'date') {
+          throw new Error(`${at}: rules/json_schema.v has only the format \`date\`, not ${JSON.stringify(value)}`);
         }
         break;
       case '$ref':
@@ -141,6 +146,7 @@ export function checkSchema(schema, where, defaultOptions = undefined, valuePath
       case 'else':
         checkSchema(value, at, defaultOptions, null);
         break;
+      case 'propertyNames':
       case 'not':
       case 'if':
         checkSchema(value, at, defaultOptions, null, true);

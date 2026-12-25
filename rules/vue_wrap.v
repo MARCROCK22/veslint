@@ -466,6 +466,30 @@ fn vue_wrap_tokens(doc &vue.Document, s &vue.Snippet, root C.vt_node) (&SourceTo
 	}, if code.len == 0 { s.code } else { code.bytestr() }
 }
 
+// vue_wrap_html_before: the token of the template that ends at `offset`, where the expression a rule
+// runs on starts, is one of HTML that is no punctuator: the `{{` of a mustache or the `=` of an attribute
+// without quotes (a quote is a punctuator).
+fn (c &Checker) vue_wrap_html_before(offset int) bool {
+	s := c.vue_wrap_text.snippet
+	if s == unsafe { nil } {
+		return false
+	}
+	at := s.file_offset(offset)
+	return at > 1 && at <= c.vue_wrap_text.file.len && (c.vue_wrap_text.file[at - 1] == `=`
+		|| c.vue_wrap_text.file[at - 2..at] == '{{')
+}
+
+// vue_wrap_html_after is the same of the token that starts at `offset`, where the expression ends: the
+// `}}` of a mustache or the `>` of the tag.
+fn (c &Checker) vue_wrap_html_after(offset int) bool {
+	s := c.vue_wrap_text.snippet
+	if s == unsafe { nil } {
+		return false
+	}
+	at := s.file_offset(offset)
+	return at < c.vue_wrap_text.file.len && c.vue_wrap_text.file[at] in [`}`, `>`]
+}
+
 // vue_wrap_conditional_tests are, by snippet, the expressions of the v-show, v-if and v-else-if
 // directives of the template, which vue/no-constant-condition checks as the tests of if
 // statements (its VDirectiveKey listener).
@@ -578,6 +602,8 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		[][2]int{}
 	}
 	core := !c.vue_wrap_stylistic()
+	untyped := core && (w.base.starts_with('@stylistic/')
+		|| w.base in [vue_wrap_array_bracket_newline, vue_wrap_array_element_newline])
 	extra_tests := if rule == vue_no_constant_condition {
 		c.vue_wrap_conditional_tests()
 	} else {
@@ -605,7 +631,8 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		}
 		mut visit := []bool{len: es.nodes.len}
 		for i in ws.visited {
-			if i < visit.len {
+			// ESLint core's rules of formatting have no listener of a TypeScript node.
+			if i < visit.len && !(untyped && es.nodes[i].typ.type_name().starts_with('TS')) {
 				visit[i] = true
 			}
 		}

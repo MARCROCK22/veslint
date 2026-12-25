@@ -210,6 +210,7 @@ lint_cases() { # rule files...
 		if [[ -n $group_key || -n $linter ]]; then
 			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
+			[[ $options != ', ]' ]] || options=']' # an options.json without any: []
 			# A rule that is not for CSS alone lints a .css file where the configuration has its language.
 			[[ -n $group_css ]] && linter+='"language": "css/css", '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
@@ -1071,8 +1072,12 @@ fi
 # tests/vue-lint/fixed (both pinned from ESLint by tests/vue-lint/pin.sh; tests/vue-lint/compare.sh
 # compares thousands of SFCs). The server answers what the command line prints for them, the
 # identifier mode reads their scripts, and a .vue file whose script is JavaScript is not linted.
+# The first run has an @stylistic/eslint-plugin, whose rules the wrappers of eslint-plugin-vue then
+# are, and the one with --fix none, so those of ESLint core, as when they were pinned.
 code=0
-(cd tests/vue-lint/fixtures && ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
+mkdir -p "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin"
+echo '{"version": "6.1.1"}' > "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin/package.json"
+(cd tests/vue-lint/fixtures && VESLINT_ESLINT_DIR=$TMP/vue-stylistic ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
 if [[ $code -eq 1 ]] && diff -u tests/vue-lint/expected.txt <(sed 's|^\./||' "$TMP/vue.out" | sorted); then
 	ok "Vue files: ESLint's problems, fixes and suggestions ($(wc -l < tests/vue-lint/expected.txt) lines)"
 else
@@ -1377,7 +1382,7 @@ cat > "$TMP/all.json" << 'JSON'
   "@typescript-eslint/return-await": [2, "in-try-catch"], "@typescript-eslint/no-misused-promises": [2],
   "@typescript-eslint/no-unsafe-argument": [2], "@typescript-eslint/no-unsafe-assignment": [2],
   "@typescript-eslint/no-unsafe-call": [2], "@typescript-eslint/no-unsafe-member-access": [2, {"allowOptionalChaining": false}],
-  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "@stylistic/indent-binary-ops": [1, 2]
+  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "quotes": [1, "double"]
 JSON
 # A rule whose schema needs options (tests/rules/required_options.json) gets those.
 python3 -c 'import json; [print(f", \"{r}\": {json.dumps([2, *o])}") for r, o in json.load(open("tests/rules/required_options.json")).items()]' >> "$TMP/all.json"
@@ -1468,7 +1473,7 @@ for ((n = 0; n < jobs_started; n++)); do
 	fi
 done
 if [[ $jobs_started -eq 0 ]]; then
-	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 		ok "--config with every rule on every fixture ($(wc -l < "$TMP/all.out") findings; each rule alone on them with VESLINT_MATRIX=1)"
 	else
 		ko "--config with every rule on every fixture (code $code)"
@@ -1481,7 +1486,7 @@ fi
 if [[ $jobs_started -eq 0 ]]; then
 	:
 elif [[ $code -eq 1 && $rerun_failed -eq 0 ]] && diff <(sort "$TMP/all.out") <(grep -vxF -f <(grep -v '^#' tests/rules/every.known.txt) "$TMP/per-rule.out" | sort) > /dev/null &&
-	grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 	ok "--config with every rule: the same findings as each --rule ($(wc -l < "$TMP/all.out"))"
 else
 	ko "--config with every rule (code $code)"
@@ -1518,9 +1523,10 @@ printf '{"rules": {"@typescript-eslint/no-for-in-array": ["error", {"anything": 
 # tests/config-errors below).
 expect_usage_error "--config rejects options for a rule that has none" \
 	'Value [{"anything":true}] should NOT have more than 0 items.' --config "$TMP/options.json" app.ts
-printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package.json"
+# Not package.json: the rules that read the closest one of a file would find it above the fixtures.
+printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package-specifier.json"
 expect_usage_error "--config rejects a package type specifier without its package" \
-	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package.json" app.ts
+	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package-specifier.json" app.ts
 printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allowStrings": true}]}}' > "$TMP/unknown.json"
 expect_usage_error "--config rejects unknown options" \
 	'Unexpected property "allowStrings". Expected properties: "allowAny", "allowArray", "allowBoolean", "allowNullish", "allowNumber", "allowRegExp", "allowNever", "allow".' --config "$TMP/unknown.json" app.ts

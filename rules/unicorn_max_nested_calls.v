@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import math
 import time
 
 // Port of the `unicorn/max-nested-calls` rule of eslint-plugin-unicorn 81.0.2, with its option (`max`).
@@ -18,9 +19,8 @@ const unmnc_boundary_types = [estree.NodeType.function_declaration, .function_ex
 fn unmnc_options(options []json2.Any) !int {
 	o := option_object(unicorn_max_nested_calls, options, ['max'])!
 	value := o.values['max'] or { return 3 }
-	if (value is i64 || value is int || value is f64) && value.f64() == f64(value.int())
-		&& value.int() >= 1 {
-		return value.int()
+	if json_kind(value) == .number && value.f64() >= 1 && value.f64() == math.floor(value.f64()) {
+		return sty_option_count(value)
 	}
 	return error('option `max` of `${unicorn_max_nested_calls}` must be an integer from 1 on')
 }

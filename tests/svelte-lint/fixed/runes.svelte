@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { writable } from "svelte/store";
 
-	interface Props {
+	interface Properties {
 	    "count"?: number;
 	    "items": string[];
 	    "title": string;
 	}
-	let { title, count = $bindable(0), items }: Props = $props();
+	let {title, count = $bindable(0), items}: Properties = $props();
 	const doubled = $derived(count * 2);
 	const total = $derived.by<number>(() => items.length + doubled);
 	let name = $state("world");

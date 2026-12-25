@@ -19,6 +19,7 @@ both-scripts-scope.vue:11:66	@stylistic/one-var-declaration-per-line	expectVarOn
 both-scripts-scope.vue:11:74	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	75
 both-scripts-scope.vue:12:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	12	30
 both-scripts-scope.vue:12:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	12	30
+both-scripts-scope.vue:12:14	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	end	12	15
 both-scripts-scope.vue:12:25	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	313	316	"ñ"	end	12	28
 both-scripts-scope.vue:14:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	328	328	\n	end	14	30
 both-scripts-scope.vue:14:14	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.	end	14	15
@@ -237,10 +238,14 @@ line-separator.vue:7:21	@stylistic/semi	missingSemi	Missing semicolon.	fix	122	1
 line-separator.vue:7:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	7	15
 line-separator.vue:9:10	@stylistic/eol-last	missing	Newline required at end of file but not found.	fix	132	132	\n
 setup-generic.vue:10:18	vue/prefer-use-template-ref	preferUseTemplateRef	Replace 'ref' with 'useTemplateRef'.	end	10	52
+setup-generic.vue:10:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	450	454	undefined	end	10	45
+setup-generic.vue:10:47	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	456	460	undefined	end	10	51
+setup-generic.vue:10:7	unicorn/name-replacements	replace	The variable `inputRef` should be named `inputReference`. A more descriptive name will do too.	end	10	15
 setup-generic.vue:11:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	479	480		end	11	18
 setup-generic.vue:11:18	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'mounted' found.	fix	480	487	"mounted"	end	11	58
 setup-generic.vue:11:18	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	11	27
 setup-generic.vue:11:28	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	11	43
+setup-generic.vue:11:28	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.	fix	490	512	element: HTMLElement) => element	end	11	43
 setup-generic.vue:11:48	@typescript-eslint/no-confusing-void-expression	invalidVoidExprArrow	Returning a void expression from an arrow function shorthand is forbidden. Please add braces to the arrow function.	fix	509	520	 { el.focus(); }	end	11	58
 setup-generic.vue:11:58	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	520	521		end	11	59
 setup-generic.vue:12:17	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	540	543	"a"	end	12	20
@@ -306,6 +311,7 @@ setup-generic.vue:7:51	vue/require-prop-comment	requireJSDocComment	The "other" 
 setup-generic.vue:7:62	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	275	276	\n	end	7	66
 setup-generic.vue:7:62	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	276	280	"size"	end	7	75
 setup-generic.vue:7:62	vue/require-prop-comment	requireJSDocComment	The "size" property should have a JSDoc comment.	end	7	75
+setup-generic.vue:7:7	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.	end	7	12
 setup-generic.vue:7:75	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	289	290		end	7	76
 setup-generic.vue:7:81	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	295	296	\n	end	7	82
 setup-generic.vue:7:81	vue/max-len	max	This line has a length of 94. Maximum allowed is 80.	end	7	95
@@ -315,6 +321,7 @@ setup-generic.vue:7:91	@stylistic/object-curly-spacing	unexpectedSpaceBefore	The
 setup-generic.vue:8:27	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	336	337		end	8	28
 setup-generic.vue:8:28	@typescript-eslint/prefer-function-type	functionTypeOverCallableType	Type literal only has a call signature, you should use a function type instead.	fix	335	368	(e: 'change', value: T) => void	end	8	57
 setup-generic.vue:8:28	vue/no-shadow-native-events	violation	Avoid shadowing the native event "change".	end	8	57
+setup-generic.vue:8:29	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	suggestion	rename	Rename to `error`.	338	339	error	suggestion	rename	Rename to `event`.	338	339	event	end	8	40
 setup-generic.vue:8:32	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	341	349	"change"	end	8	40
 setup-generic.vue:8:57	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	366	367		end	8	58
 setup-only-macros.vue:11:26	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<button>`), but no line breaks found.	fix	232	232	\n	end	11	26
@@ -333,6 +340,7 @@ setup-only-macros.vue:2:44	vue/no-unused-properties	unused	'count' of property f
 setup-only-macros.vue:2:44	vue/require-prop-comment	requireJSDocComment	The "count" property should have a JSDoc comment.	end	2	58
 setup-only-macros.vue:2:58	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	82	83		end	2	59
 setup-only-macros.vue:2:63	@stylistic/semi	missingSemi	Missing semicolon.	fix	87	87	;	end	3	1
+setup-only-macros.vue:2:7	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.	fix	31	141	properties = defineProps<{ title: string; count?: number }>()\nconst emit = defineEmits(['close'])\nlet local = properties	end	2	12
 setup-only-macros.vue:3:14	vue/define-emits-declaration	hasArg	Use type based declaration instead of runtime declaration.	end	3	36
 setup-only-macros.vue:3:27	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	114	121	"close"	end	3	34
 setup-only-macros.vue:3:27	vue/require-emit-validator	missing	Emit "close" should define at least its validator function.	end	3	34
@@ -361,6 +369,7 @@ single-script.vue:5:63	@stylistic/padded-blocks	missingPadBlock	Block must be pa
 single-script.vue:5:64	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	124	124	\n	end	5	65
 single-script.vue:6:20	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	145	148		end	6	23
 single-script.vue:6:20	@stylistic/semi	missingSemi	Missing semicolon.	fix	145	145	;	end	6	21
+single-script.vue:6:7	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.	fix	132	195	message = "hello"   \nlater()\nexport default { data() { return { msg: message	end	6	10
 single-script.vue:7:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	149	149	void 	suggestion	floatingFixAwait	Add await operator.	149	149	await 	end	7	8
 single-script.vue:7:8	@stylistic/semi	missingSemi	Missing semicolon.	fix	156	156	;	end	8	1
 single-script.vue:8:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	8	45
@@ -388,6 +397,103 @@ syntax-error-setup.vue:9:6	eslint	fatal	Parsing error: Variable declaration expe
 syntax-error.vue:3:19	eslint	fatal	Parsing error: Variable declaration expected.
 template-only.vue:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	1	1
 template-only.vue:2:20	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	30	33		end	2	23
+template-types.vue:10:1	@stylistic/max-len	max	This line has a length of 109. Maximum allowed is 80.	end	10	110
+template-types.vue:10:106	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	579	579	\n	end	10	106
+template-types.vue:10:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	473	473	\n	end	10	110
+template-types.vue:10:34	vue/comma-spacing	missing	A space is required after ','.	fix	508	508	 	end	10	35
+template-types.vue:10:44	vue/dot-notation	useDot	["a"] is better written in dot notation.	fix	516	521	.a	end	10	47
+template-types.vue:10:50	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	523	523	\n	end	10	50
+template-types.vue:10:64	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	537	538		end	10	65
+template-types.vue:10:81	vue/max-len	max	This line has a length of 109. Maximum allowed is 80.	end	10	110
+template-types.vue:10:98	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	571	572		end	10	99
+template-types.vue:11:1	@stylistic/max-len	max	This line has a length of 108. Maximum allowed is 80.	end	11	109
+template-types.vue:11:105	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	688	688	\n	end	11	105
+template-types.vue:11:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	583	583	\n	end	11	109
+template-types.vue:11:31	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	614	615		end	11	32
+template-types.vue:11:47	vue/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	629	630	\n	end	11	50
+template-types.vue:11:58	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	641	642		end	11	59
+template-types.vue:11:75	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	658	658	\n	end	11	75
+template-types.vue:11:81	vue/max-len	max	This line has a length of 108. Maximum allowed is 80.	end	11	109
+template-types.vue:11:94	vue/space-infix-ops	missingSpace	Operator '|' must be spaced.	fix	677	678	 | 	end	11	95
+template-types.vue:12:1	@stylistic/max-len	max	This line has a length of 110. Maximum allowed is 80.	end	12	111
+template-types.vue:12:101	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	793	794		end	12	102
+template-types.vue:12:107	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	799	799	\n	end	12	107
+template-types.vue:12:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	692	692	\n	end	12	111
+template-types.vue:12:30	vue/space-infix-ops	missingSpace	Operator '&' must be spaced.	fix	722	723	 & 	end	12	31
+template-types.vue:12:32	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	724	725		end	12	33
+template-types.vue:12:33	vue/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	725	726	'a'	end	12	37
+template-types.vue:12:37	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	729	730		end	12	38
+template-types.vue:12:44	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	736	736	\n	end	12	44
+template-types.vue:12:47	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	739	796	value as typeof value extends string ? {x:1} : { y: 2 }	end	12	48
+template-types.vue:12:81	vue/max-len	max	This line has a length of 110. Maximum allowed is 80.	end	12	111
+template-types.vue:12:88	vue/key-spacing	missingValue	Missing space before value for key 'x'.	fix	782	782	 	end	12	91
+template-types.vue:12:88	vue/quote-props	unquotedPropertyFound	Unquoted property 'x' found.	fix	780	781	"x"	end	12	91
+template-types.vue:12:96	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	788	789		end	12	97
+template-types.vue:12:97	vue/quote-props	unquotedPropertyFound	Unquoted property 'y' found.	fix	789	790	"y"	end	12	101
+template-types.vue:13:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	803	803	\n	end	19	39
+template-types.vue:14:23	vue/object-curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	832	839		end	14	24
+template-types.vue:15:7	vue/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	839	840	'a'	end	15	17
+template-types.vue:16:18	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	867	868		end	16	19
+template-types.vue:18:1	@stylistic/max-len	max	This line has a length of 88. Maximum allowed is 80.	end	18	89
+template-types.vue:18:13	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.	end	18	88
+template-types.vue:18:39	vue/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	918	918	\n	end	18	40
+template-types.vue:18:81	vue/max-len	max	This line has a length of 88. Maximum allowed is 80.	end	18	89
+template-types.vue:18:87	vue/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	965	965	\n	end	18	88
+template-types.vue:19:35	vue/multiline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	1002	1002	\n	end	19	35
+template-types.vue:19:4	vue/multiline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	971	971	\n	end	19	4
+template-types.vue:19:7	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	974	999	value satisfies unknown	end	19	8
+template-types.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+template-types.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
+template-types.vue:20:1	@stylistic/max-len	max	This line has a length of 88. Maximum allowed is 80.	end	20	89
+template-types.vue:20:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	20	89
+template-types.vue:20:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	1006	1006	\n	end	20	89
+template-types.vue:20:41	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1047	1048		end	20	42
+template-types.vue:20:42	vue/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	1048	1050	'id'	end	20	52
+template-types.vue:20:52	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1058	1059		end	20	53
+template-types.vue:20:59	vue/max-attributes-per-line	shouldBeOnNewLine	':key' should be on a new line.	fix	1064	1065	\n	end	20	73
+template-types.vue:20:74	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	1080	1080	\n	end	20	74
+template-types.vue:20:81	vue/max-len	max	This line has a length of 88. Maximum allowed is 80.	end	20	89
+template-types.vue:20:85	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	1091	1091	\n	end	20	85
+template-types.vue:6:1	@stylistic/max-len	max	This line has a length of 100. Maximum allowed is 80.	end	6	101
+template-types.vue:6:25	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	97	98		end	6	26
+template-types.vue:6:26	vue/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	98	99	'a'	end	6	35
+template-types.vue:6:35	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	107	108		end	6	36
+template-types.vue:6:59	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	131	131	\n	end	6	59
+template-types.vue:6:72	vue/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	144	145	"a"	end	6	82
+template-types.vue:6:81	vue/max-len	max	This line has a length of 100. Maximum allowed is 80.	end	6	101
+template-types.vue:6:83	vue/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	154	155	\n	end	6	84
+template-types.vue:6:83	vue/quote-props	unquotedPropertyFound	Unquoted property 'b' found.	fix	155	156	"b"	end	6	93
+template-types.vue:6:97	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	169	169	\n	end	6	97
+template-types.vue:7:1	@stylistic/max-len	max	This line has a length of 86. Maximum allowed is 80.	end	7	87
+template-types.vue:7:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	173	173	\n	end	7	87
+template-types.vue:7:31	vue/comma-spacing	missing	A space is required after ','.	fix	205	205	 	end	7	32
+template-types.vue:7:45	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	218	218	\n	end	7	45
+template-types.vue:7:81	vue/max-len	max	This line has a length of 86. Maximum allowed is 80.	end	7	87
+template-types.vue:7:83	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	256	256	\n	end	7	83
+template-types.vue:8:1	@stylistic/max-len	max	This line has a length of 100. Maximum allowed is 80.	end	8	101
+template-types.vue:8:25	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	285	286		end	8	26
+template-types.vue:8:26	vue/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	286	287	'a'	end	8	36
+template-types.vue:8:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	260	260	\n	end	8	101
+template-types.vue:8:37	vue/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	296	297	\n	end	8	38
+template-types.vue:8:37	vue/quote-props	unquotedPropertyFound	Unquoted property 'b' found.	fix	297	298	'b'	end	8	46
+template-types.vue:8:46	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	306	307		end	8	47
+template-types.vue:8:53	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	313	313	\n	end	8	53
+template-types.vue:8:67	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	327	328		end	8	68
+template-types.vue:8:81	vue/max-len	max	This line has a length of 100. Maximum allowed is 80.	end	8	101
+template-types.vue:8:89	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	349	350		end	8	90
+template-types.vue:8:97	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	357	357	\n	end	8	97
+template-types.vue:9:1	@stylistic/max-len	max	This line has a length of 111. Maximum allowed is 80.	end	9	112
+template-types.vue:9:108	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	469	469	\n	end	9	108
+template-types.vue:9:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	361	361	\n	end	9	112
+template-types.vue:9:34	vue/comma-spacing	missing	A space is required after ','.	fix	396	396	 	end	9	35
+template-types.vue:9:44	vue/arrow-spacing	expectedBefore	Missing space before =>.	fix	406	406	 	end	9	45
+template-types.vue:9:47	vue/arrow-spacing	expectedAfter	Missing space after =>.	fix	408	408	 	end	9	53
+template-types.vue:9:58	vue/comma-spacing	missing	A space is required after ','.	fix	420	420	 	end	9	59
+template-types.vue:9:63	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<p>`), but no line breaks found.	fix	424	424	\n	end	9	63
+template-types.vue:9:81	vue/max-len	max	This line has a length of 111. Maximum allowed is 80.	end	9	112
+template-types.vue:9:87	vue/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	448	449		end	9	88
+template-types.vue:9:88	vue/quote-props	unquotedPropertyFound	Unquoted property 'c' found.	fix	449	450	"c"	end	9	97
+template-types.vue:9:97	vue/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	458	459		end	9	98
 tsx-assertion.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	25
 tsx-assertion.vue:1:26	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
 tsx-assertion.vue:2:11	@typescript-eslint/consistent-type-assertions	as	Use 'as string' instead of '<string>'.	fix	36	58	(1 as unknown) as string	end	2	33
@@ -454,6 +560,7 @@ types.vue:22:14	@stylistic/multiline-ternary	expectedTestCons	Expected newline b
 types.vue:22:14	vue/no-ref-object-reactivity-loss	getValueInSameScope	Getting a value from the ref object in the same scope will cause the value to lose reactivity.	end	22	19
 types.vue:22:35	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	22	36
 types.vue:22:39	@stylistic/multiline-ternary	expectedConsAlt	Expected newline between consequent and alternate of ternary expression.	fix	485	486	\n	end	22	43
+types.vue:22:7	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `flag` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	end	22	11
 types.vue:23:16	@typescript-eslint/no-misused-promises	voidReturnArgument	Promise returned in function argument where a void return was expected.	end	25	2
 types.vue:23:2	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	23	3
 types.vue:23:26	@typescript-eslint/strict-void-return	asyncFunc	Async function used in a context where a void function is expected.	suggestion	suggestWrapInAsyncIIFE	Wrap the function body in an async IIFE.	510	552	 (n) => void (async () => {\n  await load(n + result);\n})()	end	23	28
@@ -551,6 +658,7 @@ unicorn-jsdoc-types.vue:9:24	unicorn/prefer-default-parameters	preferDefaultPara
 unicorn-jsdoc-types.vue:9:39	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	251	251	\n	end	10	3
 unicorn-jsdoc-types.vue:9:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	9	23
 unicorn-jsdoc-types.vue:9:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	9	23
+unicorn-not-typescript.vue:10:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	213	217	undefined	end	10	28
 unicorn-not-typescript.vue:10:29	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	218	219	\n	end	10	30
 unicorn-not-typescript.vue:12:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	14
 unicorn-not-typescript.vue:12:14	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	245	245	 	end	12	15

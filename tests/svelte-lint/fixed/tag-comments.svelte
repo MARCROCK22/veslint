@@ -1,7 +1,7 @@
 <script lang="ts">
 	// @ts-nocheck is after the first node of the document
-	const {name}: {name: string} = $props();
-	let open = $state(false); // eslint-disable-line prefer-const
+	const { name }: { name: string } = $props();
+	let isOpen = $state(false); // eslint-disable-line prefer-const
 </script>
 
 <button
@@ -39,7 +39,7 @@
  	b	
 
 `}
->{open
+>{isOpen
     ? "shown"
     : "hidden"}</button>
 <p>{/* tight too*/ name}{name /* FIXME */}</p>

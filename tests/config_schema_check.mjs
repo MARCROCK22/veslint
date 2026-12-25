@@ -25,7 +25,9 @@ if (JSON.stringify(Object.keys(schema.properties.rules.properties)) !== JSON.str
 }
 // ESLint's own ajv is made so (lib/shared/ajv.js), but for useDefaults, which changes the options.
 const ajv = new Ajv({ verbose: true, schemaId: 'auto', missingRefs: 'fail', unknownFormats: 'ignore' });
-const valid = ajv.compile(schema);
+// Every error: otherwise ajv nests the code of each property in that of the one before, too deep for
+// V8's parser with more than a thousand rules.
+const valid = new Ajv({ verbose: true, schemaId: 'auto', missingRefs: 'fail', unknownFormats: 'ignore', allErrors: true }).compile(schema);
 
 let checked = 0;
 let merged = 0;
