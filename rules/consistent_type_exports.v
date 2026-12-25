@@ -5,7 +5,7 @@ import time
 import tsgo { SymbolResponse }
 import treesitter { children, has_child_kind, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `consistent-type-exports` rule of typescript-eslint 8.72.2, with its option and its
+// Port of the `consistent-type-exports` rule of typescript-eslint 8.77.0, with its option and its
 // fixers.
 
 const cte_messages = {
@@ -18,7 +18,7 @@ const cte_messages = {
 // of a SourceFile.
 const cte_symbol_flag_alias = u32(2097152)
 const cte_symbol_flag_property = u32(4)
-const cte_kind_source_file = u32(308)
+const cte_kind_source_file = u32(307)
 
 struct CteOptions {
 	fix_mixed_exports_with_inline_type_specifier bool

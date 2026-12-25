@@ -3,8 +3,8 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-shadow-native-events` rule of eslint-plugin-vue 10.12.1 (no options), in a
-// .vue file: an event name that is a native DOM event (in lower case), declared by the `emits` of a
+// Port of the `vue/no-shadow-native-events` rule of eslint-plugin-vue 10.14.0 (no options), in a
+// .vue file: an event name that is a native DOM event (in camelCase), declared by the `emits` of a
 // Vue object or by defineEmits, or emitted (`this.$emit`, `emit`/`context.emit` of a setup's
 // context or of defineEmits' variable, `$emit` and that variable in the template).
 
@@ -146,7 +146,7 @@ fn (mut c Checker) vnsne_call(root C.vt_node, t &estree.EsTree, call int, ctx Vu
 // vnsne_verify_emit is verifyEmit on the name a call emits.
 fn (c &Checker) vnsne_verify_emit(t &estree.EsTree, call int, mut findings []Finding) {
 	name, node := vue_name_param(t, call) or { return }
-	if vue_js_to_lower(name) !in vue_dom_events {
+	if vue_camel_case(name) !in vue_dom_events {
 		return
 	}
 	findings << c.vue_report(t.nodes[node].start, t.nodes[node].end, 'violation', {
@@ -158,7 +158,7 @@ fn (c &Checker) vnsne_verify_emit(t &estree.EsTree, call int, mut findings []Fin
 fn (c &Checker) vnsne_verify_declarations(t &estree.EsTree, emits []VueProp, mut findings []Finding) {
 	for emit in emits {
 		if emit.node < 0 || !emit.has_name || emit.name == ''
-			|| vue_js_to_lower(emit.name) !in vue_dom_events {
+			|| vue_camel_case(emit.name) !in vue_dom_events {
 			continue
 		}
 		findings << c.vue_report(t.nodes[emit.node].start, t.nodes[emit.node].end, 'violation',

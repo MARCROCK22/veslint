@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-export-in-script-setup` rule of eslint-plugin-vue 10.12.1 (no options): an
+// Port of the `vue/no-export-in-script-setup` rule of eslint-plugin-vue 10.14.0 (no options): an
 // export of `<script setup>` that is not type-only, reported at the statement (at its `export`
 // token when it exports a declaration).
 

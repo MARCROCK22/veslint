@@ -26,7 +26,7 @@ fn test_full_and_compact_references_share_the_int() {
 	union_property := t.intern_reference(SymbolReference{
 		kind:     1
 		snapshot: 1
-		project:  '/p/tsconfig.json'
+		project:  7
 		id:       281474976710663
 	}, 1)
 	assert union_property !in [0, box]
@@ -34,7 +34,10 @@ fn test_full_and_compact_references_share_the_int() {
 	// No reference is no symbol.
 	assert t.intern_compact(CompactSymbolReference{}, 1) == 0
 	// The descriptor of a file is kept once, for all its symbols.
-	assert t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 2 }, 1) !in [0, box]
+	assert t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 2 }, 1) !in [
+		0,
+		box,
+	]
 	assert t.files.len == 1
 }
 
@@ -45,10 +48,10 @@ fn test_reference_json() {
 	snapshot_owned := t.intern_reference(SymbolReference{
 		kind:     1
 		snapshot: 2
-		project:  '/p/"q"/tsconfig.json'
+		project:  7
 		id:       281474976710663
 	}, 2)
-	assert t.reference(snapshot_owned) or { panic(err) } == '{"kind":1,"snapshot":2,"project":"/p/\\"q\\"/tsconfig.json","id":281474976710663}'
+	assert t.reference(snapshot_owned) or { panic(err) } == '{"kind":1,"snapshot":2,"project":7,"id":281474976710663}'
 	without_project := t.intern_reference(SymbolReference{ kind: 1, snapshot: 2, id: 9 }, 2)
 	assert t.reference(without_project) or { panic(err) } == '{"kind":1,"snapshot":2,"id":9}'
 	// A symbol only seen in a compact reference cannot be named in a request yet.
@@ -119,7 +122,7 @@ fn test_symbol_references_with_tsgo() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	box_at := symbols_test_source.index('box:') or { panic('no box') }
 	u_at := symbols_test_source.index('u:') or { panic('no u') }

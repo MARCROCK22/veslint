@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-maps", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-maps.test.ts"],
+{"rule": "perfectionist/sort-maps", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-maps.test.ts"],
 "messages": {"missedSpacingBetweenMapElementsMembers":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenMapElementsMembers":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedMapElementsGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedMapElementsOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-maps/v0","kind":"valid","code":"new Map([\n  ['a', 'a'],\n])","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

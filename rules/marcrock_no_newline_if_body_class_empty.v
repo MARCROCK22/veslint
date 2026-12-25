@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `marcrock/no-newline-if-body-class-empty` rule of @marcrock22/eslintcf 0.0.1
+// Port of the `marcrock/no-newline-if-body-class-empty` rule of @marcrock22/eslintcf 0.0.3
 // (src/rules/noNewlineIfBodyClassEmptyRule.ts; it has no options), with its fix: a class body on
 // more than one line with no member and no comment inside.
 

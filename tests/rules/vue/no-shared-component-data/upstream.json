@@ -1,4 +1,4 @@
-{"rule": "vue/no-shared-component-data", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-shared-component-data.test.ts"],
+{"rule": "vue/no-shared-component-data", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-shared-component-data.test.ts"],
 "messages": {"dataPropertyMustBeFunction":"`data` property in component must be a function."},
 "cases": [
 {"id":"no-shared-component-data/v0","kind":"valid","code":"\n        new Vue({\n          data: function () {\n            return {\n              foo: 'bar'\n            }\n          }\n        })\n      ","filename":"test.js","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

@@ -1,4 +1,4 @@
-{"rule": "vue/no-computed-properties-in-data", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-computed-properties-in-data.test.ts"],
+{"rule": "vue/no-computed-properties-in-data", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-computed-properties-in-data.test.ts"],
 "messages": {"cannotBeUsed":"The computed property cannot be used in `data()` because it is before initialization."},
 "cases": [
 {"id":"no-computed-properties-in-data/v0","kind":"valid","code":"\n      <script>\n      export default {\n        data() {\n          const foo = this.foo\n          return {}\n        }\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -1,10 +1,10 @@
-// Reference config for tests/rules/reference.sh: typescript-eslint 8.72.2 (installed in build/eval
+// Reference config for tests/rules/reference.sh: typescript-eslint 8.77.0 (installed in build/eval
 // by tests/eval_spider_byte.sh) and, for the `seyfert/*` rules, @slipher/eslint-plugin 1.1.0
 // (build/upstream/seyfert, see tests/upstream/README.md). Each rule ported to veslint has a directory
 // tests/rules/<rule id>/, and is enabled only on its cases.ts, cases.tsx, cases.vue and cases.svelte
 // files: with its default options or, in a subdirectory with options.json, with those. A .vue file is
-// read as a Vue project reads it: vue-eslint-parser 10.4.2 with typescript-eslint's parser and
-// eslint-plugin-vue 10.12.1's processor (build/upstream/vue-deps); a .svelte file as a Svelte project
+// read as a Vue project reads it: vue-eslint-parser 10.5.1 with typescript-eslint's parser and
+// eslint-plugin-vue 10.14.0's processor (build/upstream/vue-deps); a .svelte file as a Svelte project
 // reads it: svelte-eslint-parser 1.10.1 with typescript-eslint's parser and eslint-plugin-svelte
 // 3.24.1's processor (build/upstream/svelte-deps).
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ import marcrock from '../../build/eval/spider-byte/node_modules/@marcrock22/esli
 import vueParser from '../../build/upstream/vue-deps/node_modules/vue-eslint-parser/dist/index.cjs';
 // eslint-plugin-svelte's rules that read types load TypeScript 6.0.3 (see the module).
 import './svelte/typescript6.mjs';
-// eslint-plugin-import-x 4.20.1 (build/upstream/import-x).
+// eslint-plugin-import-x 4.20.4 (build/upstream/import-x).
 import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';

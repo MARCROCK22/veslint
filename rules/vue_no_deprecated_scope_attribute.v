@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-scope-attribute` rule of eslint-plugin-vue 10.12.1
+// Port of the `vue/no-deprecated-scope-attribute` rule of eslint-plugin-vue 10.14.0
 // (syntaxes/scope-attribute.ts; no options): the key of every `scope` directive (`scope` on a
 // <template>), fixed to `slot-scope`.
 

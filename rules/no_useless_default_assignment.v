@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse, handle_index, handle_kind, handle_path }
 import treesitter { Ident, children, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-useless-default-assignment` rule of typescript-eslint 8.72.2, with its option
+// Port of the `no-useless-default-assignment` rule of typescript-eslint 8.77.0, with its option
 // and its suggestions.
 
 const nuda_messages = {
@@ -17,7 +17,7 @@ const nuda_messages = {
 	'uselessUndefined':         'Default value is useless because it is undefined. Optional {{ type }}s are already undefined by default.'
 }
 
-// SymbolFlags.Optional of TypeScript 7.1.0-beta.
+// SymbolFlags.Optional of TypeScript 7.1.2.
 const nuda_symbol_flag_optional = u32(16777216)
 
 // The tree-sitter kinds of ESTree's isFunction (ArrowFunctionExpression, FunctionDeclaration,
@@ -171,6 +171,11 @@ fn (c &Checker) nuda_pattern_spans(p NudaPattern, mut spans []Span) {
 			} else {
 				node_parent(p.node) or { return }
 			}
+			if key, computed := es_property_key(property) {
+				if computed {
+					spans << node_span(key)
+				}
+			}
 			if object := node_parent(property) {
 				c.nuda_source_spans(object, mut spans, 0)
 			}
@@ -305,8 +310,15 @@ fn (mut c Checker) nuda_check(p NudaPattern, mut findings []Finding) ! {
 			} else {
 				node_parent(p.node) or { return }
 			}
-			property_type := c.nuda_property_type(property, 0)!
-			if !property_type.is_null() && !c.nuda_can_be_undefined(property_type)! {
+			// A computed key can point to more than one property: all of them are looked at.
+			key_names := c.nuda_property_names(property)!
+			for name in key_names {
+				property_type := c.nuda_property_type(property, name, 0)!
+				if property_type.is_null() || c.nuda_can_be_undefined(property_type)! {
+					return
+				}
+			}
+			if key_names.len > 0 {
 				findings << c.nuda_useless(p, 'property')!
 			}
 		}
@@ -429,128 +441,180 @@ fn (mut c Checker) nuda_can_be_undefined(t TypeResponse) !bool {
 	return false
 }
 
-// nuda_property_type ports getTypeOfProperty for a Property of an ObjectPattern (a pair_pattern or
-// an object_assignment_pattern); the null type for null.
-fn (mut c Checker) nuda_property_type(property C.vt_node, depth int) !TypeResponse {
+// nuda_property_names ports getPropertyNames: the name of a Property, or those its computed key can
+// be by its type; none at all when they are not known.
+fn (mut c Checker) nuda_property_names(property C.vt_node) ![]string {
+	name := c.es_static_key_name(property) or { '' }
+	if name != '' {
+		return [name]
+	}
+	key, _ := es_property_key(property) or { return []string{} }
+	t := c.nuco_constrained(key)!
+	if t.is_null() {
+		return []string{}
+	}
+	return c.literal_property_names(t)!
+}
+
+// nuda_property_type ports getTypeOfProperty: the type of the property with that name of what is
+// destructured into the pattern a Property (a pair_pattern or an object_assignment_pattern) is of;
+// the null type for null.
+fn (mut c Checker) nuda_property_type(property C.vt_node, name string, depth int) !TypeResponse {
 	object := node_parent(property) or { return TypeResponse{} }
 	source := c.nuda_source_type(object, depth + 1)!
 	if source.is_null() {
-		return TypeResponse{}
-	}
-	name := c.nuda_property_name(nuda_property_key(property) or { return TypeResponse{} }) or {
 		return TypeResponse{}
 	}
 	symbol := c.property(source, name)!
 	if symbol.is_null() {
 		return TypeResponse{}
 	}
-	if symbol.flags & nuda_symbol_flag_optional != 0 {
-		if declarator := node_parent(object) {
-			if node_kind(declarator) == 'variable_declarator' {
-				if value := node_field(declarator, 'value') {
-					init := unwrap_parens(value)
-					if nuda_is_conditional(init) && !c.nuda_in_all_branches(init, name, 0) {
-						return TypeResponse{}
-					}
-				}
-			}
-		}
+	if symbol.flags & nuda_symbol_flag_optional != 0 && !c.nuda_in_all_branches(object, name) {
+		return TypeResponse{}
 	}
 	return c.symbol_type(symbol.id)!
 }
 
-// nuda_property_key is the ESTree key of a Property of an ObjectPattern.
-fn nuda_property_key(property C.vt_node) ?C.vt_node {
-	if node_kind(property) == 'object_assignment_pattern' {
-		return node_field(property, 'left')
+// NudaStep is a PatternStep: a property of an object, or an element of an array.
+struct NudaStep {
+	is_element bool
+	name       string
+	index      int
+}
+
+// nuda_in_all_branches ports hasConditionalPropertyInAllBranches: unless the values destructured
+// (the initializer of the declaration and the defaults of the patterns around the object pattern)
+// have a `?:`, `||`, `&&` or `??` on the way to the property and some branch without it.
+fn (c &Checker) nuda_in_all_branches(object C.vt_node, name string) bool {
+	mut steps := [NudaStep{
+		name: name
+	}]
+	mut current := object
+	for {
+		parent := node_parent(current) or { return true }
+		match node_kind(parent) {
+			'pair_pattern' {
+				around := c.es_static_key_name(parent) or { return true }
+				steps.prepend(NudaStep{
+					name: around
+				})
+				current = node_parent(parent) or { return true }
+			}
+			'array_pattern' {
+				steps.prepend(NudaStep{
+					is_element: true
+					index:      nuda_element_index(parent, current)
+				})
+				current = parent
+			}
+			'assignment_pattern' {
+				right := node_field(parent, 'right') or { return true }
+				if !c.nuda_all_branches_along(right, steps) {
+					return false
+				}
+				current = parent
+			}
+			'required_parameter', 'optional_parameter', 'variable_declarator' {
+				// The AssignmentPattern of a parameter ends the way too: a function is around it.
+				value := node_field(parent, 'value') or { return true }
+				return c.nuda_all_branches_along(value, steps)
+			}
+			else {
+				return true
+			}
+		}
 	}
-	return node_field(property, 'key')
+	return true
 }
 
-// nuda_is_conditional ports the test of hasConditionalInitializer: a ConditionalExpression or a
-// LogicalExpression.
-fn nuda_is_conditional(init C.vt_node) bool {
-	return node_kind(init) == 'ternary_expression'
-		|| estree_binary_kind(init) == 'LogicalExpression'
+fn (c &Checker) nuda_all_branches_along(expression C.vt_node, steps []NudaStep) bool {
+	return !c.nuda_conditional_along(expression, steps, 0, 0)
+		|| c.nuda_property_along(expression, steps, 0, 0)
 }
 
-// nuda_in_all_branches ports hasPropertyInAllBranches.
-fn (c &Checker) nuda_in_all_branches(expression C.vt_node, name string, depth int) bool {
+// nuda_conditional_along ports hasConditionalAlongPath.
+fn (c &Checker) nuda_conditional_along(expression C.vt_node, steps []NudaStep, at int, depth int) bool {
+	e := unwrap_parens(expression)
+	if node_kind(e) == 'ternary_expression' || estree_binary_kind(e) == 'LogicalExpression' {
+		return true
+	}
+	if at >= steps.len - 1 || depth > max_expression_depth {
+		return false
+	}
+	for value in c.nuda_step_values(e, steps[at]) {
+		if c.nuda_conditional_along(value, steps, at + 1, depth + 1) {
+			return true
+		}
+	}
+	return false
+}
+
+// nuda_property_along ports hasPropertyAlongPath.
+fn (c &Checker) nuda_property_along(expression C.vt_node, steps []NudaStep, at int, depth int) bool {
 	e := unwrap_parens(expression)
 	if depth > max_expression_depth {
 		return false
 	}
-	match node_kind(e) {
-		'object' {
-			for property in named_children(e) {
-				key := match node_kind(property) {
-					'pair', 'method_definition' {
-						node_field(property, if node_kind(property) == 'pair' {
-							'key'
-						} else {
-							'name'
-						}) or { continue }
-					}
-					'shorthand_property_identifier' {
-						property
-					}
-					else {
-						continue
-					}
-				}
-				if c.nuda_property_name(key) or { continue } == name {
-					return true
-				}
-			}
-			return false
-		}
-		'ternary_expression' {
-			consequence := node_field(e, 'consequence') or { return false }
-			alternative := node_field(e, 'alternative') or { return false }
-			return c.nuda_in_all_branches(consequence, name, depth + 1)
-				&& c.nuda_in_all_branches(alternative, name, depth + 1)
-		}
-		else {
-			return false
+	if node_kind(e) == 'ternary_expression' {
+		consequence := node_field(e, 'consequence') or { return false }
+		alternative := node_field(e, 'alternative') or { return false }
+		return c.nuda_property_along(consequence, steps, at, depth + 1)
+			&& c.nuda_property_along(alternative, steps, at, depth + 1)
+	}
+	values := c.nuda_step_values(e, steps[at])
+	if at == steps.len - 1 {
+		return values.len > 0
+	}
+	for value in values {
+		if c.nuda_property_along(value, steps, at + 1, depth + 1) {
+			return true
 		}
 	}
+	return false
 }
 
-// nuda_property_name ports the rule's getPropertyName: the name of an Identifier, String(value)
-// of a Literal, the cooked text of a template without expressions; the key of a computed
-// property is its expression.
-fn (c &Checker) nuda_property_name(key C.vt_node) ?string {
-	mut k := key
-	if node_kind(k) == 'computed_property_name' {
-		k = unwrap_parens(first_named(k)?)
+// nuda_step_values are the values a step leads to in an ObjectExpression (of each property with the
+// name) or in an ArrayExpression (its element, if it is not a spread nor a hole); empty in any
+// other expression.
+fn (c &Checker) nuda_step_values(e C.vt_node, step NudaStep) []C.vt_node {
+	mut out := []C.vt_node{}
+	if !step.is_element {
+		if node_kind(e) != 'object' {
+			return out
+		}
+		for property in named_children(e) {
+			name := c.es_static_key_name(property) or { continue }
+			if name != step.name {
+				continue
+			}
+			if node_kind(property) != 'pair' {
+				// A method or a shorthand property: nothing to go into.
+				out << property
+				continue
+			}
+			value := node_field(property, 'value') or { continue }
+			out << value
+		}
+		return out
 	}
-	text := c.text(k)
-	match node_kind(k) {
-		'property_identifier', 'shorthand_property_identifier_pattern',
-		'shorthand_property_identifier', 'identifier', 'undefined' {
-			return text
-		}
-		'string' {
-			return cooked_string(text[1..text.len - 1], false)
-		}
-		'number' {
-			return js_number_string(text)
-		}
-		'true', 'false', 'null', 'regex' {
-			return text
-		}
-		'template_string' {
-			for child in children(k) {
-				if node_kind(child) == 'template_substitution' {
-					return none
+	if node_kind(e) != 'array' {
+		return out
+	}
+	mut commas := 0
+	for child in children(e) {
+		match node_kind(child) {
+			',' {
+				commas++
+			}
+			'[', ']', 'comment' {}
+			else {
+				if commas == step.index && node_kind(child) != 'spread_element' {
+					out << child
 				}
 			}
-			return cooked_string(text[1..text.len - 1], true)
-		}
-		else {
-			return none
 		}
 	}
+	return out
 }
 
 // nuda_source_type ports getSourceTypeForPattern: the type destructured into a pattern (an
@@ -588,7 +652,11 @@ fn (mut c Checker) nuda_source_type(p C.vt_node, depth int) !TypeResponse {
 			if node_key(value) != node_key(p) {
 				return TypeResponse{}
 			}
-			return c.nuda_property_type(parent, depth + 1)!
+			name := c.es_static_key_name(parent) or { return TypeResponse{} }
+			if name == '' {
+				return TypeResponse{}
+			}
+			return c.nuda_property_type(parent, name, depth + 1)!
 		}
 		'assignment_pattern' {
 			left := node_field(parent, 'left') or { return TypeResponse{} }

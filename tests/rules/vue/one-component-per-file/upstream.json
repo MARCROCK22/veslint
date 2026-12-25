@@ -1,4 +1,4 @@
-{"rule": "vue/one-component-per-file", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/one-component-per-file.test.ts"],
+{"rule": "vue/one-component-per-file", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/one-component-per-file.test.ts"],
 "messages": {"tooManyComponents":"There is more than one component in this file."},
 "cases": [
 {"id":"one-component-per-file/v0","kind":"valid","code":"Vue.component('name', {})","filename":"test.js","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

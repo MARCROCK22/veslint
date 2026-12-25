@@ -1,0 +1,1 @@
+[{"ignore": ["+(T|E|S)", "@(FOO|IGNORED)_*(b|a|r|z|T|o)", "!(*_*)"]}]

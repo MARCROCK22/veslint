@@ -26,3 +26,8 @@ class K {
   'foo' = function bar() {};
   #priv = function bar() {};
 }
+
+// The name of an assignment is checked with the rules of the ECMAScript version (10.17.0).
+obj['𐐨'] = function foo() {};
+obj['yield'] = function foo() {};
+obj['ℼ'] = function foo() {};

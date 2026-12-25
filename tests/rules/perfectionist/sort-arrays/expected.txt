@@ -1,0 +1,11 @@
+tests/rules/perfectionist/sort-arrays/partitions/cases.ts:3:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "b" to come before "c".
+tests/rules/perfectionist/sort-arrays/partitions/cases.ts:9:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:2:37	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "a" to come before "x".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:2:49	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "2" to come before "1".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:2:65	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:4:28	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "10" to come before "1".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:5:39	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "2" to come before "1".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:7:44	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "2" to come before "1".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:9:29	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "3" to come before "2".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:13:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-arrays/selector/cases.ts:17:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "c" to come before "z".

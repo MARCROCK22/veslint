@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `consistent-type-definitions` rule of typescript-eslint 8.72.2, with its option
+// Port of the `consistent-type-definitions` rule of typescript-eslint 8.77.0, with its option
 // ('interface' or 'type') and its fixes.
 
 const ctd_messages = {
@@ -65,19 +65,20 @@ fn (mut c Checker) lint_consistent_type_definitions(root C.vt_node, abs_path str
 	return findings
 }
 
-// ctd_interface_fixes: the `type` before the name becomes `interface`, what is between the token
-// before the `=` and the type literal becomes a space, and what follows the literal up to the end
-// of the declaration goes.
+// ctd_interface_fixes: the `type` before the name becomes `interface`, each token between the name
+// (or its type parameters) and the type literal (the `=` and the `(`) goes up to the next token or
+// comment, and what follows the literal up to the end of the declaration goes.
 fn (mut c Checker) ctd_interface_fixes(node C.vt_node, name C.vt_node, literal C.vt_node) []Fix {
 	tokens := c.source_tokens(node)
 	type_token := c.ctd_token_before(tokens, node_start(name), 'type') or { return []Fix{} }
-	equals := c.ctd_token_before(tokens, node_start(literal), '=') or { return []Fix{} }
-	before_equals := tokens.before(equals.start, true) or { return []Fix{} }
-	return [
-		fix_replace_range(type_token.start, type_token.end, 'interface'),
-		fix_replace_range(before_equals.end, node_start(literal), ' '),
-		fix_remove_range(node_end(literal), c.tokens.last_end(node_end(node))),
-	]
+	mut fixes := [fix_replace_range(type_token.start, type_token.end, 'interface')]
+	left := node_field(node, 'type_parameters') or { name }
+	for token in tokens.inside(node_end(left), node_start(literal), false) {
+		next := tokens.after(token.end, true) or { return []Fix{} }
+		fixes << fix_remove_range(token.start, next.start)
+	}
+	fixes << fix_remove_range(node_end(literal), c.tokens.last_end(node_end(node)))
+	return fixes
 }
 
 // ctd_type_fixes: the token before the name becomes `type`, what is between the name (or its type

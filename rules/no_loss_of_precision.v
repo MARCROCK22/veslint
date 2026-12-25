@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { position_of }
 
-// Port of the `no-loss-of-precision` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-loss-of-precision` rule of ESLint 10.17.0 (it has no options).
 
 const nlop_messages = {
 	'noLossOfPrecision': 'This number literal will lose precision at runtime.'

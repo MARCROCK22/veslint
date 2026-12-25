@@ -5,7 +5,7 @@ import jsregexp
 import json2
 import treesitter { node_parent }
 
-// Port of the `camelcase` rule of ESLint 10.15.0 as `vue/camelcase` (eslint-plugin-vue 10.12.1's
+// Port of the `camelcase` rule of ESLint 10.17.0 as `vue/camelcase` (eslint-plugin-vue 10.14.0's
 // wrapCoreRule) runs it: its listeners on the template's snippets (vue_wrap.v), where
 // getDeclaredVariables is the one of an eslint-scope analysis of the expression container (the
 // scope tree of the snippet), and its `Program` listener, which wrapRuleModule moves to the root

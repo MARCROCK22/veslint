@@ -1,4 +1,4 @@
-{"rule": "vue/prefer-import-from-vue", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prefer-import-from-vue.test.ts"],
+{"rule": "vue/prefer-import-from-vue", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prefer-import-from-vue.test.ts"],
 "messages": {"importedAtVue":"Import from 'vue' instead of '{{source}}'."},
 "cases": [
 {"id":"prefer-import-from-vue/v0","kind":"valid","code":"import { createApp } from 'vue'","parser":"espree","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"js"},

@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-classes", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-classes.test.ts"],
+{"rule": "perfectionist/sort-classes", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-classes.test.ts"],
 "messages": {"unexpectedClassesDependencyOrder":"Expected dependency \"{{right}}\" to come before \"{{nodeDependentOnRight}}\".","missedSpacingBetweenClassMembers":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenClassMembers":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedClassesGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedClassesOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-classes/r0/v0","kind":"valid","code":"class A {\n\n  static {}\n\n  b\n  a = this.b\n\n  constructor() {}\n\n  method() {}\n}","options":[{}],"file":"file.ts","tsconfig":null,"parser":"espree"},

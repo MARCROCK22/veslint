@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, children, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `prefer-nullish-coalescing` rule of typescript-eslint 8.72.2, with all its options
+// Port of the `prefer-nullish-coalescing` rule of typescript-eslint 8.77.0, with all its options
 // and its suggestions.
 
 const pnc_messages = {
@@ -573,7 +573,7 @@ fn (c &Checker) is_boolean_constructor_context(n C.vt_node) bool {
 }
 
 // is_conditional_test ports isConditionalTest (util/isConditionalTest.ts of typescript-eslint
-// 8.72.2, also used by no-unnecessary-boolean-literal-compare): `n` is (part of) the test of a
+// 8.77.0, also used by no-unnecessary-boolean-literal-compare): `n` is (part of) the test of a
 // condition.
 fn (c &Checker) is_conditional_test(n C.vt_node) bool {
 	mut node := n

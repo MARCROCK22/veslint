@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-destroyed-lifecycle", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-destroyed-lifecycle.test.ts"],
+{"rule": "vue/no-deprecated-destroyed-lifecycle", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-destroyed-lifecycle.test.ts"],
 "messages": {"deprecatedDestroyed":"The `destroyed` lifecycle hook is deprecated. Use `unmounted` instead.","deprecatedBeforeDestroy":"The `beforeDestroy` lifecycle hook is deprecated. Use `beforeUnmount` instead."},
 "cases": [
 {"id":"no-deprecated-destroyed-lifecycle/v0","kind":"valid","code":"\n      <script>\n      export default {\n        unmounted () {},\n        beforeUnmount () {},\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

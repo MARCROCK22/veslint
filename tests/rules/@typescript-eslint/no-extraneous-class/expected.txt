@@ -84,3 +84,9 @@ tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:90:15	@typescript-es
 tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:91:16	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
 tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:93:9	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
 tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:94:10	@typescript-eslint/no-extraneous-class	onlyConstructor	Unexpected class with only a constructor.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:99:19	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:100:27	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:101:21	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:102:27	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:104:15	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts:106:19	@typescript-eslint/no-extraneous-class	empty	Unexpected empty class.

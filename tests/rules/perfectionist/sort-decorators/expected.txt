@@ -1,0 +1,19 @@
+tests/rules/perfectionist/sort-decorators/cases.ts:4:1	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:7:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "B" to come before "C".
+tests/rules/perfectionist/sort-decorators/cases.ts:7:9	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:8:8	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:9:9	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "ns.B" to come before "ns.C".
+tests/rules/perfectionist/sort-decorators/cases.ts:10:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:11:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:12:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:12:19	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:13:18	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:16:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:21:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:29:1	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/cases.ts:32:19	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:5:3	perfectionist/sort-decorators	unexpectedDecoratorsGroupOrder	Expected "Out10" (unknown) to come before "Za" (last).
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:6:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "Out9" to come before "Out10".
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:8:3	perfectionist/sort-decorators	unexpectedDecoratorsGroupOrder	Expected "Input" (inputs) to come before "Out9" (unknown).
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:10:10	perfectionist/sort-decorators	missedSpacingBetweenDecorators	Missed spacing between "Input" and "Out9".
+tests/rules/perfectionist/sort-decorators/off/cases.ts:3:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".

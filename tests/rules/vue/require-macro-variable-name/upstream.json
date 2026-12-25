@@ -1,4 +1,4 @@
-{"rule": "vue/require-macro-variable-name", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-macro-variable-name.test.ts"],
+{"rule": "vue/require-macro-variable-name", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-macro-variable-name.test.ts"],
 "messages": {"requireName":"The variable name of \"{{macroName}}\" must be \"{{variableName}}\".","changeName":"Change the variable name to \"{{variableName}}\"."},
 "cases": [
 {"id":"require-macro-variable-name/v0","kind":"valid","code":"\n      <script setup>\n        const props = defineProps({})\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

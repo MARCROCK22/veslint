@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-literals-in-template` rule of eslint-plugin-vue 10.12.1 (option `ignores`:
+// Port of the `vue/no-literals-in-template` rule of eslint-plugin-vue 10.14.0 (option `ignores`:
 // argument names or regular expressions as strings): the value of a `v-bind` (but `:class`,
 // `:style` and the ignored arguments) that is an object, array, function or arrow function
 // literal, unless it refers to a variable of an enclosing element (v-for, slot scope).

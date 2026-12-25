@@ -4,7 +4,7 @@ import importx
 import json2
 import time
 
-// Port of the `import-x/no-absolute-path` rule of eslint-plugin-import-x 4.20.1, with its options and
+// Port of the `import-x/no-absolute-path` rule of eslint-plugin-import-x 4.20.4, with its options and
 // its fix.
 
 const ix_no_absolute_path_messages = {

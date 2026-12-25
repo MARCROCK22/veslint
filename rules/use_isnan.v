@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, position_of }
 
-// Port of the `use-isnan` rule of ESLint 10.15.0, with its options and its suggestions.
+// Port of the `use-isnan` rule of ESLint 10.17.0, with its options and its suggestions.
 
 const uin_messages = {
 	'comparisonWithNaN':          'Use the isNaN function to compare with NaN.'

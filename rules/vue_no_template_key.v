@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-template-key` rule of eslint-plugin-vue 10.12.1 (no options): the `key` (or
+// Port of the `vue/no-template-key` rule of eslint-plugin-vue 10.14.0 (no options): the `key` (or
 // `:key`) of a <template> without a `v-for`.
 
 const vntk_messages = {

@@ -1,0 +1,38 @@
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:2:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:6:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	117	118	\n	end	7	3
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:8:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	153	154	\n	end	9	3
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:10:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	193	194	\n	end	10	30
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:11:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	245	246	\n	end	11	36
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:13:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	291	292	\n	end	13	36
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:16:39	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	372	387	\n	end	16	42
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:20:27	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	464	465	\n	end	20	35
+tests/rules/@stylistic/jsx-first-prop-new-line/always/cases.tsx:26:8	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	575	576	\n	end	26	11
+tests/rules/@stylistic/jsx-first-prop-new-line/cases.tsx:2:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/@stylistic/jsx-first-prop-new-line/cases.tsx:8:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	153	154	\n	end	9	3
+tests/rules/@stylistic/jsx-first-prop-new-line/cases.tsx:11:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	245	246	\n	end	11	36
+tests/rules/@stylistic/jsx-first-prop-new-line/cases.tsx:16:39	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	372	387	\n	end	16	42
+tests/rules/@stylistic/jsx-first-prop-new-line/cases.tsx:20:27	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	464	465	\n	end	20	35
+tests/rules/@stylistic/jsx-first-prop-new-line/crlf/cases.tsx:2:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	46	47	\n	end	2	26
+tests/rules/@stylistic/jsx-first-prop-new-line/crlf/cases.tsx:8:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	160	161	\n	end	9	3
+tests/rules/@stylistic/jsx-first-prop-new-line/crlf/cases.tsx:11:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	255	256	\n	end	11	36
+tests/rules/@stylistic/jsx-first-prop-new-line/crlf/cases.tsx:16:39	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	387	402	\n	end	16	42
+tests/rules/@stylistic/jsx-first-prop-new-line/crlf/cases.tsx:20:27	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	483	484	\n	end	20	35
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:2:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:6:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	117	118	\n	end	7	3
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:8:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	153	154	\n	end	9	3
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:11:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	245	246	\n	end	11	36
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:16:39	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	372	387	\n	end	16	42
+tests/rules/@stylistic/jsx-first-prop-new-line/multi/cases.tsx:20:27	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	464	465	\n	end	20	35
+tests/rules/@stylistic/jsx-first-prop-new-line/never/cases.tsx:5:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	81	84	 	end	5	6
+tests/rules/@stylistic/jsx-first-prop-new-line/never/cases.tsx:15:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	323	337	 	end	15	6
+tests/rules/@stylistic/jsx-first-prop-new-line/never/cases.tsx:19:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	424	427	 	end	19	10
+tests/rules/@stylistic/jsx-first-prop-new-line/never/cases.tsx:23:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	517	520	 	end	23	17
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:2:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:8:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	153	154	\n	end	9	3
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:10:23	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	193	194	\n	end	10	30
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:11:33	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	245	246	\n	end	11	36
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:16:39	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	372	387	\n	end	16	42
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:19:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	424	427	 	end	19	10
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:20:27	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	464	465	\n	end	20	35
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:23:3	@stylistic/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	517	520	 	end	23	17
+tests/rules/@stylistic/jsx-first-prop-new-line/props/cases.tsx:26:8	@stylistic/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	575	576	\n	end	26	11

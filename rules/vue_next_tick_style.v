@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_field, node_kind }
 
-// Port of the `vue/next-tick-style` rule of eslint-plugin-vue 10.12.1 (option "promise", the
+// Port of the `vue/next-tick-style` rule of eslint-plugin-vue 10.14.0 (option "promise", the
 // default, or "callback"): a call of `this.$nextTick`, `Vue.nextTick` or the `nextTick` imported
 // from `vue`, inside a Vue object, that passes a callback (or, with "callback", that does not or
 // whose Promise is used), with the fix to `nextTick().then(…)` for "promise".

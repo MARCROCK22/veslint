@@ -5,7 +5,7 @@ import time
 import vue
 
 // Ports of the `vue/html-closing-bracket-spacing` and `vue/html-closing-bracket-newline` rules of
-// eslint-plugin-vue 10.12.1, which check the closing bracket of every start and end tag of the
+// eslint-plugin-vue 10.14.0, which check the closing bracket of every start and end tag of the
 // document (defineDocumentVisitor) with the template's token store.
 //
 // html-closing-bracket-spacing (options `startTag` and `endTag`, "never" by default, and

@@ -4,15 +4,15 @@ import time
 import tsgo { TypeResponse, handle_kind }
 import treesitter { Ident, children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kind, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-template-expression` rule of typescript-eslint 8.72.2 (it has no
+// Port of the `no-unnecessary-template-expression` rule of typescript-eslint 8.77.0 (it has no
 // options), with its fixes.
 
 const nute_messages = {
 	'noUnnecessaryTemplateExpression': 'Template literal expression is unnecessary and can be simplified.'
 }
 
-// SyntaxKind.EnumMember of TypeScript 7.1.0-beta.
-const nute_syntax_kind_enum_member = u32(307)
+// SyntaxKind.EnumMember of TypeScript 7.1.2.
+const nute_syntax_kind_enum_member = u32(306)
 
 // NuteTemplate is a TemplateLiteral (not tagged) or a TSTemplateLiteralType with interpolations.
 struct NuteTemplate {

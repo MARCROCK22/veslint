@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/explicit-module-boundary-types", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/explicit-module-boundary-types.test.ts"],
+{"rule": "@typescript-eslint/explicit-module-boundary-types", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/explicit-module-boundary-types.test.ts"],
 "messages": {"anyTypedArg":"Argument '{{name}}' should be typed with a non-any type.","anyTypedArgUnnamed":"{{type}} argument should be typed with a non-any type.","missingArgType":"Argument '{{name}}' should be typed.","missingArgTypeUnnamed":"{{type}} argument should be typed.","missingReturnType":"Missing return type on function."},
 "cases": [
 {"id":"explicit-module-boundary-types/v0","kind":"valid","code":"\nfunction test(): void {\n  return;\n}\n      ","file":"file.ts","tsconfig":null},

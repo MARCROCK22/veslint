@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/first-attribute-linebreak` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/first-attribute-linebreak` rule of eslint-plugin-vue 10.14.0 (options
 // `multiline`, "below" by default, and `singleline`, "ignore" by default: "below", "beside" or
 // "ignore", for start tags whose attributes span several lines or one): the first attribute of a
 // start tag on the tag's line when it should be below, or below it when it should be beside, fixed

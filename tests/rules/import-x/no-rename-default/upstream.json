@@ -1,4 +1,4 @@
-{"rule": "import-x/no-rename-default", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-rename-default.spec.ts"],
+{"rule": "import-x/no-rename-default", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-rename-default.spec.ts"],
 "messages": {"renameDefault":"Caution: `{{importBasename}}` has a default export `{{defaultExportName}}`. This {{requiresOrImports}} `{{defaultExportName}}` as `{{importName}}`. Check if you meant to write `{{suggestion}}` instead."},
 "cases": [
 {"id":"import-x/no-rename-default/r1/v0","kind":"valid","code":"import _ from './no-rename-default/anonymous-arrow'","file":"repo/file.ts","tsconfig":null},

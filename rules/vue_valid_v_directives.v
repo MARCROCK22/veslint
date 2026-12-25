@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Ports of the `vue/valid-v-*` rules of eslint-plugin-vue 10.12.1 for the directives whose checks
+// Ports of the `vue/valid-v-*` rules of eslint-plugin-vue 10.14.0 for the directives whose checks
 // are the same few ones (none has options): valid-v-bind, valid-v-cloak, valid-v-html,
 // valid-v-once, valid-v-pre, valid-v-text, valid-v-show, valid-v-if, valid-v-else-if, valid-v-else
 // and valid-v-is. Each runs on every directive of its name, in the template's order, and makes its
@@ -22,7 +22,7 @@ const vvcloak_messages = {
 const vvhtml_messages = {
 	'unexpectedArgument': "'v-html' directives require no argument."
 	'unexpectedModifier': "'v-html' directives require no modifier."
-	'expectedValue':      "'v-html' directives require that attribute value."
+	'expectedValue':      "'v-html' directives require an attribute value."
 }
 
 const vvonce_messages = {
@@ -40,13 +40,13 @@ const vvpre_messages = {
 const vvtext_messages = {
 	'unexpectedArgument': "'v-text' directives require no argument."
 	'unexpectedModifier': "'v-text' directives require no modifier."
-	'expectedValue':      "'v-text' directives require that attribute value."
+	'expectedValue':      "'v-text' directives require an attribute value."
 }
 
 const vvshow_messages = {
 	'unexpectedArgument': "'v-show' directives require no argument."
 	'unexpectedModifier': "'v-show' directives require no modifier."
-	'expectedValue':      "'v-show' directives require that attribute value."
+	'expectedValue':      "'v-show' directives require an attribute value."
 	'unexpectedTemplate': "'v-show' directives cannot be put on <template> tags."
 }
 
@@ -55,7 +55,7 @@ const vvif_messages = {
 	'withVElseIf':        "'v-if' and 'v-else-if' directives can't exist on the same element."
 	'unexpectedArgument': "'v-if' directives require no argument."
 	'unexpectedModifier': "'v-if' directives require no modifier."
-	'expectedValue':      "'v-if' directives require that attribute value."
+	'expectedValue':      "'v-if' directives require an attribute value."
 }
 
 const vvelseif_messages = {
@@ -64,7 +64,7 @@ const vvelseif_messages = {
 	'withVElse':          "'v-else-if' and 'v-else' directives can't exist on the same element."
 	'unexpectedArgument': "'v-else-if' directives require no argument."
 	'unexpectedModifier': "'v-else-if' directives require no modifier."
-	'expectedValue':      "'v-else-if' directives require that attribute value."
+	'expectedValue':      "'v-else-if' directives require an attribute value."
 }
 
 const vvelse_messages = {
@@ -79,7 +79,7 @@ const vvelse_messages = {
 const vvis_messages = {
 	'unexpectedArgument':     "'v-is' directives require no argument."
 	'unexpectedModifier':     "'v-is' directives require no modifier."
-	'expectedValue':          "'v-is' directives require that attribute value."
+	'expectedValue':          "'v-is' directives require an attribute value."
 	'ownerMustBeHTMLElement': "'v-is' directive must be owned by a native HTML element, but '{{name}}' is not."
 }
 

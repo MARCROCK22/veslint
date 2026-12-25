@@ -5,7 +5,7 @@ import estree { EsTree, Key }
 // A copy of vue/scope.v (with imports and exports) for the pre-virtual code of a .svelte file.
 // The references and variables vue-eslint-parser takes from the scope manager typescript-eslint's
 // parser gives for a template snippet (src/script/scope-analyzer.ts): a port of
-// @typescript-eslint/scope-manager 8.72.2's Referencer (with its PatternVisitor, TypeVisitor and
+// @typescript-eslint/scope-manager 8.77.0's Referencer (with its PatternVisitor, TypeVisitor and
 // ClassVisitor) over the snippet's ESTree, analyzed as a module with the lib `esnext`.
 // What a snippet cannot hold is left out: implicit globals (a module is strict), `with` (an error
 // in strict code), imports and exports, the JSX pragma (no lib defines React).

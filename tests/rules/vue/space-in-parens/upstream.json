@@ -1,4 +1,4 @@
-{"rule": "vue/space-in-parens", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/space-in-parens.test.ts"],
+{"rule": "vue/space-in-parens", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/space-in-parens.test.ts"],
 "messages": {"missingOpeningSpace":"There must be a space after this paren.","missingClosingSpace":"There must be a space before this paren.","rejectedOpeningSpace":"There should be no space after this paren.","rejectedClosingSpace":"There should be no space before this paren."},
 "cases": [
 {"id":"space-in-parens/v0","kind":"valid","code":"<template>\n      <button\n        @click=\"foo(arg)\"\n      />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

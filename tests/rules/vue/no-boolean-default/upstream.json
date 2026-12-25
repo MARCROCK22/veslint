@@ -1,4 +1,4 @@
-{"rule": "vue/no-boolean-default", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-boolean-default.test.ts"],
+{"rule": "vue/no-boolean-default", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-boolean-default.test.ts"],
 "messages": {"noBooleanDefault":"Boolean prop should not set a default (Vue defaults it to false).","defaultFalse":"Boolean prop should only be defaulted to false."},
 "cases": [
 {"id":"no-boolean-default/v0","kind":"valid","code":"\n        export default {\n          props: {\n            enabled: Boolean\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

@@ -5,7 +5,7 @@ import importx
 import json2
 import time
 
-// Port of the `import-x/avoid-importing-barrel-files` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/avoid-importing-barrel-files` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_avoid_importing_barrel_files_messages = {

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/no-named-default` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/no-named-default` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_no_named_default_messages = {
 	'default': "Use default import syntax to import '{{importName}}'."

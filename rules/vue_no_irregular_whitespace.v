@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-irregular-whitespace` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-irregular-whitespace` rule of eslint-plugin-vue 10.14.0 (options
 // `skipComments`, `skipStrings` (on by default), `skipTemplates`, `skipRegExps`,
 // `skipHTMLAttributeValues`, `skipHTMLTextContents`): ESLint core's no-irregular-whitespace on the
 // script and the template of a .vue file (and on a .ts file): the runs of irregular white space

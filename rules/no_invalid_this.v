@@ -6,7 +6,7 @@ import offsets
 import time
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-invalid-this` rule of ESLint 10.15.0, with astUtils.isDefaultThisBinding.
+// Port of the `no-invalid-this` rule of ESLint 10.17.0, with astUtils.isDefaultThisBinding.
 
 const nith_messages = {
 	'unexpectedThis': "Unexpected 'this'."
@@ -149,10 +149,9 @@ fn nith_starts_with_upper(name string) bool {
 	return jsregexp.js_to_lower(first) != first
 }
 
-// The TypeScript expressions that wrap an expression without changing it at run time (with the
-// TSInstantiationExpression, which skipTSWrappersUp also skips).
+// The TypeScript expressions that wrap an expression without changing it at run time.
 const nith_ts_assertion_kinds = ['as_expression', 'satisfies_expression', 'type_assertion',
-	'non_null_expression']
+	'non_null_expression', 'instantiation_expression']
 
 // nith_ts_wrapped is the expression a TypeScript wrapper wraps.
 fn nith_ts_wrapped(n C.vt_node) ?C.vt_node {
@@ -169,7 +168,7 @@ fn nith_ts_wrapped(n C.vt_node) ?C.vt_node {
 }
 
 // nith_skip_ts_assertions ports skipTSAssertions: the expression inside `as`, `satisfies`, type
-// assertions and non-null assertions (and parentheses).
+// assertions, non-null assertions and instantiation expressions (and parentheses).
 fn nith_skip_ts_assertions(n C.vt_node) C.vt_node {
 	mut node := unwrap_parens(n)
 	for node_kind(node) in nith_ts_assertion_kinds {
@@ -184,7 +183,7 @@ fn nith_skip_ts_wrappers_up(n C.vt_node) C.vt_node {
 	mut node := n
 	for {
 		parent, _ := es_estree_parent(node) or { break }
-		if node_kind(parent) !in nith_ts_assertion_kinds && node_kind(parent) != 'instantiation_expression' {
+		if node_kind(parent) !in nith_ts_assertion_kinds {
 			break
 		}
 		wrapped := nith_ts_wrapped(parent) or { break }
@@ -363,10 +362,11 @@ fn (mut c Checker) nith_is_default_this_binding(root C.vt_node, f C.vt_node, cap
 				if node_key(unwrap_parens(object)) == node_key(current) {
 					if name, _ := c.nith_member(parent) {
 						if name in ['bind', 'call', 'apply'] {
-							if !nith_is_callee(parent) {
+							maybe_callee := nith_skip_ts_wrappers_up(parent)
+							if !nith_is_callee(maybe_callee) {
 								return true
 							}
-							call, _ := es_estree_parent(parent) or { return true }
+							call, _ := es_estree_parent(maybe_callee) or { return true }
 							args := c.nith_call_args(call)
 							return !(args.len >= 1 && !c.nith_is_null_or_undefined(args[0]))
 						}
@@ -379,7 +379,7 @@ fn (mut c Checker) nith_is_default_this_binding(root C.vt_node, f C.vt_node, cap
 				if node_kind(call) != 'call_expression' {
 					return true
 				}
-				callee := node_field(call, 'function') or { return true }
+				callee := nith_skip_ts_assertions(node_field(call, 'function') or { return true })
 				args := named_children(parent).filter(node_kind(it) != 'comment')
 				index := args.map(node_key(unwrap_parens(it))).index(node_key(current))
 				if name, object := c.nith_member(callee) {
@@ -393,6 +393,12 @@ fn (mut c Checker) nith_is_default_this_binding(root C.vt_node, f C.vt_node, cap
 					if name in ['every', 'filter', 'find', 'findLast', 'findIndex', 'findLastIndex',
 						'flatMap', 'forEach', 'map', 'some'] {
 						return args.len != 2 || index != 0 || c.nith_is_null_or_undefined(args[1])
+					}
+					// The reviver of JSON.parse() and the replacer of JSON.stringify() are called with
+					// the object that holds the property.
+					if object == 'JSON' && name in ['parse', 'stringify']
+						&& c.es_is_global_reference(root, node_field(callee, 'object') or { return true }) {
+						return index != 1
 					}
 				}
 				return true

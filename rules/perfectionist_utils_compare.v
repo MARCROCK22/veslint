@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import math
 
-// The comparisons of eslint-plugin-perfectionist 5.13.0 (utils/compare/): the comparator of each
+// The comparisons of eslint-plugin-perfectionist 5.14.0 (utils/compare/): the comparator of each
 // sort type (`alphabetical`, `natural`, `line-length`, `custom`, `subgroup-order`, `unsorted`),
 // the string formatter they share (build-string-formatter.ts), and natural-orderby 5.0.0's
 // `compare`, which the `natural` type uses.

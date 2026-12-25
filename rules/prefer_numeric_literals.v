@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `prefer-numeric-literals` rule of ESLint 10.15.0, with its fix (it has no options).
+// Port of the `prefer-numeric-literals` rule of ESLint 10.17.0, with its fix (it has no options).
 
 const pnl_messages = {
 	'useLiteral': 'Use {{system}} literals instead of {{functionName}}().'

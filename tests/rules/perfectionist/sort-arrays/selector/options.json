@@ -1,0 +1,1 @@
+[{"useConfigurationIf":{"matchesAstSelector":"VariableDeclarator[id.name=/^sorted/] > ArrayExpression"},"groups":["literal","unknown"]},{"useConfigurationIf":{"allNamesMatchPattern":"^[0-9]+$"},"type":"natural","order":"desc"}]

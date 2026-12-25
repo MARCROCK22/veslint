@@ -1,0 +1,214 @@
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:3:39	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	87	87	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:3:43	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	90	90	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:3:45	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	93	93	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:3:63	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	110	110	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:4:27	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	154	157	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:6:1	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	160	161	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:7:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	237	237	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:7:34	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	245	245	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:7:48	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	260	260	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:7:89	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	300	300	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:7:93	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	305	305	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:22:23	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	519	522	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:23:9	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	528	528	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:24:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	538	546	  // e
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:24:28	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	572	572	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:24:44	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	587	587	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:26:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	654	654	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:26:28	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	656	656	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:26:41	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	670	670	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:26:51	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	679	679	 
+tests/rules/@stylistic/jsx-curly-spacing/always-second/cases.tsx:28:2	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	695	695	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:3:39	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	87	87	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:3:43	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	90	90	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:3:45	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	93	93	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:3:63	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	110	110	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:7:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	237	237	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:7:34	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	245	245	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:7:48	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	260	260	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:7:89	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	300	300	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:7:93	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	305	305	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:23:9	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	528	528	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:24:28	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	572	572	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:24:44	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	587	587	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:26:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	654	654	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:26:28	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	656	656	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:26:41	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	670	670	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:26:51	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	679	679	 
+tests/rules/@stylistic/jsx-curly-spacing/always-text/cases.tsx:28:2	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	695	695	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:3:39	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	87	87	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:3:43	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	90	90	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:3:45	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	93	93	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:3:63	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	110	110	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:4:27	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	154	157	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:6:1	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	160	161	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:6:35	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	196	197	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:6:46	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	205	206	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:7:48	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	260	260	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:7:89	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	300	300	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:7:93	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	305	305	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:8:3	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	322	322	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:8:7	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	325	325	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:8:15	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	334	339	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:10:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	342	345	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:10:4	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	347	348	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:10:15	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	356	357	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:10:16	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	359	360	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:12:5	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	375	376	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:12:20	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	392	392	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:12:31	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	402	402	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:12:32	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	404	404	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:12:33	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	404	404	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:13:3	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	412	430	/* only */\n 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:15:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	412	430	 \n    /* only */
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:16:3	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	435	435	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:17:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	438	446	  // c
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:22:23	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	519	522	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:23:9	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	528	528	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:24:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	538	546	  // e
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:24:28	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	572	572	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:24:44	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	587	587	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:25:27	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	620	620	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:25:31	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	623	623	 
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:26:32	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	661	662	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:26:37	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	664	665	
+tests/rules/@stylistic/jsx-curly-spacing/always/cases.tsx:26:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	684	685	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:3:27	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	75	76	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:3:33	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	79	80	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:3:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	99	100	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:3:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	103	104	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:6:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	168	169	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:6:29	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	188	189	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:6:35	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	196	197	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:6:46	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	205	206	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:38	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	250	251	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:44	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	254	255	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	263	264	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:57	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	269	270	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:63	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	273	274	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:67	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	279	280	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:73	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	283	284	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:77	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	289	290	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:7:105	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	315	316	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:23:11	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	531	532	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:24:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	551	552	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:24:14	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	556	557	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:24:36	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	580	581	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:24:40	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	582	583	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:26:32	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	661	662	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:26:37	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	664	665	
+tests/rules/@stylistic/jsx-curly-spacing/cases.tsx:26:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	684	685	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:3:65	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	113	114	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:3:71	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	117	118	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:8:8	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	327	328	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:8:14	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	331	332	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:10:4	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	347	348	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:10:15	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	356	357	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:10:16	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	359	360	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:12:5	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	375	376	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:12:6	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	378	379	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:12:19	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	389	390	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:12:34	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	406	407	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:12:36	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	406	407	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:18:3	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	451	452	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:19:9	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	464	465	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:25:20	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	613	614	
+tests/rules/@stylistic/jsx-curly-spacing/children/cases.tsx:25:26	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	617	618	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:3:27	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	77	78	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:3:33	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	81	82	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:3:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	101	102	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:3:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	105	106	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:4:27	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	157	161	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:6:1	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	164	166	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:6:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	173	174	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:6:29	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	193	194	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:6:35	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	201	202	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:6:46	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	210	211	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:38	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	256	257	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:44	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	260	261	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	269	270	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:57	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	275	276	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:63	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	279	280	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:67	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	285	286	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:73	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	289	290	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:77	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	295	296	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:7:105	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	321	322	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:22:23	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	540	544	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:23:11	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	553	554	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:24:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	560	569	 // e
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:24:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	574	575	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:24:14	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	579	580	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:24:36	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	603	604	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:24:40	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	605	606	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:26:32	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	686	687	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:26:37	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	689	690	
+tests/rules/@stylistic/jsx-curly-spacing/crlf/cases.tsx:26:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	709	710	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:3:27	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	75	76	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:3:33	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	79	80	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:3:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	99	100	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:3:55	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	103	104	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:4:27	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	154	157	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:6:1	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	160	161	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:6:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	168	169	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:6:29	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	188	189	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	237	237	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:34	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	245	245	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:38	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	250	251	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:44	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	254	255	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:53	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	263	264	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:57	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	269	270	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:63	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	273	274	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:67	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	279	280	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:73	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	283	284	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:77	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	289	290	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:7:105	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	315	316	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:22:23	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	519	522	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:23:11	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	531	532	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:24:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	538	546	 // e
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:24:7	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	551	552	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:24:14	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	556	557	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:24:36	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	580	581	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:24:40	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	582	583	
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:26:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	654	654	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:26:28	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	656	656	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:26:41	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	670	670	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:26:51	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	679	679	 
+tests/rules/@stylistic/jsx-curly-spacing/never/cases.tsx:28:2	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	695	695	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:39	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	87	87	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:43	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	90	90	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:45	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	93	93	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:63	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	110	110	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:65	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	113	114	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:3:71	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	117	118	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:7:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	237	237	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:7:34	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	245	245	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:7:48	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	260	260	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:7:89	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	300	300	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:7:93	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	305	305	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:8:8	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	327	328	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:8:14	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	331	332	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:8:15	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	334	339	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:10:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	342	345	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:10:4	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	347	348	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:10:15	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	356	357	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:10:16	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	359	360	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:12:5	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	375	376	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:12:6	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	378	379	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:12:19	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	389	390	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:12:34	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	406	407	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:12:36	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	406	407	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:13:3	@stylistic/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	412	430	/* only */\n
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:15:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	412	430	\n    /* only */
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:17:3	@stylistic/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	438	446	 // c
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:18:3	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	451	452	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:19:9	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	464	465	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:23:9	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	528	528	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:24:28	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	572	572	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:24:44	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	587	587	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:25:20	@stylistic/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	613	614	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:25:26	@stylistic/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	617	618	
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:26:25	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	654	654	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:26:28	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	656	656	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:26:41	@stylistic/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	670	670	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:26:51	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	679	679	 
+tests/rules/@stylistic/jsx-curly-spacing/parts/cases.tsx:28:2	@stylistic/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	695	695	 

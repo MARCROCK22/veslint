@@ -4,7 +4,7 @@ import json2
 import time
 import vue
 
-// Port of the `vue/padding-line-between-blocks` rule of eslint-plugin-vue 10.12.1 (option "always",
+// Port of the `vue/padding-line-between-blocks` rule of eslint-plugin-vue 10.14.0 (option "always",
 // the default, or "never"): between two top-level elements of the document, a blank line expected
 // (fixed by a line break after the first line break, or two after the first block) or not
 // (fixed by keeping one line break and the indentation of each blank run). The tokens and comments

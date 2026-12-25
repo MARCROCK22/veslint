@@ -10,9 +10,8 @@ import jsregexp
 import refa
 import time
 import tsparse
-import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
+import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
-import offsets
 import os
 
 // Lint rules ported to V. Each rule lives in its own file of this module and shares what is
@@ -140,7 +139,7 @@ pub const seyfert_declare_description = 'seyfert/declare-description'
 pub const seyfert_no_deep_imports = 'seyfert/no-deep-imports'
 pub const seyfert_no_hanging_middleware = 'seyfert/no-hanging-middleware'
 pub const seyfert_group_exists = 'seyfert/group-exists'
-// ESLint core 10.15.0: a rule id without a plugin.
+// ESLint core 10.17.0: a rule id without a plugin.
 pub const no_compare_neg_zero = 'no-compare-neg-zero'
 pub const use_isnan = 'use-isnan'
 pub const valid_typeof = 'valid-typeof'
@@ -1171,6 +1170,59 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
+pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
+pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
+pub const stylistic_jsx_curly_brace_presence = '@stylistic/jsx-curly-brace-presence'
+pub const stylistic_jsx_curly_newline = '@stylistic/jsx-curly-newline'
+pub const stylistic_jsx_curly_spacing = '@stylistic/jsx-curly-spacing'
+pub const stylistic_jsx_equals_spacing = '@stylistic/jsx-equals-spacing'
+pub const stylistic_jsx_first_prop_new_line = '@stylistic/jsx-first-prop-new-line'
+pub const stylistic_jsx_function_call_newline = '@stylistic/jsx-function-call-newline'
+pub const stylistic_jsx_indent_props = '@stylistic/jsx-indent-props'
+pub const stylistic_jsx_max_props_per_line = '@stylistic/jsx-max-props-per-line'
+pub const stylistic_jsx_newline = '@stylistic/jsx-newline'
+pub const stylistic_jsx_one_expression_per_line = '@stylistic/jsx-one-expression-per-line'
+pub const stylistic_jsx_pascal_case = '@stylistic/jsx-pascal-case'
+pub const stylistic_jsx_quotes = '@stylistic/jsx-quotes'
+pub const stylistic_jsx_self_closing_comp = '@stylistic/jsx-self-closing-comp'
+pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
+pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
+pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
+pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const no_unsafe_class_instance_assignment = '@typescript-eslint/no-unsafe-class-instance-assignment'
+pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
+pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
+pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
+pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
+pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
+pub const unicorn_prefer_private_class_fields = 'unicorn/prefer-private-class-fields'
+pub const unicorn_no_this_outside_of_class = 'unicorn/no-this-outside-of-class'
+pub const unicorn_no_incomplete_accessor_override = 'unicorn/no-incomplete-accessor-override'
+pub const unicorn_no_useless_override = 'unicorn/no-useless-override'
+pub const unicorn_no_invalid_well_known_symbol_methods = 'unicorn/no-invalid-well-known-symbol-methods'
+pub const unicorn_no_invalid_property_descriptor = 'unicorn/no-invalid-property-descriptor'
+pub const unicorn_prefer_object_define_properties = 'unicorn/prefer-object-define-properties'
+pub const unicorn_no_error_property_assignment = 'unicorn/no-error-property-assignment'
+pub const unicorn_no_caught_error_message_rewrite = 'unicorn/no-caught-error-message-rewrite'
+pub const unicorn_prefer_error_is_error = 'unicorn/prefer-error-is-error'
+pub const unicorn_no_global_object_property_assignment = 'unicorn/no-global-object-property-assignment'
+pub const unicorn_no_top_level_assignment_in_function = 'unicorn/no-top-level-assignment-in-function'
+pub const unicorn_prefer_aggregate_error = 'unicorn/prefer-aggregate-error'
+pub const unicorn_prefer_smaller_scope = 'unicorn/prefer-smaller-scope'
+pub const unicorn_no_top_level_side_effects = 'unicorn/no-top-level-side-effects'
 pub const unicorn_better_dom_traversing = 'unicorn/better-dom-traversing'
 pub const unicorn_dom_node_dataset = 'unicorn/dom-node-dataset'
 pub const unicorn_prefer_dom_node_append = 'unicorn/prefer-dom-node-append'
@@ -1546,10 +1598,27 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex, unicorn_better_dom_traversing, unicorn_dom_node_dataset,
-	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
-	unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children,
-	unicorn_prefer_dom_node_text_content]
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_useless_override,
+	unicorn_no_invalid_well_known_symbol_methods, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects, unicorn_better_dom_traversing, unicorn_dom_node_dataset, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children, unicorn_prefer_dom_node_text_content]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1875,8 +1944,25 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
-	unicorn_prefer_dom_node_remove]
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_no_top_level_side_effects, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -1901,7 +1987,7 @@ fn first_indexes(list []string) map[string]int {
 }
 
 // default_options are the default options of each rule (`defaultOptions` of typescript-eslint
-// 8.72.2, as JSON). For the rules that do not read options (see check_options), veslint only
+// 8.77.0, as JSON). For the rules that do not read options (see check_options), veslint only
 // applies these.
 pub const default_options = {
 	no_floating_promises:                                   '[{"allowForKnownSafeCalls":[],"allowForKnownSafePromises":[],"checkThenables":false,"ignoreIIFE":false,"ignoreVoid":true}]'
@@ -1962,7 +2048,7 @@ pub const default_options = {
 	consistent_return:                                      '[{"treatUndefinedAsUnspecified":false}]'
 	prefer_destructuring:                                   '[{"AssignmentExpression":{"array":true,"object":true},"VariableDeclarator":{"array":true,"object":true}},{}]'
 	prefer_readonly:                                        '[{"onlyInlineLambdas":false}]'
-	strict_boolean_expressions:                             '[{"allowAny":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
+	strict_boolean_expressions:                             '[{"allowAny":false,"allowEnum":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
 	no_unnecessary_type_parameters:                         '[]'
 	naming_convention:                                      '[{"format":["camelCase"],"leadingUnderscore":"allow","selector":"default","trailingUnderscore":"allow"},{"format":["camelCase","PascalCase"],"selector":"import"},{"format":["camelCase","UPPER_CASE"],"leadingUnderscore":"allow","selector":"variable","trailingUnderscore":"allow"},{"format":["PascalCase"],"selector":"typeLike"}]'
 	no_duplicate_enum_values:                               '[]'
@@ -1980,7 +2066,7 @@ pub const default_options = {
 	no_misused_new:                                         '[]'
 	no_useless_empty_export:                                '[]'
 	no_extraneous_class:                                    '[{"allowConstructorOnly":false,"allowEmpty":false,"allowStaticOnly":false,"allowWithDecorator":false}]'
-	adjacent_overload_signatures:                           '[]'
+	adjacent_overload_signatures:                           '[{"ignoreAccessors":false}]'
 	no_dupe_class_members:                                  '[]'
 	class_literal_property_style:                           '["fields"]'
 	no_empty_function:                                      '[{"allow":[]}]'
@@ -3054,13 +3140,66 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
-	unicorn_better_dom_traversing:                          '[]'
-	unicorn_dom_node_dataset:                               '[{"preferAttributes":false}]'
-	unicorn_prefer_dom_node_append:                         '[]'
-	unicorn_prefer_dom_node_html_methods:                   '[{"checkGetHTML":true,"checkSetHTML":false}]'
-	unicorn_prefer_dom_node_remove:                         '[]'
-	unicorn_prefer_dom_node_replace_children:               '[]'
-	unicorn_prefer_dom_node_text_content:                   '[]'
+	stylistic_jsx_child_element_spacing:                    '[]'
+	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
+	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
+	stylistic_jsx_curly_brace_presence:                     '[{"props":"never","children":"never","propElementValues":"ignore"}]'
+	stylistic_jsx_curly_newline:                            '["consistent"]'
+	stylistic_jsx_curly_spacing:                            '[{"when":"never","allowMultiline":true}]'
+	stylistic_jsx_equals_spacing:                           '["never"]'
+	stylistic_jsx_first_prop_new_line:                      '["multiline-multiprop"]'
+	stylistic_jsx_function_call_newline:                    '["multiline"]'
+	stylistic_jsx_indent_props:                             '[4]'
+	stylistic_jsx_max_props_per_line:                       '[{"maximum":1}]'
+	stylistic_jsx_newline:                                  '[{"prevent":false,"allowMultilines":false}]'
+	stylistic_jsx_one_expression_per_line:                  '[{"allow":"none"}]'
+	stylistic_jsx_pascal_case:                              '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
+	stylistic_jsx_quotes:                                   '["prefer-double"]'
+	stylistic_jsx_self_closing_comp:                        '[{"component":true,"html":true}]'
+	stylistic_jsx_shorthand_boolean:                        '[]'
+	stylistic_jsx_shorthand_fragment:                       '[]'
+	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
+	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
+	no_unsafe_class_instance_assignment:                    '[]'
+	no_unsafe_operand:                                      '[]'
+	no_unused_destructure_type_properties:                  '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
+	unicorn_no_useless_override:                            '[]'
+	unicorn_no_invalid_well_known_symbol_methods:           '[]'
+	unicorn_no_invalid_property_descriptor:                 '[]'
+	unicorn_prefer_object_define_properties:                '[]'
+	unicorn_no_error_property_assignment:                   '[]'
+	unicorn_no_caught_error_message_rewrite:                '[]'
+	unicorn_prefer_error_is_error:                          '[]'
+	unicorn_no_global_object_property_assignment:           '[]'
+	unicorn_no_top_level_assignment_in_function:            '[]'
+	unicorn_prefer_aggregate_error:                         '[]'
+	unicorn_prefer_smaller_scope:                           '[{"checkTypeAliases":true}]'
+	unicorn_no_top_level_side_effects:                      '[{"allow":{},"checkUnknownCalls":false}]'
+	unicorn_better_dom_traversing: '[]'
+	unicorn_dom_node_dataset: '[{"preferAttributes":false}]'
+	unicorn_prefer_dom_node_append: '[]'
+	unicorn_prefer_dom_node_html_methods: '[{"checkGetHTML":true,"checkSetHTML":false}]'
+	unicorn_prefer_dom_node_remove: '[]'
+	unicorn_prefer_dom_node_replace_children: '[]'
+	unicorn_prefer_dom_node_text_content: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3106,6 +3245,9 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
+	// (svelte_merge_fixes: it goes from the script to the template).
+	fix_in_file bool
 }
 
 // problem_rule is the `rule` of the problems ESLint reports without a rule (`ruleId: null`).
@@ -4432,6 +4574,59 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		stylistic_jsx_child_element_spacing { sjces_messages }
+		stylistic_jsx_closing_bracket_location { sjcbl_messages }
+		stylistic_jsx_closing_tag_location { sjctl_messages }
+		stylistic_jsx_curly_brace_presence { sjcbp_messages }
+		stylistic_jsx_curly_newline { sjcn_messages }
+		stylistic_jsx_curly_spacing { sjcs_messages }
+		stylistic_jsx_equals_spacing { sjes_messages }
+		stylistic_jsx_first_prop_new_line { sjfp_messages }
+		stylistic_jsx_function_call_newline { sjfc_messages }
+		stylistic_jsx_indent_props { sjip_messages }
+		stylistic_jsx_max_props_per_line { sjmp_messages }
+		stylistic_jsx_newline { sjnl_messages }
+		stylistic_jsx_one_expression_per_line { sjoe_messages }
+		stylistic_jsx_pascal_case { sjpc_messages }
+		stylistic_jsx_quotes { sjqu_messages }
+		stylistic_jsx_self_closing_comp { sjsc_messages }
+		stylistic_jsx_shorthand_boolean { sjsb_messages }
+		stylistic_jsx_shorthand_fragment { sjsf_messages }
+		stylistic_jsx_tag_spacing { sjts_messages }
+		stylistic_jsx_wrap_multilines { sjwm_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
+		no_unsafe_class_instance_assignment { nucia_messages }
+		no_unsafe_operand { nuop_messages }
+		no_unused_destructure_type_properties { nudt_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
+		unicorn_class_reference_in_static_methods { uncrs_messages }
+		unicorn_consistent_class_member_order { unccm_messages }
+		unicorn_no_undeclared_class_members { unucm_messages }
+		unicorn_prefer_private_class_fields { unppf_messages }
+		unicorn_no_this_outside_of_class { unthis_messages }
+		unicorn_no_incomplete_accessor_override { uniao_messages }
+		unicorn_no_useless_override { unuo_messages }
+		unicorn_no_invalid_well_known_symbol_methods { uniwk_messages }
+		unicorn_no_invalid_property_descriptor { unipd_messages }
+		unicorn_prefer_object_define_properties { unpodp_messages }
+		unicorn_no_error_property_assignment { unepa_messages }
+		unicorn_no_caught_error_message_rewrite { uncem_messages }
+		unicorn_prefer_error_is_error { unpeie_messages }
+		unicorn_no_global_object_property_assignment { ungop_messages }
+		unicorn_no_top_level_assignment_in_function { untla_messages }
+		unicorn_prefer_aggregate_error { unpae_messages }
+		unicorn_prefer_smaller_scope { unpss_messages }
+		unicorn_no_top_level_side_effects { untse_messages }
 		unicorn_better_dom_traversing { ubdt_messages }
 		unicorn_dom_node_dataset { udnd_messages }
 		unicorn_prefer_dom_node_append { updna_messages }
@@ -8281,6 +8476,165 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
 		}
+		stylistic_jsx_child_element_spacing {
+			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_bracket_location {
+			return c.lint_stylistic_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_tag_location {
+			return c.lint_stylistic_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_brace_presence {
+			return c.lint_stylistic_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_newline {
+			return c.lint_stylistic_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_spacing {
+			return c.lint_stylistic_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_equals_spacing {
+			return c.lint_stylistic_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_first_prop_new_line {
+			return c.lint_stylistic_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_function_call_newline {
+			return c.lint_stylistic_jsx_function_call_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_indent_props {
+			return c.lint_stylistic_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_max_props_per_line {
+			return c.lint_stylistic_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_newline {
+			return c.lint_stylistic_jsx_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_one_expression_per_line {
+			return c.lint_stylistic_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_pascal_case {
+			return c.lint_stylistic_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_quotes {
+			return c.lint_stylistic_jsx_quotes(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_self_closing_comp {
+			return c.lint_stylistic_jsx_self_closing_comp(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_boolean {
+			return c.lint_stylistic_jsx_shorthand_boolean(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_fragment {
+			return c.lint_stylistic_jsx_shorthand_fragment(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_tag_spacing {
+			return c.lint_stylistic_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_wrap_multilines {
+			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		no_unsafe_class_instance_assignment {
+			return c.lint_no_unsafe_class_instance_assignment(root, abs_path, mut stats)!
+		}
+		no_unsafe_operand {
+			return c.lint_no_unsafe_operand(root, abs_path, mut stats)!
+		}
+		no_unused_destructure_type_properties {
+			return c.lint_no_unused_destructure_type_properties(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
+		unicorn_class_reference_in_static_methods {
+			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_class_member_order {
+			return c.lint_unicorn_consistent_class_member_order(root, abs_path, mut stats)!
+		}
+		unicorn_no_undeclared_class_members {
+			return c.lint_unicorn_no_undeclared_class_members(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_private_class_fields {
+			return c.lint_unicorn_prefer_private_class_fields(root, abs_path, mut stats)!
+		}
+		unicorn_no_this_outside_of_class {
+			return c.lint_unicorn_no_this_outside_of_class(root, abs_path, mut stats)!
+		}
+		unicorn_no_incomplete_accessor_override {
+			return c.lint_unicorn_no_incomplete_accessor_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_override {
+			return c.lint_unicorn_no_useless_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_well_known_symbol_methods {
+			return c.lint_unicorn_no_invalid_well_known_symbol_methods(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_property_descriptor {
+			return c.lint_unicorn_no_invalid_property_descriptor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_define_properties {
+			return c.lint_unicorn_prefer_object_define_properties(root, abs_path, mut stats)!
+		}
+		unicorn_no_error_property_assignment {
+			return c.lint_unicorn_no_error_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_caught_error_message_rewrite {
+			return c.lint_unicorn_no_caught_error_message_rewrite(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_error_is_error {
+			return c.lint_unicorn_prefer_error_is_error(root, abs_path, mut stats)!
+		}
+		unicorn_no_global_object_property_assignment {
+			return c.lint_unicorn_no_global_object_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_assignment_in_function {
+			return c.lint_unicorn_no_top_level_assignment_in_function(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_aggregate_error {
+			return c.lint_unicorn_prefer_aggregate_error(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_smaller_scope {
+			return c.lint_unicorn_prefer_smaller_scope(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_side_effects {
+			return c.lint_unicorn_no_top_level_side_effects(root, abs_path, mut stats)!
+		}
 		unicorn_better_dom_traversing {
 			return c.lint_unicorn_better_dom_traversing(root, abs_path, mut stats)!
 		}
@@ -8320,13 +8674,14 @@ mut:
 	syntax_baseline int = -1
 	// rows_from_typescript: the file's rows are TypeScript's parse (parser_source.v).
 	rows_from_typescript                    bool
-	no_implicit_this                        bool // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
-	strict_null_checks                      bool // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
-	no_unchecked_indexed_access             bool // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
-	no_property_access_from_index_signature bool // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
-	exact_optional_property_types           bool // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
-	decorator_metadata                      bool // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
-	project                                 string
+	no_implicit_this                        bool   // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
+	strict_null_checks                      bool   // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
+	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
+	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
+	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
+	project                                 u64    // the project's handle, which the requests take
+	project_id                              string // its id: the path of its tsconfig
 	src                                     string
 	tokens                                  TokenEnds                          // token ends of the file (per file)
 	node_index                              treesitter.NodeIndex               // nodes of the file by kind (per file)
@@ -8545,11 +8900,14 @@ pub fn (mut c Checker) share_declaration_asts(asts &DeclarationAsts) {
 	c.shared_asts = asts
 }
 
-pub fn new_checker(client &Client, snapshot int, project string, options CompilerOptions) !&Checker {
+// new_checker is a checker for the files of a project of the snapshot.
+pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !&Checker {
+	options := project.compiler_options()
 	mut checker := &Checker{
 		client:                                  client
 		snapshot:                                snapshot
-		project:                                 project
+		project:                                 project.handle
+		project_id:                              project.id
 		no_implicit_this:                        options.no_implicit_this_enabled()
 		strict_null_checks:                      options.strict_null_checks_enabled()
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
@@ -8681,7 +9039,8 @@ fn (mut c Checker) make_snapshot() ! {
 	for p in snap.projects {
 		if tsgo.path_key(p.id) == key || tsgo.path_key(p.config_file_name) == key {
 			c.snapshot = snap.snapshot
-			c.project = p.id
+			c.project = p.handle
+			c.project_id = p.id
 			c.snapshot_tsconfig = ''
 			c.snapshot_made = true
 			return

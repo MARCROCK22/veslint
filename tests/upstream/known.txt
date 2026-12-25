@@ -26,12 +26,12 @@ veslint	consistent-type-imports/r3/v13	without a program typescript-eslint reads
 # These cases of no-unused-vars turn on a rule their test file defines with RuleTester.defineRule:
 # `@rule-tester/use-every-a` marks every variable `a` as used, `@rule-tester/collect-unused-vars`
 # runs collectVariables before no-unused-vars. Neither ESLint's run here nor veslint has them
-# (veslint gives v128 what its test expects anyway).
+# (veslint gives v133 what its test expects anyway).
 eslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v137	turns on @rule-tester/use-every-a, a rule of the test file
-eslint	no-unused-vars/no-unused-vars/v128	turns on @rule-tester/collect-unused-vars, a rule of the test file
+eslint	no-unused-vars/no-unused-vars/v133	turns on @rule-tester/collect-unused-vars, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file
@@ -455,6 +455,8 @@ eslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the g
 veslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-misleading-character-class/i116	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-misleading-character-class/i116	TypeScript does not allow octal escapes in strings: veslint gives the string no value
+eslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+veslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
 # C11: typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict, and reads a 'use strict'
 # directive in ECMAScript 3 too (no-invalid-this asks whether the scope is strict).
 eslint	no-invalid-this/r0/i2	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
@@ -513,32 +515,46 @@ eslint	no-invalid-this/r0/i102	typescript-eslint's scope manager ignores ecmaFea
 veslint	no-invalid-this/r0/i102	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
 eslint	no-invalid-this/r0/i105	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
 veslint	no-invalid-this/r0/i105	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i108	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i108	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i111	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i111	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i114	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i114	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i117	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i117	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i120	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i120	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i123	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i123	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i126	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i126	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i129	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i129	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i132	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i132	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i135	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i135	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/v351	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-veslint	no-invalid-this/r0/v351	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-eslint	no-invalid-this/r0/v352	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-veslint	no-invalid-this/r0/v352	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-eslint	no-invalid-this/r0/v353	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/v353	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i109	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i109	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i112	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i112	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i115	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i115	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i118	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i118	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i121	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i121	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i124	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i124	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i127	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i127	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i130	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i130	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i133	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i133	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i136	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i136	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i139	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i139	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i142	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i142	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i145	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i145	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i148	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i148	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i151	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i151	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/v375	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-invalid-this/r0/v375	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-invalid-this/r0/v376	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-invalid-this/r0/v376	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-invalid-this/r0/v377	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/v377	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r1/v105	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
+eslint	no-invalid-this/r1/i78	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
+veslint	no-invalid-this/r1/v105	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
+veslint	no-invalid-this/r1/i78	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
 # C11: cases that disable the rule by the name RuleTester gives it, or turn on rules their test file
 # defines.
 eslint	no-fallthrough/v38	disables rule-to-test/no-fallthrough, the name RuleTester gives the rule
@@ -673,11 +689,15 @@ veslint	no-extra-parens._js_/v152	typescript-eslint's parser: Decimals with lead
 eslint	no-extra-parens._js_/v153	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/v153	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 # @stylistic/no-extra-parens: an instantiation expression that is assigned to (`(make<T>)++`, `for ((make<T>) of y)`),
-# which typescript-eslint's parser rejects and TypeScript's parser in veslint reads.
+# which typescript-eslint's parser rejects, and veslint as well since 8.77.
 eslint	no-extra-parens._ts_/v24	typescript-eslint's parser: Invalid left-hand side expression in unary operation
+veslint	no-extra-parens._ts_/v24	typescript-eslint's parser: Invalid left-hand side expression in unary operation
 eslint	no-extra-parens._ts_/v25	typescript-eslint's parser: Invalid left-hand side expression in unary operation
+veslint	no-extra-parens._ts_/v25	typescript-eslint's parser: Invalid left-hand side expression in unary operation
 eslint	no-extra-parens._ts_/v26	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
+veslint	no-extra-parens._ts_/v26	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
 eslint	no-extra-parens._ts_/i4	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
+veslint	no-extra-parens._ts_/i4	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
 eslint	no-extra-parens._js_/i151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/i151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	no-extra-parens._js_/i152	typescript-eslint's parser: Decimals with leading zeros are not allowed.
@@ -955,6 +975,202 @@ eslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 veslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 eslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
 veslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
+# perfectionist/sort-interfaces: as for sort-array-includes.
+eslint	sort-interfaces/i215	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i215	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i216	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i216	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i217	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i217	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i218	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i218	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i219	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i219	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/v22	locales: zh-CN, which veslint does not collate
+veslint	sort-interfaces/v56	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-object-types: as for sort-array-includes.
+eslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i218	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i218	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i219	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i219	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i220	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i220	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i221	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i221	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/v18	locales: zh-CN, which veslint does not collate
+veslint	sort-object-types/v76	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-enums: as for sort-array-includes.
+eslint	sort-enums/i160	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i160	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i161	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i161	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i162	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i162	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i163	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i163	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i164	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i164	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i165	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i165	disables rule-to-test/sort-enums, the name the tester gives the rule
+eslint	sort-enums/i167	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/i167	disables rule-to-test/sort-enums, the name the tester gives the rule
+veslint	sort-enums/v16	locales: zh-CN, which veslint does not collate
+veslint	sort-enums/v39	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-variable-declarations: as for sort-array-includes.
+eslint	sort-variable-declarations/i161	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i161	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i162	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i162	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i163	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i163	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i164	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i164	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i165	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i165	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i166	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i166	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/i168	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+veslint	sort-variable-declarations/i168	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
+eslint	sort-variable-declarations/v18	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-variable-declarations/v18	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-variable-declarations/v52	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-variable-declarations/v52	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-variable-declarations/v108	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-variable-declarations/v108	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-variable-declarations/v155	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-variable-declarations/v155	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-variable-declarations/v82	locales: zh-CN, which veslint does not collate
+veslint	sort-variable-declarations/v131	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-arrays: as for sort-array-includes.
+eslint	sort-arrays/i142	disables rule-to-test/sort-arrays, the name the tester gives the rule
+veslint	sort-arrays/i142	disables rule-to-test/sort-arrays, the name the tester gives the rule
+eslint	sort-arrays/i143	disables rule-to-test/sort-arrays, the name the tester gives the rule
+veslint	sort-arrays/i143	disables rule-to-test/sort-arrays, the name the tester gives the rule
+eslint	sort-arrays/i145	disables rule-to-test/sort-arrays, the name the tester gives the rule
+veslint	sort-arrays/i145	disables rule-to-test/sort-arrays, the name the tester gives the rule
+veslint	sort-arrays/v18	locales: zh-CN, which veslint does not collate
+veslint	sort-arrays/v44	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-decorators: as for sort-array-includes.
+eslint	sort-decorators/i66	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i66	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i68	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i68	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i69	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i69	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i70	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i70	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i71	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i71	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i72	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i72	disables rule-to-test/sort-decorators, the name the tester gives the rule
+eslint	sort-decorators/i74	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/i74	disables rule-to-test/sort-decorators, the name the tester gives the rule
+veslint	sort-decorators/v17	locales: zh-CN, which veslint does not collate
+veslint	sort-decorators/v30	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-constructor-parameters: as for sort-array-includes.
+eslint	sort-constructor-parameters/i166	disables rule-to-test/sort-constructor-parameters, the name the tester gives the rule
+veslint	sort-constructor-parameters/i166	disables rule-to-test/sort-constructor-parameters, the name the tester gives the rule
+veslint	sort-constructor-parameters/v22	locales: zh-CN, which veslint does not collate
+veslint	sort-constructor-parameters/v64	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-jsx-props: as for sort-array-includes.
+eslint	sort-jsx-props/i138	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i138	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i139	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i139	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i140	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i140	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i141	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i141	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i142	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i142	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i143	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i143	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+eslint	sort-jsx-props/i145	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/i145	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
+veslint	sort-jsx-props/v9	locales: zh-CN, which veslint does not collate
+veslint	sort-jsx-props/v25	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-objects: as for sort-array-includes.
+eslint	sort-objects/r0/v68	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v68	locales: zh-CN, which veslint does not collate
+eslint	sort-objects/r0/v141	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v141	locales: zh-CN, which veslint does not collate
+eslint	sort-objects/r0/i283	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i283	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i284	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i284	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i285	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i285	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i286	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i286	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i287	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i287	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i288	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i288	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/i290	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i290	disables rule-to-test/sort-objects, the name the tester gives the rule
+eslint	sort-objects/r0/v57	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v57	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v66	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v66	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v67	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v67	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v131	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v131	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v139	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v139	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v140	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v140	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v178	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v178	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v186	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v186	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v187	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v187	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v188	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v188	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/v210	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/v210	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i276	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i276	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i278	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i278	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i279	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i279	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i280	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i280	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i281	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i281	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i282	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i282	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+eslint	sort-objects/r0/i289	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+veslint	sort-objects/r0/i289	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
+# perfectionist/sort-modules: as for sort-array-includes; r2 is skipped (a parser of the test renames nodes).
+eslint	sort-modules/r1/i339	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i339	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i340	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i340	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i341	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i341	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i342	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i342	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i343	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i343	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i344	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i344	disables rule-to-test/sort-modules, the name the tester gives the rule
+eslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the tester gives the rule
+veslint	sort-modules/r1/v147	locales: zh-CN, which veslint does not collate
+veslint	sort-modules/r1/v189	locales: zh-CN, which veslint does not collate
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
 # vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
 # its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector
@@ -1095,3 +1311,25 @@ veslint	react/jsx-no-undef/i1	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i2	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i3	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i5	turns on no-undef, which veslint does not port
+# @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
+# TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
+eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+eslint	jsx-tag-spacing/i32	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/i32	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+eslint	jsx-tag-spacing/i33	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/i33	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+# @stylistic/jsx-one-expression-per-line: cases with `recursive: 10`, whose expected output is that of several passes
+# of fixes (the ones of a pass that touch are left for the next); the fixtures of the rule have the text of each pass.
+eslint	jsx-one-expression-per-line/i135	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i135	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i136	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i136	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
+# unicorn/prefer-smaller-scope: a type or a type parameter named `await` in a module, which TypeScript 7.1's parser
+# reads again with `await` an await expression and rejects, and typescript-eslint's TypeScript 6 parser accepts.
+veslint	prefer-smaller-scope/r1/i17	TypeScript 7.1 rejects a type named `await` in a module
+veslint	prefer-smaller-scope/r1/i18	TypeScript 7.1 rejects a type parameter named `await` in a module

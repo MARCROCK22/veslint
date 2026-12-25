@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { Ident, children, named_children, node_end, node_field, node_kind, node_start, nodes_of_kinds, position_of }
 
-// Port of the `prefer-string-starts-ends-with` rule of typescript-eslint 8.72.2, with its option
+// Port of the `prefer-string-starts-ends-with` rule of typescript-eslint 8.77.0, with its option
 // and its fixes.
 
 const pssew_messages = {
