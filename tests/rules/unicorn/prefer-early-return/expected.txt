@@ -1,0 +1,83 @@
+tests/rules/unicorn/prefer-early-return/cases.ts:5:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:12:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:18:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:26:3	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:32:3	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:45:3	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:62:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:81:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:87:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:93:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:100:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:106:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:112:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:118:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:125:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:131:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:137:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:143:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:149:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:155:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:161:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:168:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:174:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:181:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:187:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:193:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:200:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:206:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:215:47	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:219:35	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:221:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:222:25	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:223:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:224:25	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:225:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:226:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:227:26	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:228:25	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:229:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:230:24	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:231:27	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:232:26	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:233:29	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:234:29	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:235:28	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:236:34	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:237:38	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:238:29	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:239:36	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:240:28	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/cases.ts:243:3	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/crlf/cases.ts:2:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/short-bodies-two/cases.ts:4:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies-two/cases.ts:15:5	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:4:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:8:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:23:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:28:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:33:3	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:45:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:49:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:63:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:68:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:72:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:77:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:84:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:88:2	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/short-bodies/cases.ts:90:3	unicorn/prefer-early-return	prefer-early-return/short-body	Prefer conditional wrapping over an early return for a short body.
+tests/rules/unicorn/prefer-early-return/svelte/cases.svelte:3:5	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/svelte/cases.svelte:13:5	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/svelte/cases.svelte:19:5	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/svelte/cases.svelte:30:26	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/svelte/cases.svelte:31:32	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/vue/cases.vue:3:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/vue/cases.vue:12:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/vue/cases.vue:18:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:4:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:7:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:11:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:17:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:27:2	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:29:36	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+tests/rules/unicorn/prefer-early-return/zero/cases.ts:30:37	unicorn/prefer-early-return	prefer-early-return	Prefer an early return over wrapping the remainder of the function body in an `if` statement.

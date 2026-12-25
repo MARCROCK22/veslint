@@ -599,6 +599,9 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_prefer_continue { upcon_options(options)! }
+		unicorn_prefer_early_return { upear_options(options)! }
+		unicorn_prefer_combined_guards { upcog_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

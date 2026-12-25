@@ -1,0 +1,25 @@
+tests/rules/unicorn/no-useless-continue/cases.ts:7:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	155	166		end	7	11
+tests/rules/unicorn/no-useless-continue/cases.ts:12:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	220	232		end	12	12
+tests/rules/unicorn/no-useless-continue/cases.ts:20:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	308	320		end	20	12
+tests/rules/unicorn/no-useless-continue/cases.ts:22:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	330	342		end	22	12
+tests/rules/unicorn/no-useless-continue/cases.ts:31:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	464	474		end	31	10
+tests/rules/unicorn/no-useless-continue/cases.ts:33:18	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	494	503		end	33	27
+tests/rules/unicorn/no-useless-continue/cases.ts:36:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	517	525	;	end	36	10
+tests/rules/unicorn/no-useless-continue/cases.ts:41:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	578	590		end	41	12
+tests/rules/unicorn/no-useless-continue/cases.ts:46:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	614	623		end	46	11
+tests/rules/unicorn/no-useless-continue/cases.ts:50:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	663	674		end	50	11
+tests/rules/unicorn/no-useless-continue/cases.ts:54:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	end	54	24
+tests/rules/unicorn/no-useless-continue/cases.ts:109:7	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	1247	1256		end	109	16
+tests/rules/unicorn/no-useless-continue/cases.ts:111:11	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	1280	1289		end	111	20
+tests/rules/unicorn/no-useless-continue/cases.ts:115:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	1376	1387		end	115	11
+tests/rules/unicorn/no-useless-continue/cases.ts:123:4	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	1486	1499		end	123	13
+tests/rules/unicorn/no-useless-continue/cases.ts:130:4	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	1541	1554		end	130	13
+tests/rules/unicorn/no-useless-continue/crlf/cases.ts:5:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	88	101		end	5	12
+tests/rules/unicorn/no-useless-continue/crlf/cases.ts:9:21	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	160	169		end	9	30
+tests/rules/unicorn/no-useless-continue/svelte/cases.svelte:5:5	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	102	116		end	5	14
+tests/rules/unicorn/no-useless-continue/svelte/cases.svelte:14:7	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	253	269		end	14	16
+tests/rules/unicorn/no-useless-continue/svelte/cases.svelte:20:7	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	342	358		end	20	16
+tests/rules/unicorn/no-useless-continue/svelte/cases.svelte:25:60	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	439	448		end	25	69
+tests/rules/unicorn/no-useless-continue/vue/cases.vue:5:2	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	88	99		end	5	11
+tests/rules/unicorn/no-useless-continue/vue/cases.vue:13:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	228	240		end	13	12
+tests/rules/unicorn/no-useless-continue/vue/cases.vue:19:3	unicorn/no-useless-continue	no-useless-continue	Unnecessary `continue` statement.	fix	299	311		end	19	12
