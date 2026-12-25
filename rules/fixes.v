@@ -156,7 +156,13 @@ pub fn apply_fixes(src string, findings []Finding) (bool, string) {
 		last = fix.end
 	}
 	// A fix may end past the end of the text, like a range of ESLint (`text.slice` stops there).
-	out << src[if last < 0 { 0 } else if last > src.len { src.len } else { last }..].bytes()
+	out << src[if last < 0 {
+		0
+	} else if last > src.len {
+		src.len
+	} else {
+		last
+	}..].bytes()
 	return true, out.bytestr()
 }
 

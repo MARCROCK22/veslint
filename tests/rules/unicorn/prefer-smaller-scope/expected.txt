@@ -52,9 +52,10 @@ tests/rules/unicorn/prefer-smaller-scope/script/cases.ts:9:7	unicorn/prefer-smal
 tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:2:8	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `InModule` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:10:8	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `Local` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:12:8	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `InHandler` into the block where it is used.
-tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:24:9	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `é` into the block where it is used.
-tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:29:11	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `a` into the block where it is used.
-tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:38:11	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `a` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:14:8	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `InLine` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:27:9	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `é` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:32:11	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `a` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:41:11	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `a` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue/cases.vue:2:6	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `InModule` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue/cases.vue:6:6	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `Local` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue/cases.vue:12:7	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `top` into the block where it is used.
