@@ -21,8 +21,7 @@ fn (mut c Checker) lint_svelte_require_each_key(root C.vt_node, abs_path string,
 		}
 		_, last_end := c.sv_ref_range(if n.index_ref.idx >= 0 { n.index_ref } else { n.context })
 		brace := c.sv_token_after(last_end, false) or { continue }
-		findings << c.sv_report(n.start, if brace.loc_end >= 0 { brace.loc_end } else { brace.end },
-			'expectedKey', {})
+		findings << c.sv_report(n.start, brace.end, 'expectedKey', {})
 	}
 	return findings
 }

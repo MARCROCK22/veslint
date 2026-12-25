@@ -25,10 +25,10 @@ tests/rules/vue/valid-v-slot/cases.vue:192:23	vue/valid-v-slot	disallowArgumentU
 tests/rules/vue/valid-v-slot/cases.vue:196:31	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	196	34
 tests/rules/vue/valid-v-slot/cases.vue:200:30	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	200	33
 tests/rules/vue/valid-v-slot/cases.vue:205:34	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	205	37
-tests/rules/vue/valid-v-slot/cases.vue:209:24	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires that attribute value.	end	209	30
-tests/rules/vue/valid-v-slot/cases.vue:211:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires that attribute value.	end	211	34
-tests/rules/vue/valid-v-slot/cases.vue:212:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires that attribute value.	end	212	32
-tests/rules/vue/valid-v-slot/cases.vue:213:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires that attribute value.	end	213	30
+tests/rules/vue/valid-v-slot/cases.vue:209:24	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires an attribute value.	end	209	30
+tests/rules/vue/valid-v-slot/cases.vue:211:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires an attribute value.	end	211	34
+tests/rules/vue/valid-v-slot/cases.vue:212:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires an attribute value.	end	212	32
+tests/rules/vue/valid-v-slot/cases.vue:213:21	vue/valid-v-slot	requireAttributeValue	'v-slot' directive on a custom element requires an attribute value.	end	213	30
 tests/rules/vue/valid-v-slot/options-1054377d/cases.vue:4:34	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	4	37
 tests/rules/vue/valid-v-slot/options-1054377d/cases.vue:10:34	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	10	37
 tests/rules/vue/valid-v-slot/options-1054377d/cases.vue:11:34	vue/valid-v-slot	disallowAnyModifier	'v-slot' directive doesn't support any modifier.	end	11	37

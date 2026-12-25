@@ -1,4 +1,4 @@
-{"rule": "vue/static-class-names-order", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/static-class-names-order.test.ts"],
+{"rule": "vue/static-class-names-order", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/static-class-names-order.test.ts"],
 "messages": {"shouldBeOrdered":"Classes should be ordered alphabetically."},
 "cases": [
 {"id":"static-class-names-order/v0","kind":"valid","code":"<template><div></div></template>","filename":"no-classes.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

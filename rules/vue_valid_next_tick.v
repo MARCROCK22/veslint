@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/valid-next-tick` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/valid-next-tick` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `this.$nextTick`, `Vue.nextTick` or `nextTick` imported from `vue`, inside a Vue object, that
 // is not called (fix: `()`), called without a callback and not awaited (suggestion: `await`),
 // with more than one argument, or with a callback and awaited.
@@ -94,7 +94,29 @@ fn (mut c Checker) vvnt_next_tick_node(root C.vt_node, t &estree.EsTree, id int)
 		&& c.vnts_is_vue_next_tick_member(root, t, id, parent) {
 		return parent
 	}
-	return if c.vnts_is_vue_next_tick_import(root, t, id) { id } else { -1 }
+	return if c.vnts_is_vue_next_tick_import(root, t, id) && c.vvnt_is_reference(root, t, id) {
+		id
+	} else {
+		-1
+	}
+}
+
+// vvnt_is_reference: the identifier is one of the references of the variable of its name (and not,
+// say, a key called like it: that of a shorthand property is the same token as its value, which is
+// the reference).
+fn (mut c Checker) vvnt_is_reference(root C.vt_node, t &estree.EsTree, id int) bool {
+	parent := t.nodes[id].parent
+	if parent >= 0 && t.typ(parent) == .property && (t.node(parent, .key) or { -1 }) == id
+		&& !(t.flag(parent, .computed) or { false }) {
+		return false
+	}
+	v := c.unb_find_variable(root, t, id)
+	if v < 0 {
+		return false
+	}
+	tree := c.scope_tree(root)
+	key := vneaa_key(t, id)
+	return tree.variables[v].references.any(node_key(tree.references[it].identifier) == key)
 }
 
 // vvnt_is_awaited_promise is valid-next-tick's isAwaitedPromise.

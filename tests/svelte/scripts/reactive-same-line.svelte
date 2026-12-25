@@ -1,0 +1,1 @@
+<script lang="ts" module>export const m = 1</script><script lang="ts">export let a = m; $: b = a * 2; $: ({ c } = { c: b }); $: console.log(c)</script>{b}{c}

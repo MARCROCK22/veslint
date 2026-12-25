@@ -19,11 +19,12 @@ mut:
 	keys  []u64
 	flags []u8
 	kinds []u32 // 0 when the node has none
-	// indexes[id] is the index of the tsgo node in the table of the file of `path`, valid with
-	// node_has_handle: its handle is made when a rule asks for it (handle), since most of them
+	// indexes[id] is the index of the tsgo node in the table of the file of `path` (whose AST has
+	// the id `source_id` in tsgo), valid with node_has_handle: its handle is made when a rule asks for it (handle), since most of them
 	// are only sent in the requests of types, which take the index (Client.types_at_nodes).
-	indexes []u32
-	path    string
+	indexes   []u32
+	path      string
+	source_id u64
 	// The type of a node is types[type_chunk[id]][type_index[id]], with node_has_type: where the
 	// client keeps it (Client.types_at_nodes).
 	type_chunk []u32
@@ -158,7 +159,7 @@ fn (t &NodeTable) handle(key u64) ?string {
 	if id < 0 || t.flags[id] & node_has_handle == 0 {
 		return none
 	}
-	return tsgo.node_handle_text(int(t.indexes[id]), t.kinds[id], t.path)
+	return tsgo.node_handle_text(int(t.indexes[id]), t.kinds[id], t.source_id, t.path)
 }
 
 // ast_node is the tsgo node of a key, if it has one.

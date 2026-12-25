@@ -56,3 +56,8 @@ function f10() {
 }
 const f11 = [...(foo || []).slice()];
 export { a1, a2, a3, a4, a5, b1, k1, k2, c1, c2, c3, c4, g1, c5, d1, e1, e2, e3, e4, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11 };
+
+// 81.0.2: a spread of a conditional in `push` is only for checkConditionalPushSpreads.
+declare const ready81: boolean;
+const pushed81: number[] = [];
+pushed81.push(...(ready81 ? [1] : []));

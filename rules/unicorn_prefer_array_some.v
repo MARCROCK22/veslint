@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-array-some` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-array-some` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestions. It reads types through the type checkers of
 // utils/type-helpers.js (isIndexedCollection, isKnownNonIndexedCollection).
 
@@ -118,7 +118,7 @@ fn (mut c Checker) upas_find_index_fix(t &estree.EsTree, tokens &SourceTokens, n
 
 fn (mut c Checker) lint_unicorn_prefer_array_some(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
+	mut findings := c.vue_wrap_template(unicorn_prefer_array_some, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := &UnbTypeContext{
@@ -127,6 +127,9 @@ fn (mut c Checker) lint_unicorn_prefer_array_some(root C.vt_node, abs_path strin
 		stats:    unsafe { &stats }
 	}
 	for node in 0 .. t.nodes.len {
+		if !t.visits(node) {
+			continue
+		}
 		typ := t.typ(node)
 		if typ == .call_expression {
 			stats.checked++
@@ -268,7 +271,7 @@ fn (mut c Checker) lint_unicorn_prefer_array_some(root C.vt_node, abs_path strin
 			filter_call_object := t.node(t.node(filter_call, .callee) or { continue }, .object) or {
 				continue
 			}
-			if (t.typ(filter_call_object) == .identifier
+			if unb_has_type_arguments(t, filter_call) || (t.typ(filter_call_object) == .identifier
 				&& (t.string_of(filter_call_object, .name) or { '' }).starts_with('$'))
 				|| c.unb_is_known_non_target(t, filter_call_object, unb_indexed_collection_options(), mut
 					ctx) {

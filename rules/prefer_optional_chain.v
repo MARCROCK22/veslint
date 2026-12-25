@@ -7,7 +7,7 @@ import tsgo { TypeResponse }
 import treesitter { Ident, named_children, node_end, node_field, node_kind, node_start, nodes_of_kinds, position_of }
 import offsets { utf16_offsets }
 
-// Port of the `prefer-optional-chain` rule of typescript-eslint 8.72.2 (with
+// Port of the `prefer-optional-chain` rule of typescript-eslint 8.77.0 (with
 // prefer-optional-chain-utils: gatherLogicalOperands, analyzeChain, compareNodes and
 // checkNullishAndReport), with its options, its fix and its suggestions.
 
@@ -742,7 +742,7 @@ fn (mut c Checker) poc_binary_operand(operand C.vt_node, chain_operator string) 
 		if node_kind(compared) == 'unary_expression' && operator_of(compared) == 'typeof' {
 			argument := unwrap_parens(node_field(compared, 'argument') or { return invalid })
 			if node_kind(argument) in ['identifier', 'undefined']
-				&& c.poc_is_global_reference(argument) {
+				&& is_reference_to_global_function(c.stv_scope_tree(argument), argument, c.identifier_name(argument)) {
 				return invalid
 			}
 			return PocOperand{
@@ -829,20 +829,6 @@ fn (mut c Checker) poc_binary_operand(operand C.vt_node, chain_operator string) 
 	}
 }
 
-// poc_is_global_reference ports isReferenceToGlobalFunction: the first reference with that name
-// created in the scope of `n` resolves to no variable, or to one without definitions.
-fn (mut c Checker) poc_is_global_reference(n C.vt_node) bool {
-	tree := c.stv_scope_tree(n)
-	name := c.identifier_name(n)
-	for r in tree.scopes[tree.get_scope(n)].references {
-		reference := tree.references[r]
-		if reference.name == name {
-			return reference.resolved < 0 || tree.variables[reference.resolved].defs.len == 0
-		}
-	}
-	return true
-}
-
 // poc_parts are the union constituents of a type, each split into its intersection constituents.
 fn (mut c Checker) poc_parts(t TypeResponse) ![]TypeResponse {
 	mut out := []TypeResponse{}
@@ -911,8 +897,8 @@ fn (mut c Checker) poc_includes_type(v PocNode, flag u32) !bool {
 	return false
 }
 
-// MAYBE_UNDEFINED_FLAGS of typescript-eslint 8.72: Any, Unknown, InstantiableNonPrimitive,
-// Undefined and Void (TypeScript 7.1.0-beta values).
+// MAYBE_UNDEFINED_FLAGS of typescript-eslint: Any, Unknown, InstantiableNonPrimitive,
+// Undefined and Void (TypeScript 7.1.2 values).
 const poc_maybe_undefined_flags = type_flag_any | type_flag_unknown | u32(117964800) | type_flag_undefined | type_flag_void
 
 // poc_valid_last ports isValidAndLastChainOperand and isValidOrLastChainOperand, on the constrained
@@ -949,16 +935,14 @@ fn (mut c Checker) poc_analyze_operand(operator string, operand PocOperand, inde
 				return [operand]
 			}
 			.not_strict_equal_null {
-				if has_next {
-					if next.nullish == .not_strict_equal_undefined
-						&& c.poc_compare(operand.compared_name, next.compared_name, 0) == .equal {
-						return [operand, next]
-					}
-					if !c.poc_includes_type(operand.compared_name, type_flag_undefined)! {
-						return [operand]
-					}
+				if has_next && next.nullish == .not_strict_equal_undefined
+					&& c.poc_compare(operand.compared_name, next.compared_name, 0) == .equal {
+					return [operand, next]
 				}
-				return []PocOperand{}
+				if c.poc_includes_type(operand.compared_name, type_flag_undefined)! {
+					return []PocOperand{}
+				}
+				return [operand]
 			}
 			.not_strict_equal_undefined {
 				if has_next && next.nullish == .not_strict_equal_null
@@ -1005,8 +989,21 @@ fn (mut c Checker) poc_analyze_operand(operator string, operand PocOperand, inde
 	}
 }
 
-// PocSubChain is the state of analyzeChain: `steps` are its subChain items (a step is one operand
-// or the seed of validated operands), `last` the lastChain operand.
+// poc_can_end_chain ports canValidOperandEndChain: an optional chain cut short gives `undefined` to
+// the last operand, which must then be falsy in an `&&` chain and truthy in an `||` one.
+fn poc_can_end_chain(operator string, operand PocOperand) bool {
+	return match operand.nullish {
+		.boolean, .not_equal_null_or_undefined, .strict_equal_null, .not_strict_equal_undefined {
+			operator == '&&'
+		}
+		.not_boolean, .equal_null_or_undefined, .not_strict_equal_null, .strict_equal_undefined {
+			operator == '||'
+		}
+	}
+}
+
+// PocSubChain is the state of analyzeChain: `steps` are its subChain items (the operands
+// poc_analyze_operand gives together), `last` the lastChain operand.
 struct PocSubChain {
 mut:
 	steps    [][]PocOperand
@@ -1038,8 +1035,7 @@ fn (mut c Checker) poc_analyze_chain(logical PocLogical, chain []PocOperand, las
 				last_operand := flat.last()
 				result := c.poc_compare(last_operand.compared_name, operand.compared_name,
 					0)
-				if operand.nullish in [.strict_equal_undefined, .not_strict_equal_undefined]
-					&& result == .subset {
+				if result == .subset && poc_can_end_chain(logical.operator, operand) {
 					sub.last = operand
 					sub.has_last = true
 				}
@@ -1053,19 +1049,12 @@ fn (mut c Checker) poc_analyze_chain(logical PocLogical, chain []PocOperand, las
 			result := c.poc_compare(flat.last().compared_name, validated.last().compared_name,
 				0)
 			if result == .subset {
-				// In an OR chain with a `=== undefined` guard, a lone `=== null` would make the
-				// merged chain compare `undefined === null`: the chain ends there.
-				if logical.operator == '||' && validated[0].nullish == .strict_equal_null
-					&& validated.len == 1 && flat.any(it.nullish == .strict_equal_undefined) {
-					c.poc_report_then_reset(logical, mut sub, validated, o, mut findings)!
-				} else {
-					sub.steps << [validated[0]]
-				}
+				sub.steps << validated
 			} else if result == .invalid {
 				c.poc_report_then_reset(logical, mut sub, validated, o, mut findings)!
 			}
 		} else {
-			sub.steps << [validated[0]]
+			sub.steps << validated
 		}
 		i++
 	}
@@ -1091,6 +1080,20 @@ fn (mut c Checker) poc_analyze_chain(logical PocLogical, chain []PocOperand, las
 
 // poc_report_then_reset ports maybeReportThenReset.
 fn (mut c Checker) poc_report_then_reset(logical PocLogical, mut sub PocSubChain, seed []PocOperand, o PocOptions, mut findings []Finding) ! {
+	if !sub.has_last {
+		// The operands at the end that cannot end the chain go: a pair cannot as a unit, but its
+		// first operand might.
+		for sub.steps.len > 0 {
+			group := sub.steps.last()
+			if group.len == 1 && poc_can_end_chain(logical.operator, group[0]) {
+				break
+			}
+			sub.steps.delete_last()
+			if group.len > 1 {
+				sub.steps << [group[0]]
+			}
+		}
+	}
 	if sub.steps.len + (if sub.has_last { 1 } else { 0 }) > 1 {
 		flat := sub.flat()
 		mut nodes := flat.map(it.node)

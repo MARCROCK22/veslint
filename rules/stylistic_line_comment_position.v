@@ -54,8 +54,7 @@ fn (mut c Checker) lint_stylistic_line_comment_position(root C.vt_node, abs_path
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := slcp_options(c.rule_options(stylistic_line_comment_position))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	tokens := c.un_tokens(t)
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
 	for comment in tokens.comments {
 		if comment.kind != .line_comment {
 			continue

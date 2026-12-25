@@ -37,7 +37,8 @@ fn (mut c Checker) lint_stylistic_arrow_parens(root C.vt_node, abs_path string, 
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	for step in t.steps() {
-		if step.leave || t.typ(step.node) != .arrow_function_expression {
+		if step.leave || t.typ(step.node) != .arrow_function_expression
+			|| c.svelte_wrapper_function(t, step.node) {
 			continue
 		}
 		params := t.list(step.node, .params) or { continue }

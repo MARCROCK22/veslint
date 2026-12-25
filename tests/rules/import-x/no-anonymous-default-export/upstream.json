@@ -1,4 +1,4 @@
-{"rule": "import-x/no-anonymous-default-export", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-anonymous-default-export.spec.ts"],
+{"rule": "import-x/no-anonymous-default-export", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-anonymous-default-export.spec.ts"],
 "messages": {"assign":"Assign {{type}} to a variable before exporting as module default","anonymous":"Unexpected default export of anonymous {{type}}"},
 "cases": [
 {"id":"import-x/no-anonymous-default-export/v0","kind":"valid","code":"const foo = 123\nexport default foo","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

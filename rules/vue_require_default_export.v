@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/require-default-export` rule of eslint-plugin-vue 10.12.1 (no options): a .vue
+// Port of the `vue/require-default-export` rule of eslint-plugin-vue 10.14.0 (no options): a .vue
 // file with a `<script>` (not `<script setup>`) whose program has statements but no
 // `export default`, reported at the last token of the program (the `</script>`).
 

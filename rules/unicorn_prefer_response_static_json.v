@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/prefer-response-static-json` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-response-static-json` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const uprsj_messages = {
@@ -22,7 +22,8 @@ fn (mut c Checker) lint_unicorn_prefer_response_static_json(root C.vt_node, abs_
 		if !un_is_new(t, node, names: ['Response'], minimum_arguments: 1) {
 			continue
 		}
-		stringify := (t.list(node, .arguments) or { continue })[0]
+		arguments := t.list(node, .arguments) or { continue }
+		stringify := arguments[0]
 		if !un_is_method_call(t, stringify,
 			objects:          ['JSON']
 			methods:          ['stringify']
@@ -40,12 +41,14 @@ fn (mut c Checker) lint_unicorn_prefer_response_static_json(root C.vt_node, abs_
 			message_id: 'prefer-response-static-json'
 		}
 		// A comment in the removed part of the call would be dropped; `Response.json()` throws on
-		// what `JSON.stringify()` turns into `undefined`.
+		// what `JSON.stringify()` turns into `undefined`, and stringifies after evaluating its
+		// arguments, unlike this call.
 		value := un_unwrap_ts_expression(t, data)
 		if !un_has_comment_in_range(tokens, call_start, data_start)
 			&& !un_has_comment_in_range(tokens, data_end, call_end)
 			&& !(unb_is_undefined_value(t, value) || unb_is_function(t, value)
-			|| t.typ(value) == .class_expression) {
+				|| t.typ(value) == .class_expression)
+			&& !arguments[1..].any(unb_has_possible_side_effect(t, it)) {
 			callee := t.node(node, .callee) or { continue }
 			mut fixes := [fix_insert_at(t.nodes[callee].end, '.json')]
 			fixes << c.un_switch_new_to_call(t, tokens, node)

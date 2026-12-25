@@ -22,3 +22,13 @@ const n2 = (text.charCodeAt(4) as number) | 0;
 const n3 = (true ? text.charCodeAt(5) : 0) * 2;
 const n4 = text?.charCodeAt(6) ?? 0 + 1;
 const n5 = !text.charCodeAt(7);
+
+// 81.0.2: `String.fromCodePoint` throws for what is no code point, or gives another character.
+String.fromCharCode(-1);
+String.fromCharCode(1.5);
+String.fromCharCode(0x110000);
+String.fromCharCode(65, Number.POSITIVE_INFINITY);
+String.fromCharCode(0x1F984);
+String.fromCharCode('65' as any);
+String.fromCharCode('invalid' as any);
+String.fromCharCode(65, 66);

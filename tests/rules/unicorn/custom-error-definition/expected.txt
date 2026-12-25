@@ -20,3 +20,14 @@ tests/rules/unicorn/custom-error-definition/cases.ts:113:5	unicorn/custom-error-
 tests/rules/unicorn/custom-error-definition/cases.ts:123:5	unicorn/custom-error-definition	error	Pass the error message to `super()` instead of setting `this.message`.
 tests/rules/unicorn/custom-error-definition/cases.ts:135:10	unicorn/custom-error-definition	error	The `name` property should be set to `FieldNameError`.
 tests/rules/unicorn/custom-error-definition/cases.ts:137:8	unicorn/custom-error-definition	error	The `name` property should be set to `EmptyNameError`.
+tests/rules/unicorn/custom-error-definition/cases.ts:150:67	unicorn/custom-error-definition	error	The `name` property should be set to `OtherGetterError`.
+tests/rules/unicorn/custom-error-definition/cases.ts:151:68	unicorn/custom-error-definition	error	The `name` property should be set to `CalledGetterError`.
+tests/rules/unicorn/custom-error-definition/cases.ts:154:8	unicorn/custom-error-definition	error	The `name` property should be set to `OnlySetterError`.
+tests/rules/unicorn/custom-error-definition/cases.ts:155:8	unicorn/custom-error-definition	error	The `name` property should be set to `StaticGetterError`.
+tests/rules/unicorn/custom-error-definition/cases.ts:164:70	unicorn/custom-error-definition	error	The `name` property should be set to `ReplacedGetterError`.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:6:3	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:10:2	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:16:14	unicorn/custom-error-definition	missingOptionsParameter	Error constructors should accept an `options` parameter.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:19:3	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:25:15	unicorn/custom-error-definition	error	The `name` property should be set to `WrongError`.
+tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:30:2	unicorn/custom-error-definition	invalidOptionsParameter	Error constructors should use a non-rest parameter named `options`.

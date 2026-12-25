@@ -88,7 +88,8 @@ fn (mut c Checker) reset_es_file() {
 // es_index_of is the ESTree node a tree-sitter node of the file was converted to (the innermost
 // one when several share it, as a ChainExpression and its member expression), for the helpers
 // ported on tree-sitter's tree (the ReferenceTracker, the scope tree) that the rules on the ESTree
-// use; none if it has none.
+// use; none if it has none. Parentheses are not nodes in ESTree: theirs is that of the expression in
+// them (the initializer of `const a = (b)`).
 fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 	if c.file_es_by_ts.len == 0 {
 		for i, node in t.nodes {
@@ -97,13 +98,17 @@ fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 			}
 			key := node_key(node.ts)
 			if previous := c.file_es_by_ts[key] {
-				// The child made from the same node replaces its parent.
-				if t.nodes[i].parent != previous {
+				// The child made from the same node replaces its parent, but for the last text of a
+				// template literal.
+				if node.parent != previous || node.typ == .template_element {
 					continue
 				}
 			}
 			c.file_es_by_ts[key] = i
 		}
 	}
-	return c.file_es_by_ts[node_key(n)] or { return none }
+	if index := c.file_es_by_ts[node_key(n)] {
+		return index
+	}
+	return c.file_es_by_ts[node_key(unwrap_parens(n))] or { return none }
 }

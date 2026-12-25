@@ -1,0 +1,36 @@
+@charset "utf-8";
+@import url("a.css") layer(base) supports(display: grid) screen;
+@import;
+@import url(a.css) nope;
+@media (min-width: 1px) { a { color: red } }
+@media { a { color: red } }
+@medai print { a { color: red } }
+@-webkit-foo { a { color: red } }
+@layer base, theme;
+@layer a.b, c;
+@font-face { font-family: "x"; src: url(x.woff); }
+@font-face x { font-family: "x"; }
+@font-face { font-family: 1px; foo: bar; font-weight: 100 900; }
+@property --x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --y { syntax: "<length>"; inherits: maybe; }
+@property y { syntax: "*"; inherits: true; }
+@counter-style thumbs { system: cyclic; symbols: "👍"; suffix: " "; bad: 1; }
+@page :first { margin: 1in; @top-left { content: "x" } }
+@page nope:foo { size: A4; nope: 1 }
+@keyframes k { from { color: red } }
+@keyframes { from { color: red } }
+@supports (display: grid) { a { color: red } }
+@supports nope { a { color: red } }
+@container card (min-width: 1px) { a { color: red } }
+@container { a { color: red } }
+@scope (.a) to (.b) { a { color: red } }
+@starting-style { a { color: red } }
+@starting-style x { a { color: red } }
+@font-feature-values Font One { @styleset { nice-style: 12; } }
+@view-transition { navigation: auto; types: x; }
+@font-palette-values --id { font-family: x; base-palette: light; nope: 1 }
+@UNKNOWN x;
+@Media print { a { color: red } }
+@media (min-width: 1px) and { a { color: red } }
+/* 😀 */ @foo; @bar x { }
+a { @media print { color: red } @nest & { color: red } }

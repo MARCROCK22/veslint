@@ -4,7 +4,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-restricted-static-attribute` rule of eslint-plugin-vue 10.12.1 (options: each
+// Port of the `vue/no-restricted-static-attribute` rule of eslint-plugin-vue 10.14.0 (options: each
 // a key, or an object with `key`, `value` (a string, or true: no value or the key's name),
 // `element` (names or regular expressions as strings) and `message`): a plain attribute the first
 // matching option restricts.

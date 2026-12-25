@@ -1,0 +1,46 @@
+tests/rules/perfectionist/sort-object-types/cases.ts:3:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:8:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "[key: string]" to come before "z".
+tests/rules/perfectionist/sort-object-types/cases.ts:10:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "quoted-x" to come before "y".
+tests/rules/perfectionist/sort-object-types/cases.ts:11:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "10" to come before "quoted-x".
+tests/rules/perfectionist/sort-object-types/cases.ts:14:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "u" to come before "w".
+tests/rules/perfectionist/sort-object-types/cases.ts:17:27	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:17:49	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-object-types/cases.ts:17:75	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "e" to come before "f".
+tests/rules/perfectionist/sort-object-types/cases.ts:18:28	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:19:34	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:22:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:24:33	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-object-types/cases.ts:24:50	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "e" to come before "f".
+tests/rules/perfectionist/sort-object-types/cases.ts:24:61	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:25:43	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-object-types/cases.ts:26:22	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:26:40	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-object-types/cases.ts:28:44	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:28:66	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "x" to come before "y".
+tests/rules/perfectionist/sort-object-types/cases.ts:29:27	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "m" to come before "n".
+tests/rules/perfectionist/sort-object-types/cases.ts:29:44	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "x" to come before "y".
+tests/rules/perfectionist/sort-object-types/cases.ts:33:18	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:34:28	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:40:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/cases.ts:45:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:1:26	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "d" to come before "c".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:1:34	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:2:46	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:3:24	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:7:21	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a10" to come before "a1".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:12:22	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:13:21	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:18:30	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:19:24	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "2" to come before "1".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:20:22	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/configuration-if/cases.ts:21:23	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/groups/cases.ts:3:3	perfectionist/sort-object-types	unexpectedObjectTypesGroupOrder	Expected "required" (member) to come before "optional" (optional-member).
+tests/rules/perfectionist/sort-object-types/groups/cases.ts:4:3	perfectionist/sort-object-types	missedSpacingBetweenObjectTypeMembers	Missed spacing between "required" and "method".
+tests/rules/perfectionist/sort-object-types/groups/cases.ts:5:3	perfectionist/sort-object-types	unexpectedObjectTypesGroupOrder	Expected "multiline" (required-multiline-property) to come before "method" (method).
+tests/rules/perfectionist/sort-object-types/groups/cases.ts:7:5	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-object-types/groups/cases.ts:11:3	perfectionist/sort-object-types	missedSpacingBetweenObjectTypeMembers	Missed spacing between "optionalMethod" and "[key: string]".
+tests/rules/perfectionist/sort-object-types/partition-comment-object/cases.ts:8:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "_" to come before "A".
+tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:6:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:7:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "A" to come before "c".
+tests/rules/perfectionist/sort-object-types/sort-by-value/cases.ts:3:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
+tests/rules/perfectionist/sort-object-types/sort-by-value/cases.ts:7:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "f" to come before "e".

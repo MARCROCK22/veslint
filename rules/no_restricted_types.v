@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/no-restricted-types` rule of typescript-eslint 8.72.2, with its
+// Port of the `@typescript-eslint/no-restricted-types` rule of typescript-eslint 8.77.0, with its
 // option `types` (messages, `fixWith` fixes and `suggest` suggestions).
 
 const nrty_messages = {

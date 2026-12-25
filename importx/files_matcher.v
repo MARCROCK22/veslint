@@ -5,7 +5,7 @@ import json2
 import os
 import tsgo
 
-// createFilesMatcher and parseTsconfig of get-tsconfig 4.14.7, for the `project` lists of
+// createFilesMatcher and parseTsconfig of get-tsconfig 4.14.8, for the `project` lists of
 // eslint-import-resolver-typescript: which files a tsconfig has.
 
 // FilesMatcher tells whether a tsconfig has a file.
@@ -60,9 +60,7 @@ fn new_files_matcher(path string, mut files Files) !&FilesMatcher {
 	mut exclude := []jsregexp.JsRegex{}
 	excluded := config.exclude or { [config.out_dir, config.declaration_dir].filter(it != '') }
 	for name in excluded {
-		source := escape_regexp(place(name)).replace(r'\*\*/', '(.+/)?').replace(r'\*', '[^/]*').replace(r'\?',
-			'[^/]')
-		exclude << jsregexp.js_regex_new('^${source}($|/)', match_flags)!
+		exclude << jsregexp.js_regex_new('^${exclude_source(place(name))}($|/)', match_flags)!
 	}
 	mut include := []jsregexp.JsRegex{}
 	has_include := config.files == none || config.include != none
@@ -90,13 +88,40 @@ fn new_files_matcher(path string, mut files Files) !&FilesMatcher {
 // match_flags: file names have no case on Windows and macOS.
 const match_flags = $if linux { '' } $else { 'i' }
 
-// include_source is the regular expression of a pattern of `include`.
-fn include_source(pattern string) string {
-	source := escape_regexp(pattern).replace(r'/\*\*', '(/${default_excluded}[^./][^/]*)*?')
+// exclude_source is the regular expression of a pattern of `exclude`. `**` is any directories only when
+// it is a whole name.
+fn exclude_source(pattern string) string {
+	source := escape_regexp(pattern)
 	mut out := ''
 	mut i := 0
 	for i < source.len {
-		if source[i..].starts_with(r'/\*') {
+		if i > 0 && source[i - 1] == `/` && source[i..].starts_with(r'\*\*/') {
+			out += '(.+/)?'
+			i += 5
+		} else if source[i..].starts_with(r'\*') {
+			out += '[^/]*'
+			i += 2
+		} else if source[i..].starts_with(r'\?') {
+			out += '[^/]'
+			i += 2
+		} else {
+			out += source[i].ascii_str()
+			i++
+		}
+	}
+	return out
+}
+
+// include_source is the regular expression of a pattern of `include`.
+fn include_source(pattern string) string {
+	source := escape_regexp(pattern)
+	mut out := ''
+	mut i := 0
+	for i < source.len {
+		if source[i..].starts_with(r'/\*\*/') {
+			out += '(/${default_excluded}[^./][^/]*)*?'
+			i += 5
+		} else if source[i..].starts_with(r'/\*') {
 			out += r'/' + default_excluded + r'[^./]([^./]|(\.(?!min\.js$))?)*'
 			i += 3
 		} else if source[i..].starts_with(r'\*') {

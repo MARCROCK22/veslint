@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/no-redeclare", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/no-redeclare.test.ts"],
+{"rule": "@typescript-eslint/no-redeclare", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/no-redeclare.test.ts"],
 "messages": {"redeclared":"'{{id}}' is already defined.","redeclaredAsBuiltin":"'{{id}}' is already defined as a built-in global variable.","redeclaredBySyntax":"'{{id}}' is already defined by a variable declaration."},
 "cases": [
 {"id":"no-redeclare/v0","kind":"valid","code":"\nvar a = 3;\nvar b = function () {\n  var a = 10;\n};\n    ","file":"file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":6,"sourceType":"script"}},

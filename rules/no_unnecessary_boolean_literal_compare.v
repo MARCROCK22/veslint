@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, node_field, node_kind, nodes_of_kind, position_of }
 
-// Port of the `no-unnecessary-boolean-literal-compare` rule of typescript-eslint 8.72.2, with all
+// Port of the `no-unnecessary-boolean-literal-compare` rule of typescript-eslint 8.77.0, with all
 // its options and its fix.
 
 const nublc_messages = {

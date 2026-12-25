@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-import-meta-properties` rule of eslint-plugin-unicorn 79.0.0 (it has
+// Port of the `unicorn/prefer-import-meta-properties` rule of eslint-plugin-unicorn 81.0.2 (it has
 // no options), with its fix.
 
 const upimp_messages = {
@@ -29,72 +29,81 @@ fn (mut c Checker) lint_unicorn_prefer_import_meta_properties(root C.vt_node, ab
 			continue
 		}
 		member := t.nodes[node].parent
-		if member < 0 || !un_is_member(t, member, UnMember{
-			properties: ['url', 'filename']
-			computed:   false
-			optional:   false
-		}) {
+		if member < 0 || !un_is_member(t, member, optional: false) {
 			continue
 		}
-		name := t.string_of(t.node(member, .property) or { continue }, .name) or { continue }
+		name := upimp_member_property_name(t, member) or { continue }
 		if name == 'filename' {
-			c.upimp_from_filename(mut ctx, member, false, mut findings)
+			c.upimp_from_filename(mut ctx, member, mut findings)
 			continue
 		}
+		if name != 'url' {
+			continue
+		}
+		// `url.fileURLToPath(import.meta.url)` or `url.fileURLToPath(new URL(import.meta.url))`. A
+		// URL of a directory (`new URL('.', import.meta.url)`) converts to a path with a trailing
+		// separator.
 		parent := t.nodes[member].parent
-		// `url.fileURLToPath(import.meta.url)`
-		if c.upimp_is_file_url_to_path(mut ctx, parent)
+		mut argument := member
+		if un_is_new(t, parent, names: ['URL'], arguments_length: 1)
 			&& (t.list(parent, .arguments) or { []int{} })[0] == member {
-			c.upimp_from_filename(mut ctx, parent, true, mut findings)
-			continue
+			argument = parent
 		}
-		// `new URL(import.meta.url)`, `new URL('.', import.meta.url)`
-		if !un_is_new(t, parent, names: ['URL'], minimum_arguments: 1, maximum_arguments: 2) {
-			continue
-		}
-		new_url := parent
-		url_parent := t.nodes[new_url].parent
-		arguments := t.list(new_url, .arguments) or { continue }
-		if arguments.len == 1 && arguments[0] == member
-			&& c.upimp_is_file_url_to_path(mut ctx, url_parent)
-			&& (t.list(url_parent, .arguments) or { []int{} })[0] == new_url {
-			c.upimp_from_filename(mut ctx, url_parent, true, mut findings)
-			continue
-		}
-		if arguments.len == 2 && (un_static_string_value(t, arguments[0]) or { '' }) in [
-			'.',
-			'./',
-		]
-			&& arguments[1] == member && c.upimp_is_file_url_to_path(mut ctx, url_parent)
-			&& (t.list(url_parent, .arguments) or { []int{} })[0] == new_url {
-			findings << c.upimp_problem(t, tokens, url_parent, 'dirname')
+		conversion := t.nodes[argument].parent
+		if c.upimp_is_file_url_to_path(mut ctx, conversion)
+			&& (t.list(conversion, .arguments) or { []int{} })[0] == argument {
+			c.upimp_from_filename(mut ctx, conversion, mut findings)
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }
 
-// upimp_problem ports getProblem: the call becomes `import.meta.<name>`, unless a comment is in it.
+// upimp_property_name ports getPropertyName: the name of a property when it is known.
+fn upimp_property_name(t &estree.EsTree, key int, computed bool) ?string {
+	if !computed && t.typ(key) == .identifier {
+		return t.string_of(key, .name)
+	}
+	return un_static_string_value(t, key)
+}
+
+// upimp_member_property_name is the name of the property of a member expression.
+fn upimp_member_property_name(t &estree.EsTree, member int) ?string {
+	return upimp_property_name(t, t.node(member, .property)?, t.flag(member, .computed) or { false })
+}
+
+// upimp_problem ports getProblem: the call becomes `import.meta.<name>`, unless a comment is in it
+// or it is the operand of `delete`, which would delete the property.
 fn (c &Checker) upimp_problem(t &estree.EsTree, tokens &SourceTokens, node int, name string) Finding {
-	has_fix := tokens.comments_inside(t.nodes[node].start, t.nodes[node].end).len == 0
-	return Finding{
+	finding := Finding{
 		stmt:       c.es_tree_position(t, node)
 		message_id: if name == 'dirname' {
 			'error/calculate-dirname'
 		} else {
 			'error/calculate-filename'
 		}
-		has_fix:    has_fix
-		fix:        if has_fix {
-			fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'import.meta.${name}')
-		} else {
-			Fix{}
-		}
+	}
+	parent := t.nodes[un_outermost_ts_expression(t, node)].parent
+	if tokens.comments_inside(t.nodes[node].start, t.nodes[node].end).len > 0
+		|| (un_is_type(t, parent, .unary_expression)
+			&& (t.string_of(parent, .operator) or { '' }) == 'delete') {
+		return finding
+	}
+	mut fixes := [
+		fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'import.meta.${name}'),
+	]
+	fixes << c.un_fix_space_around_keyword(t, tokens, node)
+	has_fix, fix := c.merge_fixes(fixes) or { false, Fix{} }
+	return Finding{
+		...finding
+		has_fix: has_fix
+		fix:     fix
 	}
 }
 
-// upimp_from_filename ports iterateProblemsFromFilename: a dirname made from the filename.
-fn (mut c Checker) upimp_from_filename(mut ctx UnCtx, node int, report_filename bool, mut findings []Finding) {
+// upimp_from_filename ports iterateProblemsFromFilename: a filename made with a call, and a dirname
+// made from it or from `import.meta.filename`.
+fn (mut c Checker) upimp_from_filename(mut ctx UnCtx, node int, mut findings []Finding) {
 	t := ctx.t
 	parent := t.nodes[node].parent
 	if parent < 0 {
@@ -105,7 +114,7 @@ fn (mut c Checker) upimp_from_filename(mut ctx UnCtx, node int, report_filename 
 		findings << c.upimp_problem(t, ctx.tokens, parent, 'dirname')
 		return
 	}
-	if report_filename {
+	if t.typ(node) == .call_expression {
 		findings << c.upimp_problem(t, ctx.tokens, node, 'filename')
 	}
 	if t.typ(parent) != .variable_declarator || (t.node(parent, .init) or { -1 }) != node {
@@ -162,11 +171,8 @@ fn (mut c Checker) upimp_is_function_expression(mut ctx UnCtx, node int, propert
 	t := ctx.t
 	match t.typ(node) {
 		.member_expression {
-			if !(property && un_is_member(t, node, UnMember{
-				properties: [function]
-				computed:   false
-				optional:   false
-			})) {
+			if !property || (t.flag(node, .optional) or { false })
+				|| (upimp_member_property_name(t, node) or { '' }) != function {
 				return false
 			}
 			return c.upimp_is_function_expression(mut ctx, t.node(node, .object) or { return false },
@@ -176,13 +182,14 @@ fn (mut c Checker) upimp_is_function_expression(mut ctx UnCtx, node int, propert
 			// `process.getBuiltinModule('x')`
 			return !property && un_is_method_call(t, node,
 				objects:          ['process']
-				methods:          ['getBuiltinModule']
 				arguments_length: 1
 				optional_member:  false
 				optional_call:    false
-			) && (un_static_string_value(t, (t.list(node, .arguments) or { return false })[0]) or {
-				''
-			}) in modules
+			)
+				&& (upimp_member_property_name(t, t.node(node, .callee) or { return false }) or { '' }) == 'getBuiltinModule'
+				&& (un_static_string_value(t, (t.list(node, .arguments) or { return false })[0]) or {
+					''
+				}) in modules
 		}
 		.identifier {
 			if node in visited {
@@ -209,15 +216,17 @@ fn (mut c Checker) upimp_is_function_expression(mut ctx UnCtx, node int, propert
 				specifier := t.nodes[name].parent
 				declaration := t.nodes[specifier].parent
 				source := t.node(declaration, .source) or { return false }
-				if (un_static_string_value(t, source) or { '' }) !in modules {
+				if (un_static_string_value(t, source) or { '' }) !in modules
+					|| unc_is_type_import_specifier(t, specifier) {
 					return false
 				}
-				if !property {
-					return t.typ(specifier) in [.import_default_specifier, .import_namespace_specifier]
+				if t.typ(specifier) == .import_specifier {
+					imported := t.node(specifier, .imported) or { return false }
+					expected := if property { function } else { 'default' }
+					return (upimp_property_name(t, imported, false) or { '' }) == expected
 				}
-				imported := t.node(specifier, .imported) or { return false }
-				return t.typ(specifier) == .import_specifier
-					&& (t.string_of(imported, .name) or { '' }) == function
+				return !property
+					&& t.typ(specifier) in [.import_default_specifier, .import_namespace_specifier]
 			}
 			return def.kind == .variable
 				&& c.upimp_is_function_pattern(mut ctx, name, property, modules, function, mut visited)
@@ -248,8 +257,7 @@ fn (mut c Checker) upimp_is_function_pattern(mut ctx UnCtx, node int, property b
 	if t.typ(parent) == .property {
 		key := t.node(parent, .key) or { return false }
 		if !(property && (t.node(parent, .value) or { -1 }) == node
-			&& !(t.flag(parent, .computed) or { false }) && t.typ(key) == .identifier
-			&& (t.string_of(key, .name) or { '' }) == function) {
+			&& (upimp_property_name(t, key, t.flag(parent, .computed) or { false }) or { '' }) == function) {
 			return false
 		}
 		// The object pattern.

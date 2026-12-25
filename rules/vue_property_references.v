@@ -3,7 +3,7 @@ module rules
 import estree
 import vue
 
-// Port of lib/utils/property-references.ts of eslint-plugin-vue 10.12.1
+// Port of lib/utils/property-references.ts of eslint-plugin-vue 10.14.0
 // (definePropertyReferenceExtractor and mergePropertyReferences): what properties of a value (`this`, the props, a variable, a
 // function parameter, the names of the template's expressions) the code reads, and what it reads
 // of those properties. An IPropertyReferences is a VprRef in the extractor's arena (`refs`),

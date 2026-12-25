@@ -148,3 +148,22 @@ if (undefined === a) {
 } else if (a === 3) {
   f();
 }
+
+// 81.0.2: a chain that ends with another condition is left alone; one in a block is not.
+function chain81(foo: number, predicate: () => boolean, run: (value: number) => void) {
+	if (foo === 1) run(1);
+	else if (foo === 2) run(2);
+	else if (foo === 3) run(3);
+	else if (predicate()) run(4);
+	if (foo === 1) run(1);
+	else if (foo === 2) run(2);
+	else if (foo === 3) run(3);
+	else if (foo === 4 && predicate()) run(4);
+	else run(5);
+	if (foo === 1) run(1);
+	else if (foo === 2) run(2);
+	else if (foo === 3) run(3);
+	else {
+		if (predicate()) run(4);
+	}
+}

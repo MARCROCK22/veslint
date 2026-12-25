@@ -1,4 +1,4 @@
-{"rule": "vue/no-use-v-if-with-v-for", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-use-v-if-with-v-for.test.ts"],
+{"rule": "vue/no-use-v-if-with-v-for", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-use-v-if-with-v-for.test.ts"],
 "messages": {"movedToWrapper":"This 'v-if' should be moved to the wrapper element.","shouldUseComputed":"The '{{iteratorName}}' {{kind}} inside 'v-for' directive should be replaced with a computed property that returns a filtered array instead. You should not mix 'v-for' with 'v-if'."},
 "cases": [
 {"id":"no-use-v-if-with-v-for/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

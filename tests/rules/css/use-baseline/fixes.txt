@@ -1,0 +1,89 @@
+tests/rules/css/use-baseline/allow/cases.css:1:24	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a widely available baseline feature.	end	1	39
+tests/rules/css/use-baseline/allow/cases.css:1:71	css/use-baseline	notBaselinePropertyValue	Value 'stretch' of property 'width' is not a widely available baseline feature.	end	1	78
+tests/rules/css/use-baseline/allow/cases.css:3:77	css/use-baseline	notBaselinePropertyValue	Value 'pretty' of property 'text-wrap' is not a widely available baseline feature.	end	3	83
+tests/rules/css/use-baseline/allow/cases.css:4:67	css/use-baseline	notBaselineUnit	Unit 'rcap' is not a widely available baseline feature.	end	4	72
+tests/rules/css/use-baseline/allow/cases.css:5:38	css/use-baseline	notBaselineSelector	Selector 'marker' is not a widely available baseline feature.	end	5	46
+tests/rules/css/use-baseline/allow/cases.css:5:57	css/use-baseline	notBaselineSelector	Selector 'view-transition' is not a widely available baseline feature.	end	5	74
+tests/rules/css/use-baseline/allow/cases.css:11:1	css/use-baseline	notBaselineAtRule	At-rule '@property' is not a widely available baseline feature.	end	11	10
+tests/rules/css/use-baseline/allow/cases.css:11:48	css/use-baseline	notBaselineAtRule	At-rule '@scope' is not a widely available baseline feature.	end	11	54
+tests/rules/css/use-baseline/allow/cases.css:12:56	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a widely available baseline feature.	end	12	71
+tests/rules/css/use-baseline/allow/cases.css:17:69	css/use-baseline	notBaselinePropertyValue	Value 'ruby' of property 'display' is not a widely available baseline feature.	end	17	73
+tests/rules/css/use-baseline/allow/cases.css:21:49	css/use-baseline	notBaselineProperty	Property 'field-sizing' is not a widely available baseline feature.	end	21	61
+tests/rules/css/use-baseline/allow/cases.css:21:72	css/use-baseline	notBaselineProperty	Property 'interpolate-size' is not a widely available baseline feature.	end	21	88
+tests/rules/css/use-baseline/allow/cases.css:23:78	css/use-baseline	notBaselineFunction	Function 'anchor-size' is not a widely available baseline feature.	end	23	96
+tests/rules/css/use-baseline/cases.css:1:5	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a widely available baseline feature.	end	1	17
+tests/rules/css/use-baseline/cases.css:1:24	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a widely available baseline feature.	end	1	39
+tests/rules/css/use-baseline/cases.css:1:71	css/use-baseline	notBaselinePropertyValue	Value 'stretch' of property 'width' is not a widely available baseline feature.	end	1	78
+tests/rules/css/use-baseline/cases.css:2:50	css/use-baseline	notBaselineFunction	Function 'abs' is not a widely available baseline feature.	end	2	59
+tests/rules/css/use-baseline/cases.css:3:17	css/use-baseline	notBaselinePropertyValue	Value 'auto-phrase' of property 'word-break' is not a widely available baseline feature.	end	3	28
+tests/rules/css/use-baseline/cases.css:3:39	css/use-baseline	notBaselinePropertyValue	Value 'grid-lanes' of property 'display' is not a widely available baseline feature.	end	3	49
+tests/rules/css/use-baseline/cases.css:3:77	css/use-baseline	notBaselinePropertyValue	Value 'pretty' of property 'text-wrap' is not a widely available baseline feature.	end	3	83
+tests/rules/css/use-baseline/cases.css:4:39	css/use-baseline	notBaselineUnit	Unit 'ric' is not a widely available baseline feature.	end	4	43
+tests/rules/css/use-baseline/cases.css:4:67	css/use-baseline	notBaselineUnit	Unit 'rcap' is not a widely available baseline feature.	end	4	72
+tests/rules/css/use-baseline/cases.css:5:38	css/use-baseline	notBaselineSelector	Selector 'marker' is not a widely available baseline feature.	end	5	46
+tests/rules/css/use-baseline/cases.css:5:49	css/use-baseline	notBaselineSelector	Selector 'open' is not a widely available baseline feature.	end	5	54
+tests/rules/css/use-baseline/cases.css:5:57	css/use-baseline	notBaselineSelector	Selector 'view-transition' is not a widely available baseline feature.	end	5	74
+tests/rules/css/use-baseline/cases.css:8:11	css/use-baseline	notBaselineAtRule	At-rule '@view-transition' is not a widely available baseline feature.	end	8	27
+tests/rules/css/use-baseline/cases.css:9:9	css/use-baseline	notBaselineMediaCondition	Media condition 'inverted-colors' is not a widely available baseline feature.	end	9	24
+tests/rules/css/use-baseline/cases.css:11:1	css/use-baseline	notBaselineAtRule	At-rule '@property' is not a widely available baseline feature.	end	11	10
+tests/rules/css/use-baseline/cases.css:11:48	css/use-baseline	notBaselineAtRule	At-rule '@scope' is not a widely available baseline feature.	end	11	54
+tests/rules/css/use-baseline/cases.css:12:56	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a widely available baseline feature.	end	12	71
+tests/rules/css/use-baseline/cases.css:13:41	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a widely available baseline feature.	end	13	53
+tests/rules/css/use-baseline/cases.css:17:69	css/use-baseline	notBaselinePropertyValue	Value 'ruby' of property 'display' is not a widely available baseline feature.	end	17	73
+tests/rules/css/use-baseline/cases.css:19:33	css/use-baseline	notBaselineProperty	Property 'ACCENT-COLOR' is not a widely available baseline feature.	end	19	45
+tests/rules/css/use-baseline/cases.css:21:29	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a widely available baseline feature.	end	21	41
+tests/rules/css/use-baseline/cases.css:21:49	css/use-baseline	notBaselineProperty	Property 'field-sizing' is not a widely available baseline feature.	end	21	61
+tests/rules/css/use-baseline/cases.css:21:72	css/use-baseline	notBaselineProperty	Property 'interpolate-size' is not a widely available baseline feature.	end	21	88
+tests/rules/css/use-baseline/cases.css:22:20	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a widely available baseline feature.	end	22	32
+tests/rules/css/use-baseline/cases.css:23:78	css/use-baseline	notBaselineFunction	Function 'anchor-size' is not a widely available baseline feature.	end	23	96
+tests/rules/css/use-baseline/newly/cases.css:1:5	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a newly available baseline feature.	end	1	17
+tests/rules/css/use-baseline/newly/cases.css:1:71	css/use-baseline	notBaselinePropertyValue	Value 'stretch' of property 'width' is not a newly available baseline feature.	end	1	78
+tests/rules/css/use-baseline/newly/cases.css:3:17	css/use-baseline	notBaselinePropertyValue	Value 'auto-phrase' of property 'word-break' is not a newly available baseline feature.	end	3	28
+tests/rules/css/use-baseline/newly/cases.css:3:39	css/use-baseline	notBaselinePropertyValue	Value 'grid-lanes' of property 'display' is not a newly available baseline feature.	end	3	49
+tests/rules/css/use-baseline/newly/cases.css:3:77	css/use-baseline	notBaselinePropertyValue	Value 'pretty' of property 'text-wrap' is not a newly available baseline feature.	end	3	83
+tests/rules/css/use-baseline/newly/cases.css:5:38	css/use-baseline	notBaselineSelector	Selector 'marker' is not a newly available baseline feature.	end	5	46
+tests/rules/css/use-baseline/newly/cases.css:8:11	css/use-baseline	notBaselineAtRule	At-rule '@view-transition' is not a newly available baseline feature.	end	8	27
+tests/rules/css/use-baseline/newly/cases.css:9:9	css/use-baseline	notBaselineMediaCondition	Media condition 'inverted-colors' is not a newly available baseline feature.	end	9	24
+tests/rules/css/use-baseline/newly/cases.css:13:41	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a newly available baseline feature.	end	13	53
+tests/rules/css/use-baseline/newly/cases.css:17:69	css/use-baseline	notBaselinePropertyValue	Value 'ruby' of property 'display' is not a newly available baseline feature.	end	17	73
+tests/rules/css/use-baseline/newly/cases.css:19:33	css/use-baseline	notBaselineProperty	Property 'ACCENT-COLOR' is not a newly available baseline feature.	end	19	45
+tests/rules/css/use-baseline/newly/cases.css:21:29	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a newly available baseline feature.	end	21	41
+tests/rules/css/use-baseline/newly/cases.css:21:72	css/use-baseline	notBaselineProperty	Property 'interpolate-size' is not a newly available baseline feature.	end	21	88
+tests/rules/css/use-baseline/newly/cases.css:22:20	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a newly available baseline feature.	end	22	32
+tests/rules/css/use-baseline/year/cases.css:1:5	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a 2020 available baseline feature.	end	1	17
+tests/rules/css/use-baseline/year/cases.css:1:24	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a 2020 available baseline feature.	end	1	39
+tests/rules/css/use-baseline/year/cases.css:1:71	css/use-baseline	notBaselinePropertyValue	Value 'stretch' of property 'width' is not a 2020 available baseline feature.	end	1	78
+tests/rules/css/use-baseline/year/cases.css:1:80	css/use-baseline	notBaselineProperty	Property 'appearance' is not a 2020 available baseline feature.	end	1	90
+tests/rules/css/use-baseline/year/cases.css:2:12	css/use-baseline	notBaselineFunction	Function 'color-mix' is not a 2020 available baseline feature.	end	2	41
+tests/rules/css/use-baseline/year/cases.css:2:50	css/use-baseline	notBaselineFunction	Function 'abs' is not a 2020 available baseline feature.	end	2	59
+tests/rules/css/use-baseline/year/cases.css:3:17	css/use-baseline	notBaselinePropertyValue	Value 'auto-phrase' of property 'word-break' is not a 2020 available baseline feature.	end	3	28
+tests/rules/css/use-baseline/year/cases.css:3:39	css/use-baseline	notBaselinePropertyValue	Value 'grid-lanes' of property 'display' is not a 2020 available baseline feature.	end	3	49
+tests/rules/css/use-baseline/year/cases.css:3:66	css/use-baseline	notBaselineProperty	Property 'text-wrap' is not a 2020 available baseline feature.	end	3	75
+tests/rules/css/use-baseline/year/cases.css:4:12	css/use-baseline	notBaselineUnit	Unit 'svh' is not a 2020 available baseline feature.	end	4	16
+tests/rules/css/use-baseline/year/cases.css:4:26	css/use-baseline	notBaselineUnit	Unit 'cqw' is not a 2020 available baseline feature.	end	4	30
+tests/rules/css/use-baseline/year/cases.css:4:39	css/use-baseline	notBaselineUnit	Unit 'ric' is not a 2020 available baseline feature.	end	4	43
+tests/rules/css/use-baseline/year/cases.css:4:67	css/use-baseline	notBaselineUnit	Unit 'rcap' is not a 2020 available baseline feature.	end	4	72
+tests/rules/css/use-baseline/year/cases.css:5:2	css/use-baseline	notBaselineSelector	Selector 'has' is not a 2020 available baseline feature.	end	5	6
+tests/rules/css/use-baseline/year/cases.css:5:12	css/use-baseline	notBaselineSelector	Selector 'focus-visible' is not a 2020 available baseline feature.	end	5	26
+tests/rules/css/use-baseline/year/cases.css:5:29	css/use-baseline	notBaselineSelector	Selector 'is' is not a 2020 available baseline feature.	end	5	32
+tests/rules/css/use-baseline/year/cases.css:5:38	css/use-baseline	notBaselineSelector	Selector 'marker' is not a 2020 available baseline feature.	end	5	46
+tests/rules/css/use-baseline/year/cases.css:5:49	css/use-baseline	notBaselineSelector	Selector 'open' is not a 2020 available baseline feature.	end	5	54
+tests/rules/css/use-baseline/year/cases.css:5:57	css/use-baseline	notBaselineSelector	Selector 'view-transition' is not a 2020 available baseline feature.	end	5	74
+tests/rules/css/use-baseline/year/cases.css:6:5	css/use-baseline	notBaselineSelector	Selector 'nesting' is not a 2020 available baseline feature.	end	6	6
+tests/rules/css/use-baseline/year/cases.css:6:24	css/use-baseline	notBaselineSelector	Selector 'nesting' is not a 2020 available baseline feature.	end	6	25
+tests/rules/css/use-baseline/year/cases.css:7:1	css/use-baseline	notBaselineAtRule	At-rule '@container' is not a 2020 available baseline feature.	end	7	11
+tests/rules/css/use-baseline/year/cases.css:8:1	css/use-baseline	notBaselineAtRule	At-rule '@layer' is not a 2020 available baseline feature.	end	8	7
+tests/rules/css/use-baseline/year/cases.css:8:11	css/use-baseline	notBaselineAtRule	At-rule '@view-transition' is not a 2020 available baseline feature.	end	8	27
+tests/rules/css/use-baseline/year/cases.css:9:9	css/use-baseline	notBaselineMediaCondition	Media condition 'inverted-colors' is not a 2020 available baseline feature.	end	9	24
+tests/rules/css/use-baseline/year/cases.css:11:1	css/use-baseline	notBaselineAtRule	At-rule '@property' is not a 2020 available baseline feature.	end	11	10
+tests/rules/css/use-baseline/year/cases.css:11:48	css/use-baseline	notBaselineAtRule	At-rule '@scope' is not a 2020 available baseline feature.	end	11	54
+tests/rules/css/use-baseline/year/cases.css:12:56	css/use-baseline	notBaselineProperty	Property 'backdrop-filter' is not a 2020 available baseline feature.	end	12	71
+tests/rules/css/use-baseline/year/cases.css:13:41	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a 2020 available baseline feature.	end	13	53
+tests/rules/css/use-baseline/year/cases.css:17:69	css/use-baseline	notBaselinePropertyValue	Value 'ruby' of property 'display' is not a 2020 available baseline feature.	end	17	73
+tests/rules/css/use-baseline/year/cases.css:18:16	css/use-baseline	notBaselinePropertyValue	Value 'revert-layer' of property 'font-size' is not a 2020 available baseline feature.	end	18	28
+tests/rules/css/use-baseline/year/cases.css:19:33	css/use-baseline	notBaselineProperty	Property 'ACCENT-COLOR' is not a 2020 available baseline feature.	end	19	45
+tests/rules/css/use-baseline/year/cases.css:21:29	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a 2020 available baseline feature.	end	21	41
+tests/rules/css/use-baseline/year/cases.css:21:49	css/use-baseline	notBaselineProperty	Property 'field-sizing' is not a 2020 available baseline feature.	end	21	61
+tests/rules/css/use-baseline/year/cases.css:21:72	css/use-baseline	notBaselineProperty	Property 'interpolate-size' is not a 2020 available baseline feature.	end	21	88
+tests/rules/css/use-baseline/year/cases.css:22:20	css/use-baseline	notBaselineProperty	Property 'accent-color' is not a 2020 available baseline feature.	end	22	32
+tests/rules/css/use-baseline/year/cases.css:23:78	css/use-baseline	notBaselineFunction	Function 'anchor-size' is not a 2020 available baseline feature.	end	23	96

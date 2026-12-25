@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins what ESLint 10.15.0 + svelte-eslint-parser 1.10.1 + typescript-eslint 8.72.2 give for
+# pin.sh: pins what ESLint 10.17.0 + svelte-eslint-parser 1.13.0 + typescript-eslint 8.77.0 give for
 # the .svelte files of tests/svelte-lint/fixtures (their project: tsconfig.json, env.d.ts, util.ts), which
 # the "Svelte files" section of tests/run.sh compares veslint with:
 #   - rules.json: the rules (every rule veslint has when it is pinned), with their default options;
@@ -17,7 +17,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 (cd "$ROOT" && python3 - > "$DIR/rules.json") <<'PY'
 import json, os
-rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d and not d.startswith('tests/rules/svelte/'))
+rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d and not d.startswith(('tests/rules/svelte/', 'tests/rules/css/')))
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}, indent=1))
 PY

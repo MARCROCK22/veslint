@@ -10,7 +10,7 @@ import tsgo
 import tsparse
 import vue
 
-// The parser's reading of a module for the rules of eslint-plugin-import-x 4.20.1: a port of
+// The parser's reading of a module for the rules of eslint-plugin-import-x 4.20.4: a port of
 // src/core/ast-module.ts, which says what the module exports and imports (importx.ModuleFacts). The
 // modules it names are not looked for here. No closure may capture the tree of a module here: V keeps it
 // until the lint of the file that asked ends, and one file can ask for all the modules of the project.
@@ -97,11 +97,13 @@ fn ix_parse_module(request importx.ParseRequest) &importx.ModuleFacts {
 			comments << [treesitter.node_start(node), treesitter.node_end(node)]!
 		}
 	}
-	return unsafe { ix_module_facts(request, IxModuleSource{
-		t:        t
-		comments: comments
-		src:      src
-	}) }
+	return unsafe {
+		ix_module_facts(request, IxModuleSource{
+			t:        t
+			comments: comments
+			src:      src
+		})
+	}
 }
 
 // ix_hashbang_comment is the text `parse` gives a parser: as ESLint, it makes a comment of a hashbang.
@@ -171,16 +173,18 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 		for comment in script.comments {
 			comments << [comment.start, comment.end]!
 		}
-		return unsafe { ix_module_facts(request, IxModuleSource{
-			t:        estree.EsTree{
-				...script.es
-				src:         src
-				line_starts: doc.line_starts.clone()
-				line_units:  line_units
-			}
-			comments: comments
-			src:      src
-		}) }
+		return unsafe {
+			ix_module_facts(request, IxModuleSource{
+				t:        estree.EsTree{
+					...script.es
+					src:         src
+					line_starts: doc.line_starts.clone()
+					line_units:  line_units
+				}
+				comments: comments
+				src:      src
+			})
+		}
 	}
 	// The script is JavaScript, which vue/ does not read.
 	parser := (if request.jsx { treesitter.new_tsx_parser() } else { treesitter.new_parser() }) or {
@@ -206,16 +210,18 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 	for node in treesitter.nodes_of_kind(root, c'comment') {
 		comments << [treesitter.node_start(node), treesitter.node_end(node)]!
 	}
-	return unsafe { ix_module_facts(request, IxModuleSource{
-		t:        estree.EsTree{
-			...tree
-			src:         src
-			line_starts: doc.line_starts.clone()
-			line_units:  line_units
-		}
-		comments: comments
-		src:      src
-	}) }
+	return unsafe {
+		ix_module_facts(request, IxModuleSource{
+			t:        estree.EsTree{
+				...tree
+				src:         src
+				line_starts: doc.line_starts.clone()
+				line_units:  line_units
+			}
+			comments: comments
+			src:      src
+		})
+	}
 }
 
 // ix_parse_svelte_module reads a module with svelte-eslint-parser, for which every file is a component:
@@ -239,15 +245,17 @@ fn ix_parse_svelte_module(request importx.ParseRequest, src string) &importx.Mod
 	for comment in doc.comments {
 		comments << [comment.start, comment.end]!
 	}
-	return unsafe { ix_module_facts(request, IxModuleSource{
-		t:        estree.EsTree{
-			...doc.es
-			src: src
-		}
-		comments: comments
-		svelte:   doc
-		src:      src
-	}) }
+	return unsafe {
+		ix_module_facts(request, IxModuleSource{
+			t:        estree.EsTree{
+				...doc.es
+				src: src
+			}
+			comments: comments
+			svelte:   doc
+			src:      src
+		})
+	}
 }
 
 // IxModuleWalk is the Walk of ast-module.ts: what the statements of a module add to its facts.
@@ -506,6 +514,21 @@ fn (mut w IxModuleWalk) export_named(node int) {
 						})
 					}
 				}
+			}
+			.ts_import_equals_declaration {
+				// What the name stands for is not followed, so it is a value, unless it is a
+				// `export import type A = require('./a')`.
+				type_only := ix_is_type_import(t, declaration)
+				w.add(importx.OwnExport{
+					name:      prm_name(t, prm_child(t, declaration, .id)).clone()
+					kind:      if type_only {
+						importx.ExportKind.type
+					} else {
+						importx.ExportKind.value
+					}
+					type_only: type_only
+					comments:  w.comments([node])
+				})
 			}
 			else {}
 		}
@@ -943,7 +966,8 @@ fn vue_syntax_problem(doc &vue.Document) ?SyntaxProblem {
 
 // svelte_syntax_problem is the error svelte-eslint-parser gives for a file it rejects: a compiler error
 // or one of the converter at its offset of the file; an error of the script is the first of
-// typescript-estree for the pre-virtual code (tsgo.syntax_errors), in that code's lines.
+// typescript-estree for the pre-virtual code (tsgo.syntax_errors), in that code's lines, or the
+// file's when that code has line breaks the file does not have (fixErrorLocation).
 fn svelte_syntax_problem(doc &svelte.Document) ?SyntaxProblem {
 	e := doc.error?
 	if !e.ts_message {
@@ -952,6 +976,10 @@ fn svelte_syntax_problem(doc &svelte.Document) ?SyntaxProblem {
 	}
 	diagnostics := tsgo.syntax_errors(doc.pre_u16, doc.options.jsx && !doc.virtual_error)
 	if diagnostics.len > 0 {
+		if doc.inserted_line_breaks && diagnostics[0].pos <= doc.utf16(doc.src.len) {
+			loc := doc.loc(doc.byte_offset(diagnostics[0].pos))
+			return SyntaxProblem{diagnostics[0].text, loc.line, loc.column}
+		}
 		line, column := ts_line_and_character(doc.pre_u16, diagnostics[0].pos)
 		return SyntaxProblem{diagnostics[0].text, line, column}
 	}

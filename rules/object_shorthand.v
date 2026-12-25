@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `object-shorthand` rule of ESLint 10.15.0, with its options and its fixes.
+// Port of the `object-shorthand` rule of ESLint 10.17.0, with its options and its fixes.
 
 const os_messages = {
 	'expectedAllPropertiesShorthanded': 'Expected shorthand for all properties.'

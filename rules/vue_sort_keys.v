@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/sort-keys` rule of eslint-plugin-vue 10.12.1 (options: "asc" or "desc", and
+// Port of the `vue/sort-keys` rule of eslint-plugin-vue 10.14.0 (options: "asc" or "desc", and
 // `{caseSensitive, ignoreChildrenOf, ignoreGrandchildrenOf, minKeys, natural,
 // allowLineSeparatedGroups}`): ESLint's sort-keys, but the keys of a Vue object, of the objects
 // of `ignoreChildrenOf` options (`model`) and the children of `ignoreGrandchildrenOf` options

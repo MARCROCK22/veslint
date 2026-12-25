@@ -5,7 +5,7 @@ import time
 import tsgo { SymbolResponse, TypeResponse, handle_index, handle_kind, handle_path }
 import treesitter { named_children, node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `unbound-method` rule of typescript-eslint 8.72.2, with its option. The natively bound
+// Port of the `unbound-method` rule of typescript-eslint 8.77.0, with its option. The natively bound
 // members of the globals come from rules/unbound_method_natives.v.
 
 const ubm_messages = {

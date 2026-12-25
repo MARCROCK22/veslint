@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/return-in-computed-property` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/return-in-computed-property` rule of eslint-plugin-vue 10.14.0 (option
 // `treatUndefinedAsUnspecified`, true by default): a getter of a computed property of a Vue
 // object, or of a `computed(…)` of the composition API (imported from `vue` and its kin, or the
 // global), that does not always return a value (executeOnFunctionsWithoutReturn, which reads the

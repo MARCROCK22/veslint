@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-deprecated-props-default-this` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-props-default-this` rule of eslint-plugin-vue 10.14.0 (no
 // options): `this` in the `default` function of an object prop (whose `type` is not `Function`)
 // of a Vue object, not in a nested function (an arrow function being part of it).
 

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/slot-name-casing` rule of eslint-plugin-vue 10.12.1 (option "camelCase", the
+// Port of the `vue/slot-name-casing` rule of eslint-plugin-vue 10.14.0 (option "camelCase", the
 // default, "kebab-case" or "singleword"): the `name` attribute of a <slot> whose value is not in
 // that case.
 

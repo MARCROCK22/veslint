@@ -7,3 +7,5 @@ tests/rules/vue/require-explicit-slots/cases.vue:23:3	vue/require-explicit-slots
 tests/rules/vue/require-explicit-slots/checker/cases.vue:3:3	vue/require-explicit-slots	requireExplicitSlots	Slots must be explicitly defined.	end	3	26
 tests/rules/vue/require-explicit-slots/options-api/cases.vue:3:3	vue/require-explicit-slots	requireExplicitSlots	Slots must be explicitly defined.	end	3	20
 tests/rules/vue/require-explicit-slots/options-api/cases.vue:10:5	vue/require-explicit-slots	alreadyDefinedSlot	Slot a is already defined.	end	10	14
+tests/rules/vue/require-explicit-slots/tsx/cases.vue:2:3	vue/require-explicit-slots	requireExplicitSlots	Slots must be explicitly defined.	end	2	20
+tests/rules/vue/require-explicit-slots/v10-14-tsx/cases.vue:3:5	vue/require-explicit-slots	requireExplicitSlots	Slots must be explicitly defined.	end	3	13

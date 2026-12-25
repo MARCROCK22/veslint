@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse, handle_index, handle_kind, handle_path }
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-base-to-string` rule of typescript-eslint 8.72.2, with its options.
+// Port of the `no-base-to-string` rule of typescript-eslint 8.77.0, with its options.
 
 const nbts_messages = {
 	'baseArrayJoin': "Using `join()` for {{name}} {{certainty}} use Object's default stringification format ('[object Object]') when stringified."
@@ -442,10 +442,11 @@ fn (mut c Checker) nbts_is_to_string_like_from_object(t TypeResponse) !NbtsObjec
 	return if found_on_object { NbtsObjectStringification.from_object } else { .unknown }
 }
 
-// nbts_is_symbol_to_primitive_method ports isSymbolToPrimitiveMethod: a method signature named
+// nbts_is_symbol_to_primitive_method ports isSymbolToPrimitiveMethod: a method or property named
 // `[Symbol.toPrimitive]` whose `Symbol` is the one of the standard library.
 fn (mut c Checker) nbts_is_symbol_to_primitive_method(declaration string) !bool {
-	if handle_kind(declaration) != syntax_kind_method_signature {
+	if handle_kind(declaration) !in [syntax_kind_method_signature, syntax_kind_method_declaration,
+		syntax_kind_property_signature, syntax_kind_property_declaration] {
 		return false
 	}
 	tree := c.declaration_ast(handle_path(declaration))!

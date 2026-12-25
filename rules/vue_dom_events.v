@@ -1,6 +1,6 @@
 module rules
 
-// dom-events.json of eslint-plugin-vue 10.12.1 (lib/utils): the names of the native DOM events
+// dom-events.json of eslint-plugin-vue 10.14.0 (lib/utils): the names of the native DOM events
 // (no-shadow-native-events), copied in its order.
 const vue_dom_events = [
 	'copy',

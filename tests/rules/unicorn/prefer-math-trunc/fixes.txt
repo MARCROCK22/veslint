@@ -18,3 +18,5 @@ tests/rules/unicorn/prefer-math-trunc/cases.ts:34:12	unicorn/prefer-math-trunc	e
 tests/rules/unicorn/prefer-math-trunc/cases.ts:35:12	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.	suggestion	suggestion-bitwise-not	Replace `~~` with `Math.trunc`.	893	911	Math.trunc((/* keep */ num))	end	35	30
 tests/rules/unicorn/prefer-math-trunc/cases.ts:36:12	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.	end	36	27
 tests/rules/unicorn/prefer-math-trunc/cases.ts:37:12	unicorn/prefer-math-trunc	error-bitwise	Use `Math.trunc` instead of `| 0`.	suggestion	suggestion-bitwise	Replace `| 0` with `Math.trunc`.	952	963	Math.trunc(num)	end	37	23
+tests/rules/unicorn/prefer-math-trunc/cases.ts:47:2	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.	suggestion	suggestion-bitwise-not	Replace `~~` with `Math.trunc`.	1223	1243	Math.trunc(either as number)	end	47	22
+tests/rules/unicorn/prefer-math-trunc/cases.ts:48:2	unicorn/prefer-math-trunc	error-bitwise-not	Use `Math.trunc` instead of `~~`.	suggestion	suggestion-bitwise-not	Replace `~~` with `Math.trunc`.	1246	1251	Math.trunc(any)	end	48	7

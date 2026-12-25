@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `marcrock/uppercase-first-class-letter` rule of @marcrock22/eslintcf 0.0.1
+// Port of the `marcrock/uppercase-first-class-letter` rule of @marcrock22/eslintcf 0.0.3
 // (src/rules/uppercaseFirstClassLetterRule.ts; it has no options): the name of a class declaration
 // that starts with a lower-case ASCII letter.
 

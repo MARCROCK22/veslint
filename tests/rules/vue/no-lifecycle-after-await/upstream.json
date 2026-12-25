@@ -1,4 +1,4 @@
-{"rule": "vue/no-lifecycle-after-await", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-lifecycle-after-await.test.ts"],
+{"rule": "vue/no-lifecycle-after-await", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-lifecycle-after-await.test.ts"],
 "messages": {"forbidden":"Lifecycle hooks are forbidden after an `await` expression."},
 "cases": [
 {"id":"no-lifecycle-after-await/v0","kind":"valid","code":"\n      <script>\n      import {onMounted} from 'vue'\n      export default {\n        async setup() {\n          onMounted(() => { /* ... */ }) // ok\n\n          await doSomething()\n        }\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

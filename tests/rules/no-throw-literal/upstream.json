@@ -1,4 +1,4 @@
-{"rule": "no-throw-literal", "upstream": "eslint v10.15.0", "files": ["tests/lib/rules/no-throw-literal.js"],
+{"rule": "no-throw-literal", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/no-throw-literal.js"],
 "messages": {"object":"Expected an error object to be thrown.","undef":"Do not throw undefined."},
 "cases": [
 {"id":"no-throw-literal/v0","kind":"valid","code":"throw new Error();","file":"file.ts","tsconfig":null},

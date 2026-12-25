@@ -4,7 +4,7 @@ import estree
 import math
 import time
 
-// Port of the `unicorn/prefer-modern-math-apis` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-modern-math-apis` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestions.
 
 const upmma_messages = {
@@ -34,8 +34,13 @@ const upmma_math_constants = {
 	'SQRT2':   1.4142135623730951
 }
 
-fn upmma_math_property(t &estree.EsTree, node int, property string) bool {
-	return un_is_member(t, node, objects: ['Math'], properties: [property], optional: false)
+// upmma_math_property ports isMathProperty: the name of the constant of `Math.CONSTANT`.
+fn upmma_math_property(t &estree.EsTree, node int) ?string {
+	if !un_is_member(t, node, objects: ['Math'], optional: false, computed: false) {
+		return none
+	}
+	property := t.node(node, .property)?
+	return if t.typ(property) == .identifier { t.string_of(property, .name) } else { none }
 }
 
 // upmma_math_call ports isMathMethodCall: `Math.<method>(x)`.
@@ -79,7 +84,11 @@ fn upmma_flat_plus(t &estree.EsTree, node int, mut plus []int) []int {
 fn (mut c Checker) upmma_static_number(root C.vt_node, t &estree.EsTree, from int) ?f64 {
 	mut node := un_unwrap_ts_expression(t, from)
 	node = un_unwrap_ts_expression(t, c.un_const_initializer(root, t, node) or { node })
-	operator := if t.typ(node) == .unary_expression { t.string_of(node, .operator) or { '' } } else { '' }
+	operator := if t.typ(node) == .unary_expression {
+		t.string_of(node, .operator) or { '' }
+	} else {
+		''
+	}
 	argument := if operator in ['+', '-'] {
 		un_unwrap_ts_expression(t, t.node(node, .argument) or { return none })
 	} else {
@@ -274,7 +283,9 @@ fn (mut c Checker) lint_unicorn_prefer_modern_math_apis(root C.vt_node, abs_path
 			}
 			.binary_expression {
 				stats.checked++
-				findings << c.upmma_log_checks(root, t, tokens, node)
+				if finding := c.upmma_log_call_problem(root, t, tokens, node) {
+					findings << finding
+				}
 			}
 			else {}
 		}
@@ -283,41 +294,34 @@ fn (mut c Checker) lint_unicorn_prefer_modern_math_apis(root C.vt_node, abs_path
 	return findings
 }
 
-// upmma_log_checks ports the four checks of `Math.log(x)` with a constant.
-fn (mut c Checker) upmma_log_checks(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int) []Finding {
-	mut out := []Finding{}
-	operator := t.string_of(node, .operator) or { return out }
-	left := t.node(node, .left) or { return out }
-	right := t.node(node, .right) or { return out }
-	for constant, method in {
-		'LOG10E': 'log10'
-		'LOG2E':  'log2'
-	} {
-		if operator != '*' {
-			break
-		}
-		mut log_call := -1
-		mut description := ''
-		if upmma_math_call(t, left, 'log') && upmma_math_property(t, right, constant) {
-			log_call = left
-			description = 'Math.log(…) * Math.${constant}'
-		} else if upmma_math_call(t, right, 'log') && upmma_math_property(t, left, constant) {
-			log_call = right
-			description = 'Math.${constant} * Math.log(…)'
-		}
-		if log_call >= 0 {
-			out << c.upmma_log_finding(root, t, tokens, node, log_call, method, description)
-		}
+// upmma_log_methods are the methods (logMethods) for `Math.log(x) * Math.CONSTANT`, in any order, and for
+// `Math.log(x) / Math.CONSTANT`.
+const upmma_log_methods = {
+	'*LOG10E': 'log10'
+	'*LOG2E':  'log2'
+	'/LN10':   'log10'
+	'/LN2':    'log2'
+}
+
+// upmma_log_call_problem ports getLogCallProblem.
+fn (mut c Checker) upmma_log_call_problem(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int) ?Finding {
+	operator := t.string_of(node, .operator)?
+	if operator !in ['*', '/'] {
+		return none
 	}
-	for constant, method in {
-		'LN10': 'log10'
-		'LN2':  'log2'
-	} {
-		if operator == '/' && upmma_math_call(t, left, 'log') && upmma_math_property(t, right, constant) {
-			out << c.upmma_log_finding(root, t, tokens, node, left, method, 'Math.log(…) / Math.${constant}')
-		}
+	left := t.node(node, .left)?
+	right := t.node(node, .right)?
+	log_on_left := upmma_math_call(t, left, 'log')
+	if !log_on_left && (operator != '*' || !upmma_math_call(t, right, 'log')) {
+		return none
 	}
-	return out
+	constant := upmma_math_property(t, if log_on_left { right } else { left })?
+	method := upmma_log_methods[operator + constant] or { return none }
+	return c.upmma_log_finding(root, t, tokens, node, if log_on_left { left } else { right }, method, if log_on_left {
+		'Math.log(…) ${operator} Math.${constant}'
+	} else {
+		'Math.${constant} * Math.log(…)'
+	})
 }
 
 fn (mut c Checker) upmma_log_finding(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int, log_call int, method string, description string) Finding {
@@ -327,8 +331,9 @@ fn (mut c Checker) upmma_log_finding(root C.vt_node, t &estree.EsTree, tokens &S
 	has_fix := !un_would_remove_comments(tokens, t.nodes[node].start, t.nodes[node].end, [
 		UnRange{value_start, value_end},
 	])
-	fix := fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Math.${method}(${c.un_parenthesized_text(t,
-		tokens, value)})')
+	mut fixes := c.un_fix_space_around_keyword(t, tokens, node)
+	fixes << fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Math.${method}(${c.un_parenthesized_text(t, tokens, value)})')
+	_, fix := c.merge_fixes(fixes) or { false, Fix{} }
 	return upmma_with_fix(Finding{
 		stmt:       c.es_tree_position(t, node)
 		message_id: 'prefer-modern-math-apis'

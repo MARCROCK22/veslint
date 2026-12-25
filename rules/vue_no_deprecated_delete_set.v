@@ -3,13 +3,13 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-deprecated-delete-set` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-deprecated-delete-set` rule of eslint-plugin-vue 10.14.0 (no options): a
 // call of `this.$set`, `this.$delete`, `Vue.set` or `Vue.delete` in a Vue object or in
 // `<script setup>` (reported once for each of the two it is in), and a call of the `set` and
 // `del` of `vue` (imported, or from its require()).
 
 const vue_no_deprecated_delete_set_messages = {
-	'deprecated': 'The `$delete`, `$set` is deprecated.'
+	'deprecated': 'The `$delete` and `$set` methods are deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_delete_set(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

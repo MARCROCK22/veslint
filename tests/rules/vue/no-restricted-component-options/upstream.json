@@ -1,4 +1,4 @@
-{"rule": "vue/no-restricted-component-options", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-restricted-component-options.test.ts"],
+{"rule": "vue/no-restricted-component-options", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-restricted-component-options.test.ts"],
 "messages": {"restrictedOption":"{{message}}"},
 "cases": [
 {"id":"no-restricted-component-options/v0","kind":"valid","code":"\n      <script>\n      export default {\n        /* ✗ BAD */\n        init: function () {},\n        beforeCompile: function () {},\n        compiled: function () {},\n        activate: function () {},\n        ready: function () {},\n        attached: function () {},\n        detached: function () {},\n\n        /* ✓ GOOD */\n        beforeCreate: function () {},\n        activated: function () {},\n        mounted: function () {},\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

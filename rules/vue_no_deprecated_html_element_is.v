@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-html-element-is` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-deprecated-html-element-is` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `:is` or an `is` (unless its value starts with `vue:`) on a well-known HTML, SVG or MathML
 // element.
 
 const vndhei_messages = {
-	'unexpected': 'The `is` attribute on HTML element are deprecated.'
+	'unexpected': 'The `is` attribute on HTML elements is deprecated.'
 }
 
 // vndhei_is_valid_element is isValidElement: not a well-known element name.

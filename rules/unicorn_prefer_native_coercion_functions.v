@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-native-coercion-functions` rule of eslint-plugin-unicorn 79.0.0 (it
+// Port of the `unicorn/prefer-native-coercion-functions` rule of eslint-plugin-unicorn 81.0.2 (it
 // has no options), with its fix and its suggestion.
 
 const upncf_messages = {
@@ -12,15 +12,16 @@ const upncf_messages = {
 }
 
 const upncf_coercions = ['String', 'Number', 'BigInt', 'Boolean', 'Symbol']
-const upncf_boolean_callbacks = ['every', 'filter', 'find', 'findLast', 'findIndex', 'findLastIndex',
-	'some']
+const upncf_array_value_callbacks = ['map', 'flatMap', 'forEach', 'every', 'filter', 'find', 'findLast',
+	'findIndex', 'findLastIndex', 'some']
 
 fn upncf_name(t &estree.EsTree, node int) string {
 	return t.string_of(node, .name) or { '' }
 }
 
-// upncf_coercion_call ports isNativeCoercionFunctionCall: `String(v)` with the parameter first.
-fn upncf_coercion_call(t &estree.EsTree, node int, parameter string) bool {
+// upncf_coercion_call ports isNativeCoercionFunctionCall: `String(v)` of the global `String`, with
+// the parameter first.
+fn (mut c Checker) upncf_coercion_call(root C.vt_node, t &estree.EsTree, node int, parameter string) bool {
 	if node < 0 || t.typ(node) != .call_expression || (t.flag(node, .optional) or { false }) {
 		return false
 	}
@@ -28,18 +29,16 @@ fn upncf_coercion_call(t &estree.EsTree, node int, parameter string) bool {
 	args := t.list(node, .arguments) or { return false }
 	return t.typ(callee) == .identifier && upncf_name(t, callee) in upncf_coercions && args.len > 0
 		&& t.typ(args[0]) == .identifier && upncf_name(t, args[0]) == parameter
+		&& c.unb_is_global_identifier(root, t, callee)
 }
 
-// upncf_returned_expression ports getReturnedExpression: `v => value` or
-// `function (v) {return value;}`, without the TypeScript expression wrappers of the value.
-fn upncf_returned_expression(t &estree.EsTree, node int) int {
-	expression := un_function_return_expression(t, node)
-	return if expression < 0 { -1 } else { un_unwrap_ts_expression(t, expression) }
-}
-
-// upncf_identity ports isIdentityFunction: `v => v`.
-fn upncf_identity(t &estree.EsTree, node int, parameter string) bool {
-	returned := upncf_returned_expression(t, node)
+// upncf_identity ports isIdentityFunction: `v => v` or `function (v) {return v;}`. TypeScript
+// wrappers can affect narrowing in methods with type predicate overloads.
+fn upncf_identity(t &estree.EsTree, node int, parameter string, method string) bool {
+	mut returned := un_function_return_expression(t, node)
+	if returned >= 0 && method !in unc_methods_with_type_predicates {
+		returned = un_unwrap_ts_expression(t, returned)
+	}
 	return returned >= 0 && t.typ(returned) == .identifier && upncf_name(t, returned) == parameter
 }
 
@@ -50,15 +49,12 @@ fn (c &Checker) upncf_needs_semicolon_after(t &estree.EsTree, tokens &SourceToke
 	next := tokens.after(t.nodes[node].end, false) or { return false }
 	return next.start >= t.nodes[t.nodes[node].parent].end
 		&& (c.token_text(next) in ['(', '[', '+', '-']
-		|| next.kind in [.regular_expression, .template])
+			|| next.kind in [.regular_expression, .template])
 }
 
 // upncf_array_identity ports isArrayIdentityCallback: the identity as the first argument of
 // `every`, `filter`, `find`…
 fn upncf_array_identity(t &estree.EsTree, node int, parameter string) bool {
-	if !upncf_identity(t, node, parameter) {
-		return false
-	}
 	call := t.nodes[node].parent
 	if t.typ(call) != .call_expression || (t.flag(call, .optional) or { false }) {
 		return false
@@ -73,7 +69,70 @@ fn upncf_array_identity(t &estree.EsTree, node int, parameter string) bool {
 		return false
 	}
 	property := t.node(callee, .property) or { return false }
-	return t.typ(property) == .identifier && upncf_name(t, property) in upncf_boolean_callbacks
+	return t.typ(property) == .identifier
+		&& upncf_name(t, property) in unc_array_predicate_methods
+		&& upncf_identity(t, node, parameter, upncf_name(t, property))
+}
+
+// upncf_receives_argument ports receivesArgument: `(v => String(v))(x)`.
+fn upncf_receives_argument(t &estree.EsTree, node int) bool {
+	call := t.nodes[node].parent
+	if t.typ(call) != .call_expression || (t.node(call, .callee) or { -1 }) != node {
+		return false
+	}
+	args := t.list(call, .arguments) or { return false }
+	return args.len > 0 && t.typ(args[0]) != .spread_element
+}
+
+// upncf_receives_array_value ports receivesArrayValue: the callback of a method of an array, which
+// always gives it the element.
+fn (mut c Checker) upncf_receives_array_value(mut ctx UnCtx, node int) bool {
+	t := ctx.t
+	call := t.nodes[node].parent
+	if !un_is_method_call(t, call,
+		methods:         upncf_array_value_callbacks
+		optional_call:   false
+		optional_member: false
+	) {
+		return false
+	}
+	args := t.list(call, .arguments) or { return false }
+	callee := t.node(call, .callee) or { return false }
+	return args.len > 0 && args[0] == node
+		&& c.un_is_indexed_collection(mut ctx, t.node(callee, .object) or { return false })
+		&& !c.unc_has_custom_method_signatures(t, call, mut ctx.types)
+}
+
+// upncf_has_explicit_type_context ports hasExplicitTypeContext: JSDoc or a type assertion gives the
+// function, or the literal it is in, its signature.
+fn (mut c Checker) upncf_has_explicit_type_context(t &estree.EsTree, tokens &SourceTokens, from int) bool {
+	if c.unb_has_function_jsdoc_comment(t, tokens, from) {
+		return true
+	}
+	mut node := from
+	for un_outermost_ts_expression(t, node) == node {
+		parent := t.nodes[node].parent
+		if t.typ(parent) == .array_expression {
+			node = parent
+		} else if t.typ(parent) == .property && (t.node(parent, .value) or { -1 }) == node
+			&& t.typ(t.nodes[parent].parent) == .object_expression {
+			node = t.nodes[parent].parent
+		} else {
+			return false
+		}
+		if c.unb_has_jsdoc_expression_type(t, tokens, node) {
+			return true
+		}
+	}
+	return true
+}
+
+// upncf_is_boolean_declared tells whether a definition of the file has the name `Boolean`: a
+// type-only import can also block its use as a value.
+fn (mut c Checker) upncf_is_boolean_declared(root C.vt_node, t &estree.EsTree, node int) bool {
+	tree := c.scope_tree(root)
+	v := tree.find_variable(c.unb_scope_of(root, t, t.nodes[node].parent), 'Boolean', -1)
+	return v >= 0 && tree.variables[v].defs.len > 0
 }
 
 // upncf_type_predicate ports isTypeScriptTypePredicateFunction: `(v): v is T => …`.
@@ -88,6 +147,7 @@ fn (mut c Checker) lint_unicorn_prefer_native_coercion_functions(root C.vt_node,
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		typ := t.typ(node)
 		if typ !in [.function_declaration, .function_expression, .arrow_function_expression] {
@@ -109,17 +169,30 @@ fn (mut c Checker) lint_unicorn_prefer_native_coercion_functions(root C.vt_node,
 		parameter := upncf_name(t, params[0])
 		mut replacement := ''
 		mut fixes := ?[]Fix(none)
-		if upncf_array_identity(t, node, parameter) {
+		if upncf_array_identity(t, node, parameter)
+			&& !c.upncf_has_explicit_type_context(t, tokens, node)
+			&& !c.upncf_is_boolean_declared(root, t, node) {
 			replacement = 'Boolean'
 			fixes = [fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Boolean')]
 		} else {
-			// getCallExpression: `v => String(v)`
-			call := upncf_returned_expression(t, node)
-			if call < 0 || !upncf_coercion_call(t, call, parameter) {
+			// `v => String(v)`
+			returned := un_function_return_expression(t, node)
+			call := un_unwrap_ts_expression(t, returned)
+			// Replacing the wrapper can discard its declared signature.
+			if !c.upncf_coercion_call(root, t, call, parameter)
+				|| t.node(params[0], .type_annotation) != none
+				|| (t.flag(params[0], .optional) or { false })
+				|| t.node(node, .return_type) != none || t.node(node, .type_parameters) != none
+				|| unb_has_type_assertion(t, returned)
+				|| c.upncf_has_explicit_type_context(t, tokens, node) {
 				continue
 			}
 			replacement = upncf_name(t, t.node(call, .callee) or { continue })
-			if typ != .function_declaration && (t.list(call, .arguments) or { []int{} }).len == 1 {
+			// `String` and `Number` distinguish an omitted argument from the explicit `undefined` that
+			// a wrapper passes.
+			if typ != .function_declaration && (t.list(call, .arguments) or { []int{} }).len == 1
+				&& (replacement !in ['String', 'Number'] || upncf_receives_argument(t, node)
+					|| c.upncf_receives_array_value(mut ctx, node)) {
 				mut text := replacement
 				if t.typ(parent) == .property && (t.flag(parent, .method) or { false })
 					&& t.node(parent, .value) or { -1 } == node {
@@ -134,6 +207,11 @@ fn (mut c Checker) lint_unicorn_prefer_native_coercion_functions(root C.vt_node,
 				fixes = list
 			}
 		}
+		// Passing `Boolean` directly can select a custom overload that an inline callback does not match.
+		if replacement == 'Boolean' && unc_array_predicate_method(t, node) != none
+			&& c.unc_has_custom_method_signatures(t, parent, mut ctx.types) {
+			continue
+		}
 		data := {
 			'functionNameWithKind': c.un_function_name_with_kind(t, node)
 			'replacementFunction':  replacement
@@ -143,9 +221,8 @@ fn (mut c Checker) lint_unicorn_prefer_native_coercion_functions(root C.vt_node,
 			message_id: 'prefer-native-coercion-functions'
 			data:       data
 		}
-		outer_parent := t.nodes[un_outermost_ts_expression(t, node)].parent
-		is_delete := t.typ(outer_parent) == .unary_expression
-			&& (t.string_of(outer_parent, .operator) or { '' }) == 'delete'
+		is_delete := t.typ(parent) == .unary_expression
+			&& (t.string_of(parent, .operator) or { '' }) == 'delete'
 		// No fix with comments, which would have no place, or with more parameters.
 		if list := fixes {
 			if !is_delete && params.len == 1

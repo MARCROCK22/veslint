@@ -164,12 +164,23 @@ func appendTypeResponse(b []byte, t *TypeResponse) []byte {
 	b = strconv.AppendUint(b, uint64(t.Id), 10)
 	b = appendKey(b, &first, "flags")
 	b = strconv.AppendUint(b, uint64(t.Flags), 10)
-	b = appendKey(b, &first, "objectFlags")
-	b = strconv.AppendUint(b, uint64(t.ObjectFlags), 10)
-	b = appendKey(b, &first, "isTupleType")
-	b = strconv.AppendBool(b, t.IsTupleType)
-	b = appendKey(b, &first, "value")
-	b = appendJSONAny(b, t.Value)
+	if t.ObjectFlags != 0 {
+		b = appendKey(b, &first, "objectFlags")
+		b = strconv.AppendUint(b, uint64(t.ObjectFlags), 10)
+	}
+	if t.IsTupleType {
+		b = appendKey(b, &first, "isTupleType")
+		b = append(b, "true"...)
+	}
+	if t.Value != nil {
+		b = appendKey(b, &first, "value")
+		b = appendJSONAny(b, t.Value)
+	}
+	if t.EscapedName != "" {
+		b = appendKey(b, &first, "escapedName")
+		b = appendJSONString(b, t.EscapedName)
+	}
+	b = appendTypeIDField(b, &first, "origin", t.Origin)
 	b = appendTypeIDField(b, &first, "target", t.Target)
 	b = appendTypeIDsField(b, &first, "typeParameters", t.TypeParameters)
 	b = appendTypeIDsField(b, &first, "outerTypeParameters", t.OuterTypeParameters)
@@ -201,6 +212,10 @@ func appendTypeResponse(b []byte, t *TypeResponse) []byte {
 	b = appendTypeIDField(b, &first, "indexType", t.IndexType)
 	b = appendTypeIDField(b, &first, "checkType", t.CheckType)
 	b = appendTypeIDField(b, &first, "extendsType", t.ExtendsType)
+	if t.ConditionalRootNode != "" {
+		b = appendKey(b, &first, "conditionalRootNode")
+		b = appendJSONString(b, string(t.ConditionalRootNode))
+	}
 	b = appendTypeIDField(b, &first, "baseType", t.BaseType)
 	b = appendTypeIDField(b, &first, "substConstraint", t.SubstConstraint)
 	b = appendTypeIDField(b, &first, "typeParameter", t.TypeParameter)
@@ -213,8 +228,10 @@ func appendTypeResponse(b []byte, t *TypeResponse) []byte {
 	}
 	b = appendTypeIDField(b, &first, "freshType", t.FreshType)
 	b = appendTypeIDField(b, &first, "regularType", t.RegularType)
-	b = appendKey(b, &first, "isThisType")
-	b = strconv.AppendBool(b, t.IsThisType)
+	if t.IsThisType {
+		b = appendKey(b, &first, "isThisType")
+		b = append(b, "true"...)
+	}
 	b = appendTypeIDField(b, &first, "thisType", t.ThisType)
 	if t.IntrinsicName != "" {
 		b = appendKey(b, &first, "intrinsicName")
@@ -274,9 +291,9 @@ func appendSymbolResponse(b []byte, s *SymbolResponse) []byte {
 		b = append(b, `,"snapshot":`...)
 		b = strconv.AppendUint(b, uint64(r.Snapshot), 10)
 	}
-	if r.Project != "" {
+	if r.Project != 0 {
 		b = append(b, `,"project":`...)
-		b = appendJSONString(b, string(r.Project))
+		b = strconv.AppendUint(b, uint64(r.Project), 10)
 	}
 	b = append(b, `,"id":`...)
 	b = strconv.AppendUint(b, uint64(r.Id), 10)
@@ -284,8 +301,10 @@ func appendSymbolResponse(b []byte, s *SymbolResponse) []byte {
 	b = appendJSONString(b, s.Name)
 	b = append(b, `,"flags":`...)
 	b = strconv.AppendUint(b, uint64(s.Flags), 10)
-	b = append(b, `,"checkFlags":`...)
-	b = strconv.AppendUint(b, uint64(s.CheckFlags), 10)
+	if s.CheckFlags != 0 {
+		b = append(b, `,"checkFlags":`...)
+		b = strconv.AppendUint(b, uint64(s.CheckFlags), 10)
+	}
 	if len(s.Declarations) > 0 {
 		b = append(b, `,"declarations":`...)
 		b = appendStrings(b, s.Declarations)
@@ -311,8 +330,10 @@ func appendSignatureResponse(b []byte, s *SignatureResponse) []byte {
 	}
 	b = append(b, `{"id":`...)
 	b = strconv.AppendUint(b, uint64(s.Id), 10)
-	b = append(b, `,"flags":`...)
-	b = strconv.AppendUint(b, uint64(s.Flags), 10)
+	if s.Flags != 0 {
+		b = append(b, `,"flags":`...)
+		b = strconv.AppendUint(b, uint64(s.Flags), 10)
+	}
 	if s.Declaration != "" {
 		b = append(b, `,"declaration":`...)
 		b = appendJSONString(b, string(s.Declaration))
@@ -373,7 +394,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "locations":
 				return r.handles(&p.Locations)
 			}
@@ -388,7 +409,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "locations":
 				return r.handles(&p.Locations)
 			}
@@ -403,7 +424,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "type":
 				return r.uint32((*uint32)(&p.Type))
 			case "name":
@@ -420,7 +441,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "type":
 				return r.uint32((*uint32)(&p.Type))
 			case "kind":
@@ -443,7 +464,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "type":
 				return r.uint32((*uint32)(&p.Type))
 			}
@@ -460,7 +481,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "objectId":
 				return r.uint32((*uint32)(&p.Type))
 			}
@@ -475,7 +496,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "objectId":
 				return r.uint(64, (*uint64)(&p.Signature))
 			}
@@ -490,7 +511,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "location":
 				return r.str((*string)(&p.Location))
 			}
@@ -505,7 +526,7 @@ func fastParams(method string, payload []byte) any {
 			case "snapshot":
 				return r.uint(64, (*uint64)(&p.Snapshot))
 			case "project":
-				return r.str((*string)(&p.Project))
+				return r.uint(64, (*uint64)(&p.Project))
 			case "source":
 				return r.uint32((*uint32)(&p.Source))
 			case "target":
@@ -812,15 +833,14 @@ func (w *veslintTypeWriter) finish(b []byte) []byte {
 
 // veslintTypesAtLocationsParams are the parameters of veslint/typesAtLocations: the nodes as
 // getTypeAtLocations takes them (Locations, their handles), or the nodes of one file (File, the
-// path a handle ends with, and Nodes, the index and the kind of each node, one after the other),
-// which the client then does not write as a handle each: the path made most of the bytes of a
-// request.
+// path a handle of an answer ends with, and Nodes, the index and the kind of each node, one after
+// the other), which the client then does not write as a handle each.
 type veslintTypesAtLocationsParams struct {
-	Snapshot  SnapshotID   `json:"snapshot"`
-	Project   project.ID   `json:"project"`
-	Locations []NodeHandle `json:"locations"`
-	File      string       `json:"file"`
-	Nodes     []uint32     `json:"nodes"`
+	Snapshot  SnapshotID     `json:"snapshot"`
+	Project   project.Handle `json:"project"`
+	Locations []NodeHandle   `json:"locations"`
+	File      string         `json:"file"`
+	Nodes     []uint32       `json:"nodes"`
 }
 
 func readTypesAtLocationsParams(params []byte) (*veslintTypesAtLocationsParams, error) {
@@ -830,7 +850,7 @@ func readTypesAtLocationsParams(params []byte) (*veslintTypesAtLocationsParams, 
 		case "snapshot":
 			return r.uint(64, (*uint64)(&p.Snapshot))
 		case "project":
-			return r.str((*string)(&p.Project))
+			return r.uint(64, (*uint64)(&p.Project))
 		case "locations":
 			return r.handles(&p.Locations)
 		case "file":
@@ -930,7 +950,7 @@ func veslintFileNodes(program *compiler.Program, path string) veslintFile {
 	return file
 }
 
-// node is the node of a handle `index.kind.path`, with resolveNodeHandle's errors.
+// node is the node `index` of the file, of the kind `kind`, with resolveNodeHandle's errors.
 func (f veslintFile) node(index uint32, kind uint32, path string) (*ast.Node, error) {
 	if !f.valid {
 		return nil, fmt.Errorf("%w: invalid node handle %q", ErrClientError, fmt.Sprintf("%d.%d.%s", index, kind, path))
@@ -944,24 +964,24 @@ func (f veslintFile) node(index uint32, kind uint32, path string) (*ast.Node, er
 }
 
 // readBinaryParams reads the parameters of veslint/nodesAtRanges and veslint/typesAtNodes, written
-// by the client in binary, little-endian: the snapshot (64 bits), the project and the file (each a
+// by the client in binary, little-endian: the snapshot and the project (64 bits each), the file (a
 // length of 32 bits and its bytes) and a list of numbers of 32 bits (its length, then the numbers).
 // The lists are long (two or three numbers for each node a rule asks about), and as decimal text
 // they were a large part of what the client wrote and this process read.
-func readBinaryParams(b []byte) (SnapshotID, project.ID, string, []uint32, error) {
+func readBinaryParams(b []byte) (SnapshotID, project.Handle, string, []uint32, error) {
 	r := binaryParamsReader{b: b}
 	snapshot := SnapshotID(r.uint64())
-	projectID := project.ID(r.text())
+	projectHandle := project.Handle(r.uint64())
 	file := r.text()
 	count := int(r.uint32())
 	if r.failed || count < 0 || len(r.b)-r.i != 4*count {
-		return 0, "", "", nil, fmt.Errorf("malformed binary parameters (%d bytes)", len(b))
+		return 0, 0, "", nil, fmt.Errorf("malformed binary parameters (%d bytes)", len(b))
 	}
 	values := make([]uint32, count)
 	for i := range values {
 		values[i] = binary.LittleEndian.Uint32(r.b[r.i+4*i:])
 	}
-	return snapshot, projectID, file, values, nil
+	return snapshot, projectHandle, file, values, nil
 }
 
 type binaryParamsReader struct {
@@ -1001,8 +1021,8 @@ func (r *binaryParamsReader) text() string {
 // the whole binary AST of the file (getSourceFile) before: for each range, the index (in the node
 // table getSourceFile would send) and the SyntaxKind of the innermost node with exactly that range
 // and, if the kind asked is not 0, that kind; index 0 when there is none. The answer is binary,
-// little-endian: the length of the file's path (the one of its node handles), the path, and two
-// numbers of 32 bits per range. Nothing when the program does not have the file, as getSourceFile.
+// little-endian: the id of the file (64 bits) and its path, the ones of its node handles (the length
+// of the path, then the path), and two numbers of 32 bits per range. Nothing when the program does not have the file, as getSourceFile.
 // The client needs the AST of the file only to find its nodes, nearly always: encoding every node
 // of the file (and decoding and indexing it in V) cost more than the lookups.
 func (p *InProcess) nodesAtRanges(worker int, params []byte) (any, error) {
@@ -1033,7 +1053,8 @@ func (p *InProcess) nodesAtRanges(worker int, params []byte) (any, error) {
 	index := sd.veslintRanges.get(worker, sourceFile)
 	path := sourceFile.PathKey()
 	count := len(ranges) / 3
-	b := make([]byte, 0, 4+len(path)+8*count)
+	b := make([]byte, 0, 12+len(path)+8*count)
+	b = binary.LittleEndian.AppendUint64(b, sourceFileNodeID(sourceFile))
 	b = binary.LittleEndian.AppendUint32(b, uint32(len(path)))
 	b = append(b, path...)
 	for i := 0; i < len(ranges); i += 3 {
@@ -1198,26 +1219,19 @@ func (p *InProcess) typesOfType(ctx context.Context, worker int, params []byte, 
 // nearly always in one file: the file and its index table are looked up once per file, not once
 // per handle. Its errors are resolveNodeHandle's.
 type veslintNodeResolver struct {
-	path  string
+	file  string // the `#fileID` of the handles of the file
 	table *encoder.NodeIndexTable
 }
 
 func (r *veslintNodeResolver) resolve(sd *snapshotData, program *compiler.Program, handle NodeHandle) (*ast.Node, error) {
-	s := string(handle)
-	firstDot := strings.IndexByte(s, '.')
-	if firstDot == -1 {
+	index, file, ok := strings.Cut(string(handle), ".")
+	if !ok {
 		return nil, fmt.Errorf("%w: invalid node handle %q", ErrClientError, handle)
 	}
-	secondDot := strings.IndexByte(s[firstDot+1:], '.')
-	if secondDot == -1 {
-		return nil, fmt.Errorf("%w: invalid node handle %q", ErrClientError, handle)
+	if r.table == nil || file != r.file {
+		return r.resolveSlow(sd, program, handle, file)
 	}
-	secondDot += firstDot + 1
-	path := s[secondDot+1:]
-	if r.table == nil || path != r.path {
-		return r.resolveSlow(sd, program, handle, path)
-	}
-	idx, err := strconv.ParseUint(s[:firstDot], 10, 32)
+	idx, err := strconv.ParseUint(index, 10, 32)
 	if err != nil {
 		return nil, fmt.Errorf("%w: invalid node handle %q: %w", ErrClientError, handle, err)
 	}
@@ -1230,17 +1244,15 @@ func (r *veslintNodeResolver) resolve(sd *snapshotData, program *compiler.Progra
 }
 
 // resolveSlow resolves a handle of a file not seen yet in the request, and keeps the file's table.
-func (r *veslintNodeResolver) resolveSlow(sd *snapshotData, program *compiler.Program, handle NodeHandle, path string) (*ast.Node, error) {
+func (r *veslintNodeResolver) resolveSlow(sd *snapshotData, program *compiler.Program, handle NodeHandle, file string) (*ast.Node, error) {
 	node, err := sd.resolveNodeHandle(program, handle)
 	if err != nil {
 		return nil, err
 	}
-	key, _ := tspath.TryPathKeyFromCanonical(path)
-	if sourceFile := program.GetSourceFileByPath(key); sourceFile != nil {
-		if table := encoder.GetNodeIndexTable(sourceFile); table != nil {
-			r.path = path
-			r.table = table
-		}
+	// The file is the one resolveNodeHandle found the node in, by its id.
+	if table := encoder.GetNodeIndexTable(ast.GetSourceFileOfNode(node)); table != nil {
+		r.file = file
+		r.table = table
 	}
 	return node, nil
 }

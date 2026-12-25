@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { children, has_child_kind, named_children, node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `strict-void-return` rule of typescript-eslint 8.72.2, with its `allowReturnAny`
+// Port of the `strict-void-return` rule of typescript-eslint 8.77.0, with its `allowReturnAny`
 // option and its suggestions.
 
 const svr_messages = {

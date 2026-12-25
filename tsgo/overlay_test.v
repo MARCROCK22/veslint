@@ -33,7 +33,7 @@ fn test_tsgo_reads_the_served_text() {
 	mut plain := start(bin, dir, 20 * time.second) or { panic(err) }
 	plain.initialize() or { panic(err) }
 	plain_snap := plain.create_snapshot([tsconfig]) or { panic(err) }
-	from_disk := plain.symbols_at(plain_snap.snapshot, plain_snap.projects[0].id, file,
+	from_disk := plain.symbols_at(plain_snap.snapshot, plain_snap.projects[0].handle, file,
 		[x]) or { panic(err) }
 	plain.shutdown()
 	assert from_disk[0].is_null(), 'tsgo reading the bytes found `${from_disk[0].name}` at ${x}'
@@ -46,7 +46,7 @@ fn test_tsgo_reads_the_served_text() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	symbols := c.symbols_at(snap.snapshot, project, file, [x]) or { panic(err) }
 	assert symbols[0].name == 'x'
 	// The other files, the libraries among them, are still read from disk.
@@ -59,7 +59,7 @@ fn test_tsgo_reads_the_served_text() {
 	os.write_file(file, 'const renamed = 2;\nexport {};\n') or { panic(err) }
 	c.stop_serving(file)
 	changed := c.update_snapshot_changed(snap, [file]) or { panic(err) }
-	after := c.symbols_at(changed.snapshot, changed.projects[0].id, file, ['const '.len]) or {
+	after := c.symbols_at(changed.snapshot, changed.projects[0].handle, file, ['const '.len]) or {
 		panic(err)
 	}
 	assert after[0].name == 'renamed'
@@ -97,6 +97,6 @@ fn test_served_text_with_escapes() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	symbols := c.symbols_at(snap.snapshot, snap.projects[0].id, file, [z]) or { panic(err) }
+	symbols := c.symbols_at(snap.snapshot, snap.projects[0].handle, file, [z]) or { panic(err) }
 	assert symbols[0].name == 'z'
 }

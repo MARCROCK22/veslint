@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/restricted-component-names` rule of eslint-plugin-vue 10.12.1 (option `allow`:
+// Port of the `vue/restricted-component-names` rule of eslint-plugin-vue 10.14.0 (option `allow`:
 // names or regular expressions as strings): an element whose rawName is not an HTML, deprecated
 // HTML or SVG element name, a built-in component of Vue 2 or 3, or allowed.
 

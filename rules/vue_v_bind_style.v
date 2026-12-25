@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/v-bind-style` rule of eslint-plugin-vue 10.12.1 (options "shorthand", the
+// Port of the `vue/v-bind-style` rule of eslint-plugin-vue 10.14.0 (options "shorthand", the
 // default, or "longform", and `sameNameShorthand`: "always", "never" or "ignore", the default): a
 // `v-bind` with an argument written the other way (`:x`, `.x` or `v-bind:x`), and one whose value is
 // the argument's name (camel-cased when kebab-case) written with or without the same-name shorthand

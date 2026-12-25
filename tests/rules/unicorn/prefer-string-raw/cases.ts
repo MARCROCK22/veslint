@@ -43,3 +43,11 @@ function r5() {
   return String.raw
   `x` && name;
 }
+
+// 81.0.2: a string that would become a directive.
+declare function work81(): void;
+export function directive81() { String.raw`use strict`; }
+export function later81() { work81(); String.raw`use strict`; }
+export function parameters81(value = 1) { String.raw`use strict`; return value; }
+export function typed81() { type Local = string; String.raw`use strict` as Local; }
+export const plain81 = String.raw`text`;

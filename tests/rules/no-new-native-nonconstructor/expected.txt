@@ -1,2 +1,12 @@
 tests/rules/no-new-native-nonconstructor/cases.ts:14:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
 tests/rules/no-new-native-nonconstructor/cases.ts:16:15	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:20:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:22:16	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:24:23	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:27:3	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:30:3	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:32:15	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:36:6	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:39:6	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:41:16	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.
+tests/rules/no-new-native-nonconstructor/cases.ts:43:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.

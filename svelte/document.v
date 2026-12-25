@@ -5,8 +5,8 @@ import jsregexp
 import treesitter
 import tsparse
 
-// Document is a parsed .svelte file: svelte-eslint-parser 1.10.1's result for it, as ESLint 10
-// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.72.2 (an object, so
+// Document is a parsed .svelte file: svelte-eslint-parser 1.13.0's result for it, as ESLint 10
+// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.77.0 (an object, so
 // every file is TypeScript: the script, its template expressions and the virtual code). Call
 // free() when done (it holds tree-sitter trees).
 //
@@ -44,6 +44,14 @@ pub mut:
 	pre       string
 	pre_u16   string
 	separator int // `\n;` at [separator, separator+2) of pre (-1: no template expression)
+	// inserted_line_breaks: a line break is between two <script> blocks on the same line in pre, so
+	// the lines of a syntax error in it are not the file's (fixErrorLocation gives the file's).
+	inserted_line_breaks bool
+	// script_token_end: where the last token of the scripts ends, with template expressions: the last
+	// statement ends at the separator when it has no `;` (its comments are in it), acorn's here.
+	script_token_end int = -1
+	// rune_reference: the component references a rune (runes.v).
+	rune_reference bool
 	// lets_index: the UTF-16 index of pre after the script part (the template expressions).
 	lets_index TextIndex
 	// segments map the pieces of pre copied from the file (template expressions) back to it.
@@ -81,6 +89,8 @@ pub mut:
 	lint_code     string
 	lint_start    int
 	lint_segments []Segment
+	// lint_blocks: where the empty blocks between two scripts are in the lint code (lint.v).
+	lint_blocks []int
 	// lint_bindings: the file offsets of the names a bind: directive is given (`bind:x={name}`,
 	// wrapped as `[(name)+=0];`).
 	lint_bindings []int
@@ -92,6 +102,8 @@ pub mut:
 	// lint_parents: the Svelte node (index of nodes) of the template expression that starts at
 	// that offset of the lint code.
 	lint_parents map[int]int
+	// lint_const_tags: where the declarators of the `{@const}` tags are in the lint code.
+	lint_const_tags []int
 }
 
 // Parsers are the tree-sitter parsers parse_svelte_with reuses from file to file.
@@ -253,19 +265,37 @@ pub fn parse_svelte_options(src string, parsers &Parsers, options ParseOptions) 
 		separator: -1
 		options:   options
 	}
-	sc := split_document(src)
-	doc.template = sc.template
-	doc.lang = sc.script_attrs['lang'] or { '' }
-	ca := compile_parse(sc.template) or {
-		if err is CompileError {
-			doc.error = ParseError{
-				message: err.message
-				index:   err.pos
-				code:    err.code
+	// parseTemplateWithContext: when the scan of a skipped mustache tag ran too far, or the compiler
+	// rejects the template, the blocks are extracted again without skipping the mustache tags.
+	mut sc := split_document(src, true)
+	mut ca := CAst{}
+	mut parsed := false
+	if sc.skipped.len > 0 {
+		if first := compile_parse(sc.template) {
+			if !first.starts_in(sc.skipped) {
+				ca = first
+				parsed = true
 			}
-			return doc
 		}
-		return err
+		if !parsed {
+			sc = split_document(src, false)
+		}
+	}
+	doc.template = sc.template
+	doc.inserted_line_breaks = sc.inserted_line_breaks
+	doc.lang = sc.script_attrs['lang'] or { '' }
+	if !parsed {
+		ca = compile_parse(sc.template) or {
+			if err is CompileError {
+				doc.error = ParseError{
+					message: err.message
+					index:   err.pos
+					code:    err.code
+				}
+				return doc
+			}
+			return err
+		}
 	}
 	doc.cast = ca
 	mut c := &Conv{
@@ -274,6 +304,10 @@ pub fn parse_svelte_options(src string, parsers &Parsers, options ParseOptions) 
 		ca:      ca
 		sc:      sc
 		parsers: parsers
+	}
+	for k, comment in ca.comments {
+		c.comment_starts[comment.start] = k
+		c.comment_ends[comment.end] = k
 	}
 	c.runes = if options.features_set {
 		options.features

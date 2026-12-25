@@ -85,3 +85,23 @@ export const arrowDefaultThis = (value = this) => value;
 export function typedDefaultThis(this: unknown, value = this) {
 	return value;
 }
+
+// The callee inside TypeScript wrappers, and the callbacks of JSON (10.17.0).
+(function () { return this; }.call as any)(holder);
+(function () { return this; }.bind)!(holder);
+([].forEach as any)(function () { return this; }, holder);
+(Reflect.apply as any)(function () { return this; }, holder, []);
+(Array.from<number>)([], function () { return this; } as any, holder);
+(function () { return this; }<string>).call(holder);
+JSON.parse('{}', function () { return this; });
+JSON.stringify({}, function (key, value) { return this[key]; });
+(JSON.stringify as any)({}, function () { return this; });
+JSON['parse']('{}', function () { return this; });
+JSON.stringify(function () { return this; });
+JSON.parse('{}', undefined, function () { return this; });
+function localJson(JSON: any) {
+  JSON.parse('{}', function () { return this; });
+}
+class Accessors {
+  accessor a = function () { return this; };
+}

@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `vue/no-side-effects-in-computed-properties` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-side-effects-in-computed-properties` rule of eslint-plugin-vue 10.14.0 (no
 // options): a mutation of `this` (or `this.$set` / `Vue.set`) directly in the getter of a computed
 // property of a Vue object, and a mutation of a variable declared in a setup function or in
 // `<script setup>` directly in the getter of a `computed(…)`.

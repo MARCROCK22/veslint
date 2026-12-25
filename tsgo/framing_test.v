@@ -1,7 +1,7 @@
 module tsgo
 
 // Real bytes of `initialize` with a `null` payload, captured from tsgo 7.0.2 (PROMPT.md §3.1);
-// 7.1.0-beta frames its messages the same way.
+// 7.1.2 frames its messages the same way.
 const initialize_hex = '93cc01c40a696e697469616c697a65c4046e756c6c'
 
 fn decode_all(mut d FrameDecoder) []Frame {

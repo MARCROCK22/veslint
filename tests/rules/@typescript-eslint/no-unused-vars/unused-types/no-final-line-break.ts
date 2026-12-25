@@ -1,0 +1,1 @@
+type LastLine = 1

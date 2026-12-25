@@ -7,3 +7,7 @@ tests/rules/unicorn/no-console-spaces/cases.ts:7:16	unicorn/no-console-spaces	no
 tests/rules/unicorn/no-console-spaces/cases.ts:8:23	unicorn/no-console-spaces	no-console-spaces	Do not use leading space between `console.error` parameters.	fix	253	254		end	8	24
 tests/rules/unicorn/no-console-spaces/cases.ts:9:17	unicorn/no-console-spaces	no-console-spaces	Do not use trailing space between `console.debug` parameters.	fix	275	276		end	9	18
 tests/rules/unicorn/no-console-spaces/cases.ts:26:17	unicorn/no-console-spaces	no-console-spaces	Do not use trailing space between `console.log` parameters.	fix	706	707		end	26	18
+tests/rules/unicorn/no-console-spaces/cases.ts:36:21	unicorn/no-console-spaces	no-console-spaces	Do not use leading space between `console.log` parameters.	fix	1097	1098		end	36	22
+tests/rules/unicorn/no-console-spaces/cases.ts:37:25	unicorn/no-console-spaces	no-console-spaces	Do not use leading space between `console.log` parameters.	fix	1131	1132		end	37	26
+tests/rules/unicorn/no-console-spaces/cases.ts:38:18	unicorn/no-console-spaces	no-console-spaces	Do not use trailing space between `console.log` parameters.	fix	1158	1159		end	38	19
+tests/rules/unicorn/no-console-spaces/cases.ts:38:23	unicorn/no-console-spaces	no-console-spaces	Do not use leading space between `console.log` parameters.	fix	1163	1164		end	38	24

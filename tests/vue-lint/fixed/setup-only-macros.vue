@@ -1,10 +1,11 @@
 <script setup lang="ts">
-const props = defineProps<{"title": string;
-count?: number }>();
+const props = defineProps<{"count"?: number;"title": string; }>();
 const emit = defineEmits(["close"]);
 const local = props.title;
 function close () {
+
   emit("close");
+
 }
 </script>
 

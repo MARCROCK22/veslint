@@ -1,6 +1,6 @@
 module rules
 
-// The ES and Vue listeners of eslint-plugin-vue 10.12.1's indent-common.ts (see vue_indent.v).
+// The ES and Vue listeners of eslint-plugin-vue 10.14.0's indent-common.ts (see vue_indent.v).
 
 fn (x &VindCtx) ftn(n VindNode) int {
 	return x.ft(x.item(n))

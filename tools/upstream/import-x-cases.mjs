@@ -1,5 +1,5 @@
 // node tools/upstream/import-x-cases.mjs WORK rule...: the cases of the tests of eslint-plugin-import-x
-// v4.20.1 (test/rules/<rule>*.spec.ts) for tools/gen_upstream_cases.mjs, which runs it and writes
+// v4.20.4 (test/rules/<rule>*.spec.ts) for tools/gen_upstream_cases.mjs, which runs it and writes
 // them. WORK is the directory tests/upstream/import-x/setup.sh makes. Prints a JSON object: the cases
 // of each rule, the messages of the rule and the test files.
 //

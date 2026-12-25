@@ -1,0 +1,10 @@
+{
+  "languages": [
+    "warning: veslint does not have 1 of the active rules of the configuration and ignores them: mine/all",
+    "warning: veslint does not have the language markdown/data of the configuration and does not lint its files (notes.md, for one)",
+    "warning: veslint does not have the language json/data of the configuration and does not lint its files (other.json, for one)"
+  ],
+  "options": [
+    "warning: veslint reads `customSyntax` only as data, and customSyntax.scope.Value.theme is a function: it does not lint the files with that configuration (more/tailwind.css, for one)"
+  ]
+}
