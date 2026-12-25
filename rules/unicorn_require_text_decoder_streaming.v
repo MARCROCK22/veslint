@@ -71,11 +71,7 @@ fn (mut c Checker) urtds_binding(root C.vt_node, t &estree.EsTree, node int) ?Ur
 	if definition.kind != .variable {
 		return none
 	}
-	mut name := c.un_reference_node(t, definition.name)?
-	if t.typ(name) == .assignment_pattern {
-		// `{name = value}`: the Identifier has the range of the key.
-		name = unternary_node(t, name, .left)
-	}
+	name := c.un_reference_node(t, definition.name)?
 	mut declarator := name
 	for declarator >= 0 && t.typ(declarator) != .variable_declarator {
 		declarator = t.nodes[declarator].parent
