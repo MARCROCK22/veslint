@@ -1428,3 +1428,7 @@ eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc c
 eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/no-unsafe-string-replacement: a case with DOMTokenList, linted upstream with the DOM library, which the fixtures'
+# tsconfig.json leaves out: the type is an error there. tests/rules/unicorn/no-unsafe-string-replacement/cases.ts has it with the library.
+eslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type
+veslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type

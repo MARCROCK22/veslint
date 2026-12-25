@@ -150,3 +150,10 @@ tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:91	unicorn/prefer-regexp
 tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:20	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
 tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:67	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
 tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:24:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:26:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:28:1	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:30:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:32:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:33:12	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:34:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:35:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.

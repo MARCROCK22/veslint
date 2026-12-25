@@ -1918,7 +1918,13 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
 	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
 	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
-	unicorn_no_unused_builtin_method_return, unicorn_consistent_destructuring, unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults, unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread, unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression, unicorn_no_unsafe_property_key, unicorn_prefer_type_literal_last, unicorn_prefer_regexp_exec, unicorn_prefer_regexp_test, unicorn_prefer_string_match_all, unicorn_prefer_single_replace, unicorn_prefer_string_starts_ends_with, unicorn_no_unsafe_string_replacement]
+	unicorn_no_unused_builtin_method_return, unicorn_consistent_destructuring,
+	unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults,
+	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread,
+	unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression,
+	unicorn_no_unsafe_property_key, unicorn_prefer_type_literal_last, unicorn_prefer_regexp_exec,
+	unicorn_prefer_regexp_test, unicorn_prefer_string_match_all, unicorn_prefer_single_replace,
+	unicorn_prefer_string_starts_ends_with, unicorn_no_unsafe_string_replacement]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2308,7 +2314,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_math_constants, unicorn_prefer_global_number_constants,
 	unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer,
 	unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition,
-	unicorn_no_break_in_nested_loop, unicorn_consistent_destructuring, unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults, unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread, unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression, unicorn_prefer_type_literal_last, unicorn_prefer_string_match_all, unicorn_prefer_single_replace]
+	unicorn_no_break_in_nested_loop, unicorn_consistent_destructuring,
+	unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults,
+	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread,
+	unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression,
+	unicorn_prefer_type_literal_last, unicorn_prefer_string_match_all, unicorn_prefer_single_replace]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3745,21 +3755,21 @@ pub const default_options = {
 	unicorn_prefer_while_loop_condition:                    '[]'
 	unicorn_no_break_in_nested_loop:                        '[{"checkContinue":false}]'
 	unicorn_no_unused_builtin_method_return:                '[]'
-	unicorn_consistent_destructuring: '[]'
-	unicorn_prefer_single_object_destructuring: '[]'
-	unicorn_prefer_object_destructuring_defaults: '[]'
-	unicorn_no_unreadable_object_destructuring: '[]'
-	unicorn_consistent_conditional_object_spread: '["logical"]'
-	unicorn_require_spread_parentheses: '[]'
-	unicorn_no_unreadable_new_expression: '[]'
-	unicorn_no_unsafe_property_key: '[]'
-	unicorn_prefer_type_literal_last: '[]'
-	unicorn_prefer_regexp_exec: '[]'
-	unicorn_prefer_regexp_test: '[]'
-	unicorn_prefer_string_match_all: '[]'
-	unicorn_prefer_single_replace: '[]'
-	unicorn_prefer_string_starts_ends_with: '[]'
-	unicorn_no_unsafe_string_replacement: '[]'
+	unicorn_consistent_destructuring:                       '[]'
+	unicorn_prefer_single_object_destructuring:             '[]'
+	unicorn_prefer_object_destructuring_defaults:           '[]'
+	unicorn_no_unreadable_object_destructuring:             '[]'
+	unicorn_consistent_conditional_object_spread:           '["logical"]'
+	unicorn_require_spread_parentheses:                     '[]'
+	unicorn_no_unreadable_new_expression:                   '[]'
+	unicorn_no_unsafe_property_key:                         '[]'
+	unicorn_prefer_type_literal_last:                       '[]'
+	unicorn_prefer_regexp_exec:                             '[]'
+	unicorn_prefer_regexp_test:                             '[]'
+	unicorn_prefer_string_match_all:                        '[]'
+	unicorn_prefer_single_replace:                          '[]'
+	unicorn_prefer_string_starts_ends_with:                 '[]'
+	unicorn_no_unsafe_string_replacement:                   '[]'
 }
 
 // Finding is a problem a rule found at a node.
