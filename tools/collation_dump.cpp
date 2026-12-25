@@ -1,8 +1,8 @@
 // Writes what tools/gen_collation_locales.mjs needs of ICU 78.3's collators: the tailoring of every
 // locale and type (its settings and the collation elements of what it changes of the root order), and
-// the data V8 chooses the locale with (the locales Intl.Collator has, and the likely subtags and the
-// distances of icu::LocaleMatcher). It reads the structures of ICU themselves, so it is compiled
-// with the internal headers of its sources and linked with its libraries.
+// what V8 chooses the locale with (the locales Intl.Collator has, and the likely regions). It reads the
+// structures of ICU themselves, so it is compiled with the internal headers of its sources and linked
+// with its libraries.
 //
 // It runs at development time only (tools/gen_collation_locales.sh); veslint has no ICU.
 #include <bits/stdc++.h>
@@ -11,23 +11,18 @@
 #include "unicode/utypes.h"
 #include "unicode/bytestrie.h"
 #include "unicode/coll.h"
-#include "unicode/localebuilder.h"
-#include "unicode/localematcher.h"
+#include "unicode/locid.h"
 #include "unicode/tblcoll.h"
 #include "unicode/ucharstrie.h"
 #include "unicode/udata.h"
 #include "unicode/uloc.h"
 #include "unicode/ures.h"
-#include "charstrmap.h"
 #include "collation.h"
 #include "collationdata.h"
 #include "collationsettings.h"
 #include "collationtailoring.h"
-#include "locdistance.h"
 #include "loclikelysubtags.h"
-#include "lsr.h"
 #include "ucol_imp.h"
-#include "uhash.h"
 #include "utrie2.h"
 
 using namespace icu;
@@ -181,13 +176,13 @@ static bool validateResource(const Locale &locale, const char *path) {
 
 static std::set<std::string> availableLocales() {
   std::set<std::string> out;
-  UErrorCode status = U_ZERO_ERROR;
-  UEnumeration *all = uloc_openAvailableByType(ULOC_AVAILABLE_WITH_LEGACY_ALIASES, &status);
-  check(status, "the locales");
+  int32_t count = 0;
+  const Locale *all = Collator::getAvailableLocales(count);
   const char *path = U_ICUDATA_COLL;
-  while (const char *name = uenum_next(all, nullptr, &status)) {
-    std::string locale = name;
-    std::replace(locale.begin(), locale.end(), '_', '-');
+  for (int32_t i = 0; i < count; i++) {
+    UErrorCode status = U_ZERO_ERROR;
+    std::string locale = all[i].toLanguageTag<std::string>(status);
+    check(status, all[i].getName());
     if (!validateResource(Locale(locale.c_str()), path) && !(locale == "nb" && validateResource(Locale("no"), path))) continue;
     out.insert(locale);
     Locale canonical = Locale::createCanonical(locale.c_str());
@@ -197,28 +192,25 @@ static std::set<std::string> availableLocales() {
       out.insert(shorter);
     }
   }
-  uenum_close(all);
   return out;
 }
 
-static void trieLines(char kind, const uint8_t *bytes) {
-  UErrorCode status = U_ZERO_ERROR;
-  BytesTrie::Iterator it(bytes, 0, status);
-  while (it.next(status)) {
-    // The last character of each subtag has the high bit.
-    std::string key;
-    for (char c : std::string(it.getString().data(), it.getString().length())) {
-      key += static_cast<char>(c & 0x7f);
-      if ((c & 0x80) != 0 || c == '*') key += '/';
-    }
-    printf("%c %s %d\n", kind, key.c_str(), it.getValue());
+// collations are the tailorings of the types of a locale (Intl::IsValidCollation).
+static std::string collations(const Locale &base) {
+  std::string out = "standard:" + std::to_string(tailoringOf(base));
+  UErrorCode error = U_ZERO_ERROR;
+  std::unique_ptr<StringEnumeration> types(Collator::getKeywordValuesForLocale("collation", base, false, error));
+  check(error, "the types");
+  std::map<std::string, int> sorted;
+  while (const char *type = types->next(nullptr, error)) {
+    if (!strcmp(type, "standard") || !strcmp(type, "search")) continue;
+    Locale l = base;
+    l.setKeywordValue("collation", type, error);
+    check(error, type);
+    sorted[uloc_toUnicodeLocaleType("co", type)] = tailoringOf(l);
   }
-  check(status, "a trie");
-}
-
-static int regionIndex(const std::string &region) {
-  if (isdigit(region[0])) return (10 * (region[0] - '0') + region[1] - '0') * 10 + region[2] - '0' + 1;
-  return 26 * (region[0] - 'A') + region[1] - 'A' + 1001;
+  for (const auto &[type, n] : sorted) out += " " + type + ":" + std::to_string(n);
+  return out;
 }
 
 int main() {
@@ -226,94 +218,42 @@ int main() {
   // The root: number 0.
   tailoringOf(Locale::getRoot());
 
-  std::set<std::string> available = availableLocales();
-  LocaleMatcher::Builder builder;
-  Locale defaultLocale = Locale::forLanguageTag("en-US", status);
-  builder.setDefaultLocale(&defaultLocale);
-  for (const std::string &name : available) {
+  for (const std::string &name : availableLocales()) {
     UErrorCode tag = U_ZERO_ERROR;
     Locale l = Locale::forLanguageTag(name, tag);
-    if (U_SUCCESS(tag)) builder.addSupportedLocale(l);
+    check(tag, name.c_str());
+    // Where the key of the POSIX variant is, it is that of en-US.
+    printf("S %s %s\n", l.getVariant()[0] == 0 ? name.c_str() : "en-US-posix", collations(l).c_str());
   }
-  LocaleMatcher matcher = builder.build(status);
-  check(status, "the matcher");
-  printf("M %d %d\n", matcher.thresholdDistance, matcher.demotionPerDesiredLocale);
-  const LocaleDistance &distance = matcher.localeDistance;
-  printf("D %d %d %d %d\n", distance.defaultLanguageDistance, distance.defaultScriptDistance, distance.defaultRegionDistance, distance.minRegionDistance);
 
-  // The locales, in the order of the matcher, with the regions that have another collation.
-  std::vector<std::string> regions;
-  for (const char *const *r = uloc_getISOCountries(); *r != nullptr; r++) regions.push_back(*r);
-  for (int i = 0; i < 1000; i++) {
-    char buffer[4];
-    snprintf(buffer, sizeof buffer, "%03d", i);
-    regions.push_back(buffer);
-  }
-  for (const char *r : {"XK", "XA", "XB", "XC", "ZZ", "QO", "EU", "EZ", "UN", "AC", "CP", "DG", "EA", "IC", "TA", "CQ", "QQ"}) regions.push_back(r);
-  auto collations = [&](const Locale &base) {
-    std::string out = "standard:" + std::to_string(tailoringOf(base));
-    UErrorCode error = U_ZERO_ERROR;
-    std::unique_ptr<StringEnumeration> types(Collator::getKeywordValuesForLocale("collation", base, false, error));
-    check(error, "the types");
-    std::map<std::string, int> sorted;
-    while (const char *type = types->next(nullptr, error)) {
-      if (!strcmp(type, "standard") || !strcmp(type, "search")) continue;
-      Locale l = base;
-      l.setKeywordValue("collation", type, error);
-      check(error, type);
-      sorted[uloc_toUnicodeLocaleType("co", type)] = tailoringOf(l);
-    }
-    for (const auto &[type, n] : sorted) out += " " + type + ":" + std::to_string(n);
-    return out;
-  };
-  std::set<std::string> bases;
-  for (int32_t i = 0; i < matcher.supportedLSRsLength; i++) {
-    const LSR &lsr = *matcher.supportedLSRs[i];
-    const Locale &l = *matcher.supportedLocales[matcher.supportedIndexes[i]];
-    printf("S %s %s/%s/%s %d %s/%s/%s/%s\n", l.getName(), lsr.language, lsr.script, lsr.region, lsr.flags, l.getLanguage(), l.getScript(), l.getCountry(), l.getVariant());
-    std::string base = std::string(l.getLanguage()) + "/" + l.getScript();
-    if (!bases.insert(base).second) continue;
-    std::string script = l.getScript();
-    std::string prefix = std::string(l.getLanguage()) + (script.empty() ? "" : "_" + script);
-    std::string plain = collations(Locale(prefix.c_str()));
-    printf("B %s - %s\n", base.c_str(), plain.c_str());
-    for (const std::string &region : regions) {
-      std::string own = collations(Locale((prefix + "_" + region).c_str()));
-      if (own != plain) printf("B %s %s %s\n", base.c_str(), region.c_str(), own.c_str());
-    }
-  }
-  printf("B en/ US/POSIX %s\n", collations(Locale("en_US_POSIX")).c_str());
-
-  // Likely subtags.
-  const LikelySubtags &likely = matcher.likelySubtags;
-  trieLines('K', likely.trie.bytes_);
+  // The likely region of the languages and of their scripts.
   {
-    std::set<int32_t> indexes;
-    BytesTrie::Iterator it(likely.trie.bytes_, 0, status);
-    while (it.next(status)) indexes.insert(it.getValue());
-    for (int32_t i : indexes) printf("X %d %s/%s/%s\n", i, likely.lsrs[i].language, likely.lsrs[i].script, likely.lsrs[i].region);
-  }
-  for (const auto &[kind, aliases] : {std::pair<char, const CharStringMap *>{'a', &likely.languageAliases}, {'r', &likely.regionAliases}}) {
-    int32_t at = UHASH_FIRST;
-    while (const UHashElement *e = uhash_nextElement(aliases->map, &at)) {
-      printf("%c %s %s\n", kind, static_cast<const char *>(e->key.pointer), static_cast<const char *>(e->value.pointer));
+    const LikelySubtags *likely = LikelySubtags::getSingleton(status);
+    check(status, "the likely subtags");
+    std::set<std::string> names;
+    BytesTrie::Iterator it(likely->trie.bytes_, 0, status);
+    while (it.next(status)) {
+      // The last character of each subtag has the high bit; `*` is any.
+      std::vector<std::string> subtags(1);
+      for (char c : std::string(it.getString().data(), it.getString().length())) {
+        if (c == '*') {
+          subtags.emplace_back();
+          continue;
+        }
+        subtags.back() += static_cast<char>(c & 0x7f);
+        if ((c & 0x80) != 0) subtags.emplace_back();
+      }
+      std::string language = subtags[0].empty() ? "und" : subtags[0];
+      names.insert(language);
+      if (subtags.size() > 1 && subtags[1].size() == 4) names.insert(language + "-" + subtags[1]);
     }
-  }
-  for (const std::string &region : regions) {
-    UErrorCode error = U_ZERO_ERROR;
-    StringPiece piece(region);
-    if (likely.isMacroregion(piece, error)) printf("m %s\n", region.c_str());
-  }
-  // Distances.
-  trieLines('d', distance.trie.bytes_);
-  for (const std::string &region : regions) {
-    if (region.size() == 3 || region.size() == 2) {
-      printf("P %s %s\n", region.c_str(), distance.partitionArrays[distance.regionToPartitionsIndex[regionIndex(region)]]);
+    check(status, "the languages");
+    for (const std::string &name : names) {
+      Locale l = Locale::forLanguageTag(name, status);
+      l.addLikelySubtags(status);
+      check(status, name.c_str());
+      if (l.getCountry()[0] != 0) printf("l %s %s\n", name.c_str(), l.getCountry());
     }
-  }
-  for (int32_t i = 0; i < distance.paradigmLSRsLength; i++) {
-    const LSR &lsr = distance.paradigmLSRs[i];
-    printf("G %s/%s/%s\n", lsr.language, lsr.script, lsr.region);
   }
 
   for (size_t n = 0; n < tailoringList.size(); n++) {

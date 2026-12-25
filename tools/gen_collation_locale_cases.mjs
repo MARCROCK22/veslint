@@ -116,12 +116,11 @@ function order(locale, t) {
 // The first locale and type of each tailoring, of those that Node says it takes if there is one.
 const localeOf = new Map();
 const taken = new Set();
-for (const [kind, name, region, ...types] of selection) {
-  if (kind !== 'B') continue;
+for (const [kind, tag, ...types] of selection) {
+  if (kind !== 'S') continue;
   for (const entry of types) {
     const [type, index] = entry.split(':');
     if (taken.has(Number(index))) continue;
-    const tag = [...name.split('/').filter(Boolean), ...(region === '-' ? [] : region.split('/'))].join('-');
     const locale = type === 'standard' ? tag : `${tag}-u-co-${type}`;
     const { collation } = new Intl.Collator(locale).resolvedOptions();
     if (collation === (type === 'standard' ? 'default' : type)) taken.add(Number(index));
@@ -146,15 +145,15 @@ for (const locale of ['en-u-kn', 'en-u-kf-upper', 'en-u-kf-lower', 'en-u-kn-kf-u
 
 // --- The choices of a locale. ---
 const unique = list => [...new Set(list)];
-const supported = selection.filter(f => f[0] === 'S').map(f => f[1].split('_'));
+const supported = selection.filter(f => f[0] === 'S').map(f => f[1].split('-'));
 const languages = unique(supported.map(s => s[0]));
 const scripts = unique([...supported.flatMap(s => s.filter(p => /^[A-Z][a-z]{3}$/.test(p))), 'Latn', 'Cyrl', 'Hans', 'Hant', 'Zzzz', 'Qaai', 'Jpan', 'Kore', 'Hira', 'Armn']);
-const regions = unique([...supported.flatMap(s => s.filter(p => /^(?:[A-Z]{2}|\d{3})$/.test(p))), ...'AN BU CS DD FX NT PC PU PZ QU RH SU TP UK VD YD YU YE XA XB XC ZZ 172 200 532 582 736 810 830 840 890 891 958 EU EZ UN'.split(' ')]);
+const regions = unique([...supported.flatMap(s => s.filter(p => /^(?:[A-Z]{2}|\d{3})$/.test(p))), ...'GB US AT CH CA LU MX NG AF UA IN TR DE BA HR SI ME RS MO TW AN BU CS DD FX NT PC PU PZ QU RH SU TP UK VD YD YU YE XA XB XC ZZ 172 200 532 582 736 810 830 840 890 891 958 EU EZ UN'.split(' ')]);
 const metadata = fs.readFileSync(path.join(dir, 'metadata.txt'), 'utf8');
 const aliases = [...metadata.slice(metadata.indexOf('\n        language{'), metadata.indexOf('\n        script{')).matchAll(/\n {12}(\w+)\{/g)].map(m => m[1].replaceAll('_', '-'));
-const nearLanguages = unique(selection.filter(f => f[0] === 'd').map(f => f[1].split('/')[0]).filter(l => l !== '*'));
+const knownLanguages = unique(selection.filter(f => f[0] === 'l').map(f => f[1].split('-')[0]).filter(l => l !== 'und'));
 const variants = 'posix valencia 1901 1996 fonipa scotland oxendict hepburn heploc alalc97 arevela arevmda aaland polytoni polyton tarask rozaj nedis psaccent psbidi pscrack 1abc abcde12 saaho'.split(' ');
-const types = unique([...selection.filter(f => f[0] === 'B').flatMap(f => f.slice(3).map(e => e.split(':')[0])), 'search', 'standard', 'ducet', 'phonebook', 'direct', 'reformed', 'searchjl', 'gb2312', 'big5han']);
+const types = unique([...selection.filter(f => f[0] === 'S').flatMap(f => f.slice(2).map(e => e.split(':')[0])), 'search', 'standard', 'ducet', 'phonebook', 'direct', 'reformed', 'searchjl', 'gb2312', 'big5han']);
 const letter = () => String.fromCharCode(97 + random(26));
 const word = length => Array.from({ length }, letter).join('');
 function unicodeExtension() {
@@ -176,7 +175,7 @@ function locale() {
   if (kind < 9) parts.push(pick(languages));
   else if (kind < 11) parts.push(...pick(supported));
   else if (kind < 13) parts.push(pick(aliases));
-  else if (kind < 16) parts.push(pick(nearLanguages));
+  else if (kind < 16) parts.push(pick(knownLanguages));
   else if (kind < 17) parts.push(word(2 + random(2)));
   else if (kind < 18) parts.push('und');
   else if (kind < 19) parts.push(pick(['en', 'en', 'zh', 'sr', 'ar', 'es', 'pt', 'fa', 'yue', 'de', 'nb', 'no', 'fil', 'tl', 'mo', 'sh', 'iw', 'in']));
@@ -197,7 +196,7 @@ function locale() {
   return tag;
 }
 const chosen = new Set(['', 'en-US', 'xx de', 'xx yy', 'sh', 'cnr', 'swc', 'prs', 'tnf', 'drw', 'zh-min', 'zh-min-nan', 'i-klingon', 'art-lojban', 'sgn-BR', 'zh-cmn-Hans', 'en-GB-oed', 'x-foo', 'i-default', 'cel-gaulish']);
-for (const language of [...languages, ...aliases, ...nearLanguages]) chosen.add(language);
+for (const language of [...languages, ...aliases]) chosen.add(language);
 for (const parts of supported) chosen.add(parts.join('-'));
 while (chosen.size < chosenLocales) chosen.add(Array.from({ length: pick([1, 1, 1, 2, 2, 3, 4]) }, locale).join(' '));
 for (const list of chosen) {

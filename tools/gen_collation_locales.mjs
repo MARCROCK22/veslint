@@ -5,8 +5,8 @@
 // They come from ICU itself: tools/collation_dump.sh compiles tools/collation_dump.cpp with ICU's
 // sources and writes its structures as text (collations.txt), and the aliases of the subtags come from
 // ICU's metadata.txt. What it writes, each part compressed (raw DEFLATE, base64):
-// - locales: the lines of collations.txt about the choice of the locale, as they are, without those of
-//   languages that are never near one that Intl.Collator has, and the aliases of metadata.txt;
+// - locales: the lines of what the locale is chosen with: the locales that Intl.Collator has with the
+//   tailoring of each of their types, and the aliases of metadata.txt;
 // - tailorings: a stream of numbers in LEB128 with the pairs of secondary and tertiary weights, the
 //   length of each tailoring, then each tailoring: its options, its order of the scripts, and what it
 //   maps in another way than the root (the code points in order; the contexts of each one; their
@@ -272,48 +272,51 @@ function aliases(name) {
   return found;
 }
 const languageAliases = aliases('language');
-const supported = new Set(selection.filter(l => l.startsWith('S ')).map(l => l.split(' ')[2].split('/')[0]));
-const near = new Set(supported);
-for (const line of selection.filter(l => l.startsWith('d '))) {
-  const [desired, language] = line.split(' ')[1].split('/');
-  if (supported.has(language)) near.add(desired);
+const regionAliases = aliases('territory').filter(([from]) => /^(?:[A-Z]{2}|\d{3})$/.test(from));
+// The available locales, those with the same types together.
+const localesOf = new Map();
+for (const line of selection.filter(l => l.startsWith('S '))) {
+  const [, name, ...types] = line.split(' ');
+  const key = types.join(',');
+  if (!localesOf.has(key)) localesOf.set(key, []);
+  localesOf.get(key).push(name);
 }
-const likelyAliases = selection.filter(l => l.startsWith('a ')).map(l => l.split(' ').slice(1));
+const localeLines = [...localesOf].map(([types, names]) => `S ${types} ${names.join(' ')}`);
+const localeCount = [...localesOf.values()].flat().length;
+// The languages that have an order, and those whose aliases have one.
+const near = new Set([...localesOf.values()].flat().map(name => name.split('-')[0]));
+const ownLanguages = new Set(near);
 for (let size = 0; size !== near.size;) {
   size = near.size;
-  for (const [from, to] of [...languageAliases, ...likelyAliases]) if (near.has(to.split('_')[0])) near.add(from.split('_')[0]);
+  for (const [from, to] of languageAliases) if (near.has(to.split('_')[0])) near.add(from.split('_')[0]);
 }
-near.add('*');
 near.add('und');
-const keptLines = [];
-const usedLikely = new Set();
-for (const line of selection) {
-  const fields = line.split(' ');
-  const language = fields[1].split('/')[0];
-  if (fields[0] === 'K') {
-    if (!near.has(language)) continue;
-    usedLikely.add(fields[2]);
-  }
-  if ((fields[0] === 'a' || fields[0] === 'd') && !near.has(language)) continue;
-  // The partition of the regions that are in none.
-  if (fields[0] === 'P' && fields[2] === '.') continue;
-  // The name of a supported locale is that of its last field.
-  if (fields[0] === 'S') keptLines.push(`S ${fields[4]} ${fields[2]} ${fields[3]}`);
-  else keptLines.push(line);
+// The likely regions that are among the several ones of an alias; and, of a language with a script, the one
+// that is not that of the language alone.
+const severalRegions = new Set(regionAliases.filter(([, to]) => to.includes(' ')).flatMap(([, to]) => to.split(' ')));
+const likely = new Map(selection.filter(l => l.startsWith('l ')).map(l => l.split(' ').slice(1)));
+const likelyLanguages = new Map();
+for (const [name, region] of likely) {
+  const [language, script] = name.split('-');
+  if (!ownLanguages.has(language)) continue;
+  const alone = script === undefined ? undefined : likely.get(language);
+  if (region === alone || !(severalRegions.has(region) || severalRegions.has(alone))) continue;
+  if (!likelyLanguages.has(region)) likelyLanguages.set(region, []);
+  likelyLanguages.get(region).push(name);
 }
-const finalLines = keptLines.filter(l => !l.startsWith('X ') || usedLikely.has(l.split(' ')[1]));
+for (const [region, names] of likelyLanguages) localeLines.push(`l ${region} ${names.join(' ')}`);
 // The aliases of the whole tags too (`_`), whatever their language is: a tag that is one of them has another one.
 for (const [from, to] of languageAliases) {
-  if (near.has(from.split('_')[0]) || near.has(to.split('_')[0])) finalLines.push(`L ${from} ${to}`);
+  if (near.has(from.split('_')[0]) || near.has(to.split('_')[0])) localeLines.push(`L ${from} ${to}`);
 }
-for (const [from, to] of aliases('script')) finalLines.push(`C ${from} ${to}`);
-for (const [from, to] of aliases('territory')) if (/^(?:[A-Z]{2}|\d{3})$/.test(from)) finalLines.push(`R ${from} ${to.replaceAll(' ', ',')}`);
-for (const [from, to] of aliases('variant')) finalLines.push(`V ${from} ${to}`);
+for (const [from, to] of aliases('script')) localeLines.push(`C ${from} ${to}`);
+for (const [from, to] of regionAliases) localeLines.push(`R ${from} ${to.replaceAll(' ', ',')}`);
+for (const [from, to] of aliases('variant')) localeLines.push(`V ${from} ${to}`);
 
 // --- The file. ---
 const pack = bytes => zlib.deflateRawSync(bytes, { level: 9, memLevel: 9 }).toString('base64').replaceAll(/.{120}(?=.)/g, '$&\n');
 const parts = {
-  locales: Buffer.from(finalLines.join('\n')),
+  locales: Buffer.from(localeLines.join('\n')),
   tailorings: smallBytes,
 };
 const listParts = lists.map(s => Buffer.from(s.bytes));
@@ -322,7 +325,7 @@ out.push('// Code generated by tools/gen_collation_locales.mjs; DO NOT EDIT.');
 out.push('');
 out.push('module collation');
 out.push('');
-out.push(`// ICU 78.3 (CLDR 48): ${tailorings.length - 1} orders of ${finalLines.filter(l => l.startsWith('S ')).length} locales, with ${ownCount} code points of their own (${contextCount} contexts) and`);
+out.push(`// ICU 78.3 (CLDR 48): ${tailorings.length - 1} orders of ${localeCount} locales, with ${ownCount} code points of their own (${contextCount} contexts) and`);
 out.push(`// ${lists.length} Han orders. Raw DEFLATE, in base64.`);
 for (const [name, bytes] of Object.entries(parts)) {
   out.push('');
