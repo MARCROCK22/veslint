@@ -1,0 +1,16 @@
+{"rule": "guard-for-in", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/guard-for-in.js"],
+"messages": {"wrap":"The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype."},
+"cases": [
+{"id":"guard-for-in/v0","kind":"valid","code":"for (var x in o);","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/v1","kind":"valid","code":"for (var x in o) {}","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/v2","kind":"valid","code":"for (var x in o) if (x) f();","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/v3","kind":"valid","code":"for (var x in o) { if (x) { f(); } }","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/v4","kind":"valid","code":"for (var x in o) { if (x) continue; f(); }","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/v5","kind":"valid","code":"for (var x in o) { if (x) { continue; } f(); }","file":"file.ts","tsconfig":null},
+{"id":"guard-for-in/i0","kind":"invalid","code":"for (var x in o) { if (x) { f(); continue; } g(); }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]},
+{"id":"guard-for-in/i1","kind":"invalid","code":"for (var x in o) { if (x) { continue; f(); } g(); }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]},
+{"id":"guard-for-in/i2","kind":"invalid","code":"for (var x in o) { if (x) { f(); } g(); }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]},
+{"id":"guard-for-in/i3","kind":"invalid","code":"for (var x in o) { if (x) f(); g(); }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]},
+{"id":"guard-for-in/i4","kind":"invalid","code":"for (var x in o) { foo() }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]},
+{"id":"guard-for-in/i5","kind":"invalid","code":"for (var x in o) foo();","file":"file.ts","tsconfig":null,"errors":[{"messageId":"wrap"}]}
+]}

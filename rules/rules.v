@@ -1504,6 +1504,10 @@ pub const max_lines = 'max-lines'
 pub const max_lines_per_function = 'max-lines-per-function'
 pub const max_nested_callbacks = 'max-nested-callbacks'
 pub const max_statements = 'max-statements'
+pub const accessor_pairs = 'accessor-pairs'
+pub const core_default_case = 'default-case'
+pub const guard_for_in = 'guard-for-in'
+pub const no_alert = 'no-alert'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2008,7 +2012,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
 	unicorn_require_text_decoder_streaming, core_complexity, max_classes_per_file, core_max_depth,
-	max_lines, max_lines_per_function, max_nested_callbacks, max_statements]
+	max_lines, max_lines_per_function, max_nested_callbacks, max_statements, accessor_pairs,
+	core_default_case, guard_for_in, no_alert]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2414,7 +2419,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
 	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, core_complexity,
 	max_classes_per_file, core_max_depth, max_lines, max_lines_per_function, max_nested_callbacks,
-	max_statements]
+	max_statements, accessor_pairs, core_default_case, guard_for_in, no_alert]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3926,6 +3931,10 @@ pub const default_options = {
 	max_lines_per_function:                                 '[50]'
 	max_nested_callbacks:                                   '[10]'
 	max_statements:                                         '[10]'
+	accessor_pairs:                                         '[{"enforceForTSTypes":false,"enforceForClassMembers":true,"getWithoutSet":false,"setWithoutGet":true}]'
+	core_default_case:                                      '[{}]'
+	guard_for_in:                                           '[]'
+	no_alert:                                               '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5647,6 +5656,10 @@ pub fn message(rule string, finding Finding) string {
 		max_lines_per_function { mxlf_messages }
 		max_nested_callbacks { mxnc_messages }
 		max_statements { mxs_messages }
+		accessor_pairs { acp_messages }
+		core_default_case { dfc_messages }
+		guard_for_in { gfi_messages }
+		no_alert { noal_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10455,6 +10468,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		max_statements {
 			return c.lint_max_statements(root, abs_path, mut stats)!
+		}
+		accessor_pairs {
+			return c.lint_accessor_pairs(root, abs_path, mut stats)!
+		}
+		core_default_case {
+			return c.lint_core_default_case(root, abs_path, mut stats)!
+		}
+		guard_for_in {
+			return c.lint_guard_for_in(root, abs_path, mut stats)!
+		}
+		no_alert {
+			return c.lint_no_alert(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

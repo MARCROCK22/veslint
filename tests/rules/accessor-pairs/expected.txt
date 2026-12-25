@@ -1,0 +1,132 @@
+tests/rules/accessor-pairs/both/cases.ts:4:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:5:5	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:13:55	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/both/cases.ts:14:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/both/cases.ts:14:32	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/both/cases.ts:15:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'key'.
+tests/rules/accessor-pairs/both/cases.ts:15:20	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/both/cases.ts:17:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:17:18	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:17:31	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:17:54	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:18:41	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/both/cases.ts:18:56	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'get'.
+tests/rules/accessor-pairs/both/cases.ts:19:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:19:23	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:20:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/both/cases.ts:20:30	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/both/cases.ts:22:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'with "quotes"'.
+tests/rules/accessor-pairs/both/cases.ts:25:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:26:3	accessor-pairs	missingSetterInClass	Setter is not present for class static getter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:29:3	accessor-pairs	missingGetterInClass	Getter is not present for class private setter #c.
+tests/rules/accessor-pairs/both/cases.ts:30:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter 'c'.
+tests/rules/accessor-pairs/both/cases.ts:33:3	accessor-pairs	missingGetterInClass	Getter is not present for class static private setter #e.
+tests/rules/accessor-pairs/both/cases.ts:34:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter.
+tests/rules/accessor-pairs/both/cases.ts:35:3	accessor-pairs	missingGetterInClass	Getter is not present for class static setter.
+tests/rules/accessor-pairs/both/cases.ts:39:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'h'.
+tests/rules/accessor-pairs/both/cases.ts:40:3	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'i'.
+tests/rules/accessor-pairs/both/cases.ts:42:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'k l'.
+tests/rules/accessor-pairs/both/cases.ts:48:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:49:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:51:35	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:51:55	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:53:3	accessor-pairs	missingSetterInType	Setter is not present for type getter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:54:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:57:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'null'.
+tests/rules/accessor-pairs/both/cases.ts:58:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'd e'.
+tests/rules/accessor-pairs/both/cases.ts:59:3	accessor-pairs	missingGetterInType	Getter is not present for type setter '1'.
+tests/rules/accessor-pairs/both/cases.ts:64:43	accessor-pairs	missingSetterInType	Setter is not present for type getter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:64:91	accessor-pairs	missingGetterInType	Getter is not present for type setter 'a'.
+tests/rules/accessor-pairs/both/cases.ts:65:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:66:37	accessor-pairs	missingSetterInPropertyDescriptor	Setter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:68:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:68:58	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/both/cases.ts:69:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:71:39	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/both/cases.ts:73:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:74:40	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:75:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:77:39	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:77:57	accessor-pairs	missingSetterInPropertyDescriptor	Setter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:78:44	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/both/cases.ts:78:60	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/both/cases.ts:79:26	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:4:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/cases.ts:14:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/cases.ts:15:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'key'.
+tests/rules/accessor-pairs/cases.ts:17:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/cases.ts:17:18	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/cases.ts:18:41	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/cases.ts:19:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/cases.ts:20:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/cases.ts:20:30	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/cases.ts:22:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'with "quotes"'.
+tests/rules/accessor-pairs/cases.ts:25:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'a'.
+tests/rules/accessor-pairs/cases.ts:29:3	accessor-pairs	missingGetterInClass	Getter is not present for class private setter #c.
+tests/rules/accessor-pairs/cases.ts:33:3	accessor-pairs	missingGetterInClass	Getter is not present for class static private setter #e.
+tests/rules/accessor-pairs/cases.ts:35:3	accessor-pairs	missingGetterInClass	Getter is not present for class static setter.
+tests/rules/accessor-pairs/cases.ts:39:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'h'.
+tests/rules/accessor-pairs/cases.ts:40:3	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'i'.
+tests/rules/accessor-pairs/cases.ts:42:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'k l'.
+tests/rules/accessor-pairs/cases.ts:49:3	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'b'.
+tests/rules/accessor-pairs/cases.ts:51:35	accessor-pairs	missingGetterInClass	Getter is not present for class setter 'a'.
+tests/rules/accessor-pairs/cases.ts:51:55	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'a'.
+tests/rules/accessor-pairs/cases.ts:65:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:68:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:69:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:71:39	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/cases.ts:73:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:74:40	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:75:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:77:39	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:78:44	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/cases.ts:79:26	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/getters/cases.ts:5:5	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'a'.
+tests/rules/accessor-pairs/getters/cases.ts:13:55	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/getters/cases.ts:14:32	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/getters/cases.ts:15:20	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/getters/cases.ts:17:31	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/getters/cases.ts:17:54	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/getters/cases.ts:18:56	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'get'.
+tests/rules/accessor-pairs/getters/cases.ts:19:23	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'a'.
+tests/rules/accessor-pairs/getters/cases.ts:26:3	accessor-pairs	missingSetterInClass	Setter is not present for class static getter 'a'.
+tests/rules/accessor-pairs/getters/cases.ts:30:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter 'c'.
+tests/rules/accessor-pairs/getters/cases.ts:34:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter.
+tests/rules/accessor-pairs/getters/cases.ts:48:3	accessor-pairs	missingSetterInClass	Setter is not present for class getter 'a'.
+tests/rules/accessor-pairs/getters/cases.ts:66:37	accessor-pairs	missingSetterInPropertyDescriptor	Setter is not present in property descriptor.
+tests/rules/accessor-pairs/getters/cases.ts:68:58	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter.
+tests/rules/accessor-pairs/getters/cases.ts:77:57	accessor-pairs	missingSetterInPropertyDescriptor	Setter is not present in property descriptor.
+tests/rules/accessor-pairs/getters/cases.ts:78:60	accessor-pairs	missingSetterInObjectLiteral	Setter is not present for getter 'b'.
+tests/rules/accessor-pairs/no-classes/cases.ts:4:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/no-classes/cases.ts:14:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/no-classes/cases.ts:15:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'key'.
+tests/rules/accessor-pairs/no-classes/cases.ts:17:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/no-classes/cases.ts:17:18	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/no-classes/cases.ts:18:41	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/no-classes/cases.ts:19:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/no-classes/cases.ts:20:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/no-classes/cases.ts:20:30	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter.
+tests/rules/accessor-pairs/no-classes/cases.ts:22:5	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'with "quotes"'.
+tests/rules/accessor-pairs/no-classes/cases.ts:54:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'b'.
+tests/rules/accessor-pairs/no-classes/cases.ts:57:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'null'.
+tests/rules/accessor-pairs/no-classes/cases.ts:58:3	accessor-pairs	missingGetterInType	Getter is not present for type setter 'd e'.
+tests/rules/accessor-pairs/no-classes/cases.ts:59:3	accessor-pairs	missingGetterInType	Getter is not present for type setter '1'.
+tests/rules/accessor-pairs/no-classes/cases.ts:64:91	accessor-pairs	missingGetterInType	Getter is not present for type setter 'a'.
+tests/rules/accessor-pairs/no-classes/cases.ts:65:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:68:37	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:69:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:71:39	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'set'.
+tests/rules/accessor-pairs/no-classes/cases.ts:73:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:74:40	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:75:38	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:77:39	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:78:44	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/no-classes/cases.ts:79:26	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/svelte/cases.svelte:2:44	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/svelte/cases.svelte:3:17	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'a'.
+tests/rules/accessor-pairs/svelte/cases.svelte:5:13	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'a'.
+tests/rules/accessor-pairs/svelte/cases.svelte:5:74	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/svelte/cases.svelte:6:47	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'c'.
+tests/rules/accessor-pairs/vue/cases.vue:2:58	accessor-pairs	missingGetterInObjectLiteral	Getter is not present for setter 'b'.
+tests/rules/accessor-pairs/vue/cases.vue:5:42	accessor-pairs	missingGetterInPropertyDescriptor	Getter is not present in property descriptor.
+tests/rules/accessor-pairs/vue/cases.vue:6:15	accessor-pairs	missingGetterInClass	Getter is not present for class static setter 'a'.
