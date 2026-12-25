@@ -4,10 +4,12 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
 
 ## 0.54.0
 
-**60 rules more, 1,537 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses it can get problems it did not get from veslint before: the ones ESLint reports.
+**62 rules more, 1,539 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses it can get problems it did not get from veslint before: the ones ESLint reports.
 
 - **ESLint core:** the 60 rules that were missing (#PR), so the 199 of ESLint 10.17.0 that are not deprecated: `no-undef`, `no-unused-vars`, `no-console`, `no-shadow`, `complexity`, `camelcase`, `sort-keys`, `sort-imports`, `one-var`, `func-style`, `no-magic-numbers`, `no-param-reassign`, `require-await`… A `.vue` or `.svelte` file is linted with them too.
+- **More rules on `.css` files** (#PR): besides the 15 of @eslint/css, veslint runs there the 29 rules of eslint-plugin-unicorn that are for CSS too (two are new: `unicorn/indent` and `unicorn/no-loss-of-precision`, for CSS alone), `@stylistic/eol-last`, `@stylistic/linebreak-style`, `@stylistic/no-trailing-spaces`, the 8 of @eslint-community/eslint-plugin-eslint-comments, `no-restricted-syntax` and `import-x/no-extraneous-dependencies`. A stylesheet that a configuration lints can get problems from the rules it already had.
 - **Fixed** (#PR):
+  - A problem of a comment that configures ESLint (`Definition for rule … was not found`) comes before the reports of the rules at the same place, as ESLint prints them.
   - In a module, `await` as the name of a type, of a type parameter or of the parameter of an arrow function (`type await = 1`, `await => 1`) was a parsing error, and ESLint takes it.
   - `.vue` files with two scripts: a `//` comment that ends one of them ends without the spaces after it, as for ESLint; and `vue/script-indent` and `vue/html-indent` see a line that starts with a U+2028 or a U+2029.
   - `.svelte` files: `@typescript-eslint/no-shadow` no longer reports a name because of a `{#snippet}` declared after it.
