@@ -1,12 +1,13 @@
 module rules
 
 import jsregexp
+import sync
 
 // Names made from file names, as eslint-plugin-unicorn 81.0.2 makes them: camelCase of
 // change-case 5.4.4 and isIdentifierName (identifier-regex 1.1.0 without reserved words). They run
 // the same regular expressions, in the `u` mode, with veslint's port of V8's.
 
-// ucc_regexes are the regular expressions of change-case's `split`, compiled once.
+// UccRegexes are the regular expressions of change-case's `split`, and the one of isIdentifierName.
 struct UccRegexes {
 	lower_upper jsregexp.JsRegex
 	upper_upper jsregexp.JsRegex
@@ -14,12 +15,35 @@ struct UccRegexes {
 	identifier  jsregexp.JsRegex
 }
 
+// UccCache keeps them for the whole run: compiling their Unicode properties takes milliseconds, and
+// `unicorn/filename-case` asks for them for every file.
+struct UccCache {
+mut:
+	mutex   &sync.Mutex = sync.new_mutex()
+	regexes ?UccRegexes
+}
+
+const ucc_cache = &UccCache{}
+
+// ucc_regexes are the regular expressions, compiled the first time.
 fn ucc_regexes() !UccRegexes {
-	return UccRegexes{
-		lower_upper: jsregexp.js_regex_new(r'([\p{Ll}\d])(\p{Lu})', 'u')!
-		upper_upper: jsregexp.js_regex_new(r'(\p{Lu})([\p{Lu}][\p{Ll}])', 'u')!
-		strip:       jsregexp.js_regex_new(r'[^\p{L}\d]+', 'iu')!
-		identifier:  jsregexp.js_regex_new(r'^[$_\p{ID_Start}][$_‌‍\p{ID_Continue}]*$', 'u')!
+	unsafe {
+		mut cache := ucc_cache
+		cache.mutex.lock()
+		defer {
+			cache.mutex.unlock()
+		}
+		if regexes := cache.regexes {
+			return regexes
+		}
+		regexes := UccRegexes{
+			lower_upper: jsregexp.js_regex_new(r'([\p{Ll}\d])(\p{Lu})', 'u')!
+			upper_upper: jsregexp.js_regex_new(r'(\p{Lu})([\p{Lu}][\p{Ll}])', 'u')!
+			strip:       jsregexp.js_regex_new(r'[^\p{L}\d]+', 'iu')!
+			identifier:  jsregexp.js_regex_new(r'^[$_\p{ID_Start}][$_‌‍\p{ID_Continue}]*$', 'u')!
+		}
+		cache.regexes = regexes
+		return regexes
 	}
 }
 
