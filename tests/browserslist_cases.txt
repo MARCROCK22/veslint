@@ -1,0 +1,992 @@
+"defaults"		37 db38e76c and_chr 159, samsung 30
+"defaults"	desktop	40 f2647719 and_chr 159, samsung 30
+"dead"		19 edc4f23e baidu 13.52, samsung 4
+"dead"	desktop	24 c84f32f6 baidu 13.52, samsung 4
+"not dead"		error
+"not dead"	desktop	error
+"> 1%"		13 732c9f5d and_chr 159, op_mob 80
+"> 1%"	desktop	13 732c9f5d and_chr 159, op_mob 80
+">1%, not dead"		13 732c9f5d and_chr 159, op_mob 80
+">1%, not dead"	desktop	13 732c9f5d and_chr 159, op_mob 80
+"> 0.5%, last 2 versions, Firefox ESR, not dead"		37 db38e76c and_chr 159, samsung 30
+"> 0.5%, last 2 versions, Firefox ESR, not dead"	desktop	40 f2647719 and_chr 159, samsung 30
+">= 0%"		728 c0d6eb13 and_chr 159, samsung 4
+">= 0%"	desktop	728 c0d6eb13 and_chr 159, samsung 4
+"< 0.01%"		571 48bc75e7 android 4.4.3-4.4.4, samsung 4
+"< 0.01%"	desktop	571 48bc75e7 android 4.4.3-4.4.4, samsung 4
+"<= 0%"		501 513c3a52 android 4.4, samsung 4
+"<= 0%"	desktop	501 513c3a52 android 4.4, samsung 4
+"> .5%"		21 1544ce09 and_chr 159, samsung 30
+"> .5%"	desktop	21 1544ce09 and_chr 159, samsung 30
+">= 5%"		and_chr 159, chrome 157
+">= 5%"	desktop	and_chr 159, chrome 157
+">5"		error
+">5"	desktop	error
+"> 101%"		
+"> 101%"	desktop	
+"last 1 version"		19 891f7a02 and_chr 159, samsung 31
+"last 1 version"	desktop	19 891f7a02 and_chr 159, samsung 31
+"last 2 versions"		30 222ee400 and_chr 159, samsung 30
+"last 2 versions"	desktop	33 9a7cd597 and_chr 159, samsung 30
+"last 2 major versions"		48 c2fb23d1 and_chr 159, samsung 30
+"last 2 major versions"	desktop	51 a4baca12 and_chr 159, samsung 30
+"last 100 versions"		559 c51f9df6 and_chr 159, samsung 4
+"last 100 versions"	desktop	861 4a70c2c7 and_chr 159, samsung 4
+"last 200 major versions"		720 de4c62a4 and_chr 159, samsung 4
+"last 200 major versions"	desktop	1162 fcc60f27 and_chr 159, samsung 4
+"last 0 versions"		
+"last 0 versions"	desktop	
+"last 0 major versions"		
+"last 0 major versions"	desktop	
+"last 5 versions"		54 dec96473 and_chr 159, samsung 27
+"last 5 versions"	desktop	69 a379a525 and_chr 159, samsung 27
+"last 70 versions"		449 5ead1d0d and_chr 159, samsung 4
+"last 70 versions"	desktop	661 461a98c4 and_chr 159, samsung 4
+"last 2 chrome versions"		chrome 159, chrome 158
+"last 2 chrome versions"	desktop	chrome 159, chrome 158
+"last 2 Chrome major versions"		chrome 159, chrome 158
+"last 2 Chrome major versions"	desktop	chrome 159, chrome 158
+"last 3 android versions"		android 159
+"last 3 android versions"	desktop	android 159, android 158, android 157
+"last 140 android versions"		android 159, android 4.4.3-4.4.4, android 4.4, android 4.2-4.3, android 4.1, android 4, android 3, android 2.3, android 2.2, android 2.1
+"last 140 android versions"	desktop	131 86ad1b38 android 159, android 2.1
+"last 2 op_mob versions"		op_mob 80
+"last 2 op_mob versions"	desktop	op_mob 80
+"last 70 op_mob versions"		op_mob 80, op_mob 12.1, op_mob 12, op_mob 11.5
+"last 70 op_mob versions"	desktop	op_mob 80, op_mob 12.1, op_mob 12, op_mob 11.5
+"last 80 op_mob major versions"		op_mob 80, op_mob 12.1, op_mob 12, op_mob 11.5, op_mob 11.1, op_mob 11, op_mob 10
+"last 80 op_mob major versions"	desktop	op_mob 80, op_mob 12.1, op_mob 12, op_mob 11.5, op_mob 11.1, op_mob 11, op_mob 10
+"last 2 safari versions"		safari 27.3, safari 27.2
+"last 2 safari versions"	desktop	safari 27.3, safari 27.2
+"last 3 safari major versions"		17 566f9f50 safari 27.3, safari 18.0
+"last 3 safari major versions"	desktop	17 566f9f50 safari 27.3, safari 18.0
+"last 2 ios versions"		ios_saf 27.3, ios_saf 27.2
+"last 2 ios versions"	desktop	ios_saf 27.3, ios_saf 27.2
+"last 3 iOS major versions"		17 9a8fca25 ios_saf 27.3, ios_saf 18.0
+"last 3 iOS major versions"	desktop	17 9a8fca25 ios_saf 27.3, ios_saf 18.0
+"last 2 and_chr versions"		and_chr 159
+"last 2 and_chr versions"	desktop	and_chr 159, and_chr 158
+"last 40 and_ff versions"		and_ff 162
+"last 40 and_ff versions"	desktop	40 3b0b7187 and_ff 162, and_ff 123
+"last 2 ie_mob versions"		ie_mob 11, ie_mob 10
+"last 2 ie_mob versions"	desktop	ie_mob 11, ie_mob 10
+"last 2 electron versions"		chrome 160, chrome 156
+"last 2 electron versions"	desktop	chrome 160, chrome 156
+"last 3 electron major versions"		chrome 160, chrome 156, chrome 152
+"last 3 electron major versions"	desktop	chrome 160, chrome 156, chrome 152
+"last 400 electron major versions"		61 c319b46b chrome 160, chrome 39
+"last 400 electron major versions"	desktop	61 c319b46b chrome 160, chrome 39
+"last 2 node versions"		node 26.15.0, node 26.14.0
+"last 2 node versions"	desktop	node 26.15.0, node 26.14.0
+"last 2 node major versions"		26 3058b943 node 26.15.0, node 25.0.0
+"last 2 node major versions"	desktop	26 3058b943 node 26.15.0, node 25.0.0
+"last 1000 node versions"		388 be89fcbb node 26.15.0, node 0.2.0
+"last 1000 node versions"	desktop	388 be89fcbb node 26.15.0, node 0.2.0
+"last 2 nope versions"		error
+"last 2 nope versions"	desktop	error
+"last 2 op_mini versions"		op_mini all
+"last 2 op_mini versions"	desktop	op_mini all
+"last 1 op_mini major version"		op_mini all
+"last 1 op_mini major version"	desktop	op_mini all
+"unreleased versions"		chrome 162, chrome 161, chrome 160, firefox 165, firefox 164, firefox 163, safari 27.4, safari TP
+"unreleased versions"	desktop	17 5acebcf2 and_chr 162, safari TP
+"unreleased chrome versions"		chrome 162, chrome 161, chrome 160
+"unreleased chrome versions"	desktop	chrome 162, chrome 161, chrome 160
+"unreleased safari versions"		safari 27.4, safari TP
+"unreleased safari versions"	desktop	safari 27.4, safari TP
+"unreleased electron versions"		
+"unreleased electron versions"	desktop	
+"unreleased nope versions"		error
+"unreleased nope versions"	desktop	error
+"unreleased and_chr versions"		
+"unreleased and_chr versions"	desktop	and_chr 162, and_chr 161, and_chr 160
+"unreleased android versions"		
+"unreleased android versions"	desktop	android 162, android 161, android 160
+"last 1 year"		79 e65f6353 chrome 158, samsung 30
+"last 1 year"	desktop	127 d5a7b80 and_chr 158, samsung 30
+"last 2 years"		137 d3789737 chrome 158, samsung 28
+"last 2 years"	desktop	219 345ad1a and_chr 158, samsung 28
+"last 0.5 years"		48 5fffb26b chrome 158, samsung 31
+"last 0.5 years"	desktop	78 68423757 and_chr 158, samsung 31
+"last 1.25 years"		97 5c3877c9 chrome 158, samsung 29
+"last 1.25 years"	desktop	154 f1570ab5 and_chr 158, samsung 29
+"last 30 years"		711 7eb59ace and_qq 14.9, samsung 4
+"last 30 years"	desktop	1153 b485c7c6 and_chr 158, samsung 4
+"since 2020"		424 645932d0 and_qq 14.9, samsung 11.1-11.2
+"since 2020"	desktop	670 9cccdcca and_chr 158, samsung 11.1-11.2
+"since 2020-06"		405 6f354bd7 and_qq 14.9, samsung 12.0
+"since 2020-06"	desktop	640 b1635e6b and_chr 158, samsung 12.0
+"since 2020-06-15"		404 c20a7cf and_qq 14.9, samsung 12.0
+"since 2020-06-15"	desktop	638 938ea1d3 and_chr 158, samsung 12.0
+"since 2020-02-31"		error
+"since 2020-02-31"	desktop	error
+"since 2020-13"		error
+"since 2020-13"	desktop	error
+"since 99"		711 7eb59ace and_qq 14.9, samsung 4
+"since 99"	desktop	1153 b485c7c6 and_chr 158, samsung 4
+"since 2025-1-1"		135 9a59647e chrome 158, samsung 28
+"since 2025-1-1"	desktop	217 9a2bc481 and_chr 158, samsung 28
+"since 0"		711 7eb59ace and_qq 14.9, samsung 4
+"since 0"	desktop	1153 b485c7c6 and_chr 158, samsung 4
+"since 2021-00"		error
+"since 2021-00"	desktop	error
+"baseline 2015"		424 18de8f6f and_chr 159, safari 9
+"baseline 2015"	desktop	659 e33cb38e and_chr 159, safari 9
+"baseline 2014"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline 2014"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline 2020"		305 fffdfd82 and_chr 159, safari 14
+"baseline 2020"	desktop	456 b4a23757 and_chr 159, safari 14
+"baseline 2024"		123 f54e20db and_chr 159, safari 18.2
+"baseline 2024"	desktop	182 703d5f43 and_chr 159, safari 18.2
+"baseline 2026"		and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 2026"	desktop	and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 2030"		and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 2030"	desktop	and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 0020"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline 0020"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline 20"		
+"baseline 20"	desktop	
+"baseline 5"		and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 5"	desktop	and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 0"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline 0"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline 123"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline 123"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline 20260"		and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 20260"	desktop	and_chr 159, and_ff 162, chrome 159, edge 159, firefox 162, ios_saf 27.3, safari 27.3
+"baseline 999999"		
+"baseline 999999"	desktop	
+"baseline 70"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline 70"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline newly available"		16 cb083004 and_chr 159, safari 27
+"baseline newly available"	desktop	18 c36cf870 and_chr 159, safari 27
+"baseline widely available"		147 f0074847 and_chr 159, safari 17.5
+"baseline widely available"	desktop	217 4397cc49 and_chr 159, safari 17.5
+"Baseline Widely Available"		147 f0074847 and_chr 159, safari 17.5
+"Baseline Widely Available"	desktop	217 4397cc49 and_chr 159, safari 17.5
+"baseline widely available on 2024-06-01"		271 d8809f2f and_chr 159, safari 15.1
+"baseline widely available on 2024-06-01"	desktop	402 1e5d1879 and_chr 159, safari 15.1
+"baseline widely available on 2018-01-29"		437 5abb5c71 and_chr 159, safari 8
+"baseline widely available on 2018-01-29"	desktop	681 2cbee2e7 and_chr 159, safari 8
+"baseline widely available on 2018-01-28"		524 32b3b2f3 and_chr 159, safari 3.1
+"baseline widely available on 2018-01-28"	desktop	840 59e154d4 and_chr 159, safari 3.1
+"baseline widely available on 2025-08-31"		219 82b3e03f and_chr 159, safari 16.0
+"baseline widely available on 2025-08-31"	desktop	321 e68a58b0 and_chr 159, safari 16.0
+"baseline widely available on 2024-02-31"		287 5071f2ea and_chr 159, safari 14.1
+"baseline widely available on 2024-02-31"	desktop	428 ba7748ba and_chr 159, safari 14.1
+"baseline widely available on 2024-13-01"		
+"baseline widely available on 2024-13-01"	desktop	
+"baseline widely available on 2024-01-32"		
+"baseline widely available on 2024-01-32"	desktop	
+"baseline newly available on 2024-06-01"		error
+"baseline newly available on 2024-06-01"	desktop	error
+"baseline 2022 with downstream"		283 35a45da4 and_chr 159, samsung 21
+"baseline 2022 with downstream"	desktop	439 b87d82fc and_chr 159, samsung 21
+"baseline 2022 including kaios"		223 640685ba and_chr 159, safari 16.0
+"baseline 2022 including kaios"	desktop	328 96167349 and_chr 159, safari 16.0
+"baseline 2022 with downstream including kaios"		283 35a45da4 and_chr 159, samsung 21
+"baseline 2022 with downstream including kaios"	desktop	439 b87d82fc and_chr 159, samsung 21
+"baseline 2014 with downstream including kaios"		707 88712364 and_chr 159, samsung 4
+"baseline 2014 with downstream including kaios"	desktop	1144 1d65289b and_chr 159, samsung 4
+"baseline widely available with downstream"		182 76d59653 and_chr 159, samsung 27
+"baseline widely available with downstream"	desktop	286 75e513b3 and_chr 159, samsung 27
+"baseline newly available with downstream including kaios"		20 c677a61b and_chr 159, samsung 31
+"baseline newly available with downstream including kaios"	desktop	23 c1517afb and_chr 159, samsung 31
+"baseline newly available including kaios"		16 cb083004 and_chr 159, safari 27
+"baseline newly available including kaios"	desktop	18 c36cf870 and_chr 159, safari 27
+"baseline"		error
+"baseline"	desktop	error
+"baseline with downstream"		error
+"baseline with downstream"	desktop	error
+"baseline  with downstream"		error
+"baseline  with downstream"	desktop	error
+"> 1% in US"		17 ef67895a and_chr 159, safari 17.6
+"> 1% in US"	desktop	17 ef67895a and_chr 159, safari 17.6
+">= 0.1% in es"		56 a08170c7 and_chr 159, samsung 30
+">= 0.1% in es"	desktop	56 a08170c7 and_chr 159, samsung 30
+"> 0% in alt-EU"		224 8e5a5d1b and_chr 159, samsung 21
+"> 0% in alt-EU"	desktop	224 8e5a5d1b and_chr 159, samsung 21
+"< 0.1% in alt-as"		192 46d34c70 android 159, samsung 7.2-7.4
+"< 0.1% in alt-as"	desktop	192 46d34c70 android 159, samsung 7.2-7.4
+"<= 0% in ES"		22 f70dc1aa android 4.4, op_mini all
+"<= 0% in ES"	desktop	22 f70dc1aa android 4.4, op_mini all
+"> 1% in XX"		error
+"> 1% in XX"	desktop	error
+"> 1% in alt-xx"		error
+"> 1% in alt-xx"	desktop	error
+"> 1% in my"		13 d15d5e07 and_chr 159, ios_saf 18.5-18.7
+"> 1% in my"	desktop	13 d15d5e07 and_chr 159, ios_saf 18.5-18.7
+"> 1% in my stats"		error
+"> 1% in my stats"	desktop	error
+"> 1% in browserslist-config-nope stats"		error
+"> 1% in browserslist-config-nope stats"	desktop	error
+"> 1% in nope stats"		error
+"> 1% in nope stats"	desktop	error
+"> 1%  in  alt-an"		15 4ab9f22a and_chr 159, safari 17.1
+"> 1%  in  alt-an"	desktop	15 4ab9f22a and_chr 159, safari 17.1
+">= 0.02041% in alt-an"		73 5cd8ba5c and_chr 159, samsung 30
+">= 0.02041% in alt-an"	desktop	73 5cd8ba5c and_chr 159, samsung 30
+"cover 90%"		44 ccbb45db and_chr 159, samsung 30
+"cover 90%"	desktop	44 ccbb45db and_chr 159, samsung 30
+"cover 99.5%"		227 b2b2de20 and_chr 159, samsung 7.2-7.4
+"cover 99.5%"	desktop	227 b2b2de20 and_chr 159, samsung 7.2-7.4
+"cover 100%"		227 b2b2de20 and_chr 159, samsung 7.2-7.4
+"cover 100%"	desktop	227 b2b2de20 and_chr 159, samsung 7.2-7.4
+"cover 0%"		and_chr 159
+"cover 0%"	desktop	and_chr 159
+"cover .5%"		and_chr 159
+"cover .5%"	desktop	and_chr 159
+"cover 90% in US"		50 bea50a62 and_chr 159, samsung 30
+"cover 90% in US"	desktop	50 bea50a62 and_chr 159, samsung 30
+"cover 95% in alt-eu"		127 d1a463f and_chr 159, samsung 24
+"cover 95% in alt-eu"	desktop	127 d1a463f and_chr 159, samsung 24
+"cover 99% in FR"		260 9a3baee4 and_chr 159, samsung 4
+"cover 99% in FR"	desktop	260 9a3baee4 and_chr 159, samsung 4
+"cover 90% in my stats"		error
+"cover 90% in my stats"	desktop	error
+"cover 90% in nope stats"		error
+"cover 90% in nope stats"	desktop	error
+"cover 100% in VA"		88 c1c38dfe and_chr 159, samsung 30
+"cover 100% in VA"	desktop	88 c1c38dfe and_chr 159, samsung 30
+"cover 90% in xx"		error
+"cover 90% in xx"	desktop	error
+"supports es6-module"		507 c0cb8ecd and_chr 159, samsung 8.2
+"supports es6-module"	desktop	812 6a1de01f and_chr 162, samsung 8.2
+"supports es6-module-dynamic-import"		490 8b80a6e8 and_chr 159, samsung 8.2
+"supports es6-module-dynamic-import"	desktop	784 7239ffdf and_chr 162, samsung 8.2
+"fully supports css-grid"		526 80ca3d92 and_chr 159, samsung 6.2-6.4
+"fully supports css-grid"	desktop	847 b3188f72 and_chr 162, samsung 6.2-6.4
+"partially supports css-grid"		534 70702dbc and_chr 159, samsung 6.2-6.4
+"partially supports css-grid"	desktop	855 8ec651ef and_chr 162, samsung 6.2-6.4
+"FULLY supports css-grid"		526 80ca3d92 and_chr 159, samsung 6.2-6.4
+"FULLY supports css-grid"	desktop	847 b3188f72 and_chr 162, samsung 6.2-6.4
+"supports nope"		error
+"supports nope"	desktop	error
+"supports ES6"		error
+"supports ES6"	desktop	error
+"supports es6"		659 f022d055 and_chr 159, samsung 4
+"supports es6"	desktop	1082 7d497bca and_chr 162, samsung 4
+"not supports es6"		error
+"not supports es6"	desktop	error
+"supports css-variables and last 2 versions"		23 134b51f5 and_chr 159, samsung 30
+"supports css-variables and last 2 versions"	desktop	26 73c45133 and_chr 159, samsung 30
+"defaults and supports es6-module"		35 10c00e1a and_chr 159, samsung 30
+"defaults and supports es6-module"	desktop	38 7aa05927 and_chr 159, samsung 30
+"defaults and fully supports es6-module and not op_mini all"		35 10c00e1a and_chr 159, samsung 30
+"defaults and fully supports es6-module and not op_mini all"	desktop	38 7aa05927 and_chr 159, samsung 30
+"supports webp"		589 b5549529 and_chr 159, samsung 4
+"supports webp"	desktop	965 b83b6d91 and_chr 162, samsung 4
+"supports payment-request"		496 13c9042f and_chr 159, samsung 5.0-5.4
+"supports payment-request"	desktop	596 cb9bf893 and_chr 162, samsung 5.0-5.4
+"electron 1.0-4.0"		chrome 69, chrome 66, chrome 61, chrome 59, chrome 58, chrome 56, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50, chrome 49
+"electron 1.0-4.0"	desktop	chrome 69, chrome 66, chrome 61, chrome 59, chrome 58, chrome 56, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50, chrome 49
+"electron 1.0 - 4.1.2"		chrome 69, chrome 66, chrome 61, chrome 59, chrome 58, chrome 56, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50, chrome 49
+"electron 1.0 - 4.1.2"	desktop	chrome 69, chrome 66, chrome 61, chrome 59, chrome 58, chrome 56, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50, chrome 49
+"electron 1.99-4.0"		error
+"electron 1.99-4.0"	desktop	error
+"electron 3-5"		chrome 73, chrome 69, chrome 66
+"electron 3-5"	desktop	chrome 73, chrome 69, chrome 66
+"electron 1.6.1-1.8"		chrome 59, chrome 58, chrome 56
+"electron 1.6.1-1.8"	desktop	chrome 59, chrome 58, chrome 56
+"electron > 20"		27 b4534fc2 chrome 160, chrome 104
+"electron > 20"	desktop	27 b4534fc2 chrome 160, chrome 104
+"electron >= 20.1"		27 b4534fc2 chrome 160, chrome 104
+"electron >= 20.1"	desktop	27 b4534fc2 chrome 160, chrome 104
+"electron <1"		chrome 49, chrome 47, chrome 45, chrome 44, chrome 43, chrome 42, chrome 41, chrome 39
+"electron <1"	desktop	chrome 49, chrome 47, chrome 45, chrome 44, chrome 43, chrome 42, chrome 41, chrome 39
+"electron <= 1.7.5"		15 b7b02186 chrome 58, chrome 39
+"electron <= 1.7.5"	desktop	15 b7b02186 chrome 58, chrome 39
+"electron 30"		chrome 124
+"electron 30"	desktop	chrome 124
+"electron 30.0"		chrome 124
+"electron 30.0"	desktop	chrome 124
+"electron 30.0.1"		chrome 124
+"electron 30.0.1"	desktop	chrome 124
+"electron 1.7.5"		chrome 58
+"electron 1.7.5"	desktop	chrome 58
+"electron 999"		error
+"electron 999"	desktop	error
+"electron 3.7"		error
+"electron 3.7"	desktop	error
+"node 4-6"		41 8335ed5a node 6.17.0, node 4.0.0
+"node 4-6"	desktop	41 8335ed5a node 6.17.0, node 4.0.0
+"node 4.1 - 6.0.5"		23 639172a3 node 6.0.0, node 4.1.0
+"node 4.1 - 6.0.5"	desktop	23 639172a3 node 6.0.0, node 4.1.0
+"node 8."		error
+"node 8."	desktop	error
+"node >= 20"		117 de8214bf node 26.15.0, node 20.0.0
+"node >= 20"	desktop	117 de8214bf node 26.15.0, node 20.0.0
+"node >20"		116 984e5c8e node 26.15.0, node 20.1.0
+"node >20"	desktop	116 984e5c8e node 26.15.0, node 20.1.0
+"node > 20.1.2"		115 a0df3789 node 26.15.0, node 20.2.0
+"node > 20.1.2"	desktop	115 a0df3789 node 26.15.0, node 20.2.0
+"node <4"		node 0.12.0, node 0.11.0, node 0.10.0, node 0.9.0, node 0.8.0, node 0.7.0, node 0.6.0, node 0.5.0, node 0.4.0, node 0.3.0, node 0.2.0
+"node <4"	desktop	node 0.12.0, node 0.11.0, node 0.10.0, node 0.9.0, node 0.8.0, node 0.7.0, node 0.6.0, node 0.5.0, node 0.4.0, node 0.3.0, node 0.2.0
+"node <= 0.12"		node 0.12.0, node 0.11.0, node 0.10.0, node 0.9.0, node 0.8.0, node 0.7.0, node 0.6.0, node 0.5.0, node 0.4.0, node 0.3.0, node 0.2.0
+"node <= 0.12"	desktop	node 0.12.0, node 0.11.0, node 0.10.0, node 0.9.0, node 0.8.0, node 0.7.0, node 0.6.0, node 0.5.0, node 0.4.0, node 0.3.0, node 0.2.0
+"node >4.0.0"		376 6e7ef4d node 26.15.0, node 4.1.0
+"node >4.0.0"	desktop	376 6e7ef4d node 26.15.0, node 4.1.0
+"node 20"		node 20.20.0
+"node 20"	desktop	node 20.20.0
+"node 20.1"		node 20.1.0
+"node 20.1"	desktop	node 20.1.0
+"node 20.1.0"		node 20.1.0
+"node 20.1.0"	desktop	node 20.1.0
+"node 20.1.99"		error
+"node 20.1.99"	desktop	error
+"node 99"		error
+"node 99"	desktop	error
+"node 0"		node 0.12.0
+"node 0"	desktop	node 0.12.0
+"node 0.10"		node 0.10.0
+"node 0.10"	desktop	node 0.10.0
+"node >= 22.x"		error
+"node >= 22.x"	desktop	error
+"maintained node versions"		node 26.15.0, node 24.24.0, node 22.24.0
+"maintained node versions"	desktop	node 26.15.0, node 24.24.0, node 22.24.0
+"node 8.-9."		18 4cec93f8 node 8.17.0, node 8.0.0
+"node 8.-9."	desktop	18 4cec93f8 node 8.17.0, node 8.0.0
+"node 10 - 8"		
+"node 10 - 8"	desktop	
+"chrome 50-55"		chrome 55, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50
+"chrome 50-55"	desktop	chrome 55, chrome 54, chrome 53, chrome 52, chrome 51, chrome 50
+"ie 6-8"		ie 8, ie 7, ie 6
+"ie 6-8"	desktop	ie 8, ie 7, ie 6
+"ie 5.5-7"		ie 7, ie 6, ie 5.5
+"ie 5.5-7"	desktop	ie 7, ie 6, ie 5.5
+"safari 10-12"		safari 12, safari 11.1, safari 11, safari 10.1, safari 10
+"safari 10-12"	desktop	safari 12, safari 11.1, safari 11, safari 10.1, safari 10
+"ios 9-11"		ios_saf 11.0-11.2, ios_saf 10.3, ios_saf 10.0-10.2, ios_saf 9.3, ios_saf 9.0-9.2
+"ios 9-11"	desktop	ios_saf 11.0-11.2, ios_saf 10.3, ios_saf 10.0-10.2, ios_saf 9.3, ios_saf 9.0-9.2
+"ios_saf 9.0-10.2"		ios_saf 10.0-10.2, ios_saf 9.3, ios_saf 9.0-9.2
+"ios_saf 9.0-10.2"	desktop	ios_saf 10.0-10.2, ios_saf 9.3, ios_saf 9.0-9.2
+"samsung 4-6"		samsung 5.0-5.4, samsung 4
+"samsung 4-6"	desktop	samsung 5.0-5.4, samsung 4
+"opera 9.5-10"		opera 10.0-10.1, opera 9.5-9.6
+"opera 9.5-10"	desktop	opera 10.0-10.1, opera 9.5-9.6
+"nope 1-2"		error
+"nope 1-2"	desktop	error
+"op_mini 1-2"		
+"op_mini 1-2"	desktop	
+"android 4-40"		android 4.4.3-4.4.4, android 4.4, android 4.2-4.3, android 4.1, android 4
+"android 4-40"	desktop	android 40, android 39, android 38, android 37, android 4.4.3-4.4.4, android 4.4, android 4.2-4.3, android 4.1, android 4
+"and_chr 1-2"		and_chr 159
+"and_chr 1-2"	desktop	
+"opera 10.1-12"		opera 12, opera 11.6, opera 11.5, opera 11.1, opera 11, opera 10.6, opera 10.5, opera 10.0-10.1
+"opera 10.1-12"	desktop	opera 12, opera 11.6, opera 11.5, opera 11.1, opera 11, opera 10.6, opera 10.5, opera 10.0-10.1
+"chrome > 150"		chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, chrome 154, chrome 153, chrome 152, chrome 151
+"chrome > 150"	desktop	chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, chrome 154, chrome 153, chrome 152, chrome 151
+"chrome >= 150"		chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, chrome 154, chrome 153, chrome 152, chrome 151, chrome 150
+"chrome >= 150"	desktop	chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, chrome 154, chrome 153, chrome 152, chrome 151, chrome 150
+"chrome<20"		16 d909cd6c chrome 19, chrome 4
+"chrome<20"	desktop	16 d909cd6c chrome 19, chrome 4
+"chrome <= 20"		17 ee35e5c1 chrome 20, chrome 4
+"chrome <= 20"	desktop	17 ee35e5c1 chrome 20, chrome 4
+"Chrome >= 99.5"		60 953e7d20 chrome 159, chrome 100
+"Chrome >= 99.5"	desktop	60 953e7d20 chrome 159, chrome 100
+"ios >= 15.6"		32 4ccbdb9b ios_saf 27.3, ios_saf 15.6-15.8
+"ios >= 15.6"	desktop	32 4ccbdb9b ios_saf 27.3, ios_saf 15.6-15.8
+"ios > 15.7"		32 4ccbdb9b ios_saf 27.3, ios_saf 15.6-15.8
+"ios > 15.7"	desktop	32 4ccbdb9b ios_saf 27.3, ios_saf 15.6-15.8
+"ios < 9.3"		ios_saf 9.0-9.2, ios_saf 8.1-8.4, ios_saf 8, ios_saf 7.0-7.1, ios_saf 6.0-6.1, ios_saf 5.0-5.1, ios_saf 4.2-4.3, ios_saf 4.0-4.1, ios_saf 3.2
+"ios < 9.3"	desktop	ios_saf 9.0-9.2, ios_saf 8.1-8.4, ios_saf 8, ios_saf 7.0-7.1, ios_saf 6.0-6.1, ios_saf 5.0-5.1, ios_saf 4.2-4.3, ios_saf 4.0-4.1, ios_saf 3.2
+"ios <= 9.2"		ios_saf 9.0-9.2, ios_saf 8.1-8.4, ios_saf 8, ios_saf 7.0-7.1, ios_saf 6.0-6.1, ios_saf 5.0-5.1, ios_saf 4.2-4.3, ios_saf 4.0-4.1, ios_saf 3.2
+"ios <= 9.2"	desktop	ios_saf 9.0-9.2, ios_saf 8.1-8.4, ios_saf 8, ios_saf 7.0-7.1, ios_saf 6.0-6.1, ios_saf 5.0-5.1, ios_saf 4.2-4.3, ios_saf 4.0-4.1, ios_saf 3.2
+"ios_saf >= 26"		ios_saf 27.3, ios_saf 27.2, ios_saf 27.1, ios_saf 27.0, ios_saf 26.6-26.7, ios_saf 26.5, ios_saf 26.4, ios_saf 26.3, ios_saf 26.2, ios_saf 26.1, ios_saf 26.0
+"ios_saf >= 26"	desktop	ios_saf 27.3, ios_saf 27.2, ios_saf 27.1, ios_saf 27.0, ios_saf 26.6-26.7, ios_saf 26.5, ios_saf 26.4, ios_saf 26.3, ios_saf 26.2, ios_saf 26.1, ios_saf 26.0
+"safari >= 26"		safari 27.3, safari 27.2, safari 27.1, safari 27, safari 26.6, safari 26.5, safari 26.4, safari 26.3, safari 26.2, safari 26.1, safari 26.0
+"safari >= 26"	desktop	safari 27.3, safari 27.2, safari 27.1, safari 27, safari 26.6, safari 26.5, safari 26.4, safari 26.3, safari 26.2, safari 26.1, safari 26.0
+"firefox >= esr"		firefox 162, firefox 161, firefox 160, firefox 159, firefox 158, firefox 157, firefox 156, firefox 155, firefox 154, firefox 153
+"firefox >= esr"	desktop	firefox 162, firefox 161, firefox 160, firefox 159, firefox 158, firefox 157, firefox 156, firefox 155, firefox 154, firefox 153
+"firefox > ESR"		firefox 162, firefox 161, firefox 160, firefox 159, firefox 158, firefox 157, firefox 156, firefox 155, firefox 154
+"firefox > ESR"	desktop	firefox 162, firefox 161, firefox 160, firefox 159, firefox 158, firefox 157, firefox 156, firefox 155, firefox 154
+"ff < esr"		153 75f4dd5c firefox 152, firefox 2
+"ff < esr"	desktop	153 75f4dd5c firefox 152, firefox 2
+"chrome >= esr"		error
+"chrome >= esr"	desktop	error
+"nope > 1"		error
+"nope > 1"	desktop	error
+"chrome >= ."		
+"chrome >= ."	desktop	
+"op_mini > 1"		
+"op_mini > 1"	desktop	
+"edge >= 79"		80 f225cff4 edge 159, edge 79
+"edge >= 79"	desktop	80 f225cff4 edge 159, edge 79
+"opera >= 10"		132 d0d5ed68 opera 142, opera 10.0-10.1
+"opera >= 10"	desktop	132 d0d5ed68 opera 142, opera 10.0-10.1
+"opera < 10"		opera 9.5-9.6, opera 9
+"opera < 10"	desktop	opera 9.5-9.6, opera 9
+"samsung >= 7.3"		25 acf9f053 samsung 31, samsung 7.2-7.4
+"samsung >= 7.3"	desktop	25 acf9f053 samsung 31, samsung 7.2-7.4
+"android > 4.3"		android 159, android 4.4.3-4.4.4, android 4.4
+"android > 4.3"	desktop	124 ba3d22ad android 159, android 4.4
+"and_chr >= 0"		and_chr 159
+"and_chr >= 0"	desktop	155 ee48ecf8 and_chr 159, and_chr 4
+"baidu >= 0"		baidu 13.52
+"baidu >= 0"	desktop	baidu 13.52
+"LAST 2 VERSIONS"		30 222ee400 and_chr 159, samsung 30
+"LAST 2 VERSIONS"	desktop	33 9a7cd597 and_chr 159, samsung 30
+"DEAD"		19 edc4f23e baidu 13.52, samsung 4
+"DEAD"	desktop	24 c84f32f6 baidu 13.52, samsung 4
+"laſt 2 versions"		error
+"laſt 2 versions"	desktop	error
+"blacKberry 7"		error
+"blacKberry 7"	desktop	error
+"blackberry 7"		bb 7
+"blackberry 7"	desktop	bb 7
+"firefox esr"		firefox 153
+"firefox esr"	desktop	firefox 153
+"FF ESR"		firefox 153
+"FF ESR"	desktop	firefox 153
+"fx esr"		firefox 153
+"fx esr"	desktop	firefox 153
+"chrome esr"		error
+"chrome esr"	desktop	error
+"op_mini all"		op_mini all
+"op_mini all"	desktop	op_mini all
+"OperaMini all"		op_mini all
+"OperaMini all"	desktop	op_mini all
+"chrome all"		error
+"chrome all"	desktop	error
+"phantomjs 1.9"		safari 5
+"phantomjs 1.9"	desktop	safari 5
+"phantomjs 2.1"		safari 6
+"phantomjs 2.1"	desktop	safari 6
+"phantomjs 3"		error
+"phantomjs 3"	desktop	error
+"chrome 100"		chrome 100
+"chrome 100"	desktop	chrome 100
+"Chrome 100"		chrome 100
+"Chrome 100"	desktop	chrome 100
+"chrome 100.0"		chrome 100
+"chrome 100.0"	desktop	chrome 100
+"chrome 5000"		error
+"chrome 5000"	desktop	error
+"ie 11"		ie 11
+"ie 11"	desktop	ie 11
+"ie 11.0"		ie 11
+"ie 11.0"	desktop	ie 11
+"Explorer 8"		ie 8
+"Explorer 8"	desktop	ie 8
+"ios 9"		ios_saf 9.0-9.2
+"ios 9"	desktop	ios_saf 9.0-9.2
+"ios 9.0"		ios_saf 9.0-9.2
+"ios 9.0"	desktop	ios_saf 9.0-9.2
+"ios 9.1"		error
+"ios 9.1"	desktop	error
+"ios 9.2"		ios_saf 9.0-9.2
+"ios 9.2"	desktop	ios_saf 9.0-9.2
+"ios 9.3"		ios_saf 9.3
+"ios 9.3"	desktop	ios_saf 9.3
+"ios 8.4"		ios_saf 8.1-8.4
+"ios 8.4"	desktop	ios_saf 8.1-8.4
+"ios_saf 15.7"		error
+"ios_saf 15.7"	desktop	error
+"ios 15.6-15.8"		ios_saf 15.6-15.8
+"ios 15.6-15.8"	desktop	ios_saf 15.6-15.8
+"safari TP"		safari TP
+"safari TP"	desktop	safari TP
+"safari tp"		safari TP
+"safari tp"	desktop	safari TP
+"safari 10"		safari 10
+"safari 10"	desktop	safari 10
+"safari 10.0"		safari 10
+"safari 10.0"	desktop	safari 10
+"safari 10.1"		safari 10.1
+"safari 10.1"	desktop	safari 10.1
+"and_chr 50"		and_chr 159
+"and_chr 50"	desktop	and_chr 50
+"and_ff 10"		and_ff 162
+"and_ff 10"	desktop	and_ff 10
+"and_uc 1"		and_uc 15.5
+"and_uc 1"	desktop	and_uc 15.5
+"op_mob 10"		op_mob 10
+"op_mob 10"	desktop	op_mob 10
+"op_mob 80"		op_mob 80
+"op_mob 80"	desktop	op_mob 80
+"op_mob 60"		error
+"op_mob 60"	desktop	error
+"opera 9.5"		opera 9.5-9.6
+"opera 9.5"	desktop	opera 9.5-9.6
+"opera 9.6"		opera 9.5-9.6
+"opera 9.6"	desktop	opera 9.5-9.6
+"opera 10"		opera 10.0-10.1
+"opera 10"	desktop	opera 10.0-10.1
+"opera 10.0"		opera 10.0-10.1
+"opera 10.0"	desktop	opera 10.0-10.1
+"opera 12.1"		opera 12.1
+"opera 12.1"	desktop	opera 12.1
+"opera 12"		opera 12
+"opera 12"	desktop	opera 12
+"samsung 4"		samsung 4
+"samsung 4"	desktop	samsung 4
+"samsung 4.0"		samsung 4
+"samsung 4.0"	desktop	samsung 4
+"samsung 5"		samsung 5.0-5.4
+"samsung 5"	desktop	samsung 5.0-5.4
+"samsung 5.2"		error
+"samsung 5.2"	desktop	error
+"samsung 5.4"		samsung 5.0-5.4
+"samsung 5.4"	desktop	samsung 5.0-5.4
+"android 4.4"		android 4.4
+"android 4.4"	desktop	android 4.4
+"android 4.4.3"		android 4.4.3-4.4.4
+"android 4.4.3"	desktop	android 4.4.3-4.4.4
+"android 100"		error
+"android 100"	desktop	android 100
+"kaios 2.5"		kaios 2.5
+"kaios 2.5"	desktop	kaios 2.5
+"kaios 3.0"		kaios 3.0-3.1
+"kaios 3.0"	desktop	kaios 3.0-3.1
+"bb 10"		bb 10
+"bb 10"	desktop	bb 10
+"BlackBerry 7"		bb 7
+"BlackBerry 7"	desktop	bb 7
+"ie_mob 11"		ie_mob 11
+"ie_mob 11"	desktop	ie_mob 11
+"edge 0"		error
+"edge 0"	desktop	error
+"chrome 0"		error
+"chrome 0"	desktop	error
+"qqandroid 1"		and_qq 14.9
+"qqandroid 1"	desktop	and_qq 14.9
+"chrome ."		error
+"chrome ."	desktop	error
+"chrome 1..2"		error
+"chrome 1..2"	desktop	error
+"chrome"		error
+"chrome"	desktop	error
+"nope"		error
+"nope"	desktop	error
+"node"		error
+"node"	desktop	error
+""		
+""	desktop	
+" "		error
+" "	desktop	error
+"chrome 1 2"		error
+"chrome 1 2"	desktop	error
+"not"		error
+"not"	desktop	error
+"not "		error
+"not "	desktop	error
+"not chrome 50"		error
+"not chrome 50"	desktop	error
+"last 2 versions not dead"		error
+"last 2 versions not dead"	desktop	error
+"last versions"		error
+"last versions"	desktop	error
+"browserslist config"		37 db38e76c and_chr 159, samsung 30
+"browserslist config"	desktop	40 f2647719 and_chr 159, samsung 30
+"extends browserslist-config-nope"		error
+"extends browserslist-config-nope"	desktop	error
+"extends nope"		error
+"extends nope"	desktop	error
+"extends @a/browserslist-config-b"		error
+"extends @a/browserslist-config-b"	desktop	error
+"extends browserslist-config-a.b"		error
+"extends browserslist-config-a.b"	desktop	error
+"chrome 50, chrome 51 and chrome 51"		chrome 51
+"chrome 50, chrome 51 and chrome 51"	desktop	chrome 51
+"chrome > 50 and chrome < 60"		chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+"chrome > 50 and chrome < 60"	desktop	chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+"chrome > 50 and not chrome > 60"		chrome 60, chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+"chrome > 50 and not chrome > 60"	desktop	chrome 60, chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+"chrome > 50 or firefox > 160 and not chrome 100"		109 940fa8ee chrome 159, firefox 161
+"chrome > 50 or firefox > 160 and not chrome 100"	desktop	109 940fa8ee chrome 159, firefox 161
+"chrome > 50 AND chrome < 60 OR ie 11"		chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51, ie 11
+"chrome > 50 AND chrome < 60 OR ie 11"	desktop	chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51, ie 11
+"chrome 50,chrome 51"		chrome 51, chrome 50
+"chrome 50,chrome 51"	desktop	chrome 51, chrome 50
+",chrome 50"		chrome 50
+",chrome 50"	desktop	chrome 50
+"chrome 50,"		error
+"chrome 50,"	desktop	error
+"chrome 50, "		error
+"chrome 50, "	desktop	error
+"chrome 50 and"		error
+"chrome 50 and"	desktop	error
+" and chrome 50"		
+" and chrome 50"	desktop	
+" chrome 50 "		chrome 50
+" chrome 50 "	desktop	chrome 50
+"chrome 50 and and chrome 50"		error
+"chrome 50 and and chrome 50"	desktop	error
+"chrome 50 or"		error
+"chrome 50 or"	desktop	error
+"chrome 50,,chrome 51"		error
+"chrome 50,,chrome 51"	desktop	error
+"chrome\t50"		chrome 50
+"chrome\t50"	desktop	chrome 50
+"chrome 50\nor chrome 51"		chrome 51, chrome 50
+"chrome 50\nor chrome 51"	desktop	chrome 51, chrome 50
+"chrome 50\nchrome 51"		error
+"chrome 50\nchrome 51"	desktop	error
+"chrome 50 and  chrome 50"		chrome 50
+"chrome 50 and  chrome 50"	desktop	chrome 50
+"safari TP, safari 26, safari 18"		safari TP, safari 26.0, safari 18.0
+"safari TP, safari 26, safari 18"	desktop	safari TP, safari 26.0, safari 18.0
+"safari 10, safari TP, safari 15.4, safari 12"		safari 15.4, safari 12, safari 10, safari TP
+"safari 10, safari TP, safari 15.4, safari 12"	desktop	safari 15.4, safari 12, safari 10, safari TP
+"last 5 safari versions, safari TP, last 5 chrome versions"		chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, safari 27.3, safari 27.2, safari 27.1, safari 27, safari 26.6, safari TP
+"last 5 safari versions, safari TP, last 5 chrome versions"	desktop	chrome 159, chrome 158, chrome 157, chrome 156, chrome 155, safari 27.3, safari 27.2, safari 27.1, safari 27, safari 26.6, safari TP
+"safari >= 5, safari TP"		57 e97663e2 safari 27.3, safari TP
+"safari >= 5, safari TP"	desktop	57 e97663e2 safari 27.3, safari TP
+"supports es6 and safari > 10"		46 f892104a safari 27.3, safari 10.1
+"supports es6 and safari > 10"	desktop	46 f892104a safari 27.3, safari 10.1
+"supports es6, safari TP"		659 f022d055 and_chr 159, samsung 4
+"supports es6, safari TP"	desktop	1082 7d497bca and_chr 162, samsung 4
+"unreleased versions, > 0.01%"		165 af95809a and_chr 159, samsung 26
+"unreleased versions, > 0.01%"	desktop	174 432f5b37 and_chr 162, samsung 26
+"last 9 versions, unreleased versions"		92 9e562605 and_chr 159, samsung 23
+"last 9 versions, unreleased versions"	desktop	130 969a089c and_chr 162, samsung 23
+"last 40 versions, unreleased versions, supports webp"		604 9b060506 and_chr 159, samsung 4
+"last 40 versions, unreleased versions, supports webp"	desktop	985 f1dc82ec and_chr 162, samsung 4
+"safari TP, last 60 versions"		407 3bae8f18 and_chr 159, samsung 4
+"safari TP, last 60 versions"	desktop	589 6b5dc4d7 and_chr 159, samsung 4
+"supports css-grid, unreleased versions, not chrome > 100"		475 2099077c and_chr 159, samsung 6.2-6.4
+"supports css-grid, unreleased versions, not chrome > 100"	desktop	796 bd768ddb and_chr 162, samsung 6.2-6.4
+[]		
+[]	desktop	
+[""]		
+[""]	desktop	
+["> 1%","not dead"]		13 732c9f5d and_chr 159, op_mob 80
+["> 1%","not dead"]	desktop	13 732c9f5d and_chr 159, op_mob 80
+["last 2 versions","not ie 11","chrome 50"]		30 7cfb906b and_chr 159, samsung 30
+["last 2 versions","not ie 11","chrome 50"]	desktop	33 34f2c2b9 and_chr 159, samsung 30
+["chrome 50","and chrome 50"]		error
+["chrome 50","and chrome 50"]	desktop	error
+["chrome 50 and","chrome 50"]		chrome 50
+["chrome 50 and","chrome 50"]	desktop	chrome 50
+["chrome 50 or","chrome 51"]		chrome 51, chrome 50
+["chrome 50 or","chrome 51"]	desktop	chrome 51, chrome 50
+["chrome > 50,","not chrome > 60"]		chrome 60, chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+["chrome > 50,","not chrome > 60"]	desktop	chrome 60, chrome 59, chrome 58, chrome 57, chrome 56, chrome 55, chrome 54, chrome 53, chrome 52, chrome 51
+["chrome 50","","chrome 51"]		chrome 51, chrome 50
+["chrome 50","","chrome 51"]	desktop	chrome 51, chrome 50
+["not chrome 50"]		error
+["not chrome 50"]	desktop	error
+["chrome 50 and"]		error
+["chrome 50 and"]	desktop	error
+["ie 11","chrome 50","and","chrome 50"]		error
+["ie 11","chrome 50","and","chrome 50"]	desktop	error
+[">0.2%","iOS 14","not dead","not op_mini all"]		42 7ca748c5 and_chr 159, samsung 30
+[">0.2%","iOS 14","not dead","not op_mini all"]	desktop	42 7ca748c5 and_chr 159, samsung 30
+["chrome 100","safari TP","firefox 100","safari 15"]		chrome 100, firefox 100, safari TP, safari 15
+["chrome 100","safari TP","firefox 100","safari 15"]	desktop	chrome 100, firefox 100, safari TP, safari 15
+">= 0.05% in AD"		91 288ebf11 and_chr 159, samsung 30
+">= 0.05% in AD"	desktop	91 288ebf11 and_chr 159, samsung 30
+"cover 97% in AD"		193 8e9712ce and_chr 159, samsung 5.0-5.4
+"cover 97% in AD"	desktop	193 8e9712ce and_chr 159, samsung 5.0-5.4
+"<= 0.03% in AD"		103 cc8f1325 android 159, samsung 5.0-5.4
+"<= 0.03% in AD"	desktop	103 cc8f1325 android 159, samsung 5.0-5.4
+">= 0.05% in AW"		74 b774ad99 and_chr 159, samsung 28
+">= 0.05% in AW"	desktop	74 b774ad99 and_chr 159, samsung 28
+"cover 97% in AW"		72 4662dbe6 and_chr 159, samsung 28
+"cover 97% in AW"	desktop	72 4662dbe6 and_chr 159, samsung 28
+"<= 0.03% in AW"		101 311e4d68 android 159, samsung 8.2
+"<= 0.03% in AW"	desktop	101 311e4d68 android 159, samsung 8.2
+">= 0.05% in BM"		55 d8592817 and_chr 159, safari 15.6
+">= 0.05% in BM"	desktop	55 d8592817 and_chr 159, safari 15.6
+"cover 97% in BM"		130 bba148f6 and_chr 159, samsung 30
+"cover 97% in BM"	desktop	130 bba148f6 and_chr 159, samsung 30
+"<= 0.03% in BM"		85 3feb4850 and_ff 162, samsung 30
+"<= 0.03% in BM"	desktop	85 3feb4850 and_ff 162, samsung 30
+">= 0.05% in CG"		86 f60989de and_chr 159, samsung 30
+">= 0.05% in CG"	desktop	86 f60989de and_chr 159, samsung 30
+"cover 97% in CG"		75 4c7535c6 and_chr 159, samsung 30
+"cover 97% in CG"	desktop	75 4c7535c6 and_chr 159, samsung 30
+"<= 0.03% in CG"		126 a60faddb android 159, samsung 4
+"<= 0.03% in CG"	desktop	126 a60faddb android 159, samsung 4
+">= 0.05% in CY"		76 45c469af and_chr 159, samsung 29
+">= 0.05% in CY"	desktop	76 45c469af and_chr 159, samsung 29
+"cover 97% in CY"		114 349ba0d1 and_chr 159, samsung 27
+"cover 97% in CY"	desktop	114 349ba0d1 and_chr 159, samsung 27
+"<= 0.03% in CY"		132 ef347a95 android 4.4.3-4.4.4, samsung 4
+"<= 0.03% in CY"	desktop	132 ef347a95 android 4.4.3-4.4.4, samsung 4
+">= 0.05% in ES"		78 edf448c6 and_chr 159, samsung 29
+">= 0.05% in ES"	desktop	78 edf448c6 and_chr 159, samsung 29
+"cover 97% in ES"		240 293863bf and_chr 159, samsung 4
+"cover 97% in ES"	desktop	240 293863bf and_chr 159, samsung 4
+"<= 0.03% in ES"		158 73291a8a android 159, samsung 4
+"<= 0.03% in ES"	desktop	158 73291a8a android 159, samsung 4
+">= 0.05% in GF"		83 aeb511f8 and_chr 159, samsung 29
+">= 0.05% in GF"	desktop	83 aeb511f8 and_chr 159, samsung 29
+"cover 97% in GF"		120 186b26fc and_chr 159, samsung 4
+"cover 97% in GF"	desktop	120 186b26fc and_chr 159, samsung 4
+"<= 0.03% in GF"		123 f06be5b3 and_qq 14.9, samsung 4
+"<= 0.03% in GF"	desktop	123 f06be5b3 and_qq 14.9, samsung 4
+">= 0.05% in GW"		61 a2ff9d71 and_chr 159, samsung 7.2-7.4
+">= 0.05% in GW"	desktop	61 a2ff9d71 and_chr 159, samsung 7.2-7.4
+"cover 97% in GW"		38 c8bb2c5c and_chr 159, samsung 7.2-7.4
+"cover 97% in GW"	desktop	38 c8bb2c5c and_chr 159, samsung 7.2-7.4
+"<= 0.03% in GW"		112 82a518d6 android 159, samsung 4
+"<= 0.03% in GW"	desktop	112 82a518d6 android 159, samsung 4
+">= 0.05% in IQ"		43 804df089 and_chr 159, samsung 7.2-7.4
+">= 0.05% in IQ"	desktop	43 804df089 and_chr 159, samsung 7.2-7.4
+"cover 97% in IQ"		29 74026d8e and_chr 159, samsung 26
+"cover 97% in IQ"	desktop	29 74026d8e and_chr 159, samsung 26
+"<= 0.03% in IQ"		211 b3eeb0bb android 159, samsung 5.0-5.4
+"<= 0.03% in IQ"	desktop	211 b3eeb0bb android 159, samsung 5.0-5.4
+">= 0.05% in KM"		69 d752c69d and_chr 159, samsung 7.2-7.4
+">= 0.05% in KM"	desktop	69 d752c69d and_chr 159, samsung 7.2-7.4
+"cover 97% in KM"		83 ad5a6c93 and_chr 159, samsung 7.2-7.4
+"cover 97% in KM"	desktop	83 ad5a6c93 and_chr 159, samsung 7.2-7.4
+"<= 0.03% in KM"		105 eadf88a7 android 159, samsung 16.0
+"<= 0.03% in KM"	desktop	105 eadf88a7 android 159, samsung 16.0
+">= 0.05% in LR"		65 825018e1 and_chr 159, samsung 16.0
+">= 0.05% in LR"	desktop	65 825018e1 and_chr 159, samsung 16.0
+"cover 97% in LR"		53 ee55cec9 and_chr 159, samsung 28
+"cover 97% in LR"	desktop	53 ee55cec9 and_chr 159, samsung 28
+"<= 0.03% in LR"		189 48c1ff26 and_qq 14.9, samsung 7.2-7.4
+"<= 0.03% in LR"	desktop	189 48c1ff26 and_qq 14.9, samsung 7.2-7.4
+">= 0.05% in MK"		78 b1b203b1 and_chr 159, samsung 29
+">= 0.05% in MK"	desktop	78 b1b203b1 and_chr 159, samsung 29
+"cover 97% in MK"		77 6ac131f1 and_chr 159, samsung 29
+"cover 97% in MK"	desktop	77 6ac131f1 and_chr 159, samsung 29
+"<= 0.03% in MK"		154 51b99c7f android 159, samsung 7.2-7.4
+"<= 0.03% in MK"	desktop	154 51b99c7f android 159, samsung 7.2-7.4
+">= 0.05% in MW"		58 ef1176e3 and_chr 159, samsung 7.2-7.4
+">= 0.05% in MW"	desktop	58 ef1176e3 and_chr 159, samsung 7.2-7.4
+"cover 97% in MW"		80 6ab8852f and_chr 159, samsung 7.2-7.4
+"cover 97% in MW"	desktop	80 6ab8852f and_chr 159, samsung 7.2-7.4
+"<= 0.03% in MW"		170 d6cbf83b android 159, samsung 9.2
+"<= 0.03% in MW"	desktop	170 d6cbf83b android 159, samsung 9.2
+">= 0.05% in NP"		73 414f96e0 and_chr 159, samsung 30
+">= 0.05% in NP"	desktop	73 414f96e0 and_chr 159, samsung 30
+"cover 97% in NP"		61 2fe7335a and_chr 159, samsung 30
+"cover 97% in NP"	desktop	61 2fe7335a and_chr 159, samsung 30
+"<= 0.03% in NP"		140 49ad072c android 159, samsung 7.2-7.4
+"<= 0.03% in NP"	desktop	140 49ad072c android 159, samsung 7.2-7.4
+">= 0.05% in PM"		71 e48b74e4 and_chr 159, samsung 30
+">= 0.05% in PM"	desktop	71 e48b74e4 and_chr 159, samsung 30
+"cover 97% in PM"		123 c9c099f3 and_chr 159, samsung 19.0
+"cover 97% in PM"	desktop	123 c9c099f3 and_chr 159, samsung 19.0
+"<= 0.03% in PM"		62 e910baa7 android 159, samsung 19.0
+"<= 0.03% in PM"	desktop	62 e910baa7 android 159, samsung 19.0
+">= 0.05% in RW"		77 b4026ff9 and_chr 159, samsung 28
+">= 0.05% in RW"	desktop	77 b4026ff9 and_chr 159, samsung 28
+"cover 97% in RW"		87 5d3599a6 and_chr 159, samsung 28
+"cover 97% in RW"	desktop	87 5d3599a6 and_chr 159, samsung 28
+"<= 0.03% in RW"		173 b2cc7dbe and_qq 14.9, samsung 4
+"<= 0.03% in RW"	desktop	173 b2cc7dbe and_qq 14.9, samsung 4
+">= 0.05% in SN"		87 9e3c6188 and_chr 159, samsung 4
+">= 0.05% in SN"	desktop	87 9e3c6188 and_chr 159, samsung 4
+"cover 97% in SN"		82 b8d3b9da and_chr 159, samsung 4
+"cover 97% in SN"	desktop	82 b8d3b9da and_chr 159, samsung 4
+"<= 0.03% in SN"		137 b46312d0 android 159, samsung 8.2
+"<= 0.03% in SN"	desktop	137 b46312d0 android 159, samsung 8.2
+">= 0.05% in TL"		91 68c74c14 and_chr 159, samsung 27
+">= 0.05% in TL"	desktop	91 68c74c14 and_chr 159, samsung 27
+"cover 97% in TL"		84 1d5f19a2 and_chr 159, samsung 27
+"cover 97% in TL"	desktop	84 1d5f19a2 and_chr 159, samsung 27
+"<= 0.03% in TL"		154 a5e50c2a and_qq 14.9, samsung 7.2-7.4
+"<= 0.03% in TL"	desktop	154 a5e50c2a and_qq 14.9, samsung 7.2-7.4
+">= 0.05% in UY"		87 5017f85f and_chr 159, samsung 28
+">= 0.05% in UY"	desktop	87 5017f85f and_chr 159, samsung 28
+"cover 97% in UY"		88 26dfdd9f and_chr 159, samsung 28
+"cover 97% in UY"	desktop	88 26dfdd9f and_chr 159, samsung 28
+"<= 0.03% in UY"		115 d4888a95 and_uc 15.5, samsung 23
+"<= 0.03% in UY"	desktop	115 d4888a95 and_uc 15.5, samsung 23
+">= 0.05% in YT"		78 d4fec9ea and_chr 159, samsung 28
+">= 0.05% in YT"	desktop	78 d4fec9ea and_chr 159, samsung 28
+"cover 97% in YT"		70 1c4f2745 and_chr 159, samsung 28
+"cover 97% in YT"	desktop	70 1c4f2745 and_chr 159, samsung 28
+"<= 0.03% in YT"		103 b149fe1b android 159, samsung 21
+"<= 0.03% in YT"	desktop	103 b149fe1b android 159, samsung 21
+"supports aac"		668 af1ac43 and_chr 159, samsung 4
+"supports aac"	desktop	1084 82e6f447 and_chr 162, samsung 4
+"fully supports aac"		521 78634c56 and_chr 159, samsung 4
+"fully supports aac"	desktop	794 507a1a31 and_chr 162, samsung 4
+"supports arrow-functions"		587 4c66689 and_chr 159, samsung 5.0-5.4
+"supports arrow-functions"	desktop	962 eeaaf58 and_chr 162, samsung 5.0-5.4
+"fully supports arrow-functions"		587 4c66689 and_chr 159, samsung 5.0-5.4
+"fully supports arrow-functions"	desktop	962 eeaaf58 and_chr 162, samsung 5.0-5.4
+"supports avif"		346 fd8dc565 and_chr 159, samsung 14.0
+"supports avif"	desktop	572 c2249fbd and_chr 162, samsung 14.0
+"fully supports avif"		343 83c4ee74 and_chr 159, samsung 14.0
+"fully supports avif"	desktop	569 99c1d28e and_chr 162, samsung 14.0
+"supports bloburls"		682 f3929432 and_chr 159, samsung 4
+"supports bloburls"	desktop	1120 45b44d7c and_chr 162, samsung 4
+"fully supports bloburls"		682 f3929432 and_chr 159, samsung 4
+"fully supports bloburls"	desktop	1120 45b44d7c and_chr 162, samsung 4
+"supports childnode-remove"		638 fd8b82fb and_chr 159, samsung 4
+"supports childnode-remove"	desktop	1041 c7ee9bb4 and_chr 162, samsung 4
+"fully supports childnode-remove"		638 fd8b82fb and_chr 159, samsung 4
+"fully supports childnode-remove"	desktop	1041 c7ee9bb4 and_chr 162, samsung 4
+"supports contentsecuritypolicy"		676 29c67ecd and_chr 159, samsung 4
+"supports contentsecuritypolicy"	desktop	1108 ad62face and_chr 162, samsung 4
+"fully supports contentsecuritypolicy"		670 b5586c14 and_chr 159, samsung 4
+"fully supports contentsecuritypolicy"	desktop	1102 cabd069f and_chr 162, samsung 4
+"supports css-appearance"		702 5783e7ef and_chr 159, samsung 4
+"supports css-appearance"	desktop	1148 da0d75ad and_chr 162, samsung 4
+"fully supports css-appearance"		408 e2c3678d and_chr 159, samsung 14.0
+"fully supports css-appearance"	desktop	651 6127fd0e and_chr 162, samsung 14.0
+"supports css-case-insensitive"		551 1308e547 and_chr 159, samsung 5.0-5.4
+"supports css-case-insensitive"	desktop	893 95bd2c32 and_chr 162, samsung 5.0-5.4
+"fully supports css-case-insensitive"		551 1308e547 and_chr 159, samsung 5.0-5.4
+"fully supports css-case-insensitive"	desktop	893 95bd2c32 and_chr 162, samsung 5.0-5.4
+"supports css-cross-fade"		496 49dca782 and_chr 159, samsung 4
+"supports css-cross-fade"	desktop	764 7696bc and_chr 162, samsung 4
+"fully supports css-cross-fade"		496 49dca782 and_chr 159, samsung 4
+"fully supports css-cross-fade"	desktop	764 7696bc and_chr 162, samsung 4
+"supports css-filters"		666 777d5bd6 and_chr 159, samsung 4
+"supports css-filters"	desktop	1095 a64fec96 and_chr 162, samsung 4
+"fully supports css-filters"		628 cfcaf301 and_chr 159, samsung 4
+"fully supports css-filters"	desktop	1025 5206abce and_chr 162, samsung 4
+"supports css-grid-lanes"		16 2bc2618f ios_saf 27.3, safari TP
+"supports css-grid-lanes"	desktop	16 2bc2618f ios_saf 27.3, safari TP
+"fully supports css-grid-lanes"		16 2bc2618f ios_saf 27.3, safari TP
+"fully supports css-grid-lanes"	desktop	16 2bc2618f ios_saf 27.3, safari TP
+"supports css-lch-lab"		285 fe14bb18 and_chr 159, samsung 22
+"supports css-lch-lab"	desktop	439 d345f99c and_chr 162, samsung 22
+"fully supports css-lch-lab"		285 fe14bb18 and_chr 159, samsung 22
+"fully supports css-lch-lab"	desktop	439 d345f99c and_chr 162, samsung 22
+"supports css-mediaqueries"		721 f1ab43a3 and_chr 159, samsung 4
+"supports css-mediaqueries"	desktop	1166 42e4dc3a and_chr 162, samsung 4
+"fully supports css-mediaqueries"		719 53d2b871 and_chr 159, samsung 4
+"fully supports css-mediaqueries"	desktop	1164 a33ce36f and_chr 162, samsung 4
+"supports css-overflow"		728 c0d6eb13 and_chr 159, samsung 4
+"supports css-overflow"	desktop	1179 151231e5 and_chr 162, samsung 4
+"fully supports css-overflow"		379 d3aef875 and_chr 159, samsung 15.0
+"fully supports css-overflow"	desktop	607 fcb7a476 and_chr 162, samsung 15.0
+"supports css-relative-colors"		224 8cb08136 and_chr 159, samsung 25
+"supports css-relative-colors"	desktop	347 b506cb07 and_chr 162, samsung 25
+"fully supports css-relative-colors"		156 271b26e4 and_chr 159, safari TP
+"fully supports css-relative-colors"	desktop	250 514e38fc and_chr 162, safari TP
+"supports css-sticky"		563 e378635d and_chr 159, samsung 6.2-6.4
+"supports css-sticky"	desktop	906 4d539324 and_chr 162, samsung 6.2-6.4
+"fully supports css-sticky"		448 b01d82ab and_chr 159, samsung 6.2-6.4
+"fully supports css-sticky"	desktop	696 54aa3643 and_chr 162, samsung 6.2-6.4
+"supports css-touch-action"		531 b20609bd and_chr 159, samsung 4
+"supports css-touch-action"	desktop	893 430b5c1b and_chr 162, samsung 4
+"fully supports css-touch-action"		524 386ab0fd and_chr 159, samsung 4
+"fully supports css-touch-action"	desktop	886 79e74799 and_chr 162, samsung 4
+"supports css3-colors"		723 5db76a24 and_chr 159, samsung 4
+"supports css3-colors"	desktop	1170 da7dba6b and_chr 162, samsung 4
+"fully supports css3-colors"		721 5007acc9 and_chr 159, samsung 4
+"fully supports css3-colors"	desktop	1167 a3b3f575 and_chr 162, samsung 4
+"supports datauri"		725 f48a629a and_chr 159, samsung 4
+"supports datauri"	desktop	1173 a2be5450 and_chr 162, samsung 4
+"fully supports datauri"		712 96380576 and_chr 159, samsung 4
+"fully supports datauri"	desktop	1158 f2bd1b32 and_chr 162, samsung 4
+"supports document-evaluate-xpath"		717 6db2fd21 and_chr 159, samsung 4
+"supports document-evaluate-xpath"	desktop	1162 884b6d60 and_chr 162, samsung 4
+"fully supports document-evaluate-xpath"		717 6db2fd21 and_chr 159, samsung 4
+"fully supports document-evaluate-xpath"	desktop	1162 884b6d60 and_chr 162, samsung 4
+"supports element-from-point"		700 de04be49 and_chr 159, samsung 4
+"supports element-from-point"	desktop	1138 c1e681db and_chr 162, samsung 4
+"fully supports element-from-point"		700 de04be49 and_chr 159, samsung 4
+"fully supports element-from-point"	desktop	1138 c1e681db and_chr 162, samsung 4
+"supports eventsource"		692 19502635 and_chr 159, samsung 4
+"supports eventsource"	desktop	1130 376a3744 and_chr 162, samsung 4
+"fully supports eventsource"		685 b35e664f and_chr 159, samsung 4
+"fully supports eventsource"	desktop	1123 e1c7aa26 and_chr 162, samsung 4
+"supports flow-root"		508 64d63824 and_chr 159, samsung 7.2-7.4
+"supports flow-root"	desktop	826 555a8337 and_chr 162, samsung 7.2-7.4
+"fully supports flow-root"		508 64d63824 and_chr 159, samsung 7.2-7.4
+"fully supports flow-root"	desktop	826 555a8337 and_chr 162, samsung 7.2-7.4
+"supports form-attribute"		694 d3fbab49 and_chr 159, samsung 4
+"supports form-attribute"	desktop	1130 6602a398 and_chr 162, samsung 4
+"fully supports form-attribute"		694 d3fbab49 and_chr 159, samsung 4
+"fully supports form-attribute"	desktop	1130 6602a398 and_chr 162, samsung 4
+"supports hardwareconcurrency"		550 8b6d4a57 and_chr 159, samsung 4
+"supports hardwareconcurrency"	desktop	915 101b8356 and_chr 162, samsung 4
+"fully supports hardwareconcurrency"		550 8b6d4a57 and_chr 159, samsung 4
+"fully supports hardwareconcurrency"	desktop	915 101b8356 and_chr 162, samsung 4
+"supports iframe-sandbox"		682 86fe6699 and_chr 159, samsung 4
+"supports iframe-sandbox"	desktop	1110 3e6ce7de and_chr 162, samsung 4
+"fully supports iframe-sandbox"		671 dccbf04 and_chr 159, samsung 4
+"fully supports iframe-sandbox"	desktop	1088 3f4cc2dc and_chr 162, samsung 4
+"supports innertext"		677 31b3369a and_chr 159, samsung 4
+"supports innertext"	desktop	1082 4cb804bc and_chr 162, samsung 4
+"fully supports innertext"		677 31b3369a and_chr 159, samsung 4
+"fully supports innertext"	desktop	1082 4cb804bc and_chr 162, samsung 4
+"supports input-pattern"		695 1917f94e and_chr 159, samsung 4
+"supports input-pattern"	desktop	1131 982fe10f and_chr 162, samsung 4
+"fully supports input-pattern"		676 3974e70b and_chr 159, samsung 4
+"fully supports input-pattern"	desktop	1112 dc91b54c and_chr 162, samsung 4
+"supports jpeg2000"		77 edd2908 ios_saf 17.6-17.7, safari 5
+"supports jpeg2000"	desktop	77 edd2908 ios_saf 17.6-17.7, safari 5
+"fully supports jpeg2000"		77 edd2908 ios_saf 17.6-17.7, safari 5
+"fully supports jpeg2000"	desktop	77 edd2908 ios_saf 17.6-17.7, safari 5
+"supports keyboardevent-which"		711 d4afb731 and_chr 159, samsung 5.0-5.4
+"supports keyboardevent-which"	desktop	1158 42487f6a and_chr 162, samsung 5.0-5.4
+"fully supports keyboardevent-which"		679 573936b5 and_qq 14.9, safari TP
+"fully supports keyboardevent-which"	desktop	804 6a38a59a and_qq 14.9, safari TP
+"supports loading-lazy-media"		41 565fb675 and_chr 159, samsung 31
+"supports loading-lazy-media"	desktop	69 64cb7934 and_chr 162, samsung 31
+"fully supports loading-lazy-media"		41 565fb675 and_chr 159, samsung 31
+"fully supports loading-lazy-media"	desktop	69 64cb7934 and_chr 162, samsung 31
+"supports mdn-text-decoration-line"		571 ca78072c and_chr 159, samsung 7.2-7.4
+"supports mdn-text-decoration-line"	desktop	938 b4139139 and_chr 162, samsung 7.2-7.4
+"fully supports mdn-text-decoration-line"		571 ca78072c and_chr 159, samsung 7.2-7.4
+"fully supports mdn-text-decoration-line"	desktop	938 b4139139 and_chr 162, samsung 7.2-7.4
+"supports mp3"		704 fba91989 and_chr 159, samsung 4
+"supports mp3"	desktop	1149 cc313e1b and_chr 162, samsung 4
+"fully supports mp3"		684 e3d746e6 and_chr 159, samsung 4
+"fully supports mp3"	desktop	1109 ab234f4b and_chr 162, samsung 4
+"supports object-entries"		539 fbf98b38 and_chr 159, samsung 6.2-6.4
+"supports object-entries"	desktop	871 e6d3d946 and_chr 162, samsung 6.2-6.4
+"fully supports object-entries"		539 fbf98b38 and_chr 159, samsung 6.2-6.4
+"fully supports object-entries"	desktop	871 e6d3d946 and_chr 162, samsung 6.2-6.4
+"supports opus"		612 f51a3cea and_chr 159, samsung 5.0-5.4
+"supports opus"	desktop	1014 f1431f7b and_chr 162, samsung 5.0-5.4
+"fully supports opus"		532 4c895232 and_chr 159, samsung 5.0-5.4
+"fully supports opus"	desktop	934 12a1148b and_chr 162, samsung 5.0-5.4
+"supports permissions-api"		527 ba5d22dc and_chr 159, samsung 4
+"supports permissions-api"	desktop	764 212cb057 and_chr 162, samsung 4
+"fully supports permissions-api"		527 ba5d22dc and_chr 159, samsung 4
+"fully supports permissions-api"	desktop	764 212cb057 and_chr 162, samsung 4
+"supports progress"		690 13cad2cb and_chr 159, samsung 4
+"supports progress"	desktop	1126 a56c3565 and_chr 162, samsung 4
+"fully supports progress"		689 34c113f8 and_chr 159, samsung 4
+"fully supports progress"	desktop	1125 69669ed8 and_chr 162, samsung 4
+"supports rel-noreferrer"		650 303e11fa and_chr 159, samsung 4
+"supports rel-noreferrer"	desktop	1051 7dbd1a56 and_chr 162, samsung 4
+"fully supports rel-noreferrer"		649 589fb460 and_chr 159, samsung 4
+"fully supports rel-noreferrer"	desktop	1050 f9a98618 and_chr 162, samsung 4
+"supports screen-orientation"		565 dc653920 and_chr 159, samsung 5.0-5.4
+"supports screen-orientation"	desktop	835 32396162 and_chr 162, samsung 5.0-5.4
+"fully supports screen-orientation"		530 a283700a and_chr 159, samsung 5.0-5.4
+"fully supports screen-orientation"	desktop	774 99a08d9b and_chr 162, samsung 5.0-5.4
+"supports sharedarraybuffer"		432 6bf35e4e and_chr 159, samsung 15.0
+"supports sharedarraybuffer"	desktop	611 ca46b58f and_chr 162, samsung 15.0
+"fully supports sharedarraybuffer"		432 6bf35e4e and_chr 159, samsung 15.0
+"fully supports sharedarraybuffer"	desktop	611 ca46b58f and_chr 162, samsung 15.0
+"supports style-scoped"		35 2e2ed05 firefox 54, kaios 2.5
+"supports style-scoped"	desktop	35 2e2ed05 firefox 54, kaios 2.5
+"fully supports style-scoped"		35 2e2ed05 firefox 54, kaios 2.5
+"fully supports style-scoped"	desktop	35 2e2ed05 firefox 54, kaios 2.5
+"supports sxg"		274 188f8f41 and_chr 159, samsung 11.1-11.2
+"supports sxg"	desktop	454 3990c72b and_chr 162, samsung 11.1-11.2
+"fully supports sxg"		272 751660b4 and_chr 159, samsung 11.1-11.2
+"fully supports sxg"	desktop	448 eb02655e and_chr 162, samsung 11.1-11.2
+"supports textencoder"		596 263fadcd and_chr 159, samsung 4
+"supports textencoder"	desktop	988 a14cd829 and_chr 162, samsung 4
+"fully supports textencoder"		595 4a4beebb and_chr 159, samsung 4
+"fully supports textencoder"	desktop	986 78ecae78 and_chr 162, samsung 4
+"supports upgradeinsecurerequests"		565 e476322 and_chr 159, samsung 4
+"supports upgradeinsecurerequests"	desktop	924 2e7a66cb and_chr 162, samsung 4
+"fully supports upgradeinsecurerequests"		565 e476322 and_chr 159, samsung 4
+"fully supports upgradeinsecurerequests"	desktop	924 2e7a66cb and_chr 162, samsung 4
+"supports view-transitions"		215 aff1c081 and_chr 159, samsung 23
+"supports view-transitions"	desktop	338 e43fcbaf and_chr 162, samsung 23
+"fully supports view-transitions"		215 aff1c081 and_chr 159, samsung 23
+"fully supports view-transitions"	desktop	338 e43fcbaf and_chr 162, samsung 23
+"supports wasm-nontrapping-fptoint"		448 6ecf49f6 and_chr 159, samsung 11.1-11.2
+"supports wasm-nontrapping-fptoint"	desktop	721 478556b5 and_chr 162, samsung 11.1-11.2
+"fully supports wasm-nontrapping-fptoint"		448 6ecf49f6 and_chr 159, samsung 11.1-11.2
+"fully supports wasm-nontrapping-fptoint"	desktop	721 478556b5 and_chr 162, samsung 11.1-11.2
+"supports web-bluetooth"		312 6d39af22 and_chr 159, samsung 6.2-6.4
+"supports web-bluetooth"	desktop	522 bf45f0fa and_chr 162, samsung 6.2-6.4
+"fully supports web-bluetooth"		312 6d39af22 and_chr 159, samsung 6.2-6.4
+"fully supports web-bluetooth"	desktop	522 bf45f0fa and_chr 162, samsung 6.2-6.4
+"supports webp"		589 b5549529 and_chr 159, samsung 4
+"supports webp"	desktop	965 b83b6d91 and_chr 162, samsung 4
+"fully supports webp"		546 4f967397 and_chr 159, samsung 4
+"fully supports webp"	desktop	899 e4f51846 and_chr 162, samsung 4
+"supports wordwrap"		723 43b6b64c and_chr 159, samsung 4
+"supports wordwrap"	desktop	1172 d5d68b60 and_chr 162, samsung 4
+"fully supports wordwrap"		608 dee2cdd7 and_chr 159, samsung 4
+"fully supports wordwrap"	desktop	986 e04895ec and_chr 162, samsung 4

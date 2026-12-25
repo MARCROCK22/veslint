@@ -619,6 +619,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_continue { upcon_options(options)! }
 		unicorn_prefer_early_return { upear_options(options)! }
 		unicorn_prefer_combined_guards { upcog_options(options)! }
+		unicorn_import_style { unis_check_options(options)! }
 		unicorn_prefer_set_has { upsethas_options(options)! }
 		unicorn_consistent_function_style { ucfst_options(options)! }
 		unicorn_default_export_style { udes_options(options)! }
@@ -627,6 +628,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_no_invalid_argument_count { uniac_options(options)! }
 		unicorn_prefer_options_parameter { upopp_options(options)! }
 		unicorn_no_unnecessary_parameters { unparams_options(options)! }
+		unicorn_no_unnecessary_polyfills { unnup_check_options(options)! }
 		unicorn_prefer_minimal_ternary { upmint_options(options)! }
 		unicorn_logical_assignment_operators { lao_options(options)! }
 		unicorn_operator_assignment { oa_never(options)! }

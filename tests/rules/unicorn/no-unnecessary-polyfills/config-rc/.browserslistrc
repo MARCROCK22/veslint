@@ -1,0 +1,9 @@
+# Browsers
+chrome 1
+
+[production staging]
+chrome 95
+firefox 95, safari 15.4 # and more
+
+[development]
+chrome 159

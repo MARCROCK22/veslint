@@ -1,0 +1,4 @@
+{
+  "engines": { "node": ">=0.10" },
+  "browserslist": { "production": ["node 18"], "defaults": ["node 0.10"] }
+}

@@ -1374,6 +1374,24 @@ pub const unicorn_no_loop_iterable_mutation = 'unicorn/no-loop-iterable-mutation
 pub const unicorn_no_unsafe_promise_all_settled_values = 'unicorn/no-unsafe-promise-all-settled-values'
 pub const unicorn_prefer_else_if = 'unicorn/prefer-else-if'
 pub const unicorn_no_multiple_promise_resolver_calls = 'unicorn/no-multiple-promise-resolver-calls'
+pub const unicorn_prefer_await = 'unicorn/prefer-await'
+pub const unicorn_prefer_top_level_await = 'unicorn/prefer-top-level-await'
+pub const unicorn_no_async_iterator_callback = 'unicorn/no-async-iterator-callback'
+pub const unicorn_no_async_promise_finally = 'unicorn/no-async-promise-finally'
+pub const unicorn_prefer_promise_static_methods = 'unicorn/prefer-promise-static-methods'
+pub const unicorn_prefer_promise_try = 'unicorn/prefer-promise-try'
+pub const unicorn_prefer_promise_with_resolvers = 'unicorn/prefer-promise-with-resolvers'
+pub const unicorn_prefer_then_catch = 'unicorn/prefer-then-catch'
+pub const unicorn_prefer_dispose = 'unicorn/prefer-dispose'
+pub const unicorn_no_using_resource_escape = 'unicorn/no-using-resource-escape'
+pub const unicorn_import_style = 'unicorn/import-style'
+pub const unicorn_no_barrel_files = 'unicorn/no-barrel-files'
+pub const unicorn_no_exports_in_scripts = 'unicorn/no-exports-in-scripts'
+pub const unicorn_no_useless_re_export = 'unicorn/no-useless-re-export'
+pub const unicorn_prefer_identifier_import_export_specifiers = 'unicorn/prefer-identifier-import-export-specifiers'
+pub const unicorn_prefer_global_this = 'unicorn/prefer-global-this'
+pub const unicorn_no_unnecessary_global_this = 'unicorn/no-unnecessary-global-this'
+pub const unicorn_no_optional_chaining_on_undeclared_variable = 'unicorn/no-optional-chaining-on-undeclared-variable'
 pub const unicorn_no_collection_bracket_access = 'unicorn/no-collection-bracket-access'
 pub const unicorn_no_computed_property_existence_check = 'unicorn/no-computed-property-existence-check'
 pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
@@ -1411,6 +1429,7 @@ pub const unicorn_prefer_options_parameter = 'unicorn/prefer-options-parameter'
 pub const unicorn_no_object_as_default_parameter = 'unicorn/no-object-as-default-parameter'
 pub const unicorn_no_unnecessary_parameters = 'unicorn/no-unnecessary-parameters'
 pub const unicorn_no_unnecessary_default_arguments = 'unicorn/no-unnecessary-default-arguments'
+pub const unicorn_no_unnecessary_polyfills = 'unicorn/no-unnecessary-polyfills'
 pub const unicorn_no_unnecessary_nested_ternary = 'unicorn/no-unnecessary-nested-ternary'
 pub const unicorn_prefer_minimal_ternary = 'unicorn/prefer-minimal-ternary'
 pub const unicorn_logical_assignment_operators = 'unicorn/logical-assignment-operators'
@@ -1879,12 +1898,19 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
 	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
 	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_no_collection_bracket_access,
-	unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key,
-	unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction,
-	unicorn_prefer_set_methods, unicorn_prefer_set_has, unicorn_prefer_has_check,
-	unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
-	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_await, unicorn_prefer_top_level_await,
+	unicorn_no_async_iterator_callback, unicorn_no_async_promise_finally,
+	unicorn_prefer_promise_static_methods, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_prefer_then_catch, unicorn_prefer_dispose,
+	unicorn_no_using_resource_escape, unicorn_import_style, unicorn_no_barrel_files,
+	unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable,
+	unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check,
+	unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections,
+	unicorn_no_useless_set_construction, unicorn_prefer_set_methods, unicorn_prefer_set_has,
+	unicorn_prefer_has_check, unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed,
+	unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
 	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
@@ -1895,8 +1921,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
-	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_nested_ternary,
-	unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_polyfills,
+	unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary,
+	unicorn_logical_assignment_operators, unicorn_operator_assignment,
 	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
 	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
 	unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants,
@@ -2277,8 +2304,12 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
 	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
 	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_set_has,
-	unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_no_using_resource_escape, unicorn_import_style,
+	unicorn_no_barrel_files, unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable,
+	unicorn_prefer_set_has, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
 	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods,
@@ -2287,13 +2318,13 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
-	unicorn_logical_assignment_operators, unicorn_operator_assignment,
-	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
-	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
-	unicorn_prefer_math_constants, unicorn_prefer_global_number_constants,
-	unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer,
-	unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition,
-	unicorn_no_break_in_nested_loop]
+	unicorn_no_unnecessary_polyfills, unicorn_logical_assignment_operators,
+	unicorn_operator_assignment, unicorn_no_misrefactored_assignment,
+	unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation,
+	unicorn_no_accidental_bitwise_operator, unicorn_prefer_math_constants,
+	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
+	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
+	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3675,6 +3706,24 @@ pub const default_options = {
 	unicorn_no_unsafe_promise_all_settled_values:           '[]'
 	unicorn_prefer_else_if:                                 '[]'
 	unicorn_no_multiple_promise_resolver_calls:             '[]'
+	unicorn_prefer_await:                                   '[]'
+	unicorn_prefer_top_level_await:                         '[]'
+	unicorn_no_async_iterator_callback:                     '[]'
+	unicorn_no_async_promise_finally:                       '[]'
+	unicorn_prefer_promise_static_methods:                  '[]'
+	unicorn_prefer_promise_try:                             '[]'
+	unicorn_prefer_promise_with_resolvers:                  '[]'
+	unicorn_prefer_then_catch:                              '[]'
+	unicorn_prefer_dispose:                                 '[]'
+	unicorn_no_using_resource_escape:                       '[]'
+	unicorn_import_style:                                   '[{}]'
+	unicorn_no_barrel_files:                                '[]'
+	unicorn_no_exports_in_scripts:                          '[]'
+	unicorn_no_useless_re_export:                           '[]'
+	unicorn_prefer_identifier_import_export_specifiers:     '[]'
+	unicorn_prefer_global_this:                             '[]'
+	unicorn_no_unnecessary_global_this:                     '[]'
+	unicorn_no_optional_chaining_on_undeclared_variable:    '[]'
 	unicorn_no_collection_bracket_access:                   '[]'
 	unicorn_no_computed_property_existence_check:           '[]'
 	unicorn_no_mismatched_map_key:                          '[]'
@@ -3712,6 +3761,7 @@ pub const default_options = {
 	unicorn_no_object_as_default_parameter:                 '[]'
 	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
 	unicorn_no_unnecessary_default_arguments:               '[]'
+	unicorn_no_unnecessary_polyfills:                       '[{}]'
 	unicorn_no_unnecessary_nested_ternary:                  '[]'
 	unicorn_prefer_minimal_ternary:                         '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
 	unicorn_logical_assignment_operators:                   '["always"]'
@@ -5321,6 +5371,24 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_unsafe_promise_all_settled_values { unupas_messages }
 		unicorn_prefer_else_if { upei_messages }
 		unicorn_no_multiple_promise_resolver_calls { unmprc_messages }
+		unicorn_prefer_await { unpaw_messages }
+		unicorn_prefer_top_level_await { unptla_messages }
+		unicorn_no_async_iterator_callback { unaic_messages }
+		unicorn_no_async_promise_finally { unapf_messages }
+		unicorn_prefer_promise_static_methods { unpps_messages }
+		unicorn_prefer_promise_try { unppt_messages }
+		unicorn_prefer_promise_with_resolvers { unppwr_messages }
+		unicorn_prefer_then_catch { unptc_messages }
+		unicorn_prefer_dispose { unpdi_messages }
+		unicorn_no_using_resource_escape { unure_messages }
+		unicorn_import_style { unis_messages }
+		unicorn_no_barrel_files { unbf_messages }
+		unicorn_no_exports_in_scripts { uneis_messages }
+		unicorn_no_useless_re_export { unurx_messages }
+		unicorn_prefer_identifier_import_export_specifiers { unpii_messages }
+		unicorn_prefer_global_this { unpgt_messages }
+		unicorn_no_unnecessary_global_this { unugt_messages }
+		unicorn_no_optional_chaining_on_undeclared_variable { unocu_messages }
 		unicorn_no_collection_bracket_access { uncolba_messages }
 		unicorn_no_computed_property_existence_check { uncompexist_messages }
 		unicorn_no_mismatched_map_key { unmismap_messages }
@@ -5358,6 +5426,7 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_object_as_default_parameter { unoadp_messages }
 		unicorn_no_unnecessary_parameters { unparams_messages }
 		unicorn_no_unnecessary_default_arguments { unuda_messages }
+		unicorn_no_unnecessary_polyfills { unnup_messages }
 		unicorn_no_unnecessary_nested_ternary { ununt_messages }
 		unicorn_prefer_minimal_ternary { upmint_messages }
 		unicorn_logical_assignment_operators { unlao_messages }
@@ -9795,6 +9864,60 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_no_multiple_promise_resolver_calls {
 			return c.lint_unicorn_no_multiple_promise_resolver_calls(root, abs_path, mut stats)!
 		}
+		unicorn_prefer_await {
+			return c.lint_unicorn_prefer_await(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_top_level_await {
+			return c.lint_unicorn_prefer_top_level_await(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_iterator_callback {
+			return c.lint_unicorn_no_async_iterator_callback(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_promise_finally {
+			return c.lint_unicorn_no_async_promise_finally(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_static_methods {
+			return c.lint_unicorn_prefer_promise_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_try {
+			return c.lint_unicorn_prefer_promise_try(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_with_resolvers {
+			return c.lint_unicorn_prefer_promise_with_resolvers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_then_catch {
+			return c.lint_unicorn_prefer_then_catch(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dispose {
+			return c.lint_unicorn_prefer_dispose(root, abs_path, mut stats)!
+		}
+		unicorn_no_using_resource_escape {
+			return c.lint_unicorn_no_using_resource_escape(root, abs_path, mut stats)!
+		}
+		unicorn_import_style {
+			return c.lint_unicorn_import_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_barrel_files {
+			return c.lint_unicorn_no_barrel_files(root, abs_path, mut stats)!
+		}
+		unicorn_no_exports_in_scripts {
+			return c.lint_unicorn_no_exports_in_scripts(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_re_export {
+			return c.lint_unicorn_no_useless_re_export(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_identifier_import_export_specifiers {
+			return c.lint_unicorn_prefer_identifier_import_export_specifiers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_global_this {
+			return c.lint_unicorn_prefer_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_global_this {
+			return c.lint_unicorn_no_unnecessary_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_optional_chaining_on_undeclared_variable {
+			return c.lint_unicorn_no_optional_chaining_on_undeclared_variable(root, abs_path, mut stats)!
+		}
 		unicorn_no_collection_bracket_access {
 			return c.lint_unicorn_no_collection_bracket_access(root, abs_path, mut stats)!
 		}
@@ -9905,6 +10028,9 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_unnecessary_default_arguments {
 			return c.lint_unicorn_no_unnecessary_default_arguments(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_polyfills {
+			return c.lint_unicorn_no_unnecessary_polyfills(root, abs_path, mut stats)!
 		}
 		unicorn_no_unnecessary_nested_ternary {
 			return c.lint_unicorn_no_unnecessary_nested_ternary(root, abs_path, mut stats)!
@@ -10117,6 +10243,8 @@ mut:
 	// rea_versions are the versions of React installed for each folder.
 	file_rea     &ReaFile = unsafe { nil }
 	rea_versions map[string]string
+	// unnup is what unicorn/no-unnecessary-polyfills has read of its data, kept for the whole run.
+	unnup &UnnupData = unsafe { nil }
 	// file_jxa is what the `jsx-a11y/*` rules share of the file (jsx_a11y_utils.v), built on first
 	// use.
 	file_jxa &JxaFile = unsafe { nil }
