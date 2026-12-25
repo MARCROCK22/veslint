@@ -648,8 +648,11 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
+		no_eval { neval_options(options)! }
 		no_multi_assign { nmas_options(options)! }
+		no_param_reassign { npr_options(options)! }
 		no_plusplus { npp_options(options)! }
+		no_undef { nundef_options(options)! }
 		no_unneeded_ternary { nunt_options(options)! }
 		no_void { nvoid_options(options)! }
 		else {

@@ -1,0 +1,102 @@
+tests/rules/no-param-reassign/cases.ts:3:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	3	4
+tests/rules/no-param-reassign/cases.ts:4:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'b'.	end	4	4
+tests/rules/no-param-reassign/cases.ts:5:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'rest'.	end	5	7
+tests/rules/no-param-reassign/cases.ts:6:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	6	4
+tests/rules/no-param-reassign/cases.ts:7:4	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	7	5
+tests/rules/no-param-reassign/cases.ts:8:6	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	8	7
+tests/rules/no-param-reassign/cases.ts:8:12	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'b'.	end	8	13
+tests/rules/no-param-reassign/cases.ts:9:6	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	9	7
+tests/rules/no-param-reassign/cases.ts:9:17	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'b'.	end	9	18
+tests/rules/no-param-reassign/cases.ts:10:8	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	10	9
+tests/rules/no-param-reassign/cases.ts:11:8	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	11	9
+tests/rules/no-param-reassign/cases.ts:12:4	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	12	5
+tests/rules/no-param-reassign/cases.ts:13:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	13	4
+tests/rules/no-param-reassign/cases.ts:14:9	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	14	10
+tests/rules/no-param-reassign/cases.ts:17:28	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	17	29
+tests/rules/no-param-reassign/cases.ts:20:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	20	6
+tests/rules/no-param-reassign/cases.ts:24:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	24	4
+tests/rules/no-param-reassign/cases.ts:24:7	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'c'.	end	24	8
+tests/rules/no-param-reassign/cases.ts:24:11	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'rest'.	end	24	15
+tests/rules/no-param-reassign/cases.ts:24:18	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'd'.	end	24	19
+tests/rules/no-param-reassign/cases.ts:24:22	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'e'.	end	24	23
+tests/rules/no-param-reassign/cases.ts:28:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	28	6
+tests/rules/no-param-reassign/cases.ts:29:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'b'.	end	29	6
+tests/rules/no-param-reassign/cases.ts:32:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	32	6
+tests/rules/no-param-reassign/cases.ts:33:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'b'.	end	33	6
+tests/rules/no-param-reassign/cases.ts:36:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'value'.	end	36	10
+tests/rules/no-param-reassign/cases.ts:39:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	39	6
+tests/rules/no-param-reassign/cases.ts:42:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	42	6
+tests/rules/no-param-reassign/cases.ts:47:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	47	6
+tests/rules/no-param-reassign/cases.ts:50:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	50	6
+tests/rules/no-param-reassign/cases.ts:55:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	55	4
+tests/rules/no-param-reassign/cases.ts:55:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	55	4
+tests/rules/no-param-reassign/cases.ts:77:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	77	4
+tests/rules/no-param-reassign/cases.ts:87:21	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	87	22
+tests/rules/no-param-reassign/cases.ts:91:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	91	6
+tests/rules/no-param-reassign/ignored/cases.ts:11:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'states'.	end	11	9
+tests/rules/no-param-reassign/ignored/cases.ts:12:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'aDraft'.	end	12	9
+tests/rules/no-param-reassign/ignored/cases.ts:13:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'state'.	end	13	8
+tests/rules/no-param-reassign/ignored/cases.ts:14:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'draft'.	end	14	8
+tests/rules/no-param-reassign/jsx-props/cases.tsx:3:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'props'.	end	3	8
+tests/rules/no-param-reassign/jsx-props/cases.tsx:4:5	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'Name'.	end	4	9
+tests/rules/no-param-reassign/jsx-props/cases.tsx:4:17	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'props'.	end	4	22
+tests/rules/no-param-reassign/jsx-props/cases.tsx:5:5	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'Name'.	end	5	9
+tests/rules/no-param-reassign/jsx-props/cases.tsx:6:10	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'props'.	end	6	15
+tests/rules/no-param-reassign/jsx-props/cases.tsx:8:35	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'event'.	end	8	40
+tests/rules/no-param-reassign/jsx-props/cases.tsx:8:63	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'props'.	end	8	68
+tests/rules/no-param-reassign/jsx/cases.tsx:2:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'props'.	end	2	8
+tests/rules/no-param-reassign/jsx/cases.tsx:3:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'Name'.	end	3	7
+tests/rules/no-param-reassign/jsx/cases.tsx:4:28	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'other'.	end	4	33
+tests/rules/no-param-reassign/jsx/cases.tsx:6:34	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'event'.	end	6	39
+tests/rules/no-param-reassign/jsx/cases.tsx:6:52	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'props'.	end	6	57
+tests/rules/no-param-reassign/props/cases.ts:4:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	4	4
+tests/rules/no-param-reassign/props/cases.ts:5:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	5	4
+tests/rules/no-param-reassign/props/cases.ts:6:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	6	4
+tests/rules/no-param-reassign/props/cases.ts:7:5	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	7	6
+tests/rules/no-param-reassign/props/cases.ts:8:10	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	8	11
+tests/rules/no-param-reassign/props/cases.ts:9:10	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	9	11
+tests/rules/no-param-reassign/props/cases.ts:10:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	10	4
+tests/rules/no-param-reassign/props/cases.ts:11:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	11	4
+tests/rules/no-param-reassign/props/cases.ts:12:8	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	12	9
+tests/rules/no-param-reassign/props/cases.ts:12:12	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'b'.	end	12	13
+tests/rules/no-param-reassign/props/cases.ts:13:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	13	5
+tests/rules/no-param-reassign/props/cases.ts:13:9	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'b'.	end	13	10
+tests/rules/no-param-reassign/props/cases.ts:14:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	14	5
+tests/rules/no-param-reassign/props/cases.ts:14:12	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'b'.	end	14	13
+tests/rules/no-param-reassign/props/cases.ts:15:9	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	15	10
+tests/rules/no-param-reassign/props/cases.ts:15:17	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'b'.	end	15	18
+tests/rules/no-param-reassign/props/cases.ts:16:9	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	16	10
+tests/rules/no-param-reassign/props/cases.ts:17:8	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	17	9
+tests/rules/no-param-reassign/props/cases.ts:18:8	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	18	9
+tests/rules/no-param-reassign/props/cases.ts:19:20	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	19	21
+tests/rules/no-param-reassign/props/cases.ts:20:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	20	5
+tests/rules/no-param-reassign/props/cases.ts:21:3	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	21	4
+tests/rules/no-param-reassign/props/cases.ts:22:9	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	22	10
+tests/rules/no-param-reassign/props/cases.ts:23:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	23	5
+tests/rules/no-param-reassign/props/cases.ts:24:10	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	24	11
+tests/rules/no-param-reassign/props/cases.ts:25:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	25	5
+tests/rules/no-param-reassign/props/cases.ts:26:20	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	26	21
+tests/rules/no-param-reassign/props/cases.ts:27:35	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'c'.	end	27	36
+tests/rules/no-param-reassign/props/cases.ts:28:6	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	28	7
+tests/rules/no-param-reassign/props/cases.ts:29:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	29	5
+tests/rules/no-param-reassign/props/cases.ts:30:6	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	30	7
+tests/rules/no-param-reassign/props/cases.ts:31:9	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	31	10
+tests/rules/no-param-reassign/props/cases.ts:32:4	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	32	5
+tests/rules/no-param-reassign/props/cases.ts:32:7	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'b'.	end	32	8
+tests/rules/no-param-reassign/props/cases.ts:33:11	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	33	12
+tests/rules/no-param-reassign/props/cases.ts:34:7	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	34	8
+tests/rules/no-param-reassign/props/cases.ts:35:11	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	35	12
+tests/rules/no-param-reassign/props/cases.ts:36:18	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	36	19
+tests/rules/no-param-reassign/props/cases.ts:38:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	38	4
+tests/rules/no-param-reassign/props/cases.ts:69:5	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'state'.	end	69	10
+tests/rules/no-param-reassign/props/cases.ts:74:21	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	74	22
+tests/rules/no-param-reassign/svelte-props/cases.svelte:4:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	4	6
+tests/rules/no-param-reassign/svelte-props/cases.svelte:5:5	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'a'.	end	5	6
+tests/rules/no-param-reassign/svelte-props/cases.svelte:9:36	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'event'.	end	9	41
+tests/rules/no-param-reassign/svelte-props/cases.svelte:9:47	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'event'.	end	9	52
+tests/rules/no-param-reassign/svelte-props/cases.svelte:18:16	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'x'.	end	18	17
+tests/rules/no-param-reassign/svelte-props/cases.svelte:18:42	no-param-reassign	assignmentToFunctionParamProp	Assignment to property of function parameter 'x'.	end	18	43
+tests/rules/no-param-reassign/svelte/cases.svelte:4:5	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	4	6
+tests/rules/no-param-reassign/svelte/cases.svelte:9:36	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'event'.	end	9	41
+tests/rules/no-param-reassign/svelte/cases.svelte:18:16	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'x'.	end	18	17
+tests/rules/no-param-reassign/vue/cases.vue:3:3	no-param-reassign	assignmentToFunctionParam	Assignment to function parameter 'a'.	end	3	4

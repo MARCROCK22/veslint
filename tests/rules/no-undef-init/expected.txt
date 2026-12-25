@@ -1,0 +1,34 @@
+tests/rules/no-undef-init/cases.ts:2:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'a' to undefined.
+tests/rules/no-undef-init/cases.ts:3:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'b: string | undefined' to undefined.
+tests/rules/no-undef-init/cases.ts:4:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'c' to undefined.
+tests/rules/no-undef-init/cases.ts:5:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'd' to undefined.
+tests/rules/no-undef-init/cases.ts:5:23	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'f' to undefined.
+tests/rules/no-undef-init/cases.ts:6:12	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'g' to undefined.
+tests/rules/no-undef-init/cases.ts:7:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'h' to undefined.
+tests/rules/no-undef-init/cases.ts:8:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'i' to undefined.
+tests/rules/no-undef-init/cases.ts:10:10	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'j' to undefined.
+tests/rules/no-undef-init/cases.ts:11:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'ñ' to undefined.
+tests/rules/no-undef-init/cases.ts:11:20	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize '𐐀: any' to undefined.
+tests/rules/no-undef-init/cases.ts:13:14	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'k' to undefined.
+tests/rules/no-undef-init/cases.ts:17:9	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'l' to undefined.
+tests/rules/no-undef-init/cases.ts:20:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'm' to undefined.
+tests/rules/no-undef-init/cases.ts:22:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'n' to undefined.
+tests/rules/no-undef-init/cases.ts:23:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'o: any' to undefined.
+tests/rules/no-undef-init/cases.ts:23:25	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'p' to undefined.
+tests/rules/no-undef-init/cases.ts:24:29	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize '[r]' to undefined.
+tests/rules/no-undef-init/cases.ts:25:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize '{ s }' to undefined.
+tests/rules/no-undef-init/cases.ts:26:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 't' to undefined.
+tests/rules/no-undef-init/cases.ts:27:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'u' to undefined.
+tests/rules/no-undef-init/cases.ts:28:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'v' to undefined.
+tests/rules/no-undef-init/cases.ts:30:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'w' to undefined.
+tests/rules/no-undef-init/cases.ts:31:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'x' to undefined.
+tests/rules/no-undef-init/cases.ts:32:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'y: /* inside the type */ any' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:2:14	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'a' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:3:14	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'b: string | undefined' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:4:7	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'c' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:6:31	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'd' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:6:50	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'e' to undefined.
+tests/rules/no-undef-init/svelte/cases.svelte:8:11	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'g' to undefined.
+tests/rules/no-undef-init/vue/cases.vue:2:12	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'before: any' to undefined.
+tests/rules/no-undef-init/vue/cases.vue:5:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'a' to undefined.
+tests/rules/no-undef-init/vue/cases.vue:6:5	no-undef-init	unnecessaryUndefinedInit	It's not necessary to initialize 'b' to undefined.
