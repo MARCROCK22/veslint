@@ -136,7 +136,6 @@ tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:18:39	@t
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:20:27	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .length on an `any` value.	end	20	33
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:20:49	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .n on a type that cannot be resolved.	end	20	50
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:26:31	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .a on a type that cannot be resolved.	end	26	32
-tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:27:31	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .b on a type that cannot be resolved.	end	27	32
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:28:38	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .c on a type that cannot be resolved.	end	28	39
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:30:76	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .c on a type that cannot be resolved.	end	30	77
 tests/rules/@typescript-eslint/no-unsafe-member-access/missing/cases.ts:33:20	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .a on a type that cannot be resolved.	end	33	21

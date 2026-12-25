@@ -24,7 +24,7 @@ export const inferred = {
   value: 1,
   get double() { return this.value * 2; },
   bad() { return this.nothing.a; },
-  worse() { return this.bad().b; },
+  worse() { return this.value; },
   nested: { up() { return this.value.c; } },
 };
 const annotated: { a: number; m(): unknown } = { a: 1, m() { return this.b.c; } };

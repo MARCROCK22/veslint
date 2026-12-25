@@ -50,7 +50,7 @@ declare const extended: { [K in keyof (Parent & { r: 1; a: 2 })]: 1 };
 export const objects = `${base} ${over} ${both} ${fromChild} ${instance} ${statics} ${optional} ${computed} ${mapped} ${mapped.m} ${mapped.i} ${both2} ${extended} ${{ ...both2 }}`;
 export { rest, generic };
 
-function literal<T extends 'a' | "b", U extends ('é' | `é\`` | "it's")[] = []>(value: T, other?: U, text = '😀' as '\'' | '"' | '\u00e9') { return !value && !other && !text; }
+function literal<T extends 'a' | "b", U extends ('é' | `é\`` | "it's")[] = []>(value: T, other?: U, text = null! as '\'' | '"' | '\u00e9') { return !value && !other && !text; }
 const key = 'éa' as `é${string}`;
 const tail = '1😀"' as `${number}😀"'\``;
 const asserted = (a = {} as Missing, b = 'x' as 'b' | 'x' | 'a', c = <readonly ('z' | 'a')[]>[], d = { e: 1 as 2 | 1 }) => a ?? b ?? c ?? d;
