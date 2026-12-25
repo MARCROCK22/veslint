@@ -253,3 +253,9 @@ pub fn utf16_positions(src string, idents []Ident) ([]int, []DisplayPos) {
 	}
 	return utf16, display
 }
+
+// uncss_line_starts are the lines of a text that does not split them as JavaScript does; `starts` is where
+// each one starts.
+pub fn uncss_line_starts(starts []int) LineStarts {
+	return LineStarts{starts}
+}
