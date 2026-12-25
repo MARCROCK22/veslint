@@ -1506,6 +1506,10 @@ pub const new_cap = 'new-cap'
 pub const func_style = 'func-style'
 pub const no_inline_comments = 'no-inline-comments'
 pub const capitalized_comments = 'capitalized-comments'
+pub const sort_imports = 'sort-imports'
+pub const sort_keys = 'sort-keys'
+pub const one_var = 'one-var'
+pub const no_duplicate_imports = 'no-duplicate-imports'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2010,7 +2014,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
 	unicorn_require_text_decoder_streaming, camelcase, id_denylist, id_length, id_match,
-	no_underscore_dangle, new_cap, func_style, no_inline_comments, capitalized_comments]
+	no_underscore_dangle, new_cap, func_style, no_inline_comments, capitalized_comments, sort_imports,
+	sort_keys, one_var, no_duplicate_imports]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2416,7 +2421,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
 	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, camelcase,
 	id_denylist, id_length, id_match, no_underscore_dangle, new_cap, func_style, no_inline_comments,
-	capitalized_comments]
+	capitalized_comments, sort_imports, sort_keys, one_var, no_duplicate_imports]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3930,6 +3935,10 @@ pub const default_options = {
 	func_style:                                             '["expression",{"allowArrowFunctions":false,"allowTypeAnnotation":false,"overrides":{}}]'
 	no_inline_comments:                                     '[{}]'
 	capitalized_comments:                                   '["always"]'
+	sort_imports:                                           '[{"allowSeparatedGroups":false,"ignoreCase":false,"ignoreDeclarationSort":false,"ignoreMemberSort":false,"memberSyntaxSortOrder":["none","all","multiple","single"]}]'
+	sort_keys:                                              '["asc",{"allowLineSeparatedGroups":false,"caseSensitive":true,"ignoreComputedKeys":false,"minKeys":2,"natural":false}]'
+	one_var:                                                '["always"]'
+	no_duplicate_imports:                                   '[{"allowSeparateTypeImports":false,"includeExports":false}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4846,7 +4855,7 @@ pub fn message(rule string, finding Finding) string {
 		vue_padding_lines_in_component_definition {
 			vue_padding_lines_in_component_definition_messages
 		}
-		vue_sort_keys { vue_sort_keys_messages }
+		vue_sort_keys { skeys_messages }
 		vue_html_comment_content_spacing { vue_html_comment_content_spacing_messages }
 		vue_html_comment_content_newline { vue_html_comment_content_newline_messages }
 		vue_html_comment_indent { vue_html_comment_indent_messages }
@@ -5653,6 +5662,10 @@ pub fn message(rule string, finding Finding) string {
 		func_style { fsty_messages }
 		no_inline_comments { nilc_messages }
 		capitalized_comments { capc_messages }
+		sort_imports { simp_messages }
+		sort_keys { skeys_messages }
+		one_var { ovar_messages }
+		no_duplicate_imports { ndimp_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10467,6 +10480,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		capitalized_comments {
 			return c.lint_capitalized_comments(root, abs_path, mut stats)!
+		}
+		sort_imports {
+			return c.lint_sort_imports(root, abs_path, mut stats)!
+		}
+		sort_keys {
+			return c.lint_sort_keys(root, abs_path, mut stats)!
+		}
+		one_var {
+			return c.lint_one_var(root, abs_path, mut stats)!
+		}
+		no_duplicate_imports {
+			return c.lint_no_duplicate_imports(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

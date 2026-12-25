@@ -657,6 +657,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		func_style { fsty_options(options)! }
 		no_inline_comments { nilc_options(options)! }
 		capitalized_comments { capc_options(options)! }
+		sort_imports { simp_options(options)! }
+		sort_keys { skeys_options(options)! }
+		one_var { ovar_options(options)! }
+		no_duplicate_imports { ndimp_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

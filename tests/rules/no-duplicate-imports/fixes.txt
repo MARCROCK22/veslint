@@ -1,0 +1,136 @@
+tests/rules/no-duplicate-imports/all-options/cases.ts:2:1	no-duplicate-imports	import	'default' import is duplicated.	end	2	29
+tests/rules/no-duplicate-imports/all-options/cases.ts:3:1	no-duplicate-imports	import	'default' import is duplicated.	end	3	18
+tests/rules/no-duplicate-imports/all-options/cases.ts:4:1	no-duplicate-imports	import	'default' import is duplicated.	end	4	30
+tests/rules/no-duplicate-imports/all-options/cases.ts:7:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	7	27
+tests/rules/no-duplicate-imports/all-options/cases.ts:8:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	8	32
+tests/rules/no-duplicate-imports/all-options/cases.ts:10:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	10	22
+tests/rules/no-duplicate-imports/all-options/cases.ts:11:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	11	33
+tests/rules/no-duplicate-imports/all-options/cases.ts:13:1	no-duplicate-imports	import	'empty' import is duplicated.	end	13	24
+tests/rules/no-duplicate-imports/all-options/cases.ts:15:1	no-duplicate-imports	import	'spaces' import is duplicated.	end	15	28
+tests/rules/no-duplicate-imports/all-options/cases.ts:21:1	no-duplicate-imports	import	'types' import is duplicated.	end	21	33
+tests/rules/no-duplicate-imports/all-options/cases.ts:23:1	no-duplicate-imports	import	'types' import is duplicated.	end	23	32
+tests/rules/no-duplicate-imports/all-options/cases.ts:24:1	no-duplicate-imports	import	'types' import is duplicated.	end	24	23
+tests/rules/no-duplicate-imports/all-options/cases.ts:27:1	no-duplicate-imports	import	'both' import is duplicated.	end	27	22
+tests/rules/no-duplicate-imports/all-options/cases.ts:29:1	no-duplicate-imports	import	'json' import is duplicated.	end	29	44
+tests/rules/no-duplicate-imports/all-options/cases.ts:31:1	no-duplicate-imports	import	'type-default' import is duplicated.	end	31	35
+tests/rules/no-duplicate-imports/all-options/cases.ts:32:37	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	78
+tests/rules/no-duplicate-imports/all-options/cases.ts:32:116	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	152
+tests/rules/no-duplicate-imports/all-options/cases.ts:35:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	35	30
+tests/rules/no-duplicate-imports/all-options/cases.ts:36:1	no-duplicate-imports	export	'default' export is duplicated.	end	36	30
+tests/rules/no-duplicate-imports/all-options/cases.ts:36:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	36	30
+tests/rules/no-duplicate-imports/all-options/cases.ts:37:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	37	25
+tests/rules/no-duplicate-imports/all-options/cases.ts:38:1	no-duplicate-imports	export	'default' export is duplicated.	end	38	25
+tests/rules/no-duplicate-imports/all-options/cases.ts:38:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	38	25
+tests/rules/no-duplicate-imports/all-options/cases.ts:39:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	39	31
+tests/rules/no-duplicate-imports/all-options/cases.ts:40:1	no-duplicate-imports	export	'default' export is duplicated.	end	40	32
+tests/rules/no-duplicate-imports/all-options/cases.ts:40:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	40	32
+tests/rules/no-duplicate-imports/all-options/cases.ts:42:1	no-duplicate-imports	exportAs	'namespace' export is duplicated as import.	end	42	32
+tests/rules/no-duplicate-imports/all-options/cases.ts:43:1	no-duplicate-imports	exportAs	'types' export is duplicated as import.	end	43	33
+tests/rules/no-duplicate-imports/all-options/cases.ts:45:1	no-duplicate-imports	exportAs	'types' export is duplicated as import.	end	45	37
+tests/rules/no-duplicate-imports/all-options/cases.ts:46:1	no-duplicate-imports	exportAs	'side-effect' export is duplicated as import.	end	46	30
+tests/rules/no-duplicate-imports/all-options/cases.ts:47:1	no-duplicate-imports	export	'side-effect' export is duplicated.	end	47	34
+tests/rules/no-duplicate-imports/all-options/cases.ts:47:1	no-duplicate-imports	exportAs	'side-effect' export is duplicated as import.	end	47	34
+tests/rules/no-duplicate-imports/all-options/cases.ts:50:1	no-duplicate-imports	export	'export-only' export is duplicated.	end	50	37
+tests/rules/no-duplicate-imports/all-options/cases.ts:53:1	no-duplicate-imports	export	'all-only' export is duplicated.	end	53	26
+tests/rules/no-duplicate-imports/all-options/cases.ts:54:32	no-duplicate-imports	export	'empty-export' export is duplicated.	end	54	61
+tests/rules/no-duplicate-imports/all-options/cases.ts:54:62	no-duplicate-imports	export	'empty-export' export is duplicated.	end	54	92
+tests/rules/no-duplicate-imports/all-options/cases.ts:56:62	no-duplicate-imports	importAs	'./path' import is duplicated as export.	end	56	90
+tests/rules/no-duplicate-imports/all-options/cases.ts:57:28	no-duplicate-imports	import	'default' import is duplicated.	end	57	57
+tests/rules/no-duplicate-imports/all-options/cases.ts:57:28	no-duplicate-imports	importAs	'default' import is duplicated as export.	end	57	57
+tests/rules/no-duplicate-imports/all-options/cases.ts:57:87	no-duplicate-imports	importAs	'inside' import is duplicated as export.	end	57	112
+tests/rules/no-duplicate-imports/all-options/cases.ts:58:82	no-duplicate-imports	import	'__proto__' import is duplicated.	end	58	118
+tests/rules/no-duplicate-imports/cases.ts:2:1	no-duplicate-imports	import	'default' import is duplicated.	end	2	29
+tests/rules/no-duplicate-imports/cases.ts:3:1	no-duplicate-imports	import	'default' import is duplicated.	end	3	18
+tests/rules/no-duplicate-imports/cases.ts:4:1	no-duplicate-imports	import	'default' import is duplicated.	end	4	30
+tests/rules/no-duplicate-imports/cases.ts:7:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	7	27
+tests/rules/no-duplicate-imports/cases.ts:8:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	8	32
+tests/rules/no-duplicate-imports/cases.ts:10:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	10	22
+tests/rules/no-duplicate-imports/cases.ts:11:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	11	33
+tests/rules/no-duplicate-imports/cases.ts:13:1	no-duplicate-imports	import	'empty' import is duplicated.	end	13	24
+tests/rules/no-duplicate-imports/cases.ts:15:1	no-duplicate-imports	import	'spaces' import is duplicated.	end	15	28
+tests/rules/no-duplicate-imports/cases.ts:21:1	no-duplicate-imports	import	'types' import is duplicated.	end	21	33
+tests/rules/no-duplicate-imports/cases.ts:22:1	no-duplicate-imports	import	'types' import is duplicated.	end	22	32
+tests/rules/no-duplicate-imports/cases.ts:23:1	no-duplicate-imports	import	'types' import is duplicated.	end	23	32
+tests/rules/no-duplicate-imports/cases.ts:24:1	no-duplicate-imports	import	'types' import is duplicated.	end	24	23
+tests/rules/no-duplicate-imports/cases.ts:27:1	no-duplicate-imports	import	'both' import is duplicated.	end	27	22
+tests/rules/no-duplicate-imports/cases.ts:29:1	no-duplicate-imports	import	'json' import is duplicated.	end	29	44
+tests/rules/no-duplicate-imports/cases.ts:31:1	no-duplicate-imports	import	'type-default' import is duplicated.	end	31	35
+tests/rules/no-duplicate-imports/cases.ts:32:37	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	78
+tests/rules/no-duplicate-imports/cases.ts:32:79	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	115
+tests/rules/no-duplicate-imports/cases.ts:32:116	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	152
+tests/rules/no-duplicate-imports/cases.ts:57:28	no-duplicate-imports	import	'default' import is duplicated.	end	57	57
+tests/rules/no-duplicate-imports/cases.ts:58:82	no-duplicate-imports	import	'__proto__' import is duplicated.	end	58	118
+tests/rules/no-duplicate-imports/exports/cases.ts:2:1	no-duplicate-imports	import	'default' import is duplicated.	end	2	29
+tests/rules/no-duplicate-imports/exports/cases.ts:3:1	no-duplicate-imports	import	'default' import is duplicated.	end	3	18
+tests/rules/no-duplicate-imports/exports/cases.ts:4:1	no-duplicate-imports	import	'default' import is duplicated.	end	4	30
+tests/rules/no-duplicate-imports/exports/cases.ts:7:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	7	27
+tests/rules/no-duplicate-imports/exports/cases.ts:8:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	8	32
+tests/rules/no-duplicate-imports/exports/cases.ts:10:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	10	22
+tests/rules/no-duplicate-imports/exports/cases.ts:11:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	11	33
+tests/rules/no-duplicate-imports/exports/cases.ts:13:1	no-duplicate-imports	import	'empty' import is duplicated.	end	13	24
+tests/rules/no-duplicate-imports/exports/cases.ts:15:1	no-duplicate-imports	import	'spaces' import is duplicated.	end	15	28
+tests/rules/no-duplicate-imports/exports/cases.ts:21:1	no-duplicate-imports	import	'types' import is duplicated.	end	21	33
+tests/rules/no-duplicate-imports/exports/cases.ts:22:1	no-duplicate-imports	import	'types' import is duplicated.	end	22	32
+tests/rules/no-duplicate-imports/exports/cases.ts:23:1	no-duplicate-imports	import	'types' import is duplicated.	end	23	32
+tests/rules/no-duplicate-imports/exports/cases.ts:24:1	no-duplicate-imports	import	'types' import is duplicated.	end	24	23
+tests/rules/no-duplicate-imports/exports/cases.ts:27:1	no-duplicate-imports	import	'both' import is duplicated.	end	27	22
+tests/rules/no-duplicate-imports/exports/cases.ts:29:1	no-duplicate-imports	import	'json' import is duplicated.	end	29	44
+tests/rules/no-duplicate-imports/exports/cases.ts:31:1	no-duplicate-imports	import	'type-default' import is duplicated.	end	31	35
+tests/rules/no-duplicate-imports/exports/cases.ts:32:37	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	78
+tests/rules/no-duplicate-imports/exports/cases.ts:32:79	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	115
+tests/rules/no-duplicate-imports/exports/cases.ts:32:116	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	152
+tests/rules/no-duplicate-imports/exports/cases.ts:35:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	35	30
+tests/rules/no-duplicate-imports/exports/cases.ts:36:1	no-duplicate-imports	export	'default' export is duplicated.	end	36	30
+tests/rules/no-duplicate-imports/exports/cases.ts:36:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	36	30
+tests/rules/no-duplicate-imports/exports/cases.ts:37:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	37	25
+tests/rules/no-duplicate-imports/exports/cases.ts:38:1	no-duplicate-imports	export	'default' export is duplicated.	end	38	25
+tests/rules/no-duplicate-imports/exports/cases.ts:38:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	38	25
+tests/rules/no-duplicate-imports/exports/cases.ts:39:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	39	31
+tests/rules/no-duplicate-imports/exports/cases.ts:40:1	no-duplicate-imports	export	'default' export is duplicated.	end	40	32
+tests/rules/no-duplicate-imports/exports/cases.ts:40:1	no-duplicate-imports	exportAs	'default' export is duplicated as import.	end	40	32
+tests/rules/no-duplicate-imports/exports/cases.ts:42:1	no-duplicate-imports	exportAs	'namespace' export is duplicated as import.	end	42	32
+tests/rules/no-duplicate-imports/exports/cases.ts:43:1	no-duplicate-imports	exportAs	'types' export is duplicated as import.	end	43	33
+tests/rules/no-duplicate-imports/exports/cases.ts:45:1	no-duplicate-imports	exportAs	'types' export is duplicated as import.	end	45	37
+tests/rules/no-duplicate-imports/exports/cases.ts:46:1	no-duplicate-imports	exportAs	'side-effect' export is duplicated as import.	end	46	30
+tests/rules/no-duplicate-imports/exports/cases.ts:47:1	no-duplicate-imports	export	'side-effect' export is duplicated.	end	47	34
+tests/rules/no-duplicate-imports/exports/cases.ts:47:1	no-duplicate-imports	exportAs	'side-effect' export is duplicated as import.	end	47	34
+tests/rules/no-duplicate-imports/exports/cases.ts:50:1	no-duplicate-imports	export	'export-only' export is duplicated.	end	50	37
+tests/rules/no-duplicate-imports/exports/cases.ts:51:1	no-duplicate-imports	export	'export-only' export is duplicated.	end	51	42
+tests/rules/no-duplicate-imports/exports/cases.ts:53:1	no-duplicate-imports	export	'all-only' export is duplicated.	end	53	26
+tests/rules/no-duplicate-imports/exports/cases.ts:54:32	no-duplicate-imports	export	'empty-export' export is duplicated.	end	54	61
+tests/rules/no-duplicate-imports/exports/cases.ts:54:62	no-duplicate-imports	export	'empty-export' export is duplicated.	end	54	92
+tests/rules/no-duplicate-imports/exports/cases.ts:56:62	no-duplicate-imports	importAs	'./path' import is duplicated as export.	end	56	90
+tests/rules/no-duplicate-imports/exports/cases.ts:57:28	no-duplicate-imports	import	'default' import is duplicated.	end	57	57
+tests/rules/no-duplicate-imports/exports/cases.ts:57:28	no-duplicate-imports	importAs	'default' import is duplicated as export.	end	57	57
+tests/rules/no-duplicate-imports/exports/cases.ts:57:87	no-duplicate-imports	importAs	'inside' import is duplicated as export.	end	57	112
+tests/rules/no-duplicate-imports/exports/cases.ts:58:82	no-duplicate-imports	import	'__proto__' import is duplicated.	end	58	118
+tests/rules/no-duplicate-imports/jsx/cases.tsx:2:1	no-duplicate-imports	import	'react' import is duplicated.	end	2	34
+tests/rules/no-duplicate-imports/separate-types/cases.ts:2:1	no-duplicate-imports	import	'default' import is duplicated.	end	2	29
+tests/rules/no-duplicate-imports/separate-types/cases.ts:3:1	no-duplicate-imports	import	'default' import is duplicated.	end	3	18
+tests/rules/no-duplicate-imports/separate-types/cases.ts:4:1	no-duplicate-imports	import	'default' import is duplicated.	end	4	30
+tests/rules/no-duplicate-imports/separate-types/cases.ts:7:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	7	27
+tests/rules/no-duplicate-imports/separate-types/cases.ts:8:1	no-duplicate-imports	import	'namespace' import is duplicated.	end	8	32
+tests/rules/no-duplicate-imports/separate-types/cases.ts:10:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	10	22
+tests/rules/no-duplicate-imports/separate-types/cases.ts:11:1	no-duplicate-imports	import	'side-effect' import is duplicated.	end	11	33
+tests/rules/no-duplicate-imports/separate-types/cases.ts:13:1	no-duplicate-imports	import	'empty' import is duplicated.	end	13	24
+tests/rules/no-duplicate-imports/separate-types/cases.ts:15:1	no-duplicate-imports	import	'spaces' import is duplicated.	end	15	28
+tests/rules/no-duplicate-imports/separate-types/cases.ts:21:1	no-duplicate-imports	import	'types' import is duplicated.	end	21	33
+tests/rules/no-duplicate-imports/separate-types/cases.ts:23:1	no-duplicate-imports	import	'types' import is duplicated.	end	23	32
+tests/rules/no-duplicate-imports/separate-types/cases.ts:24:1	no-duplicate-imports	import	'types' import is duplicated.	end	24	23
+tests/rules/no-duplicate-imports/separate-types/cases.ts:27:1	no-duplicate-imports	import	'both' import is duplicated.	end	27	22
+tests/rules/no-duplicate-imports/separate-types/cases.ts:29:1	no-duplicate-imports	import	'json' import is duplicated.	end	29	44
+tests/rules/no-duplicate-imports/separate-types/cases.ts:31:1	no-duplicate-imports	import	'type-default' import is duplicated.	end	31	35
+tests/rules/no-duplicate-imports/separate-types/cases.ts:32:37	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	78
+tests/rules/no-duplicate-imports/separate-types/cases.ts:32:116	no-duplicate-imports	import	'type-only' import is duplicated.	end	32	152
+tests/rules/no-duplicate-imports/separate-types/cases.ts:57:28	no-duplicate-imports	import	'default' import is duplicated.	end	57	57
+tests/rules/no-duplicate-imports/separate-types/cases.ts:58:82	no-duplicate-imports	import	'__proto__' import is duplicated.	end	58	118
+tests/rules/no-duplicate-imports/svelte/cases.svelte:3:2	no-duplicate-imports	exportAs	'b' export is duplicated as import.	end	3	24
+tests/rules/no-duplicate-imports/svelte/cases.svelte:7:2	no-duplicate-imports	import	'b' import is duplicated.	end	7	24
+tests/rules/no-duplicate-imports/svelte/cases.svelte:7:2	no-duplicate-imports	importAs	'b' import is duplicated as export.	end	7	24
+tests/rules/no-duplicate-imports/svelte/cases.svelte:8:2	no-duplicate-imports	import	'b' import is duplicated.	end	8	29
+tests/rules/no-duplicate-imports/svelte/cases.svelte:8:2	no-duplicate-imports	importAs	'b' import is duplicated as export.	end	8	29
+tests/rules/no-duplicate-imports/vue/cases.vue:4:1	no-duplicate-imports	exportAs	'b' export is duplicated as import.	end	4	23
+tests/rules/no-duplicate-imports/vue/cases.vue:8:1	no-duplicate-imports	import	'b' import is duplicated.	end	8	23
+tests/rules/no-duplicate-imports/vue/cases.vue:8:1	no-duplicate-imports	importAs	'b' import is duplicated as export.	end	8	23
+tests/rules/no-duplicate-imports/vue/cases.vue:9:1	no-duplicate-imports	import	'b' import is duplicated.	end	9	28
+tests/rules/no-duplicate-imports/vue/cases.vue:9:1	no-duplicate-imports	importAs	'b' import is duplicated as export.	end	9	28

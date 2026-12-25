@@ -10,7 +10,8 @@ import json2
 // cna_document_rules read a .svelte file as ESLint has it (cna_file): what they report is already at the
 // offsets of the file (svelte_move_findings).
 const cna_document_rules = [camelcase, id_denylist, id_length, id_match, unicorn_id_match,
-	no_underscore_dangle, new_cap, func_style, capitalized_comments, no_inline_comments]
+	no_underscore_dangle, new_cap, func_style, capitalized_comments, no_inline_comments, sort_imports,
+	sort_keys, one_var, no_duplicate_imports]
 
 // CnaFile is the AST ESLint gives to a rule. For a .svelte file, whose lint code has the template's
 // expressions in wrappers, it is svelte-eslint-parser's: the Svelte nodes are in it with a placeholder type
