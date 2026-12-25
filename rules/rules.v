@@ -10079,6 +10079,10 @@ mut:
 	// regex_cache: the regular expressions a rule compiles from its options, by flags and pattern,
 	// compiled once for the whole run (cached_js_regex)
 	regex_cache map[string]jsregexp.JsRegex
+	// the options of unicorn/consistent-compound-words and unicorn/name-replacements, by the ones
+	// written (unccw_cached_options)
+	unccw_options_cache []UnccwCachedOptions
+	unnr_options_cache  []UnnrCachedOptions
 	// the declared globals of the last configuration of a file without `/* global */` comments
 	// (file_declared_globals)
 	declared_globals_cache DeclaredGlobalsCache

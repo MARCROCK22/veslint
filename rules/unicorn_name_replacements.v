@@ -186,6 +186,32 @@ fn unnr_options(options []json2.Any) !UnnrOptions {
 	}
 }
 
+// UnnrCachedOptions are the options of the rule for the options it was written with, and the regular
+// expressions of `ignore`.
+struct UnnrCachedOptions {
+	written []json2.Any
+	options &UnnrOptions
+	ignore  []UncRegexp
+}
+
+// unnr_cached_options is unnr_options with the regular expressions of `ignore`, read once for each
+// set of options (unccw_cached_options).
+fn (mut c Checker) unnr_cached_options(options []json2.Any) !UnnrCachedOptions {
+	for cached in c.unnr_options_cache {
+		if same_options(cached.written, options) {
+			return cached
+		}
+	}
+	read := unnr_options(options)!
+	cached := UnnrCachedOptions{
+		written: options
+		options: &read
+		ignore:  c.unc_option_regexps(read.options, 'ignore')!
+	}
+	c.unnr_options_cache << cached
+	return cached
+}
+
 // replacements_of is `replacements.get(word)`, none without one.
 fn (o &UnnrOptions) replacements_of(word string) ?[]string {
 	if own := o.replacements[word] {
@@ -441,13 +467,14 @@ fn (c &Checker) unnr_should_fix_parameter(t &estree.EsTree, tokens &SourceTokens
 fn (mut c Checker) lint_unicorn_name_replacements(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
-	o := unnr_options(c.rule_options(unicorn_name_replacements))!
-	ignore := c.unc_option_regexps(o.options, 'ignore')!
+	cached := c.unnr_cached_options(c.rule_options(unicorn_name_replacements))!
+	o := cached.options
+	ignore := cached.ignore
 	t := c.es_tree(root, abs_path) or { return findings }
 	if o.check_filenames {
 		stats.checked++
 		if finding := c.uncss_filename_finding(c.unnames_file_path(abs_path), c.es_tree_position(t, t.root),
-			&o, ignore)
+			o, ignore)
 		{
 			findings << finding
 		}
@@ -462,7 +489,7 @@ fn (mut c Checker) lint_unicorn_name_replacements(root C.vt_node, abs_path strin
 			if name == '__proto__' {
 				continue
 			}
-			replacements := c.unnr_name_replacements(name, &o, ignore)
+			replacements := c.unnr_name_replacements(name, o, ignore)
 			if replacements.total == 0 {
 				continue
 			}
@@ -493,7 +520,7 @@ fn (mut c Checker) lint_unicorn_name_replacements(root C.vt_node, abs_path strin
 		mut tracker := UnnamesTracker{}
 		for variable in unnames_all_variables(tree, 0) {
 			stats.checked++
-			if finding := c.unnr_variable_problem(t, tokens, tree, variable, &o, ignore, mut tracker) {
+			if finding := c.unnr_variable_problem(t, tokens, tree, variable, o, ignore, mut tracker) {
 				findings << finding
 			}
 		}
@@ -585,10 +612,11 @@ fn (mut c Checker) uncss_filename_finding(path string, position Ident, o &UnnrOp
 // uncss_name_replacements is the rule on a .css file.
 fn (mut f CssFile) uncss_name_replacements() ! {
 	mut c := f.checker
-	o := unnr_options(f.options)!
-	ignore := c.unc_option_regexps(o.options, 'ignore')!
+	cached := c.unnr_cached_options(f.options)!
+	o := cached.options
+	ignore := cached.ignore
 	if o.check_filenames {
-		if finding := c.uncss_filename_finding(f.path, Ident{}, &o, ignore) {
+		if finding := c.uncss_filename_finding(f.path, Ident{}, o, ignore) {
 			f.uncss_on_root()
 			f.report_node(f.root, finding)
 		}
@@ -597,7 +625,7 @@ fn (mut f CssFile) uncss_name_replacements() ! {
 		return
 	}
 	for name in f.uncss_names() {
-		replacements := c.unnr_name_replacements(name.name, &o, ignore)
+		replacements := c.unnr_name_replacements(name.name, o, ignore)
 		if replacements.total > 0 {
 			f.at(name.step, name.selector)
 			f.uncss_report_indexes(name.start, name.end, unnr_finding(Ident{}, name.name, replacements,
