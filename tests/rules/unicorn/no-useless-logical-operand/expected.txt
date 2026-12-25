@@ -96,3 +96,6 @@ tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:17:30	unicorn
 tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:18:15	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.
 tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:18:31	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.
 tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:19:24	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:2:22	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:6:14	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:7:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.

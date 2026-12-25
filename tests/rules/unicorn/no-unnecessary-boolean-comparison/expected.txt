@@ -45,3 +45,4 @@ tests/rules/unicorn/no-unnecessary-boolean-comparison/svelte/cases.svelte:12:14	
 tests/rules/unicorn/no-unnecessary-boolean-comparison/svelte/cases.svelte:12:31	unicorn/no-unnecessary-boolean-comparison	no-unnecessary-boolean-comparison	Do not compare a boolean expression against a boolean literal.
 tests/rules/unicorn/no-unnecessary-boolean-comparison/svelte/cases.svelte:13:6	unicorn/no-unnecessary-boolean-comparison	no-unnecessary-boolean-comparison	Do not compare a boolean expression against a boolean literal.
 tests/rules/unicorn/no-unnecessary-boolean-comparison/svelte/cases.svelte:13:33	unicorn/no-unnecessary-boolean-comparison	no-unnecessary-boolean-comparison	Do not compare a boolean expression against a boolean literal.
+tests/rules/unicorn/no-unnecessary-boolean-comparison/vue/cases.vue:2:22	unicorn/no-unnecessary-boolean-comparison	no-unnecessary-boolean-comparison	Do not compare a boolean expression against a boolean literal.

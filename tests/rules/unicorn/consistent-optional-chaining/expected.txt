@@ -43,3 +43,7 @@ tests/rules/unicorn/consistent-optional-chaining/svelte/cases.svelte:7:23	unicor
 tests/rules/unicorn/consistent-optional-chaining/svelte/cases.svelte:10:19	unicorn/consistent-optional-chaining	consistent-optional-chaining/use-optional	Use optional chaining consistently.
 tests/rules/unicorn/consistent-optional-chaining/svelte/cases.svelte:10:45	unicorn/consistent-optional-chaining	consistent-optional-chaining/remove-optional	Remove unnecessary optional chaining.
 tests/rules/unicorn/consistent-optional-chaining/svelte/cases.svelte:11:14	unicorn/consistent-optional-chaining	consistent-optional-chaining/remove-optional	Remove unnecessary optional chaining.
+tests/rules/unicorn/consistent-optional-chaining/vue/cases.vue:3:48	unicorn/consistent-optional-chaining	consistent-optional-chaining/remove-optional	Remove unnecessary optional chaining.
+tests/rules/unicorn/consistent-optional-chaining/vue/cases.vue:7:28	unicorn/consistent-optional-chaining	consistent-optional-chaining/remove-optional	Remove unnecessary optional chaining.
+tests/rules/unicorn/consistent-optional-chaining/vue/cases.vue:8:29	unicorn/consistent-optional-chaining	consistent-optional-chaining/use-optional	Use optional chaining consistently.
+tests/rules/unicorn/consistent-optional-chaining/vue/cases.vue:9:31	unicorn/consistent-optional-chaining	consistent-optional-chaining/remove-optional	Remove unnecessary optional chaining.

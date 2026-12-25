@@ -41,3 +41,6 @@ tests/rules/unicorn/no-double-comparison/svelte/cases.svelte:3:16	unicorn/no-dou
 tests/rules/unicorn/no-double-comparison/svelte/cases.svelte:8:15	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `value === shared`.
 tests/rules/unicorn/no-double-comparison/svelte/cases.svelte:11:11	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `value !== shared`.
 tests/rules/unicorn/no-double-comparison/svelte/cases.svelte:11:57	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `value > 1`.
+tests/rules/unicorn/no-double-comparison/vue/cases.vue:3:35	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `shared <= 1`.
+tests/rules/unicorn/no-double-comparison/vue/cases.vue:7:14	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `props.value === shared`.
+tests/rules/unicorn/no-double-comparison/vue/cases.vue:9:25	unicorn/no-double-comparison	no-double-comparison	These comparisons can be simplified to `(shared) !== 2`.
