@@ -855,6 +855,9 @@ tests/rules/no-shadow/script/cases.ts:3:27	no-shadow	noShadowGlobal	'configured'
 tests/rules/no-shadow/script/cases.ts:3:44	no-shadow	noShadowGlobal	'undefined' is already a global variable.
 tests/rules/no-shadow/script/cases.ts:3:108	no-shadow	noShadowGlobal	'Map' is already a global variable.
 tests/rules/no-shadow/script/cases.ts:6:7	no-shadow	noShadowGlobal	'configured' is already a global variable.
+tests/rules/no-shadow/svelte-snippets/cases.svelte:2:27	no-shadow	noShadow	'later' is already declared in the upper scope on line 3 column 12.
+tests/rules/no-shadow/svelte-snippets/cases.svelte:6:41	no-shadow	noShadow	'row' is already declared in the upper scope on line 6 column 11.
+tests/rules/no-shadow/svelte-snippets/cases.svelte:10:17	no-shadow	noShadow	'inner' is already declared in the upper scope on line 9 column 13.
 tests/rules/no-shadow/svelte/cases.svelte:3:25	no-shadow	noShadow	'shared' is already declared in the upper scope on line 2 column 9.
 tests/rules/no-shadow/svelte/cases.svelte:9:18	no-shadow	noShadow	'list' is already declared in the upper scope on line 8 column 9.
 tests/rules/no-shadow/svelte/cases.svelte:10:36	no-shadow	noShadow	'value' is already declared in the upper scope on line 10 column 9.
