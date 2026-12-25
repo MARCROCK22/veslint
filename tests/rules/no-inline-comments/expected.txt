@@ -109,6 +109,14 @@ tests/rules/no-inline-comments/vue-separators/cases.vue:13:10	no-inline-comments
 tests/rules/no-inline-comments/vue-template-first/cases.vue:6:50	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
 tests/rules/no-inline-comments/vue-template-first/cases.vue:7:20	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
 tests/rules/no-inline-comments/vue-template-first/cases.vue:9:1	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:2:14	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:5:28	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:6:19	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:7:26	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:8:20	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:9:17	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:10:21	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:11:21	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
 tests/rules/no-inline-comments/vue/cases.vue:4:1	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
 tests/rules/no-inline-comments/vue/cases.vue:4:36	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.
 tests/rules/no-inline-comments/vue/cases.vue:7:25	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.

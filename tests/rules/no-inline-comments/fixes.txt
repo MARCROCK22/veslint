@@ -109,6 +109,14 @@ tests/rules/no-inline-comments/vue-separators/cases.vue:13:10	no-inline-comments
 tests/rules/no-inline-comments/vue-template-first/cases.vue:6:50	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	6	64
 tests/rules/no-inline-comments/vue-template-first/cases.vue:7:20	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	7	28
 tests/rules/no-inline-comments/vue-template-first/cases.vue:9:1	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	9	19
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:2:14	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	2	62
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:5:28	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	5	62
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:6:19	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	6	50
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:7:26	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	7	58
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:8:20	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	8	52
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:9:17	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	9	52
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:10:21	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	10	53
+tests/rules/no-inline-comments/vue-two-scripts/cases.vue:11:21	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	11	70
 tests/rules/no-inline-comments/vue/cases.vue:4:1	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	4	16
 tests/rules/no-inline-comments/vue/cases.vue:4:36	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	4	51
 tests/rules/no-inline-comments/vue/cases.vue:7:25	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	7	55

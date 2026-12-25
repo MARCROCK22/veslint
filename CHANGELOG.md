@@ -9,6 +9,8 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
 - **ESLint core:** the 60 rules that were missing (#PR), so the 199 of ESLint 10.17.0 that are not deprecated: `no-undef`, `no-unused-vars`, `no-console`, `no-shadow`, `complexity`, `camelcase`, `sort-keys`, `sort-imports`, `one-var`, `func-style`, `no-magic-numbers`, `no-param-reassign`, `require-await`… A `.vue` or `.svelte` file is linted with them too.
 - **Fixed** (#PR):
   - In a module, `await` as the name of a type, of a type parameter or of the parameter of an arrow function (`type await = 1`, `await => 1`) was a parsing error, and ESLint takes it.
+  - `.vue` files with two scripts: a `//` comment that ends one of them ends without the spaces after it, as for ESLint; and `vue/script-indent` and `vue/html-indent` see a line that starts with a U+2028 or a U+2029.
+  - `.svelte` files: `@typescript-eslint/no-shadow` no longer reports a name because of a `{#snippet}` declared after it.
 
 ## 0.53.0
 

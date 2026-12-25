@@ -340,6 +340,14 @@ tests/rules/capitalized-comments/vue-separators/cases.vue:12:29	capitalized-comm
 tests/rules/capitalized-comments/vue-template-first/cases.vue:6:50	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
 tests/rules/capitalized-comments/vue-template-first/cases.vue:9:1	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
 tests/rules/capitalized-comments/vue-template-first/cases.vue:14:1	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:2:14	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:5:28	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:6:19	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:7:26	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:8:20	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:9:17	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:10:21	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
+tests/rules/capitalized-comments/vue-two-scripts/cases.vue:11:21	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
 tests/rules/capitalized-comments/vue/cases.vue:3:1	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
 tests/rules/capitalized-comments/vue/cases.vue:4:1	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
 tests/rules/capitalized-comments/vue/cases.vue:7:25	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.
