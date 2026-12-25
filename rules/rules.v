@@ -1301,6 +1301,11 @@ pub const unicorn_prefer_continue = 'unicorn/prefer-continue'
 pub const unicorn_prefer_early_return = 'unicorn/prefer-early-return'
 pub const unicorn_prefer_combined_guards = 'unicorn/prefer-combined-guards'
 pub const unicorn_require_proxy_trap_boolean_return = 'unicorn/require-proxy-trap-boolean-return'
+pub const unicorn_no_declarations_before_early_exit = 'unicorn/no-declarations-before-early-exit'
+pub const unicorn_no_loop_iterable_mutation = 'unicorn/no-loop-iterable-mutation'
+pub const unicorn_no_unsafe_promise_all_settled_values = 'unicorn/no-unsafe-promise-all-settled-values'
+pub const unicorn_prefer_else_if = 'unicorn/prefer-else-if'
+pub const unicorn_no_multiple_promise_resolver_calls = 'unicorn/no-multiple-promise-resolver-calls'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1720,7 +1725,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_single_array_predicate, unicorn_prefer_flat_math_min_max,
 	unicorn_no_two_element_array_literal_loop, unicorn_no_useless_else, unicorn_no_useless_continue,
 	unicorn_prefer_continue, unicorn_prefer_early_return, unicorn_prefer_combined_guards,
-	unicorn_require_proxy_trap_boolean_return]
+	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
+	unicorn_no_loop_iterable_mutation, unicorn_no_unsafe_promise_all_settled_values,
+	unicorn_prefer_else_if, unicorn_no_multiple_promise_resolver_calls]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2077,7 +2084,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	css_use_layers, unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill,
 	unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop,
 	unicorn_no_useless_else, unicorn_no_useless_continue, unicorn_prefer_continue,
-	unicorn_prefer_early_return, unicorn_require_proxy_trap_boolean_return]
+	unicorn_prefer_early_return, unicorn_require_proxy_trap_boolean_return,
+	unicorn_no_declarations_before_early_exit, unicorn_no_multiple_promise_resolver_calls]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3386,6 +3394,11 @@ pub const default_options = {
 	unicorn_prefer_early_return:                            '[{"maximumStatements":1,"checkShortBodies":false}]'
 	unicorn_prefer_combined_guards:                         '[{"checkCompoundConditions":false,"checkMultiStatementBodies":false}]'
 	unicorn_require_proxy_trap_boolean_return:              '[]'
+	unicorn_no_declarations_before_early_exit:              '[]'
+	unicorn_no_loop_iterable_mutation:                      '[]'
+	unicorn_no_unsafe_promise_all_settled_values:           '[]'
+	unicorn_prefer_else_if:                                 '[]'
+	unicorn_no_multiple_promise_resolver_calls:             '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4901,6 +4914,11 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_early_return { upear_messages }
 		unicorn_prefer_combined_guards { upcog_messages }
 		unicorn_require_proxy_trap_boolean_return { urptb_messages }
+		unicorn_no_declarations_before_early_exit { undbe_messages }
+		unicorn_no_loop_iterable_mutation { unlim_messages }
+		unicorn_no_unsafe_promise_all_settled_values { unupas_messages }
+		unicorn_prefer_else_if { upei_messages }
+		unicorn_no_multiple_promise_resolver_calls { unmprc_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9100,6 +9118,21 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_require_proxy_trap_boolean_return {
 			return c.lint_unicorn_require_proxy_trap_boolean_return(root, abs_path, mut stats)!
+		}
+		unicorn_no_declarations_before_early_exit {
+			return c.lint_unicorn_no_declarations_before_early_exit(root, abs_path, mut stats)!
+		}
+		unicorn_no_loop_iterable_mutation {
+			return c.lint_unicorn_no_loop_iterable_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_promise_all_settled_values {
+			return c.lint_unicorn_no_unsafe_promise_all_settled_values(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_else_if {
+			return c.lint_unicorn_prefer_else_if(root, abs_path, mut stats)!
+		}
+		unicorn_no_multiple_promise_resolver_calls {
+			return c.lint_unicorn_no_multiple_promise_resolver_calls(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
