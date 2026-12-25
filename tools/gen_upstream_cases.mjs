@@ -1409,6 +1409,7 @@ const globals = requireDependency('globals');
 const UNICORN_GLOBALS = { ...globals.builtin, ...globals.node, ...globals.browser };
 const JS_FILES = ['js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'mts', 'cts', 'vue'].map(extension => `**/*.${extension}`);
 const snapshotLinter = new Linter({ configType: 'flat' });
+let snapshotProjectService;
 function unicornSnapshotExpectation(run, test, source) {
   const name = run.name;
   const { parser: runParser, ...runLanguageOptions } = run.config.languageOptions ?? {};
@@ -1439,6 +1440,13 @@ function unicornSnapshotExpectation(run, test, source) {
   // Without a file name the snapshot tester lints `<input>`, which typescript-estree parses as TSX
   // when `ecmaFeatures.jsx` says so: react.tsx, as the case is linted.
   const tsx = parserName === 'typescript' && languageOptions.parserOptions?.ecmaFeatures?.jsx;
+  // typescript-estree has one project service per process, with the options of the first case that
+  // asks for one: another one for another `allowDefaultProject`.
+  const projectService = JSON.stringify(languageOptions.parserOptions?.projectService);
+  if (projectService && projectService !== snapshotProjectService) {
+    requireDependency('@typescript-eslint/parser').clearCaches();
+    snapshotProjectService = projectService;
+  }
   const filename = test.filename ?? (tsx ? 'react.tsx' : parserName === 'typescript' ? 'file.ts' : 'file.js');
   const messages = snapshotLinter.verify(test.code, config, filename);
   const fatal = messages.find(m => m.fatal);
