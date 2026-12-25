@@ -88,5 +88,9 @@ tests/rules/unicorn/no-top-level-side-effects/unknown-calls/cases.ts:110:19	unic
 tests/rules/unicorn/no-top-level-side-effects/unknown-calls/cases.ts:112:26	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
 tests/rules/unicorn/no-top-level-side-effects/vue-options/cases.vue:3:1	unicorn/no-top-level-side-effects	global-mutation	Do not modify global state when the module is imported.
 tests/rules/unicorn/no-top-level-side-effects/vue-options/cases.vue:4:1	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
+tests/rules/unicorn/no-top-level-side-effects/vue-setup-first/cases.vue:11:1	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
+tests/rules/unicorn/no-top-level-side-effects/vue-setup-first/cases.vue:12:41	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
+tests/rules/unicorn/no-top-level-side-effects/vue-setup/cases.vue:3:1	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
+tests/rules/unicorn/no-top-level-side-effects/vue-setup/cases.vue:4:41	unicorn/no-top-level-side-effects	no-top-level-side-effects	This invocation may cause side effects when the module is imported.
 tests/rules/unicorn/no-top-level-side-effects/vue/cases.vue:2:1	unicorn/no-top-level-side-effects	global-mutation	Do not modify global state when the module is imported.
 tests/rules/unicorn/no-top-level-side-effects/vue/cases.vue:4:1	unicorn/no-top-level-side-effects	global-mutation	Do not modify global state when the module is imported.

@@ -1,5 +1,6 @@
 <script module lang="ts">
   type InModule = 1;
+  type Crossing = 1;
   export function useInModule(): any { return 1 as InModule; }
   type Exported = 1;
   function useExported() { return 1 as Exported; }
@@ -16,6 +17,7 @@
   };
   let { list }: { list: T[] } = $props();
   function read(): any { return 1 as Local; }
+  function cross() { return 1 as Crossing; }
   function both(value: any) {
     return value as Shown | Bound;
   }

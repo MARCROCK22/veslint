@@ -27,3 +27,8 @@ tests/rules/unicorn/no-undeclared-class-members/cases.ts:63:114	unicorn/no-undec
 tests/rules/unicorn/no-undeclared-class-members/cases.ts:66:31	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `fromInterface` is used but not declared.	end	66	49
 tests/rules/unicorn/no-undeclared-class-members/cases.ts:67:52	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `anything` is used but not declared.	end	67	65
 tests/rules/unicorn/no-undeclared-class-members/cases.ts:69:14	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `é` is used but not declared.	suggestion	no-undeclared-class-members/suggestion	Declare `é` as a class field.	2368	2368	  é;\n	end	69	20
+tests/rules/unicorn/no-undeclared-class-members/svelte/cases.svelte:4:39	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `missing` is used but not declared.	end	4	51
+tests/rules/unicorn/no-undeclared-class-members/svelte/cases.svelte:10:39	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `missing` is used but not declared.	end	10	51
+tests/rules/unicorn/no-undeclared-class-members/svelte/cases.svelte:13:58	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `missing` is used but not declared.	end	13	70
+tests/rules/unicorn/no-undeclared-class-members/vue/cases.vue:4:37	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `missing` is used but not declared.	end	4	49
+tests/rules/unicorn/no-undeclared-class-members/vue/cases.vue:10:37	unicorn/no-undeclared-class-members	no-undeclared-class-members	Class member `missing` is used but not declared.	end	10	49

@@ -31,3 +31,8 @@ tests/rules/unicorn/prefer-error-is-error/cases.ts:46:52	unicorn/prefer-error-is
 tests/rules/unicorn/prefer-error-is-error/cases.ts:52:9	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2135	2157	Error.isError(value)	end	52	31
 tests/rules/unicorn/prefer-error-is-error/cases.ts:57:2	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2269	2291	Error.isError(value)	end	57	24
 tests/rules/unicorn/prefer-error-is-error/cases.ts:58:2	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2294	2352	Error.isError(value)	end	58	60
+tests/rules/unicorn/prefer-error-is-error/svelte/cases.svelte:3:20	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	78	101	Error.isError(valueA)	end	3	43
+tests/rules/unicorn/prefer-error-is-error/svelte/cases.svelte:7:20	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	184	207	Error.isError(valueB)	end	7	43
+tests/rules/unicorn/prefer-error-is-error/svelte/cases.svelte:9:26	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	244	267	Error.isError(valueB)	end	9	49
+tests/rules/unicorn/prefer-error-is-error/vue/cases.vue:3:18	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	67	90	Error.isError(valueA)	end	3	41
+tests/rules/unicorn/prefer-error-is-error/vue/cases.vue:7:18	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	175	198	Error.isError(valueB)	end	7	41

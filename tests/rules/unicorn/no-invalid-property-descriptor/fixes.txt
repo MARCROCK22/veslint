@@ -44,3 +44,12 @@ tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:78:36	unicorn/no-inv
 tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:82:35	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	82	36
 tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:83:73	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	83	74
 tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:84:46	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	84	47
+tests/rules/unicorn/no-invalid-property-descriptor/svelte/cases.svelte:2:34	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.	end	2	67
+tests/rules/unicorn/no-invalid-property-descriptor/svelte/cases.svelte:3:62	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	3	63
+tests/rules/unicorn/no-invalid-property-descriptor/svelte/cases.svelte:6:34	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.	end	6	67
+tests/rules/unicorn/no-invalid-property-descriptor/svelte/cases.svelte:7:62	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	7	63
+tests/rules/unicorn/no-invalid-property-descriptor/svelte/cases.svelte:9:57	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.	end	9	96
+tests/rules/unicorn/no-invalid-property-descriptor/vue/cases.vue:2:32	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.	end	2	65
+tests/rules/unicorn/no-invalid-property-descriptor/vue/cases.vue:3:60	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	3	61
+tests/rules/unicorn/no-invalid-property-descriptor/vue/cases.vue:6:32	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.	end	6	65
+tests/rules/unicorn/no-invalid-property-descriptor/vue/cases.vue:7:60	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.	end	7	61

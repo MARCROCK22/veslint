@@ -35,3 +35,8 @@ tests/rules/unicorn/no-error-property-assignment/cases.ts:96:5	unicorn/no-error-
 tests/rules/unicorn/no-error-property-assignment/cases.ts:104:20	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	104	24
 tests/rules/unicorn/no-error-property-assignment/cases.ts:109:20	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	109	24
 tests/rules/unicorn/no-error-property-assignment/cases.ts:111:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	111	12
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:3:10	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	3	14
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:12:10	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	12	14
+tests/rules/unicorn/no-error-property-assignment/svelte/cases.svelte:19:62	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	19	66
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:3:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	3	12
+tests/rules/unicorn/no-error-property-assignment/vue/cases.vue:12:8	unicorn/no-error-property-assignment	no-error-property-assignment	Do not assign to `name` on a built-in error.	end	12	12

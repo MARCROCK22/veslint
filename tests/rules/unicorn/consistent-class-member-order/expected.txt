@@ -26,3 +26,8 @@ tests/rules/unicorn/consistent-class-member-order/cases.ts:130:2	unicorn/consist
 tests/rules/unicorn/consistent-class-member-order/cases.ts:137:4	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static field `x` to come before public method `inner`.
 tests/rules/unicorn/consistent-class-member-order/cases.ts:140:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
 tests/rules/unicorn/consistent-class-member-order/order/cases.ts:3:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before private field `#field`.
+tests/rules/unicorn/consistent-class-member-order/svelte/cases.svelte:5:5	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/svelte/cases.svelte:15:5	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/svelte/cases.svelte:21:52	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/vue/cases.vue:5:3	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/vue/cases.vue:15:3	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.

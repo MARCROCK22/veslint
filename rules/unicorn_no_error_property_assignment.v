@@ -31,7 +31,7 @@ fn (mut c Checker) lint_unicorn_no_error_property_assignment(root C.vt_node, abs
 		node := step.node
 		typ := t.typ(node)
 		if step.leave {
-			if typ in unepa_frame_types && typ != .program {
+			if typ in unepa_frame_types && typ != .program && !c.svelte_wrapper_es_statement(t, node) {
 				frames.pop()
 			}
 			parent := t.nodes[node].parent
@@ -49,6 +49,9 @@ fn (mut c Checker) lint_unicorn_no_error_property_assignment(root C.vt_node, abs
 		}
 		match typ {
 			.program, .block_statement, .static_block, .switch_case {
+				if typ != .program && c.svelte_wrapper_es_statement(t, node) {
+					continue
+				}
 				frames << UnepaFrame{
 					node:                 node
 					is_function_boundary: typ == .block_statement
@@ -79,22 +82,30 @@ fn (mut c Checker) lint_unicorn_no_error_property_assignment(root C.vt_node, abs
 	return findings
 }
 
+// unepa_is_frame ports isFrameNode for the parent of a node. The top-level statements of a .svelte
+// file hang from a SvelteScriptElement for ESLint, which is no frame, and the blocks the lint code
+// writes around the template's expressions do not exist for it.
+fn (c &Checker) unepa_is_frame(t &estree.EsTree, node int) bool {
+	return unclasses_type_in(t, node, unepa_frame_types)
+		&& !(c.is_svelte() && (node == t.root || c.svelte_wrapper_es_statement(t, node)))
+}
+
 // unepa_is_transparent ports isTransparentFrame: a block that always runs with the one around it.
-fn unepa_is_transparent(t &estree.EsTree, frame UnepaFrame) bool {
+fn (c &Checker) unepa_is_transparent(t &estree.EsTree, frame UnepaFrame) bool {
 	return t.typ(frame.node) == .block_statement
-		&& unclasses_type_in(t, t.nodes[frame.node].parent, unepa_frame_types)
+		&& c.unepa_is_frame(t, t.nodes[frame.node].parent)
 		&& !frame.is_function_boundary
 }
 
 // unepa_can_propagate ports canPropagateToFrame.
-fn unepa_can_propagate(t &estree.EsTree, frames []UnepaFrame, target int) bool {
-	return frames[target + 1..].all(unepa_is_transparent(t, it))
+fn (c &Checker) unepa_can_propagate(t &estree.EsTree, frames []UnepaFrame, target int) bool {
+	return frames[target + 1..].all(c.unepa_is_transparent(t, it))
 }
 
 // unepa_set_local writes in the frame of getLocalUpdateFrame: the last one that is not transparent.
-fn unepa_set_local(t &estree.EsTree, mut frames []UnepaFrame, v int, constructor string) {
+fn (c &Checker) unepa_set_local(t &estree.EsTree, mut frames []UnepaFrame, v int, constructor string) {
 	for i := frames.len - 1; i >= 0; i-- {
-		if !unepa_is_transparent(t, frames[i]) {
+		if !c.unepa_is_transparent(t, frames[i]) {
 			frames[i].known[v] = constructor
 			return
 		}
@@ -102,11 +113,11 @@ fn unepa_set_local(t &estree.EsTree, mut frames []UnepaFrame, v int, constructor
 }
 
 // unepa_update_existing ports updateExistingKnownErrorVariable.
-fn unepa_update_existing(t &estree.EsTree, mut frames []UnepaFrame, v int, constructor string) bool {
+fn (c &Checker) unepa_update_existing(t &estree.EsTree, mut frames []UnepaFrame, v int, constructor string) bool {
 	mut crosses_function := false
 	for i := frames.len - 1; i >= 0; i-- {
 		if v in frames[i].known {
-			if unepa_can_propagate(t, frames, i) {
+			if c.unepa_can_propagate(t, frames, i) {
 				frames[i].known[v] = constructor
 				return true
 			}
@@ -114,7 +125,7 @@ fn unepa_update_existing(t &estree.EsTree, mut frames []UnepaFrame, v int, const
 			if !crosses_function || constructor == '' {
 				frames[i].known[v] = ''
 			}
-			unepa_set_local(t, mut frames, v, constructor)
+			c.unepa_set_local(t, mut frames, v, constructor)
 			return true
 		}
 		if frames[i].is_function_boundary {
@@ -150,12 +161,12 @@ fn (mut c Checker) unepa_variable_frame(root C.vt_node, t &estree.EsTree, frames
 fn (mut c Checker) unepa_declare(root C.vt_node, t &estree.EsTree, mut frames []UnepaFrame, node int) {
 	id := unclasses_child(t, node, .id)
 	init := unclasses_child(t, node, .init)
-	if init < 0 || !un_is_type(t, id, .identifier) || !unepa_is_direct_child(t, node) {
+	if init < 0 || !un_is_type(t, id, .identifier) || !c.unepa_is_direct_child(t, node) {
 		return
 	}
 	constructor := c.unepa_constructor(root, t, init)
 	v := c.scope_tree(root).declared_variable(t.ts_node(id) or { return })
-	if v < 0 || unepa_update_existing(t, mut frames, v, constructor) {
+	if v < 0 || c.unepa_update_existing(t, mut frames, v, constructor) {
 		return
 	}
 	last := frames.len - 1
@@ -163,8 +174,8 @@ fn (mut c Checker) unepa_declare(root C.vt_node, t &estree.EsTree, mut frames []
 	if target < 0 {
 		target = last
 	}
-	if target != last && !unepa_can_propagate(t, frames, target) {
-		unepa_set_local(t, mut frames, v, constructor)
+	if target != last && !c.unepa_can_propagate(t, frames, target) {
+		c.unepa_set_local(t, mut frames, v, constructor)
 		return
 	}
 	frames[target].known[v] = constructor
@@ -172,37 +183,37 @@ fn (mut c Checker) unepa_declare(root C.vt_node, t &estree.EsTree, mut frames []
 
 // unepa_set_from_assignment ports setKnownErrorVariableFromAssignment.
 fn (mut c Checker) unepa_set_from_assignment(root C.vt_node, t &estree.EsTree, mut frames []UnepaFrame, v int, constructor string) {
-	if unepa_update_existing(t, mut frames, v, constructor) {
+	if c.unepa_update_existing(t, mut frames, v, constructor) {
 		return
 	}
 	frame := c.unepa_variable_frame(root, t, frames, v)
-	if frame >= 0 && unepa_can_propagate(t, frames, frame) {
+	if frame >= 0 && c.unepa_can_propagate(t, frames, frame) {
 		frames[frame].known[v] = constructor
 		return
 	}
-	unepa_set_local(t, mut frames, v, constructor)
+	c.unepa_set_local(t, mut frames, v, constructor)
 }
 
 // unepa_is_direct_child ports isDirectChildOfCurrentFrame.
-fn unepa_is_direct_child(t &estree.EsTree, node int) bool {
+fn (c &Checker) unepa_is_direct_child(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
-	if unclasses_type_in(t, parent, unepa_frame_types) {
+	if c.unepa_is_frame(t, parent) {
 		return true
 	}
 	if !un_is_type(t, parent, .variable_declaration) {
 		return false
 	}
 	grandparent := t.nodes[parent].parent
-	return unclasses_type_in(t, grandparent, unepa_frame_types)
+	return c.unepa_is_frame(t, grandparent)
 		|| (un_is_type(t, grandparent, .for_statement)
 			&& unclasses_child(t, grandparent, .init) == parent)
 }
 
 // unepa_is_unconditional ports isUnconditionalAssignment.
-fn unepa_is_unconditional(t &estree.EsTree, node int) bool {
+fn (c &Checker) unepa_is_unconditional(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
 	return (un_is_type(t, parent, .for_statement) && unclasses_child(t, parent, .init) == node)
-		|| (un_is_type(t, parent, .expression_statement) && unepa_is_direct_child(t, parent))
+		|| (un_is_type(t, parent, .expression_statement) && c.unepa_is_direct_child(t, parent))
 }
 
 // unepa_constructor ports getErrorConstructorName: the built-in error an expression makes, '' for none.
@@ -330,7 +341,7 @@ fn (mut c Checker) unepa_assign(root C.vt_node, t &estree.EsTree, mut frames []U
 	if v < 0 {
 		return
 	}
-	constructor := if unclasses_text(t, node, .operator) == '=' && unepa_is_unconditional(t, node) {
+	constructor := if unclasses_text(t, node, .operator) == '=' && c.unepa_is_unconditional(t, node) {
 		c.unepa_constructor(root, t, unclasses_child(t, node, .right))
 	} else {
 		''

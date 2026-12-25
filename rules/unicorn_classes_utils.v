@@ -147,3 +147,15 @@ fn (mut c Checker) unclasses_static_property_name(t &estree.EsTree, node int) ?s
 	}
 	return if t.typ(key) == .private_identifier { none } else { t.string_of(key, .name) }
 }
+
+// unclasses_sibling is unb_sibling in any file: the statements of a <script> of a .svelte file are next
+// to those of the same <script> only, where the tree of the lint code has the ones of both together.
+fn (c &Checker) unclasses_sibling(t &estree.EsTree, node int, offset int) int {
+	if t.nodes[node].parent != t.root || !c.is_svelte() {
+		return unb_sibling(t, node, offset)
+	}
+	siblings := c.ix_siblings(t, node)
+	index := siblings.index(node)
+	next := index + offset
+	return if index >= 0 && next >= 0 && next < siblings.len { siblings[next] } else { -1 }
+}

@@ -20,12 +20,12 @@ fn (mut c Checker) lint_unicorn_prefer_object_define_properties(root C.vt_node, 
 			continue
 		}
 		stats.checked++
-		first_call := unpodp_call(t, statement)
+		first_call := c.unpodp_call(t, statement)
 		if first_call < 0 {
 			continue
 		}
 		first_target := unclasses_list(t, first_call, .arguments)[0]
-		previous_call := unpodp_call(t, unc_previous_node(t, statement))
+		previous_call := c.unpodp_call(t, c.unclasses_sibling(t, statement, -1))
 		if previous_call >= 0
 			&& c.unb_is_same_reference(t, unclasses_list(t, previous_call, .arguments)[0], first_target) {
 			continue
@@ -33,8 +33,8 @@ fn (mut c Checker) lint_unicorn_prefer_object_define_properties(root C.vt_node, 
 		mut calls := [first_call]
 		mut last := statement
 		for {
-			next := unc_next_node(t, last)
-			call := unpodp_call(t, next)
+			next := c.unclasses_sibling(t, last, 1)
+			call := c.unpodp_call(t, next)
 			if call < 0
 				|| !c.unb_is_same_reference(t, first_target, unclasses_list(t, call, .arguments)[0]) {
 				break
@@ -65,9 +65,11 @@ fn (mut c Checker) lint_unicorn_prefer_object_define_properties(root C.vt_node, 
 }
 
 // unpodp_call ports getDefinePropertyCall: the `Object.defineProperty(a, b, c)` of a statement, -1 for
-// another statement.
-fn unpodp_call(t &estree.EsTree, statement int) int {
-	if !un_is_type(t, statement, .expression_statement) {
+// another statement. The statements the lint code of a .svelte file writes around the template's
+// expressions are none.
+fn (c &Checker) unpodp_call(t &estree.EsTree, statement int) int {
+	if !un_is_type(t, statement, .expression_statement)
+		|| c.svelte_wrapper_es_statement(t, statement) {
 		return -1
 	}
 	expression := unclasses_child(t, statement, .expression)

@@ -38,3 +38,8 @@ tests/rules/unicorn/prefer-aggregate-error/cases.ts:95:33	unicorn/prefer-aggrega
 tests/rules/unicorn/prefer-aggregate-error/cases.ts:96:38	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
 tests/rules/unicorn/prefer-aggregate-error/cases.ts:98:38	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
 tests/rules/unicorn/prefer-aggregate-error/cases.ts:113:37	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
+tests/rules/unicorn/prefer-aggregate-error/svelte/cases.svelte:4:40	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
+tests/rules/unicorn/prefer-aggregate-error/svelte/cases.svelte:10:40	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
+tests/rules/unicorn/prefer-aggregate-error/svelte/cases.svelte:13:87	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
+tests/rules/unicorn/prefer-aggregate-error/vue/cases.vue:4:38	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.
+tests/rules/unicorn/prefer-aggregate-error/vue/cases.vue:10:38	unicorn/prefer-aggregate-error	prefer-aggregate-error	Use `AggregateError` when throwing collected errors.

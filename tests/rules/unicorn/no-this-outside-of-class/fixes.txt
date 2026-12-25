@@ -16,3 +16,16 @@ tests/rules/unicorn/no-this-outside-of-class/cases.ts:20:14	unicorn/no-this-outs
 tests/rules/unicorn/no-this-outside-of-class/cases.ts:21:15	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	21	19
 tests/rules/unicorn/no-this-outside-of-class/jsx/cases.tsx:1:25	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	1	29
 tests/rules/unicorn/no-this-outside-of-class/jsx/cases.tsx:1:38	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	1	42
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:2:3	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	2	7
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:3:30	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	3	34
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:4:44	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	4	48
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:9:3	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	9	7
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:10:30	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	10	34
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:11:44	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	11	48
+tests/rules/unicorn/no-this-outside-of-class/svelte/cases.svelte:15:26	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	15	30
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:2:1	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	2	5
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:3:28	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	3	32
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:4:42	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	4	46
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:9:1	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	9	5
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:10:28	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	10	32
+tests/rules/unicorn/no-this-outside-of-class/vue/cases.vue:11:42	unicorn/no-this-outside-of-class	no-this-outside-of-class	Do not use `this` outside of classes.	end	11	46

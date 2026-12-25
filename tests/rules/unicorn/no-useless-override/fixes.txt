@@ -14,3 +14,8 @@ tests/rules/unicorn/no-useless-override/cases.ts:60:2	unicorn/no-useless-overrid
 tests/rules/unicorn/no-useless-override/cases.ts:65:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	2692	2748		end	65	6
 tests/rules/unicorn/no-useless-override/cases.ts:87:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	3602	3658		end	87	6
 tests/rules/unicorn/no-useless-override/cases.ts:93:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	3894	3950		end	93	6
+tests/rules/unicorn/no-useless-override/svelte/cases.svelte:8:5	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	257	316		end	8	9
+tests/rules/unicorn/no-useless-override/svelte/cases.svelte:18:5	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	581	640		end	18	9
+tests/rules/unicorn/no-useless-override/svelte/cases.svelte:21:54	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	707	763		end	21	58
+tests/rules/unicorn/no-useless-override/vue/cases.vue:8:3	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	238	295		end	8	7
+tests/rules/unicorn/no-useless-override/vue/cases.vue:18:3	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.	fix	552	609		end	18	7
