@@ -12,12 +12,14 @@
 #   import-x     build/upstream/import-x: eslint-plugin-import-x and its resolvers, which the cases of
 #                its tests find in their node_modules
 #   svelte       build/upstream/svelte: a clone of eslint-plugin-svelte, whose fixtures are its tests
+#   css-deps     build/upstream/css-deps: @eslint/css and css-tree
 #
 # These are the ones without arguments. tests/rules/reference.sh, tests/rules/cross.sh and the
 # generators of tools/ need the rest too, which `all` installs with them:
 #
 #   perfectionist-deps, plugins-new, react-plugins
 #                build/upstream/<name>: the other plugins
+#   css-corpus   build/upstream/css-corpus: published stylesheets for tools/css_diff.mjs
 #   clones       build/upstream/<name>: the sources and the tests of ESLint and of the plugins (the
 #                table below; `clone:NAME` for one)
 #
@@ -58,6 +60,8 @@ clones=(
 	"svelte-repo sveltejs/svelte svelte@5.63.0 packages/svelte"
 	"svelte-eslint-parser sveltejs/svelte-eslint-parser v1.13.0"
 	"vue-eslint-parser vuejs/vue-eslint-parser v10.5.1"
+	"css eslint/css css-v2.0.1 src tests"
+	"csstree eslint/csstree css-tree-v4.1.5 lib fixtures"
 )
 
 # clone NAME: one of the table, in build/upstream/NAME.
@@ -96,13 +100,13 @@ link() {
 	ln -s "$1" "$2"
 }
 
-all=(eval types seyfert vue-deps svelte-deps import-x svelte perfectionist-deps plugins-new react-plugins clones)
-[[ $# -gt 0 ]] || set -- "${all[@]:0:7}"
+all=(eval types seyfert vue-deps svelte-deps import-x svelte css-deps perfectionist-deps plugins-new react-plugins css-corpus clones)
+[[ $# -gt 0 ]] || set -- "${all[@]:0:8}"
 [[ $1 != all ]] || set -- "${all[@]}"
 for name in "$@"; do
 	case $name in
 		eval) install eval "$root/build/eval/spider-byte" ;;
-		types | vue-deps | svelte-deps | import-x | react-plugins)
+		types | vue-deps | svelte-deps | import-x | react-plugins | css-deps | css-corpus)
 			install "$name" "$root/build/upstream/$name"
 			;;
 		seyfert | plugins-new | perfectionist-deps)

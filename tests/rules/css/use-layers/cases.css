@@ -1,0 +1,18 @@
+@import "a.css";
+@import "a.css" layer;
+@import "a.css" layer(base);
+@import url(a.css) LAYER(base.x) screen;
+@import "a.css" screen;
+a { color: red }
+@layer base { a { color: red } }
+@layer { a { color: red } }
+@layer base, theme.dark, Bad_Name;
+@layer theme { @layer { a { color: red } } @layer inner { a { color: red; & b { color: red } } } }
+@media print { a { color: red } @layer x { a { color: red } } }
+@layer y { @media print { a { color: red } } }
+@supports (display: grid) { b { color: red } }
+@font-face { font-family: x }
+@keyframes k { from { color: red } }
+@page { margin: 1cm }
+/* 😀 */ b { color: red } @layer é.ok.Bad, x.y;
+@scope (a) { b { color: red } }

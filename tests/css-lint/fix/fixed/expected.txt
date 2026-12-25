@@ -1,0 +1,5 @@
+at-rules.css:3:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	50	61		end	3	26
+bom.css:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	18	23		end	2	6	warning
+broken.css:3:3	eslint	fatal	Parsing error: Missing closing }
+imports.css:3:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'c.css'.	suggestion	removeDuplicateImportWithModifiers	Remove duplicate @import rule with modifier(s) - screen.	35	59		suggestion	removeDuplicateImportWithModifiers	Remove duplicate @import rule with modifier(s) - print.	59	82		end	3	23
+imports.css:4:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	82	87		end	4	6	warning

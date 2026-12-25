@@ -1,0 +1,12 @@
+tests/rules/css/no-invalid-named-grid-areas/cases.css:2:32	css/no-invalid-named-grid-areas	unevenGridArea	Grid area strings must have the same number of cell tokens.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:3:32	css/no-invalid-named-grid-areas	nonRectangularGridArea	Cell tokens with name 'a' must form a rectangle.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:4:26	css/no-invalid-named-grid-areas	emptyGridArea	Grid area must contain at least one cell token.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:5:32	css/no-invalid-named-grid-areas	emptyGridArea	Grid area must contain at least one cell token.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:6:26	css/no-invalid-named-grid-areas	emptyGridArea	Grid area must contain at least one cell token.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:11:30	css/no-invalid-named-grid-areas	unevenGridArea	Grid area strings must have the same number of cell tokens.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:13:17	css/no-invalid-named-grid-areas	unevenGridArea	Grid area strings must have the same number of cell tokens.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:14:25	css/no-invalid-named-grid-areas	nonRectangularGridArea	Cell tokens with name 'é' must form a rectangle.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:14:25	css/no-invalid-named-grid-areas	nonRectangularGridArea	Cell tokens with name '😀' must form a rectangle.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:16:30	css/no-invalid-named-grid-areas	unevenGridArea	Grid area strings must have the same number of cell tokens.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:20:2	css/no-invalid-named-grid-areas	nonRectangularGridArea	Cell tokens with name 'b' must form a rectangle.
+tests/rules/css/no-invalid-named-grid-areas/cases.css:20:2	css/no-invalid-named-grid-areas	nonRectangularGridArea	Cell tokens with name 'c' must form a rectangle.

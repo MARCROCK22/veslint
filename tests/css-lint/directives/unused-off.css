@@ -1,0 +1,4 @@
+/* eslint-disable css/no-important */
+a { }
+/* eslint-enable css/no-important */
+b { color: red } /* eslint-disable-line */

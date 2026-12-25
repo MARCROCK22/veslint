@@ -1,0 +1,23 @@
+a { grid-template-areas: "a b" "c d"; }
+a { grid-template-areas: "a b" "c"; }
+a { grid-template-areas: "a b" "a a"; }
+a { grid-template-areas: ""; }
+a { grid-template-areas: "a b" ""; }
+a { grid-template-areas: "   "; }
+a { grid-template-areas: "a a" "b b" "a a"; }
+a { grid-template-areas: "a b a"; }
+a { grid-template-areas: none; }
+a { grid-template-areas: ". ... a" "b  b	a"; }
+a { grid-template: "a b" 1fr "c" 2fr / 1fr 1fr; }
+a { grid-template: "h h" 40px "n m" 1fr / 50px 1fr; }
+a { grid: "a a" "b"; }
+a { grid: "é 😀" "é 😀" "😀 é"; }
+a { grid: auto-flow / 1fr 1fr; }
+a { GRID-TEMPLATE-AREAS: "a" "a b"; }
+a { grid-template-areas:
+	"a a a"
+	"b c c"
+	"b b c"
+	"d d d"; }
+a { grid-template-areas: "a b" "a b" !important; }
+a { grid-area: "a" "b c"; }

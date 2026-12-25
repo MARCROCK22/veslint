@@ -1,0 +1,180 @@
+tests/rules/css/selector-complexity/maximums/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 2 allowed.	end	1	16
+tests/rules/css/selector-complexity/maximums/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	1	16
+tests/rules/css/selector-complexity/maximums/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 3 allowed.	end	1	16
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum universal selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 3 allowed.	end	2	47
+tests/rules/css/selector-complexity/maximums/cases.css:3:4	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 1 allowed.	end	3	8
+tests/rules/css/selector-complexity/maximums/cases.css:3:10	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 2 allowed.	end	3	18
+tests/rules/css/selector-complexity/maximums/cases.css:3:10	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	3	18
+tests/rules/css/selector-complexity/maximums/cases.css:4:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 1 allowed.	end	4	45
+tests/rules/css/selector-complexity/maximums/cases.css:7:1	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 2 allowed.	end	7	9
+tests/rules/css/selector-complexity/maximums/cases.css:8:62	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	8	67
+tests/rules/css/selector-complexity/maximums/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 2 allowed.	end	9	27
+tests/rules/css/selector-complexity/maximums/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	9	27
+tests/rules/css/selector-complexity/maximums/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 3 allowed.	end	9	27
+tests/rules/css/selector-complexity/maximums/cases.css:12:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 1 allowed.	end	12	16
+tests/rules/css/selector-complexity/maximums/cases.css:12:39	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 2 allowed.	end	12	44
+tests/rules/css/selector-complexity/maximums/cases.css:12:39	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 1 allowed.	end	12	44
+tests/rules/css/selector-complexity/maximums/cases.css:13:18	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 1 allowed.	end	13	37
+tests/rules/css/selector-complexity/none/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	1	16
+tests/rules/css/selector-complexity/none/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	1	16
+tests/rules/css/selector-complexity/none/cases.css:1:1	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	1	16
+tests/rules/css/selector-complexity/none/cases.css:1:2	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	1	3
+tests/rules/css/selector-complexity/none/cases.css:1:5	css/selector-complexity	disallowedSelectors	'>' combinator is not allowed.	end	1	6
+tests/rules/css/selector-complexity/none/cases.css:1:9	css/selector-complexity	disallowedSelectors	'+' combinator is not allowed.	end	1	10
+tests/rules/css/selector-complexity/none/cases.css:1:13	css/selector-complexity	disallowedSelectors	'~' combinator is not allowed.	end	1	14
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum universal selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	2	47
+tests/rules/css/selector-complexity/none/cases.css:2:3	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	2	4
+tests/rules/css/selector-complexity/none/cases.css:2:6	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	2	7
+tests/rules/css/selector-complexity/none/cases.css:2:9	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	2	10
+tests/rules/css/selector-complexity/none/cases.css:2:13	css/selector-complexity	disallowedSelectors	'x' attribute is not allowed.	end	2	14
+tests/rules/css/selector-complexity/none/cases.css:2:17	css/selector-complexity	disallowedSelectors	'^=' attribute-matcher is not allowed.	end	2	19
+tests/rules/css/selector-complexity/none/cases.css:2:23	css/selector-complexity	disallowedSelectors	'hover' pseudo-class is not allowed.	end	2	29
+tests/rules/css/selector-complexity/none/cases.css:2:35	css/selector-complexity	disallowedSelectors	'before' pseudo-element is not allowed.	end	2	43
+tests/rules/css/selector-complexity/none/cases.css:2:43	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	2	44
+tests/rules/css/selector-complexity/none/cases.css:2:45	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	2	46
+tests/rules/css/selector-complexity/none/cases.css:3:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	3	2
+tests/rules/css/selector-complexity/none/cases.css:3:4	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 0 allowed.	end	3	8
+tests/rules/css/selector-complexity/none/cases.css:3:10	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	3	18
+tests/rules/css/selector-complexity/none/cases.css:3:10	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	3	18
+tests/rules/css/selector-complexity/none/cases.css:3:10	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	3	18
+tests/rules/css/selector-complexity/none/cases.css:3:12	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	3	13
+tests/rules/css/selector-complexity/none/cases.css:3:15	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	3	16
+tests/rules/css/selector-complexity/none/cases.css:3:20	css/selector-complexity	maxSelectors	Exceeded maximum universal selector. Only 0 allowed.	end	3	21
+tests/rules/css/selector-complexity/none/cases.css:3:23	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	3	27
+tests/rules/css/selector-complexity/none/cases.css:3:29	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	3	32
+tests/rules/css/selector-complexity/none/cases.css:4:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	45
+tests/rules/css/selector-complexity/none/cases.css:4:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	4	45
+tests/rules/css/selector-complexity/none/cases.css:4:2	css/selector-complexity	disallowedSelectors	'not' pseudo-class is not allowed.	end	4	16
+tests/rules/css/selector-complexity/none/cases.css:4:7	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	4	9
+tests/rules/css/selector-complexity/none/cases.css:4:11	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 0 allowed.	end	4	15
+tests/rules/css/selector-complexity/none/cases.css:4:11	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	15
+tests/rules/css/selector-complexity/none/cases.css:4:11	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	4	15
+tests/rules/css/selector-complexity/none/cases.css:4:11	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	4	15
+tests/rules/css/selector-complexity/none/cases.css:4:13	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	4	14
+tests/rules/css/selector-complexity/none/cases.css:4:20	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	23
+tests/rules/css/selector-complexity/none/cases.css:4:20	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	4	23
+tests/rules/css/selector-complexity/none/cases.css:4:20	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	4	23
+tests/rules/css/selector-complexity/none/cases.css:4:21	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	4	22
+tests/rules/css/selector-complexity/none/cases.css:4:25	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	26
+tests/rules/css/selector-complexity/none/cases.css:4:34	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	35
+tests/rules/css/selector-complexity/none/cases.css:4:36	css/selector-complexity	disallowedSelectors	'has' pseudo-class is not allowed.	end	4	45
+tests/rules/css/selector-complexity/none/cases.css:4:41	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	44
+tests/rules/css/selector-complexity/none/cases.css:4:41	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	4	44
+tests/rules/css/selector-complexity/none/cases.css:4:41	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	4	44
+tests/rules/css/selector-complexity/none/cases.css:4:41	css/selector-complexity	disallowedSelectors	'>' combinator is not allowed.	end	4	42
+tests/rules/css/selector-complexity/none/cases.css:5:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	5	18
+tests/rules/css/selector-complexity/none/cases.css:5:2	css/selector-complexity	disallowedSelectors	'part' pseudo-element is not allowed.	end	5	11
+tests/rules/css/selector-complexity/none/cases.css:5:20	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	5	38
+tests/rules/css/selector-complexity/none/cases.css:5:40	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	5	53
+tests/rules/css/selector-complexity/none/cases.css:6:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	8
+tests/rules/css/selector-complexity/none/cases.css:6:1	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	8
+tests/rules/css/selector-complexity/none/cases.css:6:3	css/selector-complexity	disallowedSelectors	'href' attribute is not allowed.	end	6	7
+tests/rules/css/selector-complexity/none/cases.css:6:10	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	23
+tests/rules/css/selector-complexity/none/cases.css:6:10	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	23
+tests/rules/css/selector-complexity/none/cases.css:6:16	css/selector-complexity	disallowedSelectors	'=' attribute-matcher is not allowed.	end	6	17
+tests/rules/css/selector-complexity/none/cases.css:6:25	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	39
+tests/rules/css/selector-complexity/none/cases.css:6:25	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	39
+tests/rules/css/selector-complexity/none/cases.css:6:33	css/selector-complexity	disallowedSelectors	'~=' attribute-matcher is not allowed.	end	6	35
+tests/rules/css/selector-complexity/none/cases.css:6:41	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	53
+tests/rules/css/selector-complexity/none/cases.css:6:41	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	53
+tests/rules/css/selector-complexity/none/cases.css:6:55	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	62
+tests/rules/css/selector-complexity/none/cases.css:6:55	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	62
+tests/rules/css/selector-complexity/none/cases.css:6:57	css/selector-complexity	disallowedSelectors	'x' attribute is not allowed.	end	6	58
+tests/rules/css/selector-complexity/none/cases.css:6:64	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	6	71
+tests/rules/css/selector-complexity/none/cases.css:6:64	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	6	71
+tests/rules/css/selector-complexity/none/cases.css:6:66	css/selector-complexity	disallowedSelectors	'x' attribute is not allowed.	end	6	67
+tests/rules/css/selector-complexity/none/cases.css:7:1	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	7	9
+tests/rules/css/selector-complexity/none/cases.css:7:11	css/selector-complexity	maxSelectors	Exceeded maximum id selector. Only 0 allowed.	end	7	24
+tests/rules/css/selector-complexity/none/cases.css:7:11	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	7	24
+tests/rules/css/selector-complexity/none/cases.css:7:11	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	7	24
+tests/rules/css/selector-complexity/none/cases.css:7:11	css/selector-complexity	maxSelectors	Exceeded maximum attribute selector. Only 0 allowed.	end	7	24
+tests/rules/css/selector-complexity/none/cases.css:7:11	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	7	24
+tests/rules/css/selector-complexity/none/cases.css:8:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	8	2
+tests/rules/css/selector-complexity/none/cases.css:8:5	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	8	8
+tests/rules/css/selector-complexity/none/cases.css:8:5	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	8	8
+tests/rules/css/selector-complexity/none/cases.css:8:5	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	8	8
+tests/rules/css/selector-complexity/none/cases.css:8:6	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	8	7
+tests/rules/css/selector-complexity/none/cases.css:8:24	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	8	27
+tests/rules/css/selector-complexity/none/cases.css:8:43	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	8	46
+tests/rules/css/selector-complexity/none/cases.css:8:43	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	8	46
+tests/rules/css/selector-complexity/none/cases.css:8:43	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	8	46
+tests/rules/css/selector-complexity/none/cases.css:8:43	css/selector-complexity	disallowedSelectors	'>' combinator is not allowed.	end	8	44
+tests/rules/css/selector-complexity/none/cases.css:8:62	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	8	67
+tests/rules/css/selector-complexity/none/cases.css:8:62	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	8	67
+tests/rules/css/selector-complexity/none/cases.css:8:62	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	8	67
+tests/rules/css/selector-complexity/none/cases.css:8:62	css/selector-complexity	disallowedSelectors	'+' combinator is not allowed.	end	8	63
+tests/rules/css/selector-complexity/none/cases.css:8:65	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	8	66
+tests/rules/css/selector-complexity/none/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	9	27
+tests/rules/css/selector-complexity/none/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	9	27
+tests/rules/css/selector-complexity/none/cases.css:9:16	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	9	27
+tests/rules/css/selector-complexity/none/cases.css:9:17	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	9	18
+tests/rules/css/selector-complexity/none/cases.css:9:19	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	9	20
+tests/rules/css/selector-complexity/none/cases.css:9:21	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	9	22
+tests/rules/css/selector-complexity/none/cases.css:9:23	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	9	24
+tests/rules/css/selector-complexity/none/cases.css:9:25	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	9	26
+tests/rules/css/selector-complexity/none/cases.css:10:9	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	10	14
+tests/rules/css/selector-complexity/none/cases.css:10:9	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	10	14
+tests/rules/css/selector-complexity/none/cases.css:10:9	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	10	14
+tests/rules/css/selector-complexity/none/cases.css:10:11	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	10	12
+tests/rules/css/selector-complexity/none/cases.css:10:20	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	10	27
+tests/rules/css/selector-complexity/none/cases.css:10:20	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	10	27
+tests/rules/css/selector-complexity/none/cases.css:10:20	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	10	27
+tests/rules/css/selector-complexity/none/cases.css:10:23	css/selector-complexity	disallowedSelectors	'>' combinator is not allowed.	end	10	24
+tests/rules/css/selector-complexity/none/cases.css:10:31	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	10	39
+tests/rules/css/selector-complexity/none/cases.css:10:31	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	10	39
+tests/rules/css/selector-complexity/none/cases.css:10:31	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	10	39
+tests/rules/css/selector-complexity/none/cases.css:10:31	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	10	39
+tests/rules/css/selector-complexity/none/cases.css:10:37	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	10	38
+tests/rules/css/selector-complexity/none/cases.css:11:16	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	11	20
+tests/rules/css/selector-complexity/none/cases.css:12:1	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	12	16
+tests/rules/css/selector-complexity/none/cases.css:12:18	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	12	45
+tests/rules/css/selector-complexity/none/cases.css:12:39	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	12	44
+tests/rules/css/selector-complexity/none/cases.css:12:39	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	12	44
+tests/rules/css/selector-complexity/none/cases.css:12:39	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	12	44
+tests/rules/css/selector-complexity/none/cases.css:12:40	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	12	41
+tests/rules/css/selector-complexity/none/cases.css:12:42	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	12	43
+tests/rules/css/selector-complexity/none/cases.css:12:47	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	12	56
+tests/rules/css/selector-complexity/none/cases.css:12:53	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	12	55
+tests/rules/css/selector-complexity/none/cases.css:12:58	css/selector-complexity	disallowedSelectors	'slotted' pseudo-element is not allowed.	end	12	73
+tests/rules/css/selector-complexity/none/cases.css:12:68	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	12	72
+tests/rules/css/selector-complexity/none/cases.css:12:68	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	12	72
+tests/rules/css/selector-complexity/none/cases.css:12:68	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	12	72
+tests/rules/css/selector-complexity/none/cases.css:12:68	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	12	72
+tests/rules/css/selector-complexity/none/cases.css:12:70	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	12	71
+tests/rules/css/selector-complexity/none/cases.css:13:10	css/selector-complexity	maxSelectors	Exceeded maximum class selector. Only 0 allowed.	end	13	16
+tests/rules/css/selector-complexity/none/cases.css:13:10	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	13	16
+tests/rules/css/selector-complexity/none/cases.css:13:10	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	13	16
+tests/rules/css/selector-complexity/none/cases.css:13:10	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	13	16
+tests/rules/css/selector-complexity/none/cases.css:13:14	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	13	15
+tests/rules/css/selector-complexity/none/cases.css:13:18	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	13	37
+tests/rules/css/selector-complexity/none/cases.css:13:18	css/selector-complexity	maxSelectors	Exceeded maximum pseudo-class selector. Only 0 allowed.	end	13	37
+tests/rules/css/selector-complexity/none/cases.css:13:19	css/selector-complexity	disallowedSelectors	'hover' pseudo-class is not allowed.	end	13	25
+tests/rules/css/selector-complexity/none/cases.css:13:25	css/selector-complexity	disallowedSelectors	'hover' pseudo-class is not allowed.	end	13	31
+tests/rules/css/selector-complexity/none/cases.css:13:31	css/selector-complexity	disallowedSelectors	'hover' pseudo-class is not allowed.	end	13	37
+tests/rules/css/selector-complexity/none/cases.css:14:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	14	4
+tests/rules/css/selector-complexity/none/cases.css:14:1	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	14	4
+tests/rules/css/selector-complexity/none/cases.css:14:1	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	14	4
+tests/rules/css/selector-complexity/none/cases.css:14:2	css/selector-complexity	disallowedSelectors	'>' combinator is not allowed.	end	14	3
+tests/rules/css/selector-complexity/none/cases.css:14:6	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	14	9
+tests/rules/css/selector-complexity/none/cases.css:14:6	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	14	9
+tests/rules/css/selector-complexity/none/cases.css:14:6	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	14	9
+tests/rules/css/selector-complexity/none/cases.css:14:7	css/selector-complexity	disallowedSelectors	'+' combinator is not allowed.	end	14	8
+tests/rules/css/selector-complexity/none/cases.css:14:11	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	14	14
+tests/rules/css/selector-complexity/none/cases.css:14:11	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	14	14
+tests/rules/css/selector-complexity/none/cases.css:14:11	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	14	14
+tests/rules/css/selector-complexity/none/cases.css:14:12	css/selector-complexity	disallowedSelectors	'~' combinator is not allowed.	end	14	13
+tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	15	3
+tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	15	3
+tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	15	3
+tests/rules/css/selector-complexity/none/cases.css:14:17	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	15	2

@@ -598,7 +598,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
-		else { return false }
+		else {
+			// The options of the rules of @eslint/css are read in the .css files (effective_options).
+			return is_css_rule(rule)
+		}
 	}
 	return true
 }
@@ -650,6 +653,15 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		|| name.starts_with('react-hooks/') || name.starts_with('jsx-a11y/') {
 		check_options(name, options) or { return error('`${name}`: ${err.msg()}') }
 		return options
+	}
+	// ESLint core merges the options of the rules of @eslint/css over their meta.defaultOptions, and
+	// their schemas tell which there are.
+	if is_css_rule(name) {
+		merged := deep_merge_arrays(defaults, options)
+		if name == css_use_layers {
+			css_ul_pattern(merged) or { return error('`${name}`: ${err.msg()}') }
+		}
+		return merged
 	}
 	mut merged := apply_default(defaults, options)
 	// ESLint merges the options of its core rules with deepMergeArrays, which keeps the options
