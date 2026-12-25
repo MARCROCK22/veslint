@@ -434,6 +434,7 @@ const UNICORN_DOM_TESTS = new Set([
   'no-transition-all',
   'no-unnecessary-fetch-options',
   'no-url-in-search-params',
+  'prefer-at',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
   'prefer-observer-apis',
@@ -544,11 +545,11 @@ function normalize(run, raw, kind, index, prefix, source) {
   // tsconfigRootDir, when it is not the fixtures directory itself.
   if (tsconfig && path.resolve(root) !== fixtures && !unicornDefault && !source.regexp) out.root = fixtureRelative(path.resolve(root));
   if (isObject(projectService)) out.projectService = projectService;
-  // An `allowDefaultProject` that names file.ts itself names the renamed file.
+  // An `allowDefaultProject` that names file.ts itself (or `file.*`) names the renamed file.
   if (unicornDefault && Array.isArray(projectService.allowDefaultProject)) {
     out.projectService = {
       ...projectService,
-      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob === 'file.ts' ? 'default-project.ts' : glob),
+      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob === 'file.ts' || glob === 'file.*' ? 'default-project.ts' : glob),
     };
   }
   if (source?.unicorn && otherParserOptions.parser) otherParserOptions.parser = unicornParserNames(otherParserOptions.parser);
@@ -1500,8 +1501,8 @@ const globals = requireDependency('globals');
 const UNICORN_GLOBALS = { ...globals.builtin, ...globals.node, ...globals.browser };
 const JS_FILES = ['js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'mts', 'cts', 'vue'].map(extension => `**/*.${extension}`);
 const snapshotLinter = new Linter({ configType: 'flat' });
-// The default project of typescript-eslint's project service, one for all until its caches are cleared.
-let snapshotDefaultProject;
+// The options of typescript-eslint's project service, one for all until its caches are cleared.
+let snapshotProjectService;
 function unicornSnapshotExpectation(run, test, source) {
   const name = run.name;
   const { parser: runParser, ...runLanguageOptions } = run.config.languageOptions ?? {};
@@ -1516,10 +1517,11 @@ function unicornSnapshotExpectation(run, test, source) {
   // The default project with the types of the DOM (UNICORN_DOM_TESTS).
   if (languageOptions.parserOptions?.projectService) {
     const defaultProject = UNICORN_DOM_TESTS.has(name) ? path.join(ROOT, 'tests/upstream/fixtures/lib-dom/tsconfig.json') : undefined;
-    if (defaultProject !== snapshotDefaultProject) languageOptions.parser.clearCaches();
-    snapshotDefaultProject = defaultProject;
+    const { projectService } = languageOptions.parserOptions;
+    const serviceKey = JSON.stringify([defaultProject, projectService]);
+    if (serviceKey !== snapshotProjectService) languageOptions.parser.clearCaches();
+    snapshotProjectService = serviceKey;
     if (defaultProject) {
-      const { projectService } = languageOptions.parserOptions;
       languageOptions.parserOptions = { ...languageOptions.parserOptions, projectService: { defaultProject, ...projectService } };
     }
   }
