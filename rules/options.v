@@ -657,6 +657,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		max_statements { mxs_options(options)! }
 		accessor_pairs { acp_options(options)! }
 		core_default_case { dfc_options(options)! }
+		no_bitwise { nbw_options(options)! }
+		no_console { nocs_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

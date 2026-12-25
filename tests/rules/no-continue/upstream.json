@@ -1,0 +1,10 @@
+{"rule": "no-continue", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/no-continue.js"],
+"messages": {"unexpected":"Unexpected use of continue statement."},
+"cases": [
+{"id":"no-continue/v0","kind":"valid","code":"var sum = 0, i; for(i = 0; i < 10; i++){ if(i > 5) { sum += i; } }","file":"file.ts","tsconfig":null},
+{"id":"no-continue/v1","kind":"valid","code":"var sum = 0, i = 0; while(i < 10) { if(i > 5) { sum += i; } i++; }","file":"file.ts","tsconfig":null},
+{"id":"no-continue/i0","kind":"invalid","code":"var sum = 0, i; for(i = 0; i < 10; i++){ if(i <= 5) { continue; } sum += i; }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpected","line":1,"column":55,"endLine":1,"endColumn":64}]},
+{"id":"no-continue/i1","kind":"invalid","code":"var sum = 0, i; myLabel: for(i = 0; i < 10; i++){ if(i <= 5) { continue myLabel; } sum += i; }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpected","line":1,"column":64,"endLine":1,"endColumn":81}]},
+{"id":"no-continue/i2","kind":"invalid","code":"var sum = 0, i = 0; while(i < 10) { if(i <= 5) { i++; continue; } sum += i; i++; }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpected","line":1,"column":55,"endLine":1,"endColumn":64}]},
+{"id":"no-continue/i3","kind":"invalid","code":"var sum = 0, i = 0; myLabel: while(i < 10) { if(i <= 5) { i++; continue myLabel; } sum += i; i++; }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpected","line":1,"column":64,"endLine":1,"endColumn":81}]}
+]}

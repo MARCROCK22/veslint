@@ -1467,3 +1467,5 @@ eslint	accessor-pairs/r0/v78	typescript-eslint's lib declares `Object`, which `/
 veslint	accessor-pairs/r0/v78	typescript-eslint's lib declares `Object`, which `/* globals Object:off */` does not remove
 eslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `globals: {Object: "off"}` does not remove
 veslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `globals: {Object: "off"}` does not remove
+eslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+veslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.

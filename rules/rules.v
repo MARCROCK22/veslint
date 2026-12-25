@@ -1508,6 +1508,10 @@ pub const accessor_pairs = 'accessor-pairs'
 pub const core_default_case = 'default-case'
 pub const guard_for_in = 'guard-for-in'
 pub const no_alert = 'no-alert'
+pub const no_await_in_loop = 'no-await-in-loop'
+pub const no_bitwise = 'no-bitwise'
+pub const no_console = 'no-console'
+pub const no_continue = 'no-continue'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2013,7 +2017,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
 	unicorn_require_text_decoder_streaming, core_complexity, max_classes_per_file, core_max_depth,
 	max_lines, max_lines_per_function, max_nested_callbacks, max_statements, accessor_pairs,
-	core_default_case, guard_for_in, no_alert]
+	core_default_case, guard_for_in, no_alert, no_await_in_loop, no_bitwise, no_console, no_continue]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2419,7 +2423,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
 	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, core_complexity,
 	max_classes_per_file, core_max_depth, max_lines, max_lines_per_function, max_nested_callbacks,
-	max_statements, accessor_pairs, core_default_case, guard_for_in, no_alert]
+	max_statements, accessor_pairs, core_default_case, guard_for_in, no_alert, no_await_in_loop,
+	no_bitwise, no_console, no_continue]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3935,6 +3940,10 @@ pub const default_options = {
 	core_default_case:                                      '[{}]'
 	guard_for_in:                                           '[]'
 	no_alert:                                               '[]'
+	no_await_in_loop:                                       '[]'
+	no_bitwise:                                             '[{"allow":[],"int32Hint":false}]'
+	no_console:                                             '[{}]'
+	no_continue:                                            '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5660,6 +5669,10 @@ pub fn message(rule string, finding Finding) string {
 		core_default_case { dfc_messages }
 		guard_for_in { gfi_messages }
 		no_alert { noal_messages }
+		no_await_in_loop { nail_messages }
+		no_bitwise { nbw_messages }
+		no_console { nocs_messages }
+		no_continue { nocn_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10480,6 +10493,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		no_alert {
 			return c.lint_no_alert(root, abs_path, mut stats)!
+		}
+		no_await_in_loop {
+			return c.lint_no_await_in_loop(root, abs_path, mut stats)!
+		}
+		no_bitwise {
+			return c.lint_no_bitwise(root, abs_path, mut stats)!
+		}
+		no_console {
+			return c.lint_no_console(root, abs_path, mut stats)!
+		}
+		no_continue {
+			return c.lint_no_continue(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
