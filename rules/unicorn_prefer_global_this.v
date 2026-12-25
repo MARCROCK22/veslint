@@ -39,7 +39,10 @@ fn (mut c Checker) lint_unicorn_prefer_global_this(root C.vt_node, abs_path stri
 	// By identifier: a default of a pattern (`({window = 1} = foo)`) makes two references to one.
 	mut written := map[int]bool{}
 	for r in references {
-		node := c.un_reference_node(t, tree.references[r].identifier) or { continue }
+		mut node := c.un_reference_node(t, tree.references[r].identifier) or { continue }
+		if t.typ(node) == .assignment_pattern {
+			node = unpromises_child(t, node, .left)
+		}
 		written[node] = written[node] || tree.references[r].write
 	}
 	for node, is_written in written {

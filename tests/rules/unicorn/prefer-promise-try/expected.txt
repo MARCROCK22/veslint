@@ -61,7 +61,12 @@ tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:14:24	unicorn/prefer-
 tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:15:33	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
 tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:16:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
 tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:17:3	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
-tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:18:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:18:4	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:19:11	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:20:12	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:20:65	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:21:28	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:22:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
 tests/rules/unicorn/prefer-promise-try/vue/cases.vue:7:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
 tests/rules/unicorn/prefer-promise-try/vue/cases.vue:8:30	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
 tests/rules/unicorn/prefer-promise-try/vue/cases.vue:12:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.
