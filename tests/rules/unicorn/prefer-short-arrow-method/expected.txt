@@ -18,6 +18,7 @@ tests/rules/unicorn/prefer-short-arrow-method/cases.ts:54:2	unicorn/prefer-short
 tests/rules/unicorn/prefer-short-arrow-method/cases.ts:57:2	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
 tests/rules/unicorn/prefer-short-arrow-method/cases.ts:60:2	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
 tests/rules/unicorn/prefer-short-arrow-method/cases.ts:64:27	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
+tests/rules/unicorn/prefer-short-arrow-method/cases.ts:124:48	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
 tests/rules/unicorn/prefer-short-arrow-method/consistent/cases.ts:3:2	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
 tests/rules/unicorn/prefer-short-arrow-method/consistent/cases.ts:11:2	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
 tests/rules/unicorn/prefer-short-arrow-method/consistent/cases.ts:12:12	unicorn/prefer-short-arrow-method	prefer-short-arrow-method	Prefer an arrow function property over a method with a single return.
