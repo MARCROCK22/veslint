@@ -655,6 +655,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		no_undef { nundef_options(options)! }
 		no_unneeded_ternary { nunt_options(options)! }
 		no_void { nvoid_options(options)! }
+		require_unicode_regexp { rur_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

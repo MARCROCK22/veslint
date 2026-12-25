@@ -1508,6 +1508,8 @@ pub const no_undef_init = 'no-undef-init'
 pub const no_undefined = 'no-undefined'
 pub const no_unneeded_ternary = 'no-unneeded-ternary'
 pub const no_void = 'no-void'
+pub const prefer_named_capture_group = 'prefer-named-capture-group'
+pub const require_unicode_regexp = 'require-unicode-regexp'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2013,7 +2015,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
 	unicorn_require_text_decoder_streaming, no_eval, no_multi_assign, no_nested_ternary,
 	no_param_reassign, no_plusplus, no_ternary, no_undef, no_undef_init, no_undefined,
-	no_unneeded_ternary, no_void]
+	no_unneeded_ternary, no_void, prefer_named_capture_group, require_unicode_regexp]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2419,7 +2421,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
 	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, no_eval,
 	no_multi_assign, no_nested_ternary, no_param_reassign, no_plusplus, no_ternary, no_undef,
-	no_undef_init, no_undefined, no_unneeded_ternary, no_void]
+	no_undef_init, no_undefined, no_unneeded_ternary, no_void, prefer_named_capture_group,
+	require_unicode_regexp]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3935,6 +3938,8 @@ pub const default_options = {
 	no_undefined:                                           '[]'
 	no_unneeded_ternary:                                    '[{"defaultAssignment": true}]'
 	no_void:                                                '[{"allowAsStatement": false}]'
+	prefer_named_capture_group:                             '[]'
+	require_unicode_regexp:                                 '[{}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5660,6 +5665,8 @@ pub fn message(rule string, finding Finding) string {
 		no_undefined { nund_messages }
 		no_unneeded_ternary { nunt_messages }
 		no_void { nvoid_messages }
+		prefer_named_capture_group { pncg_messages }
+		require_unicode_regexp { rur_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10480,6 +10487,12 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		no_void {
 			return c.lint_no_void(root, abs_path, mut stats)!
+		}
+		prefer_named_capture_group {
+			return c.lint_prefer_named_capture_group(root, abs_path, mut stats)!
+		}
+		require_unicode_regexp {
+			return c.lint_require_unicode_regexp(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

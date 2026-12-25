@@ -1,0 +1,91 @@
+tests/rules/require-unicode-regexp/cases.ts:3:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	75	75	u	end	3	4
+tests/rules/require-unicode-regexp/cases.ts:4:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	82	82	u	end	4	6
+tests/rules/require-unicode-regexp/cases.ts:5:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	88	88	u	end	5	5
+tests/rules/require-unicode-regexp/cases.ts:6:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	93	93	u	end	6	4
+tests/rules/require-unicode-regexp/cases.ts:7:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	119	119	, "u"	end	7	16
+tests/rules/require-unicode-regexp/cases.ts:8:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	137	137	 "u",	end	8	17
+tests/rules/require-unicode-regexp/cases.ts:9:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	155	155	 "u",	end	9	18
+tests/rules/require-unicode-regexp/cases.ts:10:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	173	173	, "u"	end	10	30
+tests/rules/require-unicode-regexp/cases.ts:11:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	200	200	, "u"	end	11	12
+tests/rules/require-unicode-regexp/cases.ts:12:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	215	215	, "u"	end	12	14
+tests/rules/require-unicode-regexp/cases.ts:13:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	234	237	'gu'	end	13	21
+tests/rules/require-unicode-regexp/cases.ts:14:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	256	259	"gu"	end	14	21
+tests/rules/require-unicode-regexp/cases.ts:15:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	278	280	'u'	end	15	20
+tests/rules/require-unicode-regexp/cases.ts:16:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	299	302	`gu`	end	16	21
+tests/rules/require-unicode-regexp/cases.ts:17:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	321	330	`${'g'}iu`	end	17	27
+tests/rules/require-unicode-regexp/cases.ts:18:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	349	355	'\\x67u'	end	18	24
+tests/rules/require-unicode-regexp/cases.ts:19:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	383	383	, "u"	end	19	27
+tests/rules/require-unicode-regexp/cases.ts:20:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	400	400	, "u"	end	20	16
+tests/rules/require-unicode-regexp/cases.ts:21:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	417	417	, "u"	end	21	16
+tests/rules/require-unicode-regexp/cases.ts:21:12	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	417	417	u	end	21	15
+tests/rules/require-unicode-regexp/cases.ts:22:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	439	442	'gu'	end	22	25
+tests/rules/require-unicode-regexp/cases.ts:23:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	468	468	, "u"	end	23	24
+tests/rules/require-unicode-regexp/cases.ts:25:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	512	512	, "u"	end	25	21
+tests/rules/require-unicode-regexp/cases.ts:27:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	27	5
+tests/rules/require-unicode-regexp/cases.ts:28:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	28	5
+tests/rules/require-unicode-regexp/cases.ts:29:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	29	9
+tests/rules/require-unicode-regexp/cases.ts:30:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	30	18
+tests/rules/require-unicode-regexp/cases.ts:31:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	31	14
+tests/rules/require-unicode-regexp/cases.ts:32:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	32	11
+tests/rules/require-unicode-regexp/cases.ts:33:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	33	13
+tests/rules/require-unicode-regexp/cases.ts:34:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	34	19
+tests/rules/require-unicode-regexp/cases.ts:35:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	35	31
+tests/rules/require-unicode-regexp/cases.ts:36:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	36	26
+tests/rules/require-unicode-regexp/cases.ts:37:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	37	22
+tests/rules/require-unicode-regexp/cases.ts:38:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	38	27
+tests/rules/require-unicode-regexp/cases.ts:40:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	40	31
+tests/rules/require-unicode-regexp/cases.ts:45:3	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	45	20
+tests/rules/require-unicode-regexp/require-u/cases.ts:1:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	3	3	u	end	1	4
+tests/rules/require-unicode-regexp/require-u/cases.ts:2:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	9	9	u	end	2	5
+tests/rules/require-unicode-regexp/require-u/cases.ts:4:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	17	21	/a/u	end	4	5
+tests/rules/require-unicode-regexp/require-u/cases.ts:6:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	30	35	/a/ui	end	6	6
+tests/rules/require-unicode-regexp/require-u/cases.ts:8:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	46	53	/v\\/u/u	end	8	8
+tests/rules/require-unicode-regexp/require-u/cases.ts:10:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	10	10
+tests/rules/require-unicode-regexp/require-u/cases.ts:11:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	11	17
+tests/rules/require-unicode-regexp/require-u/cases.ts:13:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	13	6
+tests/rules/require-unicode-regexp/require-u/cases.ts:14:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	124	124	, "u"	end	14	16
+tests/rules/require-unicode-regexp/require-u/cases.ts:15:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	142	142	 "u",	end	15	17
+tests/rules/require-unicode-regexp/require-u/cases.ts:16:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	161	163	'u'	end	16	20
+tests/rules/require-unicode-regexp/require-u/cases.ts:17:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	182	185	'gu'	end	17	21
+tests/rules/require-unicode-regexp/require-u/cases.ts:19:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	226	229	'u'	end	19	21
+tests/rules/require-unicode-regexp/require-u/cases.ts:21:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	271	275	"ug"	end	21	22
+tests/rules/require-unicode-regexp/require-u/cases.ts:23:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	316	320	`gu`	end	23	22
+tests/rules/require-unicode-regexp/require-u/cases.ts:25:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	25	24
+tests/rules/require-unicode-regexp/require-u/cases.ts:26:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	391	399	'\\u0067u'	end	26	26
+tests/rules/require-unicode-regexp/require-u/cases.ts:27:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	27	26
+tests/rules/require-unicode-regexp/require-u/cases.ts:29:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	29	26
+tests/rules/require-unicode-regexp/require-u/cases.ts:31:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	end	31	27
+tests/rules/require-unicode-regexp/require-u/cases.ts:33:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	585	588	'u'	end	33	23
+tests/rules/require-unicode-regexp/require-u/cases.ts:34:1	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	608	611	'gu'	end	34	22
+tests/rules/require-unicode-regexp/require-v/cases.ts:1:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	3	3	v	end	1	4
+tests/rules/require-unicode-regexp/require-v/cases.ts:2:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	9	9	v	end	2	5
+tests/rules/require-unicode-regexp/require-v/cases.ts:3:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	11	15	/a/v	end	3	5
+tests/rules/require-unicode-regexp/require-v/cases.ts:5:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	23	28	/a/gv	end	5	6
+tests/rules/require-unicode-regexp/require-v/cases.ts:7:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	37	44	/v\\/u/v	end	7	8
+tests/rules/require-unicode-regexp/require-v/cases.ts:9:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	9	10
+tests/rules/require-unicode-regexp/require-v/cases.ts:12:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	12	7
+tests/rules/require-unicode-regexp/require-v/cases.ts:13:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	13	6
+tests/rules/require-unicode-regexp/require-v/cases.ts:14:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	124	124	, "v"	end	14	16
+tests/rules/require-unicode-regexp/require-v/cases.ts:15:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	142	142	 "v",	end	15	17
+tests/rules/require-unicode-regexp/require-v/cases.ts:16:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	161	163	'v'	end	16	20
+tests/rules/require-unicode-regexp/require-v/cases.ts:17:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	182	185	'gv'	end	17	21
+tests/rules/require-unicode-regexp/require-v/cases.ts:18:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	204	207	'v'	end	18	21
+tests/rules/require-unicode-regexp/require-v/cases.ts:20:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	248	252	'gv'	end	20	22
+tests/rules/require-unicode-regexp/require-v/cases.ts:22:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	294	297	`v`	end	22	21
+tests/rules/require-unicode-regexp/require-v/cases.ts:24:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	24	26
+tests/rules/require-unicode-regexp/require-v/cases.ts:26:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	391	399	'\\u0067v'	end	26	26
+tests/rules/require-unicode-regexp/require-v/cases.ts:28:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	28	26
+tests/rules/require-unicode-regexp/require-v/cases.ts:30:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	30	31
+tests/rules/require-unicode-regexp/require-v/cases.ts:32:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	end	32	23
+tests/rules/require-unicode-regexp/require-v/cases.ts:34:1	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	608	611	'gv'	end	34	22
+tests/rules/require-unicode-regexp/require-v/cases.ts:34:12	require-unicode-regexp	requireVFlag	Use the 'v' flag.	suggestion	addVFlag	Add the 'v' flag.	602	606	/a/v	end	34	16
+tests/rules/require-unicode-regexp/svelte/cases.svelte:2:13	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	34	34	u	end	2	16
+tests/rules/require-unicode-regexp/svelte/cases.svelte:3:13	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	62	62	, "u"	end	3	28
+tests/rules/require-unicode-regexp/svelte/cases.svelte:5:23	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	100	100	u	end	5	26
+tests/rules/require-unicode-regexp/svelte/cases.svelte:5:41	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	119	119	u	end	5	45
+tests/rules/require-unicode-regexp/svelte/cases.svelte:5:62	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	150	150	, "u"	end	5	77
+tests/rules/require-unicode-regexp/svelte/cases.svelte:5:79	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	165	168	`gu`	end	5	95
+tests/rules/require-unicode-regexp/svelte/cases.svelte:5:97	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	186	186	 "u",	end	5	114
+tests/rules/require-unicode-regexp/vue/cases.vue:2:23	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	44	44	u	end	2	26
+tests/rules/require-unicode-regexp/vue/cases.vue:5:11	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	105	105	, "u"	end	5	26
+tests/rules/require-unicode-regexp/vue/cases.vue:6:11	require-unicode-regexp	requireUFlag	Use the 'u' flag.	suggestion	addUFlag	Add the 'u' flag.	134	137	'gu'	end	6	31
