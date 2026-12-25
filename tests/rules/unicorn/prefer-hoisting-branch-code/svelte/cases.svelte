@@ -30,3 +30,40 @@
 </script>
 
 <button onclick={() => { if (value) { read(); shared++; } else { read(); shared--; } }}>{read()}</button>
+<!-- ñ 😀: the indentation is that of the file's line, not of the expression -->
+<button
+	onclick={() => {
+		if (value) {
+			String(
+				read(),
+			);
+			shared++;
+		} else {
+			String(
+				read(),
+			);
+			shared--;
+		}
+	}}>a</button>
+{#if value}
+	<button onclick={() => {
+		if (value) {
+			shared++;
+			String(
+				read(),
+			);
+		} else {
+			shared--;
+			String(
+				read(),
+			);
+		}
+	}}>b</button>
+	<button onclick={() => { if (value) {
+		read();
+		shared++;
+	} else {
+		read();
+		shared--;
+	} }}>c</button>
+{/if}
