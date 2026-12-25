@@ -14,27 +14,27 @@ locked/a.ts:10:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises m
 locked/a.ts:11:3	eslint	warning	'// eslint-disable-next-line @typescript-eslint/no-array-delete' has no effect because you have 'noInlineConfig' setting in your config.	end	11	65	warning
 locked/a.ts:12:3	@typescript-eslint/await-thenable	await	Unexpected `await` of a non-Promise (non-"Thenable") value.	suggestion	removeAwait	Remove unnecessary `await`.	328	334		end	12	10	warning
 locked/a.ts:13:3	eslint	warning	'// eslint-disable-next-line' has no effect because you have 'noInlineConfig' setting in your config.	end	13	30	warning
-neighbours/a.ts:6:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	359	400		warning
-neighbours/a.ts:8:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	450	491		warning
-neighbours/a.ts:16:3	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found for 'no-console').	fix	857	887	 	warning
-neighbours/a.ts:20:3	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found for 'no-debugger' or '@typescript-eslint/no-floating-promises').	fix	975	1047	 	warning
-neighbours/a.ts:23:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/await-thenable').	fix	1198	1259	 	warning
-neighbours/a.ts:25:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-alert').	fix	1273	1309	 	warning
-neighbours/a.ts:27:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-alert').	fix	1352	1362		warning
-neighbours/a.ts:29:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-alert').	fix	1409	1438	 	warning
+neighbours/a.ts:6:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	372	413		warning
+neighbours/a.ts:8:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	456	497		warning
+neighbours/a.ts:16:3	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found for 'no-extra-semi').	fix	863	896	 	warning
+neighbours/a.ts:20:3	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found for 'no-debugger' or '@typescript-eslint/no-floating-promises').	fix	983	1055	 	warning
+neighbours/a.ts:23:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/await-thenable').	fix	1206	1267	 	warning
+neighbours/a.ts:25:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-multi-spaces').	fix	1281	1324	 	warning
+neighbours/a.ts:27:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-multi-spaces').	fix	1366	1383		warning
+neighbours/a.ts:29:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-multi-spaces').	fix	1430	1466	 	warning
 neighbours/a.ts:33:3	not-a/plugin-rule	error	Definition for rule 'not-a/plugin-rule' was not found.	end	33	89
 neighbours/a.ts:35:3	not-a/plugin-rule	error	Definition for rule 'not-a/plugin-rule' was not found.	end	35	40
 neighbours/b.ts:4:1	not-a/plugin-rule	error	Definition for rule 'not-a/plugin-rule' was not found.	end	4	40
-neighbours/b.ts:7:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-debugger').	fix	321	360	 	warning
-neighbours/b.ts:8:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	363	363	void 	suggestion	floatingFixAwait	Add await operator.	363	363	await 	end	8	5
-neighbours/b.ts:9:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console').	fix	396	408		warning
-neighbours/b.ts:11:3	eslint	warning	Unused eslint-disable directive (no problems were reported).	fix	455	482	 	warning
-neighbours/b.ts:15:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console' or 'no-debugger').	fix	530	574	 	warning
-neighbours/c.ts:10:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	389	430		warning
-other/a.ts:9:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/await-thenable' or 'no-alert').	fix	400	471	 	warning
-other/a.ts:10:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	474	474	void 	suggestion	floatingFixAwait	Add await operator.	474	474	await 	end	10	5
+neighbours/b.ts:7:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-debugger').	fix	324	363	 	warning
+neighbours/b.ts:8:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	366	366	void 	suggestion	floatingFixAwait	Add await operator.	366	366	await 	end	8	5
+neighbours/b.ts:9:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-extra-semi').	fix	399	414		warning
+neighbours/b.ts:11:3	eslint	warning	Unused eslint-disable directive (no problems were reported).	fix	461	488	 	warning
+neighbours/b.ts:15:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-extra-semi' or 'no-debugger').	fix	536	583	 	warning
+neighbours/c.ts:10:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	415	456		warning
+other/a.ts:9:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/await-thenable' or 'no-multi-spaces').	fix	383	461	 	warning
+other/a.ts:10:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	464	464	void 	suggestion	floatingFixAwait	Add await operator.	464	464	await 	end	10	5
 other/a.ts:11:3	not-a/plugin-rule	error	Definition for rule 'not-a/plugin-rule' was not found.	end	11	48
-other/a.ts:12:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	527	527	void 	suggestion	floatingFixAwait	Add await operator.	527	527	await 	end	12	5
+other/a.ts:12:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	517	517	void 	suggestion	floatingFixAwait	Add await operator.	517	517	await 	end	12	5
 program-dir/project/a.ts:10:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	494	494	void 	suggestion	floatingFixAwait	Add await operator.	494	494	await 	end	10	22
 program-dir/service/a.ts:10:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	491	491	void 	suggestion	floatingFixAwait	Add await operator.	491	491	await 	end	10	22
 quiet/a.ts:7:3	@typescript-eslint/await-thenable	await	Unexpected `await` of a non-Promise (non-"Thenable") value.	suggestion	removeAwait	Remove unnecessary `await`.	159	165		end	7	10	warning
