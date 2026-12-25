@@ -13,6 +13,9 @@ const nid_messages = {
 struct NidOptions {
 	both     bool
 	disallow bool // blockScopedFunctions: "disallow"
+	// script_in_program: the statements of a .svelte file's script are the Program's for the rule
+	// (svelte/no-inner-declarations); for ESLint's own their parent is the SvelteScriptElement.
+	script_in_program bool
 }
 
 fn nid_options(options []json2.Any) !NidOptions {
@@ -80,8 +83,8 @@ fn (mut c Checker) nid_lint(root C.vt_node, o NidOptions, mut stats Stats) ![]Fi
 				}
 			}
 		}
-		// The parent of a statement of a .svelte file's script is its SvelteScriptElement.
-		if nid_valid_parent(parent) && !(c.is_svelte() && node_kind(parent) == 'program') {
+		if nid_valid_parent(parent)
+			&& (o.script_in_program || !c.is_svelte() || node_kind(parent) != 'program') {
 			continue
 		}
 		findings << Finding{
