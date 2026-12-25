@@ -29,9 +29,9 @@ struct RjsoOptions {
 	no_alphabetical bool
 	reserved_first  bool
 	reserved        []string
-	locale          string // of localeCompare, '' for the one of the system
+	locale          string              // of localeCompare, '' for the one of the system
 	collator        &collation.Collator // the one of the locale
-	error_id        string // of a list of reserved props that is not valid
+	error_id        string              // of a list of reserved props that is not valid
 	unreserved      string
 }
 

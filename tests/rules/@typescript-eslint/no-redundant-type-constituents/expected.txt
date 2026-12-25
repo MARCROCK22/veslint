@@ -71,3 +71,6 @@ tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:97:47	@ty
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:97:107	@typescript-eslint/no-redundant-type-constituents	overridden	'[string]' is overridden by other types in this union type.
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:98:70	@typescript-eslint/no-redundant-type-constituents	overridden	'[]' is overridden by other types in this union type.
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:98:86	@typescript-eslint/no-redundant-type-constituents	overridden	'[string]' is overridden by other types in this union type.
+tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:104:30	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"\\ud83d" is overridden by string in this union type.
+tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:105:21	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"\\ude00\\n\\"\\\\" is overridden by string in this union type.
+tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:105:46	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"a😀\\u0001" is overridden by string in this union type.
