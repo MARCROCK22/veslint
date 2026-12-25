@@ -80,7 +80,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Lint TypeScript and Vue files with veslint."
+          "description": "Lint TypeScript, Vue, Svelte and CSS files with veslint."
         },
         "veslint.path": {
           "type": "string",

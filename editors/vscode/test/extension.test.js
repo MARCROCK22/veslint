@@ -290,7 +290,8 @@ test('a CSS file: its problems, the comment that disables one, and its text whil
   await state.commands['veslint.lintOpenFiles']();
   const shown = state.diagnostics.get(document.uri.toString());
   assert.deepEqual(shown.map(diagnostic => [diagnostic.code.value, diagnostic.range.start.line, diagnostic.range.start.character]), [['css/no-important', 0, 15]]);
-  assert.equal(state.diagnostics.get(typescript.uri.toString()).length, 1);
+  const others = state.diagnostics.get(typescript.uri.toString());
+  assert.deepEqual(others.map(diagnostic => diagnostic.range.start.line), [0, 1]);
   const actions = state.provider.provideCodeActions(document, shown[0].range, { diagnostics: [shown[0]] });
   assert.equal(actions.at(-2).title, 'Disable css/no-important for this line');
   assert.equal(actions.at(-2).edit.edits[0].text, '/* eslint-disable-next-line css/no-important */\n');
