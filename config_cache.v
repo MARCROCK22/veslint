@@ -19,13 +19,17 @@ import tsgo
 // - in the entry: every file the resolution read (the configuration, the modules it imported,
 //   ESLint and the plugins, and what was read through fs, such as a .gitignore) and bun itself,
 //   each with its size, times and inode, and the small ones of the project with the hash of their
-//   content (file_stamp); the environment variables it read, with their values; and with lookup,
-//   the closest eslint.config.* of the directory of each file (a new one in a subdirectory changes
-//   which applies);
+//   content (file_stamp); the paths it only asked for, with what is there (a file, a directory or
+//   nothing), as the modules it looked for and did not find, and the directories it listed, with the
+//   names in them (input_stamp); the environment variables it read, with their values; and with
+//   lookup, the closest eslint.config.* of the directory of each file (a new one in a subdirectory
+//   changes which applies);
 // - when the configuration has a language that is not JavaScript's, the .css files of the directories
 //   to lint, which are resolved after the files (css_files.v).
 //
-// A resolution ESLint rejects is not saved. VESLINT_CONFIG_CACHE=0 turns the cache off.
+// A resolution ESLint rejects is not saved, nor one that ran a command or whose configuration asked for
+// the date or a random number, which may be another the next time. VESLINT_CONFIG_CACHE=0 turns the
+// cache off.
 //
 // ESLint resolves each file on its own, so the resolution of some files is in a resolution of more
 // files with the same configuration, mode, directory and VESLINT_ESLINT_DIR (the part of the key
@@ -33,8 +37,11 @@ import tsgo
 // takes it out of the entry of a run of the command line on the project (subset_resolution), with
 // what the resolver tells of each file (what it adds to `pluginRules`, `typescriptEslint` and
 // `ruleDefaults`), instead of starting bun.
+//
+// An entry is the JSON object of all that in a line and, in the next one, that of the rules of the
+// plugins that veslint does not have (Resolution.absent_rules), as it is: hardly any lint reads it.
 
-const config_cache_entry_version = 2
+const config_cache_entry_version = 3
 
 // Entries not used for this long are removed when another one is written.
 const config_cache_max_age = 30 * 24 * time.hour
@@ -73,6 +80,7 @@ struct DecodedEntry {
 // has them, so that a check stats the file and compares numbers.
 struct InputStamp {
 	path   string
+	kind   InputKind
 	stamp  string
 	parsed bool // size, mtime, ctime and inode are those of `stamp`
 	size   u64
@@ -83,14 +91,14 @@ struct InputStamp {
 }
 
 struct MemoizedResolution {
-	resolved string
+	resolved Resolution
 	source   string // the entry it came from: of these files, or of more (reuse)
 	used     i64    // when `source` was last marked as used (touch_entry)
 }
 
 @[heap]
 struct MemoizedConfig {
-	resolved string
+	resolved Resolution
 	loaded   LoadedConfig
 }
 
@@ -110,8 +118,9 @@ fn decoded_entry(entry map[string]json2.Any) &DecodedEntry {
 			}
 			path := (input['path'] or { json2.Any('') }).str()
 			stamp := (input['stamp'] or { json2.Any('') }).str()
+			kind := input_kind(input)
 			parts := stamp.split(':')
-			if parts.len == 4 || parts.len == 5 {
+			if kind == .file && parts.len in [4, 5] {
 				inputs << InputStamp{
 					path:   path
 					stamp:  stamp
@@ -125,6 +134,7 @@ fn decoded_entry(entry map[string]json2.Any) &DecodedEntry {
 			} else {
 				inputs << InputStamp{
 					path:  path
+					kind:  kind
 					stamp: stamp
 				}
 			}
@@ -145,7 +155,7 @@ fn (d &DecodedEntry) valid(files []string, lookup bool) bool {
 	}
 	for input in d.inputs {
 		if !input.parsed {
-			if file_stamp(input.path) != input.stamp {
+			if !same_input(input.path, input.kind, input.stamp) {
 				return false
 			}
 			continue
@@ -167,7 +177,7 @@ fn (d &DecodedEntry) valid(files []string, lookup bool) bool {
 }
 
 // keep remembers the resolution of the entry `entry_path` out of `source`.
-fn (mut m ResolutionMemo) keep(entry_path string, resolved string, source string, entry map[string]json2.Any) {
+fn (mut m ResolutionMemo) keep(entry_path string, resolved Resolution, source string, entry map[string]json2.Any) {
 	if m.entries.len >= memo_resolutions {
 		m.entries = map[string]MemoizedResolution{}
 		m.sources = map[string]&DecodedEntry{}
@@ -200,7 +210,7 @@ fn entry_key(config_path string, files []string, lookup bool) string {
 
 // loaded_config is the configuration loaded from `resolved` for `files` (as given) of the
 // configuration `path` (as given), when the memo has it.
-fn (m &ResolutionMemo) loaded_config(resolved string, path string, files []string) ?LoadedConfig {
+fn (m &ResolutionMemo) loaded_config(resolved Resolution, path string, files []string) ?LoadedConfig {
 	kept := m.loaded['${path}\0${files.join('\0')}'] or { return none }
 	if kept.resolved != resolved {
 		return none
@@ -208,7 +218,7 @@ fn (m &ResolutionMemo) loaded_config(resolved string, path string, files []strin
 	return kept.loaded
 }
 
-fn (mut m ResolutionMemo) keep_loaded(resolved string, path string, files []string, loaded LoadedConfig) {
+fn (mut m ResolutionMemo) keep_loaded(resolved Resolution, path string, files []string, loaded LoadedConfig) {
 	if m.loaded.len >= memo_resolutions {
 		m.loaded = map[string]&MemoizedConfig{}
 	}
@@ -226,7 +236,7 @@ fn config_entry_path(dir string, base string, config_path string, files []string
 // resolve_cached is resolve_with_bun through the cache; with `reuse` (and without lookup), out of
 // the entry of more files when there is no entry of these files. With a `memo`, out of a
 // resolution it keeps while it is valid. `others` are load_config_with's.
-fn resolve_cached(config_path string, files []string, others []string, lookup bool, reuse bool, mut memo ResolutionMemo) !string {
+fn resolve_cached(config_path string, files []string, others []string, lookup bool, reuse bool, mut memo ResolutionMemo) !Resolution {
 	if os.getenv('VESLINT_CONFIG_CACHE') == '0' {
 		return resolve_with_bun(config_path, files, others, lookup)
 	}
@@ -250,12 +260,13 @@ fn resolve_cached(config_path string, files []string, others []string, lookup bo
 		memo.paths = map[string]string{}
 	}
 	memo.paths[request_key] = entry_path
-	if entry := read_entry(entry_path) {
+	if entry, absent_rules := read_entry(entry_path) {
 		if entry_valid(entry, files, others, lookup) && (reuse || others_valid(entry, others)) {
-			if resolved := entry['resolved'] {
+			if text := entry['resolved'] {
+				resolved := Resolution{text.str(), absent_rules}
 				touch_entry(entry_path)
-				memo.keep(entry_path, resolved.str(), entry_path, entry)
-				return resolved.str()
+				memo.keep(entry_path, resolved, entry_path, entry)
+				return resolved
 			}
 		}
 	}
@@ -271,7 +282,14 @@ fn resolve_cached(config_path string, files []string, others []string, lookup bo
 	}
 	resolved := resolve_with_bun_inputs(config_path, files, others, lookup, inputs_path)!
 	inputs := os.read_file(inputs_path) or { return resolved }
-	save_resolution(dir, entry_path, files, others, lookup, resolved, inputs)
+	entry, lasting := resolution_entry(files, others, lookup, resolved, inputs) or { return resolved }
+	if lasting {
+		save_resolution(dir, entry_path, entry, resolved)
+	} else if reuse {
+		// A process that resolves again and again does not ask for the date or run the command each
+		// time: until something it did read changes, the answer is the one it has.
+		memo.keep(entry_path, resolved, entry_path, entry)
+	}
 	return resolved
 }
 
@@ -321,10 +339,11 @@ fn config_cache_parts(config_path string, lookup bool) []string {
 	]
 }
 
-// read_entry is the object of an entry of this version of the cache.
-fn read_entry(entry_path string) ?map[string]json2.Any {
-	text := os.read_file(entry_path) or { return none }
-	root := json2.decode[json2.Any](text) or { return none }
+// read_entry is an entry of this version of the cache: its object, and its text of the rules veslint
+// does not have.
+fn read_entry(entry_path string) ?(map[string]json2.Any, string) {
+	saved := split_resolution(os.read_file(entry_path) or { return none })
+	root := json2.decode[json2.Any](saved.text) or { return none }
 	if root !is map[string]json2.Any {
 		return none
 	}
@@ -332,7 +351,7 @@ fn read_entry(entry_path string) ?map[string]json2.Any {
 	if (entry['version'] or { return none }).int() != config_cache_entry_version {
 		return none
 	}
-	return entry
+	return entry, saved.absent_rules
 }
 
 // entry_valid: nothing the resolution of the entry came from changed (for `files` and `others`, with
@@ -341,7 +360,7 @@ fn entry_valid(entry map[string]json2.Any, files []string, others []string, look
 	for item in (entry['inputs'] or { return false }).as_array() {
 		input := item.as_map()
 		path := (input['path'] or { return false }).str()
-		if file_stamp(path) != (input['stamp'] or { return false }).str() {
+		if !same_input(path, input_kind(input), (input['stamp'] or { return false }).str()) {
 			return false
 		}
 	}
@@ -400,7 +419,7 @@ fn entry_environment_valid(entry map[string]json2.Any, files []string, others []
 // What it gives is what bun would print for them: the configurations of the files in the order
 // they first come, the files in their order, and of `pluginRules` and `ruleDefaults` the ones the
 // files add, in the order of the entry (the order bun sorts them in).
-fn subset_resolution(dir string, base string, files []string) ?(string, string, map[string]json2.Any) {
+fn subset_resolution(dir string, base string, files []string) ?(Resolution, string, map[string]json2.Any) {
 	prefix := 'config-${base}-'
 	mut names := (os.ls(dir) or { return none }).filter(it.starts_with(prefix)
 		&& it.ends_with('.json'))
@@ -420,7 +439,7 @@ fn subset_resolution(dir string, base string, files []string) ?(string, string, 
 	})
 	for name in names {
 		path := os.join_path(dir, name)
-		entry := read_entry(path) or { continue }
+		entry, absent_rules := read_entry(path) or { continue }
 		listed := (entry['files'] or { continue }).as_array().map(it.str())
 		mut index := map[string]int{}
 		for i, file in listed {
@@ -433,7 +452,7 @@ fn subset_resolution(dir string, base string, files []string) ?(string, string, 
 		}
 		resolved := compose_resolution(entry, index, files) or { continue }
 		touch_entry(path)
-		return resolved, path, entry
+		return Resolution{resolved, absent_rules}, path, entry
 	}
 	return none
 }
@@ -484,9 +503,6 @@ fn compose_resolution(entry map[string]json2.Any, index map[string]int, files []
 		if runes := fields['svelteConfigRunes'] {
 			out += ',"svelteConfigRunes":${text[runes.value.start..runes.value.end]}'
 		}
-		if default_project := fields['defaultProject'] {
-			out += ',"defaultProject":${text[default_project.value.start..default_project.value.end]}'
-		}
 		entries << out + '}'
 		p := file_parts[i]
 		if p < 0 || p >= parts.len {
@@ -533,57 +549,85 @@ fn compose_resolution(entry map[string]json2.Any, index map[string]int, files []
 	return out + '}'
 }
 
-// save_resolution writes the entry of a resolution, with what the resolver says it read, unless
-// ESLint rejected the configuration. A failure to write it is not an error: the cache only makes
-// the next run faster.
-fn save_resolution(dir string, entry_path string, files []string, others []string, lookup bool, resolved string, inputs_text string) {
-	parsed := json2.decode[json2.Any](resolved) or { return }
+// resolution_entry is the entry of a resolution, with what the resolver says it depends on; none when
+// ESLint rejected the configuration. The second result is false when it depends on something no file
+// tells (a command, the date…): it cannot be saved.
+fn resolution_entry(files []string, others []string, lookup bool, resolved Resolution, inputs_text string) ?(map[string]json2.Any, bool) {
+	parsed := json2.decode[json2.Any](resolved.text) or { return none }
 	if parsed !is map[string]json2.Any || 'error' in parsed.as_map() {
-		return
+		return none
 	}
-	inputs := json2.decode[json2.Any](inputs_text) or { return }
-	if inputs !is map[string]json2.Any {
-		return
+	given := json2.decode[json2.Any](inputs_text) or { return none }
+	if given !is map[string]json2.Any {
+		return none
 	}
-	mut read := (inputs.as_map()['files'] or { json2.Any([]json2.Any{}) }).as_array().map(it.str())
-	if bun := os.find_abs_path_of_executable('bun') {
-		read << os.real_path(bun)
-	}
+	inputs := given.as_map()
 	mut stamps := []json2.Any{}
-	for path in read {
-		stamp := file_stamp(path)
-		if stamp == '' {
-			continue
+	mut read := map[string]bool{}
+	kinds := {
+		'files':       InputKind.file
+		'looked':      InputKind.presence
+		'listed':      InputKind.listing
+		'projectDirs': InputKind.projects
+	}
+	for name, kind in kinds {
+		mut paths := (inputs[name] or { json2.Any([]json2.Any{}) }).as_array().map(it.str())
+		if kind == .file {
+			if bun := os.find_abs_path_of_executable('bun') {
+				paths << os.real_path(bun)
+			}
 		}
-		stamps << json2.Any({
-			'path':  json2.Any(path)
-			'stamp': json2.Any(stamp)
-		})
+		for path in paths {
+			if kind == .file {
+				read[path] = true
+			} else if kind == .presence && path in read {
+				continue
+			}
+			mut stamp := {
+				'path':  json2.Any(path)
+				'stamp': json2.Any(input_stamp(path, kind))
+			}
+			if kind != .file {
+				stamp['kind'] = json2.Any(kind.str())
+			}
+			stamps << json2.Any(stamp)
+		}
 	}
 	mut entry := map[string]json2.Any{}
 	entry['version'] = json2.Any(config_cache_entry_version)
 	entry['inputs'] = json2.Any(stamps)
-	entry['env'] = inputs.as_map()['env'] or { json2.Any(map[string]json2.Any{}) }
+	entry['env'] = inputs['env'] or { json2.Any(map[string]json2.Any{}) }
 	// What subset_resolution needs to take some of the files out of this resolution.
 	mut listed := files.map(json2.Any(it))
-	if found := inputs.as_map()['others'] {
+	if found := inputs['others'] {
 		// The ones of `others` that are in the resolution, after the files.
 		listed << found.as_array()
 		entry['others'] = json2.Any(others_key(others))
 	}
 	entry['files'] = json2.Any(listed)
-	entry['parts'] = inputs.as_map()['parts'] or { json2.Any([]json2.Any{}) }
-	entry['file_parts'] = inputs.as_map()['fileParts'] or { json2.Any([]json2.Any{}) }
+	entry['parts'] = inputs['parts'] or { json2.Any([]json2.Any{}) }
+	entry['file_parts'] = inputs['fileParts'] or { json2.Any([]json2.Any{}) }
 	if lookup {
 		entry['lookups'] = json2.Any(config_lookups(files, others))
 	}
-	entry['resolved'] = json2.Any(resolved)
+	entry['resolved'] = json2.Any(resolved.text)
+	return entry, !(inputs['changing'] or { json2.Any(false) }).bool()
+}
+
+// save_resolution writes the entry of a resolution. A failure to write it is not an error: the cache
+// only makes the next run faster.
+fn save_resolution(dir string, entry_path string, entry map[string]json2.Any, resolved Resolution) {
 	os.mkdir_all(dir) or { return }
 	prune_config_cache(dir)
 	// Written whole, then renamed: a run that reads it at the same time sees the old entry or the
 	// new one.
 	partial := '${entry_path}.${os.getpid()}.tmp'
-	os.write_file(partial, json2.encode(json2.Any(entry))) or { return }
+	text := json2.encode(json2.Any(entry))
+	os.write_file(partial, if resolved.absent_rules == '' {
+		text
+	} else {
+		'${text}\n${resolved.absent_rules}'
+	}) or { return }
 	os.mv(partial, entry_path) or { os.rm(partial) or {} }
 }
 
@@ -752,6 +796,79 @@ fn file_stamp(path string) string {
 		stamp += ':' + sha256.hexhash(content)
 	}
 	return stamp
+}
+
+// InputKind is what the resolution did with a path it depends on.
+enum InputKind {
+	file     // read it, or took its stat
+	presence // asked whether it is there
+	listing  // listed the directory
+	projects // listed it for a glob of `parserOptions.project`
+}
+
+// input_kind is the kind of an input of an entry.
+fn input_kind(input map[string]json2.Any) InputKind {
+	return match (input['kind'] or { return .file }).str() {
+		'presence' { .presence }
+		'listing' { .listing }
+		'projects' { .projects }
+		else { .file }
+	}
+}
+
+// input_stamp tells what a resolution found at a path apart from anything else there: `-` for nothing,
+// `d` for a directory that was not listed, `f` for a file that was not read (or that is one of the
+// kernel's) and file_stamp for one that was; and for a directory listed, its times and its inode, as they
+// change with the names in it, and the hash of these (listing_names), as they change without them too. A
+// listing not older than this second has no time: a name added in the same one would not be seen.
+fn input_stamp(path string, kind InputKind) string {
+	info := os.stat(path) or { return '-' }
+	directory := info.get_filetype() == .directory
+	match kind {
+		.file {
+			// The times of the files of these systems are not those of a change.
+			if directory || path.starts_with('/proc/') || path.starts_with('/sys/') {
+				return if directory { 'd' } else { 'f' }
+			}
+			return file_stamp(path)
+		}
+		.presence {
+			return if directory { 'd' } else { 'f' }
+		}
+		.listing, .projects {
+			if !directory {
+				return 'f'
+			}
+			recent := info.mtime >= time.now().unix() - 1
+			times := if recent { '' } else { '${info.mtime}:${info.ctime}:${info.inode}' }
+			return '${times}|${sha256.hexhash(listing_names(path, kind).join('\0'))}'
+		}
+	}
+}
+
+// same_input: a resolution would find at a path what input_stamp said it found.
+fn same_input(path string, kind InputKind, stamp string) bool {
+	if kind in [.listing, .projects] && stamp.contains('|') {
+		info := os.stat(path) or { return false }
+		if info.get_filetype() != .directory {
+			return false
+		}
+		times, hash := stamp.split_once('|') or { return false }
+		return times == '${info.mtime}:${info.ctime}:${info.inode}'
+			|| hash == sha256.hexhash(listing_names(path, kind).join('\0'))
+	}
+	return input_stamp(path, kind) == stamp
+}
+
+// listing_names are the names in a directory that a resolution may tell apart: all of them, or, for the
+// globs of `parserOptions.project`, those of the directories and the .json files.
+fn listing_names(path string, kind InputKind) []string {
+	mut names := os.ls(path) or { return [] }
+	names.sort()
+	if kind == .projects {
+		return names.filter(it.ends_with('.json') || os.is_dir(os.join_path(path, it)))
+	}
+	return names
 }
 
 // config_lookups is the closest eslint.config.* of the directory of each file, which ESLint

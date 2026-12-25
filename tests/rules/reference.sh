@@ -200,7 +200,9 @@ fi
 projects_files=(default-project/d-in.ts default-project/d-out.ts default-project/d-out2.ts default-project/in.ts
 	default-project/out.ts project/a.ts project/b.ts
 	service/.generated/g.d.ts service/a.ts service/b.ts service/c.ts service/nested/x.ts service/nested/y.ts
-	service/solution/s.ts)
+	service/solution/s.ts
+	above/in/m.ts jsconfig/both/l.ts jsconfig/j.ts jsconfig/sub/k.ts moved/default-project/d-m.ts own/o-n.ts
+	stars/v.ts twice/x.ts wide/w.ts)
 for run in single fix; do
 	expected=tests/projects/expected.txt
 	mode=()
@@ -253,6 +255,20 @@ for json in tests/config-errors/*.json; do
 		fail=1
 	fi
 done
+# tests/rule-throws: rules that throw with options ESLint takes. The eslint command ends with code 2 and
+# prints the text of the .txt next to each JSON, for the files cases.txt gives it.
+while read -r name files; do
+	code=0
+	(cd tests/rule-throws && RULES="$name.json" node "../../$NM/eslint/bin/eslint.js" $files) > "$TMP/throws.out" 2> "$TMP/throws.err" || code=$?
+	if [[ $code -eq 2 && ! -s "$TMP/throws.out" ]] &&
+		python3 tests/eslint_error.py < "$TMP/throws.err" | sed "s|$PWD/tests/rule-throws|<root>|" | diff -u - "tests/rule-throws/$name.txt" > "$TMP/diff.txt"; then
+		echo "ok     rule-throws: $name"
+	else
+		echo "FAIL   tests/rule-throws/$name.txt is not what ESLint prints (code $code)"
+		cat "$TMP/diff.txt"
+		fail=1
+	fi
+done < tests/rule-throws/cases.txt
 # Any other message (parse errors, a rule in another rule's file) is a failure.
 if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|react/|react-hooks/|jsx-a11y/|vue/|svelte/|css/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte|css):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
 	echo "FAIL   unexpected ESLint messages:"

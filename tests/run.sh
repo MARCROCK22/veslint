@@ -537,10 +537,12 @@ fi
 # the types of that project. expected.txt and expected-fix.txt (`<tests/projects>` in the place of
 # the directory) are checked against ESLint by tests/rules/reference.sh. d-out.ts, which only the
 # default project of allowDefaultProject has, is linted with a program of its own, and d-out2.ts is
-# one file more than that project may have.
+# one file more than that project may have. The rest are explained in tests/projects/eslint.config.mjs.
 projects_files=(default-project/d-in.ts default-project/d-out.ts default-project/d-out2.ts default-project/in.ts default-project/out.ts
 	project/a.ts project/b.ts service/.generated/g.d.ts service/a.ts service/b.ts service/c.ts
-	service/nested/x.ts service/nested/y.ts service/solution/s.ts)
+	service/nested/x.ts service/nested/y.ts service/solution/s.ts
+	above/in/m.ts jsconfig/both/l.ts jsconfig/j.ts jsconfig/sub/k.ts moved/default-project/d-m.ts own/o-n.ts
+	stars/v.ts twice/x.ts wide/w.ts)
 if [[ $windows -eq 0 ]]; then
 	code=0
 	(cd tests/projects && ../../veslint --config resolved.json --fixes "${projects_files[@]}") > "$TMP/projects.out" 2> "$TMP/projects.err" || code=$?
@@ -563,7 +565,7 @@ if [[ $windows -eq 0 ]]; then
 		fi
 	done
 	if [[ $code -eq 1 && $fixed_ok -eq 1 ]] && diff -u tests/projects/expected-fix.txt <(sed "s|$TMP/projects|<tests/projects>|g" "$TMP/projects-fix.out") &&
-		grep -qx "$(wc -l < tests/projects/expected-fix.txt | tr -d ' ') problems in ${#projects_files[@]} files; 8 files fixed" "$TMP/projects-fix.err"; then
+		grep -qx "$(wc -l < tests/projects/expected-fix.txt | tr -d ' ') problems in ${#projects_files[@]} files; 11 files fixed" "$TMP/projects-fix.err"; then
 		ok "--fix with files in no project: their parsing errors, and the other files fixed"
 	else
 		ko "--fix with files in no project (code $code, files as expected: $fixed_ok)"
@@ -591,7 +593,7 @@ if [[ $windows -eq 0 ]]; then
 		if [[ $code -eq 1 && $attempts -eq 1 ]] && cmp -s tests/projects/service/c.ts "$TMP/projects-locked/service/c.ts" &&
 			cmp -s <(sed 's/^let /const /' tests/projects/service/a.ts) "$TMP/projects-locked/service/a.ts" &&
 			diff -u <({ grep -v '^service/c\.ts:' tests/projects/expected-fix.txt; grep '^service/c\.ts:' tests/projects/expected.txt; } | sort) <(sed "s|$TMP/projects-locked|<tests/projects>|g" "$TMP/projects-locked.out" | sort) &&
-			grep -qx "$(($(wc -l < tests/projects/expected-fix.txt) + 1)) problems in ${#projects_files[@]} files; 7 files fixed" "$TMP/projects-locked.err"; then
+			grep -qx "$(($(wc -l < tests/projects/expected-fix.txt) + 1)) problems in ${#projects_files[@]} files; 10 files fixed" "$TMP/projects-locked.err"; then
 			ok "--fix with a file it cannot write ($case): an error for it, and the other files fixed"
 		else
 			ko "--fix with a file it cannot write ($case, code $code)"
@@ -1002,6 +1004,111 @@ print(json.dumps(resolved["configs"][entry["config"]]["rules"], sort_keys=True))
 		printf '%s\n' "first $first" "again $again" "off $off" "module $module" "module_bun $module_bun" \
 			"read_file $read_file" "env_cached $env_cached" "env_bun $env_bun" "lookup_again $lookup_again" "lookup_new $lookup_new"
 	fi
+	# What else a configuration depends on: the directories it lists, the paths it asks for and are not
+	# there, the projects a glob finds. Each one resolves from the cache until that changes; and one
+	# that runs a command, or asks for the date or a random number, is resolved each time.
+	missed=()
+	asks() { # NAME CHANGE [KEPT]: the configuration comes in stdin; KEPT is a change that does not count
+		local name=$1 change=$2 kept=${3:-} asked again still after
+		cat > "$cache_project/eslint.config.mjs"
+		asked=$(resolved bun "${config_mode[@]}")
+		[[ -z $kept ]] || (cd "$cache_project" && eval "$kept")
+		still=$(resolved cached "${config_mode[@]}")
+		if [[ -z $change ]]; then
+			[[ $asked == '{'* && $still == *"$failed"* ]] || missed+=("$name: $asked, then $still")
+			return
+		fi
+		(cd "$cache_project" && eval "$change")
+		after=$(resolved cached "${config_mode[@]}")
+		again=$(resolved bun "${config_mode[@]}")
+		[[ $asked == '{'* && $still == "$asked" && $after == *"$failed"* && $again == '{'* && $again != "$asked" ]] ||
+			missed+=("$name: $asked, still $still, after $after, again $again")
+	}
+	mkdir -p "$cache_project/listed/in" "$cache_project/packages/one" "$cache_project/node_modules/random"
+	echo '{ "name": "random", "main": "index.js" }' > "$cache_project/node_modules/random/package.json"
+	echo 'module.exports = [Math.random(), Date.now()].length;' > "$cache_project/node_modules/random/index.js"
+	echo '{}' > "$cache_project/packages/one/tsconfig.json"
+	asks "a directory listed" 'touch listed/a' 'touch src/other.txt listed/in/a' <<-'EOF'
+		import { readdirSync } from 'node:fs';
+		export default [{ files: ['**/*.ts'], rules: { 'max-lines': ['error', readdirSync('listed').length] } }];
+	EOF
+	asks "a directory listed with those in it" 'touch listed/in/b' 'touch src/other2.txt' <<-'EOF'
+		import fs from 'node:fs/promises';
+		export default [{ files: ['**/*.ts'], rules: { 'max-lines': ['error', (await fs.readdir('listed', { recursive: true })).length] } }];
+	EOF
+	asks "a glob" 'mkdir listed/in/more; touch listed/in/more/c.txt' 'touch src/other3.txt' <<-'EOF'
+		import { globSync } from 'node:fs';
+		export default [{ files: ['**/*.ts'], rules: { 'max-lines': ['error', 1 + [...globSync('listed/**/*.txt')].length] } }];
+	EOF
+	asks "a file that is not there" 'touch flag' 'touch src/flag' <<-'EOF'
+		import fs from 'fs';
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': fs.existsSync('flag') ? 'error' : 'warn' } }];
+	EOF
+	asks "a file that cannot be read" 'echo error > severity.txt' <<-'EOF'
+		import fs from 'node:fs';
+		let severity = 'off';
+		try { severity = fs.readFileSync('severity.txt', 'utf8').trim(); } catch {}
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': severity } }];
+	EOF
+	asks "the size of a file" 'echo more >> severity.txt' <<-'EOF'
+		import { statSync } from 'node:fs';
+		export default [{ files: ['**/*.ts'], rules: { 'max-lines': ['error', statSync('severity.txt').size] } }];
+	EOF
+	asks "a module that is not there" "echo \"export default 'error';\" > optional.mjs" <<-'EOF'
+		const { default: severity } = await import('./optional.mjs').catch(() => ({ default: 'off' }));
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': severity } }];
+	EOF
+	asks "a package that is not there" 'mkdir node_modules/optional; echo "module.exports = 2;" > node_modules/optional/index.js' <<-'EOF'
+		import { createRequire } from 'node:module';
+		const require = createRequire(import.meta.url);
+		let severity = 0;
+		try { severity = require('optional'); } catch {}
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': severity } }];
+	EOF
+	asks "a package that asks for the date" "echo \"export default 'warn';\" > optional.mjs" 'touch src/other4.txt' <<-'EOF'
+		import random from 'random';
+		import severity from './optional.mjs';
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': severity, 'max-lines': ['error', random] } }];
+	EOF
+	asks "a command" '' <<-'EOF'
+		import { execSync } from 'node:child_process';
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': execSync('echo error').toString().trim() } }];
+	EOF
+	asks "the date" '' <<-'EOF'
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': new Date().getFullYear() > 2000 ? 'error' : 'off' } }];
+	EOF
+	asks "the time" '' <<-'EOF'
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': Date.now() > 0 ? 'error' : 'off' } }];
+	EOF
+	asks "a random number" '' <<-'EOF'
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': Math.random() < 2 ? 'error' : 'off' } }];
+	EOF
+	# The projects of a glob are not in the rules: a rule tells them apart from the whole answer.
+	projects_of() { (cd "$cache_project" && PATH="$1" VESLINT_CONFIG_CACHE=1 VESLINT_ESLINT_DIR="$ROOT/build/eval/spider-byte" "$ROOT/veslint" --print-config "${config_mode[@]}" 2>&1) | grep -oE 'packages/[a-z]+/tsconfig\.json|bun exited with code 3' | sort -u | tr '\n' ' '; }
+	cat > "$cache_project/eslint.config.mjs" <<-EOF
+		import parser from '$ROOT/build/eval/spider-byte/node_modules/@typescript-eslint/parser/dist/index.js';
+		export default [{ files: ['**/*.ts'], languageOptions: { parser, parserOptions: { project: ['packages/*/tsconfig.json'], tsconfigRootDir: import.meta.dirname } }, rules: { 'no-debugger': 'error' } }];
+	EOF
+	[[ $windows -eq 1 ]] || ln -s "$ROOT/build/eval/spider-byte/node_modules/@typescript-eslint" "$cache_project/node_modules/@typescript-eslint"
+	asked=$(projects_of "$PATH")
+	touch "$cache_project/packages/one/a.ts"
+	still=$(projects_of "$failing_bun:$PATH")
+	mkdir "$cache_project/packages/two"
+	echo '{}' > "$cache_project/packages/two/tsconfig.json"
+	after=$(projects_of "$failing_bun:$PATH")
+	again=$(projects_of "$PATH")
+	# A path of Windows is not what an import takes.
+	[[ $windows -eq 1 || $asked == 'packages/one/tsconfig.json ' && $still == "$asked" && $after == 'bun exited with code 3 ' && $again == 'packages/one/tsconfig.json packages/two/tsconfig.json ' ]] ||
+		missed+=("a glob of projects: $asked, still $still, after $after, again $again")
+	if [[ ${#missed[@]} -eq 0 ]]; then
+		ok "the cache of resolved configurations sees the directories listed, the paths that are not there, the commands and the date"
+	else
+		ko "the cache of resolved configurations: what a configuration asks for"
+		printf '%s\n' "${missed[@]}"
+	fi
+	cat > "$cache_project/eslint.config.mjs" <<-'EOF'
+		export default [{ files: ['**/*.ts'], rules: { 'no-debugger': 'warn', 'no-var': 'error' } }];
+	EOF
 	# A request of the server takes the resolution of its files out of the entry of a run on more
 	# files (a bun that fails comes first in PATH); a file that no entry has needs bun.
 	printf 'var b = 1;\ndebugger;\n' > "$cache_project/src/b.ts"
@@ -1571,6 +1678,38 @@ if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslin
 		ko "--config eslint.config.mjs that ESLint does not take"
 	fi
 fi
+# Rules that throw with options ESLint takes (tests/rule-throws/cases.txt: a JSON and the files linted with
+# it): veslint prints what the eslint command prints (the .txt, checked by tests/rules/reference.sh) and
+# nothing of any file, ends with code 2, and leaves the files as they were with --fix too. The server
+# answers the same.
+while read -r name files; do
+	throws="$TMP/rule-throws-$name"
+	cp -r tests/rule-throws "$throws"
+	for mode in "" --fix server; do
+		code=0
+		if [[ $mode == server ]]; then
+			python3 -c 'import json, sys; print(json.dumps({"id": 1, "config": sys.argv[1], "files": sys.argv[2:]}))' "$name.json" $files > "$TMP/throws.jsonl"
+			python3 tests/server_client.py ./veslint "$throws" "$TMP/throws.jsonl" > "$TMP/throws.answer" 2>&1
+			code=$(python3 -c 'import json, sys
+answer = json.load(open(sys.argv[1], encoding="utf-8"))
+open(sys.argv[2], "w", newline="").write(answer["stdout"])
+open(sys.argv[3], "w", newline="").write(answer["stderr"])
+print(answer["code"])' "$TMP/throws.answer" "$TMP/throws.out" "$TMP/throws.err")
+		else
+			(cd "$throws" && "$ROOT/veslint" $mode --config "$name.json" $files) > "$TMP/throws.out" 2> "$TMP/throws.err" || code=$?
+		fi
+		# Windows writes the path with \, and no text of these has one.
+		{ if [[ $windows -eq 1 ]]; then tr '\\' /; else cat; fi; } < "$TMP/throws.err" |
+			sed -E "s|^veslint: ||; s#linting (.*/rule-throws-$name|<cwd>)/#linting <root>/#" > "$TMP/throws.text"
+		if [[ $code -eq 2 && ! -s "$TMP/throws.out" ]] && diff -u "tests/rule-throws/$name.txt" "$TMP/throws.text" &&
+			diff -r tests/rule-throws "$throws"; then
+			ok "a rule that throws ($name${mode:+, $mode}): ESLint's error, and nothing of any file"
+		else
+			ko "a rule that throws ($name${mode:+, $mode}, code $code)"
+			head -c 1500 "$TMP/throws.err"
+		fi
+	done
+done < tests/rule-throws/cases.txt
 printf '{"rules": ' > "$TMP/broken.json"
 expect_usage_error "--config with broken JSON" "not valid JSON" --config "$TMP/broken.json" app.ts
 expect_usage_error "--rule cannot be combined with --config" "cannot be combined" \
