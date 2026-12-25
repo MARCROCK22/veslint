@@ -1,11 +1,26 @@
 module svelte
 
+import estree
 import treesitter
 
 // The `generics` attribute of the instance <script> (root.ts convertGenericsAttribute,
 // script-let.ts addGenericTypeAliasDeclaration): parsed as `void function<…>(){}`; its type
 // parameters become the params of a SvelteGenericsDirective, whose names, constraints and
 // defaults come from `type T = …;` lets of the pre-virtual code.
+
+// InstanceGenerics is the `generics` attribute of the instance script and its type parameters.
+struct InstanceGenerics {
+	text   string
+	params []GenericParam
+}
+
+struct GenericParam {
+	name       string
+	constraint string // '': none
+	default_   string // '': none
+	// reads_later: the constraint reads a later type parameter.
+	reads_later bool
+}
 
 fn (mut c Conv) convert_generics(script int) {
 	lang := c.sc.script_attrs['lang'] or { '' }
@@ -59,24 +74,70 @@ fn (mut c Conv) convert_generics(script int) {
 	c.doc.nodes[attr].typ = .generics_directive
 	c.doc.nodes[attr].values = []
 	// The parse's tokens without `void function <` and `> ( ) { }`, and its comments, that are
-	// not inside a parameter.
+	// not inside a parameter: the type alias for a parameter starts at its name, so a modifier such as
+	// `const` before it keeps the token from here.
 	fn_expr := c.generics_fn()
 	tparams := es.node(fn_expr, .type_parameters) or { -1 }
 	params := es.list(tparams, .params) or { []int{} }
 	inner := if toks.len >= 8 { toks[3..toks.len - 5] } else { []SnipToken{} }
+	names := params.map(es.node(it, .name) or { it })
+	outside := fn [es, params, names] (t SnipToken) bool {
+		for k, p in params {
+			if t.end > es.nodes[names[k]].start && es.nodes[p].end > t.start {
+				return false
+			}
+		}
+		return true
+	}
 	for t in inner {
-		if params.all(t.end <= es.nodes[it].start || es.nodes[it].end <= t.start) {
+		if outside(t) {
 			c.generics_toks << t
 		}
 	}
 	for t in comms {
-		if params.all(t.end <= es.nodes[it].start || es.nodes[it].end <= t.start) {
+		if outside(t) {
 			c.generics_comms << t
 		}
+	}
+	mut generic_params := []GenericParam{}
+	for k, p in params {
+		constraint := es.node(p, .constraint) or { -1 }
+		default_ := es.node(p, .default_) or { -1 }
+		later := names[k + 1..].map(es.string_of(it, .name) or { '' })
+		generic_params << GenericParam{
+			name:        es.string_of(names[k], .name) or { '' }
+			constraint:  if constraint >= 0 {
+				text[es.nodes[constraint].start..es.nodes[constraint].end]
+			} else {
+				''
+			}
+			default_:    if default_ >= 0 {
+				text[es.nodes[default_].start..es.nodes[default_].end]
+			} else {
+				''
+			}
+			reads_later: constraint >= 0 && references_type_names(&es, constraint, later)
+		}
+	}
+	c.instance_generics = InstanceGenerics{
+		text:   code
+		params: generic_params
 	}
 	for p in params {
 		c.add_generic_type_alias(p)
 	}
+}
+
+// references_type_names is referencesTypeNames: the type node refers to one of the type names.
+fn references_type_names(es &estree.EsTree, node int, names []string) bool {
+	if es.nodes[node].typ == .ts_type_reference {
+		type_name := es.node(node, .type_name) or { -1 }
+		if type_name >= 0 && es.nodes[type_name].typ == .identifier
+			&& (es.string_of(type_name, .name) or { '' }) in names {
+			return true
+		}
+	}
+	return es.children(node).any(references_type_names(es, it, names))
 }
 
 // generics_fn is the FunctionExpression of `void function<…>(){}`.
@@ -103,7 +164,8 @@ fn (mut c Conv) add_generic_type_alias(param int) {
 	name := es.node(param, .name) or { -1 }
 	constraint := es.node(param, .constraint) or { -1 }
 	default_ := es.node(param, .default_) or { -1 }
-	mut id_start := c.g_file(pn.start)
+	// From the name: a modifier such as `const` is not valid in a type alias.
+	id_start := c.g_file(es.nodes[name].start)
 	mut id_end := if constraint >= 0 || default_ >= 0 {
 		c.g_file(es.nodes[name].end)
 	} else {
@@ -169,7 +231,6 @@ fn (mut c Conv) add_generic_type_alias(param int) {
 			param:     param
 		}, 'type ${uid}${eq_default};', .generics)
 	}
-	_ = id_start
 }
 
 // token_index is getTokenIndex: the first index in [start, end) where `target` holds,

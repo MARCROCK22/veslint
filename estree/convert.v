@@ -25,6 +25,9 @@ pub:
 	// typescript_rows: the rows are TypeScript's parse (rules/parser_source.v), which reads `await`
 	// and `yield` as names where TypeScript does: an await expression is one (no await_identifier).
 	typescript_rows bool
+	// code is the text the tree was parsed from when it is not `src` (a Svelte component's lint code,
+	// whose scripts end where the file has `</script>`): where its line comments end.
+	code string
 }
 
 // convert builds the ESTree of a file from its tree-sitter tree: `src` is the parsed text (without
@@ -133,7 +136,7 @@ fn new_converter(root C.vt_node, src string, tsx bool, opts Options) Converter {
 			c.field_names[id] = unsafe { tos2(&u8(name)) }
 		}
 	}
-	c.comment_ends = line_comment_ends(src)
+	c.comment_ends = line_comment_ends(if opts.code != '' { opts.code } else { src })
 	return c
 }
 

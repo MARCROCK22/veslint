@@ -19,6 +19,8 @@ pub mut:
 	ts       bool
 	// parse_warnings: the warnings of the parse phase (svelte/compiler.v).
 	parse_warnings []svelte.CWarning
+	// ts_error: the error of remove_typescript_nodes, which runs right before the analysis.
+	ts_error ?CompileError
 	// misses: template expressions without an ESTree node in the Document (a bug if not 0).
 	misses int
 	// style_comment: the Comment right before the <style> (content.comment), -1 if none.
@@ -74,6 +76,9 @@ mut:
 	es5       bool
 	es5_temps int
 	in_script bool
+	// separator, script_token_end: see svelte.Document.
+	separator        int
+	script_token_end int
 }
 
 fn (mut b Builder) ts_fail(d Diag, start int, end int) {
@@ -110,6 +115,9 @@ pub fn build_component_with(doc &svelte.Document, transpiled bool, es5 bool) !&C
 		es:         &doc.es
 		transpiled: transpiled
 		es5:        transpiled && es5
+
+		separator:        doc.separator
+		script_token_end: doc.script_token_end
 	}
 	for i, n in doc.es.nodes {
 		key := (u64(u32(n.start)) << 32) | u64(u32(n.end))
@@ -174,7 +182,8 @@ pub fn build_component_with(doc &svelte.Document, transpiled bool, es5 bool) !&C
 	}
 	if ca.css >= 0 {
 		css := ca.nodes[ca.css]
-		c.style_comment = b.prev_comment(css.start)
+		before := b.comments_before(css.start)
+		c.style_comment = if before.len > 0 { before[0] } else { -1 }
 		c.css = b.stylesheet(css) or {
 			if err is CompileError {
 				b.parse_errs << err
@@ -188,17 +197,21 @@ pub fn build_component_with(doc &svelte.Document, transpiled bool, es5 bool) !&C
 		if script < 0 {
 			continue
 		}
-		cm := b.prev_comment(c.t.nodes[script].start)
-		if cm >= 0 {
-			// The Program gets a fake leading comment with the HTML comment's data (element.js).
-			c.t.comments << Comment{
-				block: false
-				start: no_pos
-				end:   no_pos
-				value: c.t.text(cm, .data)
+		// The Program gets the HTML comments before the <script> as leading comments (element.js).
+		before := b.comments_before(c.t.nodes[script].start)
+		if before.len > 0 {
+			mut leading := []int{}
+			for cm in before.reverse() {
+				c.t.comments << Comment{
+					block: false
+					start: c.t.nodes[cm].start
+					end:   c.t.nodes[cm].end
+					value: c.t.text(cm, .data)
+				}
+				leading << c.t.comments.len - 1
 			}
 			prog := c.t.get(script, .content)
-			c.t.nodes[prog].leading = [c.t.comments.len - 1]
+			c.t.nodes[prog].leading = leading
 		}
 	}
 	// The parser stops at its first error; read_options runs at its end; then
@@ -213,34 +226,34 @@ pub fn build_component_with(doc &svelte.Document, transpiled bool, es5 bool) !&C
 		return first
 	}
 	b.validate_options()!
-	if e := b.ts_err {
-		return e
-	}
+	c.ts_error = b.ts_err
 	return c
 }
 
-// prev_comment is the Comment that ends a run of white-space Text nodes right before a
-// top-level <script> or <style> starting at `start` (element.js' prev_comment), -1 if none.
-fn (b &Builder) prev_comment(start int) int {
+// comments_before are the Comments right before a top-level <script> or <style> starting at
+// `start`, the nearest first: only white space may be between them, not another <script> or
+// <style> (which the fragment does not hold: it leaves a gap).
+fn (b &Builder) comments_before(start int) []int {
 	t := &b.c.t
-	mut before := []int{}
-	for n in t.list(b.c.fragment, .nodes) {
-		if t.nodes[n].start < start {
-			before << n
+	nodes := t.list(b.c.fragment, .nodes)
+	mut comments := []int{}
+	mut next_start := start
+	for i := nodes.len - 1; i >= 0; i-- {
+		n := nodes[i]
+		if t.nodes[n].start >= start {
+			continue
 		}
-	}
-	for i := before.len - 1; i >= 0; i-- {
-		n := before[i]
-		if i == before.len - 1 && t.nodes[n].end != start {
+		if t.nodes[n].end != next_start {
 			break
 		}
+		next_start = t.nodes[n].start
 		if t.typ(n) == 'Comment' {
-			return n
+			comments << n
 		} else if t.typ(n) != 'Text' || t.text(n, .data).trim_space() != '' {
 			break
 		}
 	}
-	return -1
+	return comments
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -503,7 +516,12 @@ fn (mut b Builder) expr(e int) !int {
 		}
 		if found >= 0 {
 			i := b.js(found)!
-			b.attach_comments(i, b.read_start(ce.start), ce.end, false)
+			mut start := b.read_start(ce.start)
+			if ce.leading.len > 0 && b.ca.comments[ce.leading[0]].start < start {
+				// Before the parentheses around it (remove_parens).
+				start = b.ca.comments[ce.leading[0]].start
+			}
+			b.attach_comments(i, start, ce.end, false)
 			b.parse_fail(check_redeclarations(b.c.t, i))
 			return i
 		}
@@ -615,6 +633,7 @@ const es_keys = {
 	'prefix':       Key.prefix
 	'optional':     Key.optional
 	'async':        Key.async
+	'await':        Key.await_
 	'generator':    Key.generator
 	'delegate':     Key.delegate
 	'raw':          Key.raw
@@ -684,7 +703,8 @@ fn (mut b Builder) js(e int) !int {
 			}
 			return b.js(b.es.node(e, .parameter) or { -1 })!
 		}
-		'TSAbstractMethodDefinition', 'TSIndexSignature', 'TSAbstractAccessorProperty' {
+		'TSAbstractMethodDefinition', 'TSIndexSignature' {
+			b.check_decorators(e)
 			return b.empty()
 		}
 		'Decorator' {
@@ -695,7 +715,8 @@ fn (mut b Builder) js(e int) !int {
 				n.start, n.end)
 			return b.empty()
 		}
-		'AccessorProperty' {
+		'AccessorProperty', 'TSAbstractAccessorProperty' {
+			b.check_decorators(e)
 			if !b.quiet() {
 				b.ts_fail(e_typescript_invalid_feature('accessor fields (related TSC proposal is not stage 4 yet)'),
 					n.start, n.end)
@@ -716,7 +737,8 @@ fn (mut b Builder) js(e int) !int {
 	if typ == 'MethodDefinition' {
 		value := b.es.node(e, .value) or { -1 }
 		if value >= 0 && b.es_type(value) == 'TSEmptyBodyFunctionExpression' {
-			// An overload signature: acorn-typescript does not keep it.
+			// An overload signature.
+			b.check_decorators(e)
 			return b.empty()
 		}
 	}
@@ -731,6 +753,10 @@ fn (mut b Builder) js(e int) !int {
 	}
 	mut start := n.start
 	mut end := n.end
+	if end == b.separator && b.script_token_end > start {
+		// The last statement of the scripts without `;`: acorn ends it at its last token.
+		end = b.script_token_end
+	}
 	if typ == 'Identifier' && b.transpiled && b.in_script {
 		// TypeScript's output has no annotation: the name alone (typescript-estree's range covers
 		// `name?: T`).
@@ -746,7 +772,9 @@ fn (mut b Builder) js(e int) !int {
 		end -= if b.es.flag(e, .tail) or { false } { 1 } else { 2 }
 	}
 	out_typ := match typ {
-		'TSAbstractPropertyDefinition', 'AccessorProperty' { 'PropertyDefinition' }
+		'TSAbstractPropertyDefinition', 'AccessorProperty', 'TSAbstractAccessorProperty' {
+			'PropertyDefinition'
+		}
 		else { typ }
 	}
 	i := b.c.t.new_node(out_typ, start, end)
@@ -774,10 +802,8 @@ fn (mut b Builder) js(e int) !int {
 			b.c.t.set_null(i, .value)
 			continue
 		}
-		if name == 'decorators' && p.kind == .list && b.es.lists[p.idx].len > 0 && !b.quiet() {
-			d := b.es.nodes[b.es.lists[p.idx][0]]
-			b.ts_fail(e_typescript_invalid_feature('decorators (related TSC proposal is not stage 4 yet)'),
-				d.start, d.end)
+		if name == 'decorators' {
+			b.check_decorators(e)
 		}
 		k := es_keys[name] or { continue }
 		match p.kind {
@@ -845,7 +871,8 @@ fn (mut b Builder) js(e int) !int {
 		}
 		'ClassBody' {
 			kept := b.c.t.list(i, .body).filter(!(b.c.t.typ(it) == 'PropertyDefinition'
-				&& b.c.t.flag(it, .declare)) && b.c.t.typ(it) != 'EmptyStatement')
+				&& (b.c.t.flag(it, .declare) || b.c.t.flag(it, .abstract_)))
+				&& b.c.t.typ(it) != 'EmptyStatement')
 			b.c.t.set_list(i, .body, kept)
 		}
 		'VariableDeclaration' {
@@ -854,6 +881,9 @@ fn (mut b Builder) js(e int) !int {
 			}
 		}
 		'PropertyDefinition' {
+			if typ.starts_with('TSAbstract') {
+				b.c.t.set_flag(i, .abstract_, true)
+			}
 			if b.c.t.flag(i, .accessor) && !b.quiet() {
 				b.ts_fail(e_typescript_invalid_feature('accessor fields (related TSC proposal is not stage 4 yet)'),
 					start, end)
@@ -872,6 +902,16 @@ fn (mut b Builder) js(e int) !int {
 		else {}
 	}
 	return i
+}
+
+// check_decorators: a decorator is an error of remove_typescript_nodes.
+fn (mut b Builder) check_decorators(e int) {
+	list := b.es.list(e, .decorators) or { return }
+	if list.len > 0 && !b.quiet() {
+		d := b.es.nodes[list[0]]
+		b.ts_fail(e_typescript_invalid_feature('decorators (related TSC proposal is not stage 4 yet)'),
+			d.start, d.end)
+	}
 }
 
 // transpiled_enum is what TypeScript emits for `enum E {…}`: `var E; (function (E) {…})(E || (E =

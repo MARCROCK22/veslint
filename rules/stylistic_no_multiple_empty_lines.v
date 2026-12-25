@@ -41,7 +41,7 @@ mut:
 fn (mut c Checker) lint_stylistic_no_multiple_empty_lines(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	options := snme_options(c.rule_options(stylistic_no_multiple_empty_lines))!
-	t := c.es_tree(root, abs_path) or { return []Finding{} }
+	t := c.file_tree(c.es_tree(root, abs_path) or { return []Finding{} })
 	stats.checked++
 	src := c.file_text()
 	lines := slay_lines(src)

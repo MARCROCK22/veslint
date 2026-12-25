@@ -429,11 +429,11 @@ fn (x &SviCtx) flf(s svelte.Token) ?svelte.Token {
 // --- locations ---
 
 fn (x &SviCtx) start_line(t svelte.Token) int {
-	return x.doc.loc(sv_token_loc_start(t)).line
+	return x.doc.loc(t.start).line
 }
 
 fn (x &SviCtx) end_line(t svelte.Token) int {
-	return x.doc.loc(sv_token_loc_end(t)).line
+	return x.doc.loc(t.end).line
 }
 
 // is_beginning_of_line is isBeginningOfLine of indent-helpers/commons.ts.
@@ -688,7 +688,7 @@ fn svi_json_char(r rune) string {
 
 // validate is validateToken.
 fn (mut x SviCtx) validate(mut findings []Finding, c &Checker, token svelte.Token, expected int, optional []int) {
-	loc := x.doc.loc(sv_token_loc_start(token))
+	loc := x.doc.loc(token.start)
 	line := loc.line
 	actual := loc.column
 	if line < 1 || line > x.lines.len {
@@ -774,7 +774,7 @@ fn (x &SviCtx) comment_expected(next svelte.Token, next_expected int, last_expec
 // process_line is processLine.
 fn (mut x SviCtx) process_line(mut findings []Finding, c &Checker, tokens []svelte.Token, prev_comments []svelte.Token, prev_token ?svelte.Token, prev_expected ?int) ?int {
 	first := tokens[0]
-	actual := x.doc.loc(sv_token_loc_start(first)).column
+	actual := x.doc.loc(first.start).column
 	expected := x.expected_of_tokens(tokens) or {
 		x.save_expected(tokens, actual)
 		return none

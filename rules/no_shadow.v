@@ -425,7 +425,9 @@ fn (c &Checker) nsh_is_in_tdz(variable ScopeVariable, shadowed ScopeVariable, o 
 	if variable.defs.len == 0 || shadowed.defs.len == 0 {
 		return false
 	}
-	if c.identifier_end(variable.defs[0].name) >= node_start(shadowed.defs[0].name) {
+	// At the file's offsets: the lint code has the `generics` attribute of a .svelte file after the script.
+	if c.file_offset(c.identifier_end(variable.defs[0].name), true) >= c.file_offset(node_start(shadowed.defs[0].name),
+		false) {
 		return false
 	}
 	outer := node_kind(shadowed.defs[0].node)

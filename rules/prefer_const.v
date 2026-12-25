@@ -465,7 +465,7 @@ fn pconst_declarators(d PconstDeclaration) []PconstDeclarator {
 }
 
 // pconst_check_group ports checkGroup.
-fn (c &Checker) pconst_check_group(nodes []?C.vt_node, o PconstOptions, mut st PconstState, mut findings []Finding) {
+fn (mut c Checker) pconst_check_group(nodes []?C.vt_node, o PconstOptions, mut st PconstState, mut findings []Finding) {
 	mut to_report := []C.vt_node{}
 	for n in nodes {
 		if node := n {
@@ -534,7 +534,7 @@ fn (c &Checker) pconst_check_group(nodes []?C.vt_node, o PconstOptions, mut st P
 		mut fix := Fix{}
 		if should_fix {
 			d := declaration or { PconstDeclaration{} }
-			end := c.tokens.last_end(d.end)
+			end := c.svelte_statement_end(node, c.tokens.last_end(d.end))
 			fix = Fix{d.start, end, c.src[d.start..node_start(d.kind_tok)] + 'const' +
 				c.src[node_end(d.kind_tok)..end]}
 		}

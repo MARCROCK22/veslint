@@ -3,7 +3,7 @@ module rules
 import json2
 import jsregexp
 import offsets
-import treesitter { Ident, node_end, node_start, nodes_of_kind, position_of }
+import treesitter { Ident }
 
 // The comments that configure ESLint, like ESLint 10.17.0 applies them (its JS language's
 // getInlineConfigNodes, applyInlineConfig and getDisableDirectives, @eslint/plugin-kit's
@@ -198,8 +198,8 @@ fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig
 		rules: config.rules.clone()
 		lines: offsets.line_starts(c.src)
 	}
-	for node in c.nodes_of_kind(root, c'comment') {
-		text := c.text(node)
+	for place in c.comment_places(root) {
+		text := c.src[place.start_byte..place.end_byte]
 		is_line := text.starts_with('//')
 		if !is_line && (text.len < 4 || !text.ends_with('*/')) {
 			continue
@@ -209,15 +209,15 @@ fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig
 		if is_line && label !in ['eslint-disable-line', 'eslint-disable-next-line'] {
 			continue
 		}
-		line, column := c.line_column(result.lines, node_start(node))
-		end_line, end_column := c.line_column(result.lines, node_end(node))
+		line, column := c.line_column(result.lines, place.start_byte)
+		end_line, end_column := c.line_column(result.lines, place.end_byte)
 		result.comments << DirectiveComment{
 			label:         label
 			value:         directive_value
 			justification: justification
-			start:         node_start(node)
-			end:           node_end(node)
-			at:            position_of(node)
+			start:         place.start_byte
+			end:           place.end_byte
+			at:            place
 			line:          line
 			column:        column
 			end_line:      end_line

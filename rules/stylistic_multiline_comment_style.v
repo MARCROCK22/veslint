@@ -48,8 +48,7 @@ mut:
 fn (mut c Checker) lint_stylistic_multiline_comment_style(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	options := smcs_options(c.rule_options(stylistic_multiline_comment_style))!
-	t := c.es_tree(root, abs_path) or { return []Finding{} }
-	tokens := c.un_tokens(t)
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return []Finding{} })
 	if tokens.comments.len == 0 {
 		return []Finding{}
 	}

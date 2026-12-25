@@ -1,5 +1,8 @@
 module svelte
 
+import math
+import strconv
+
 // Text helpers. svelte/ works in byte offsets of the UTF-8 file; svelte-eslint-parser and the
 // Svelte compiler work in UTF-16 offsets (JavaScript string indexes). TextIndex converts between
 // the two; LinesAndColumns is svelte-eslint-parser's line index (src/context/index.ts).
@@ -264,9 +267,9 @@ fn sorted_last_index(a []int, v int) int {
 	return lo
 }
 
-// blank_bytes replaces every byte but `\n`, `\r` and ` ` by a space: the template and script
-// codes of svelte-eslint-parser in bytes (JavaScript replaces each UTF-16 unit; in bytes the
-// offsets stay the file's).
+// blank_bytes replaces every byte but `\n`, `\r` and ` ` by a space: the template code of
+// svelte-eslint-parser in bytes (JavaScript replaces each UTF-16 unit; in bytes the offsets stay
+// the file's).
 fn blank_bytes(s string) string {
 	mut out := []u8{len: s.len}
 	for i, c in s {
@@ -275,9 +278,27 @@ fn blank_bytes(s string) string {
 	return out.bytestr()
 }
 
-// blank_u16 is the same blanking as JavaScript does it (one space per UTF-16 unit): the text of
-// the code svelte-eslint-parser hands the script parser.
-fn blank_u16(s string) string {
+// blank_script_bytes is the blanking of the script code, in bytes: U+2028 and U+2029 are kept too,
+// as TypeScript counts them as line breaks.
+fn blank_script_bytes(s string) string {
+	mut out := []u8{len: s.len}
+	for i, c in s {
+		if is_line_sep(s, i) {
+			out[i] = s[i]
+			out[i + 1] = s[i + 1]
+			out[i + 2] = s[i + 2]
+			continue
+		}
+		if out[i] == 0 {
+			out[i] = if c == `\n` || c == `\r` { c } else { ` ` }
+		}
+	}
+	return out.bytestr()
+}
+
+// blank_script_u16 is the same blanking as JavaScript does it (one space per UTF-16 unit): the text
+// of the code svelte-eslint-parser hands the script parser.
+fn blank_script_u16(s string) string {
 	mut out := []u8{cap: s.len}
 	mut i := 0
 	for i < s.len {
@@ -285,6 +306,13 @@ fn blank_u16(s string) string {
 		if c < 0x80 {
 			out << if c == `\n` || c == `\r` { c } else { ` ` }
 			i++
+			continue
+		}
+		if is_line_sep(s, i) {
+			out << s[i]
+			out << s[i + 1]
+			out << s[i + 2]
+			i += 3
 			continue
 		}
 		n := utf8_len(c)
@@ -295,6 +323,16 @@ fn blank_u16(s string) string {
 		i += n
 	}
 	return out.bytestr()
+}
+
+// has_line_break: the text has a `\n`, a `\r`, a U+2028 or a U+2029.
+fn has_line_break(s string) bool {
+	for i, c in s {
+		if c == `\n` || c == `\r` || is_line_sep(s, i) {
+			return true
+		}
+	}
+	return false
 }
 
 // ascii_lower lower-cases ASCII letters only (byte offsets stay).
@@ -330,4 +368,41 @@ fn last_byte_before(s string, b u8, end int) int {
 		i--
 	}
 	return -1
+}
+
+// js_number_string ports ECMAScript Number::toString(10) from the shortest digits that keep the
+// value (as rules/literals.v js_number_to_string).
+pub fn js_number_string(x f64) string {
+	if math.is_nan(x) {
+		return 'NaN'
+	}
+	if x == 0 {
+		return '0'
+	}
+	if x < 0 {
+		return '-' + js_number_string(-x)
+	}
+	if math.is_inf(x, 1) {
+		return 'Infinity'
+	}
+	sci := strconv.ftoa_64(x)
+	mantissa, exponent := sci.split_once('e') or { return sci }
+	digits := mantissa.replace('.', '')
+	k := digits.len
+	n := exponent.int() + 1
+	if k <= n && n <= 21 {
+		return digits + '0'.repeat(n - k)
+	}
+	if 0 < n && n <= 21 {
+		return '${digits[..n]}.${digits[n..]}'
+	}
+	if -6 < n && n <= 0 {
+		return '0.${'0'.repeat(-n)}${digits}'
+	}
+	sign := if n - 1 < 0 { '-' } else { '+' }
+	e := math.abs(n - 1)
+	if k == 1 {
+		return '${digits}e${sign}${e}'
+	}
+	return '${digits[..1]}.${digits[1..]}e${sign}${e}'
 }

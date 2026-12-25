@@ -1,0 +1,1 @@
+<button onclick={(a): void => {}}></button>

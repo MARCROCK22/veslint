@@ -1,6 +1,6 @@
 module svelte
 
-// The AST svelte-eslint-parser 1.10.1 builds for a .svelte file (its SvelteProgram and Svelte*
+// The AST svelte-eslint-parser 1.13.0 builds for a .svelte file (its SvelteProgram and Svelte*
 // nodes, src/ast/html.ts), in an arena: Document.nodes, nodes[0] being the Program. Svelte nodes
 // refer to each other by index (-1: none); the ESTree nodes of the scripts and of the template
 // expressions are nodes of Document.es (one tree for the whole file, see script_let.v), referred
@@ -158,16 +158,13 @@ pub mut:
 }
 
 // Token is a token or a comment of the document. Comments have type `Line` or `Block` and
-// value without the delimiters. loc_start/loc_end, when not -1, are byte offsets `loc` is
-// computed from instead of the range (the `extends` token of generics keeps a stale loc).
+// value without the delimiters.
 pub struct Token {
 pub mut:
-	typ       string
-	start     int
-	end       int
-	value     string
-	loc_start int = -1
-	loc_end   int = -1
+	typ   string
+	start int
+	end   int
+	value string
 }
 
 // ParseError is the error svelte-eslint-parser throws (one per file). `ts_message`: the error

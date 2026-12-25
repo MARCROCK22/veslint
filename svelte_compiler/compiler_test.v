@@ -44,7 +44,10 @@ fn test_runes() {
 }
 
 fn test_legacy() {
-	assert compile_codes('<script>\n\texport let a;\n</script>') == ['export_let_unused']
+	assert compile_codes('<script>\n\texport let a;\n</script>') == [
+		'export_let_unused',
+		'legacy_mode_deprecated',
+	]
 	assert compile_codes('<script>\n\tlet x = 1;\n\tlet x = 2;\n</script>') == [
 		'error:js_parse_error',
 	]
