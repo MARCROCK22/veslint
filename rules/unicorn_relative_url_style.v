@@ -355,7 +355,7 @@ fn (mut c Checker) rus_url_call(root C.vt_node, ctx RusContext, t &estree.EsTree
 	base := c.unb_static_value_if_no_side_effects(root, t, args[1])
 	bases := if b := base {
 		if b.value.kind == .string_ {
-			[stv_units_string(b.value.units)]
+			[js_string_text(b.value)]
 		} else {
 			rus_test_url_bases
 		}

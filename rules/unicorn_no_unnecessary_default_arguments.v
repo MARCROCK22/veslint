@@ -370,7 +370,7 @@ fn (mut c Checker) unuda_local_parameters(mut x UnudaCtx, function int) ![]Unuda
 			}
 			for name, property in properties {
 				value := t.node(property, .value) or { continue }
-				if t.typ(value) != .assignment_pattern || name in stv_object_prototype
+				if t.typ(value) != .assignment_pattern || stv_in_object_prototype(name)
 					|| !un_is_type(t, t.node(value, .left) or { -1 }, .identifier) {
 					continue
 				}
@@ -705,7 +705,7 @@ fn (mut c Checker) unuda_declared_defaults(tree tsgo.AstTree, parameter int, typ
 		}
 		seen << name
 		initializer := tree.node_child(element, 'initializer')
-		if tree.node_kind(own) != syntax_kind_identifier || name in stv_object_prototype
+		if tree.node_kind(own) != syntax_kind_identifier || stv_in_object_prototype(name)
 			|| unuda_ast_type_dependent(tree, initializer, type_parameters) {
 			continue
 		}
@@ -847,7 +847,7 @@ fn (c &Checker) unuda_attribute_value(t &estree.EsTree, attribute int) ?JsValue 
 	}
 	for part in raw.split('&')[1..] {
 		name := part.all_before(';')
-		if name.len < part.len && name in stv_object_prototype {
+		if name.len < part.len && stv_in_object_prototype(name) {
 			return none
 		}
 	}

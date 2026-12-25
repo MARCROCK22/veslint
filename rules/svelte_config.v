@@ -2,6 +2,7 @@ module rules
 
 import estree
 import jsregexp
+import math.big
 import os
 import svelte
 import sync
@@ -170,68 +171,11 @@ fn svcfg_parse(src string) SvelteConfigValues {
 
 // --- the static evaluation (Evaluated, EvaluatedLiteral, EvaluatedObject of parser.ts) ---
 
-enum SvcfgKind {
-	undefined
-	null
-	boolean
-	number
-	string
-	bigint // `s`: its decimal digits
-	regexp // `s`: its source text
-	object
-}
-
-// SvcfgValue is a JavaScript value of the static result.
-struct SvcfgValue {
-	kind SvcfgKind
-	b    bool
-	n    f64
-	s    string
-	// An object's own properties, in order.
-	keys   []string
-	values []SvcfgValue
-}
-
-// truthy is Boolean(value).
-fn (v SvcfgValue) truthy() bool {
-	return match v.kind {
-		.undefined, .null { false }
-		.boolean { v.b }
-		.number { v.n != 0 && v.n == v.n }
-		.string { v.s != '' }
-		.bigint { v.s.trim_left('-') != '0' }
-		.regexp, .object { true }
-	}
-}
-
-// key_string is String(value), a property key.
-fn (v SvcfgValue) key_string() string {
-	return match v.kind {
-		.undefined { 'undefined' }
-		.null { 'null' }
-		.boolean {
-			if v.b { 'true' } else { 'false' }
-		}
-		.number { js_number_to_string(v.n) }
-		.string, .bigint, .regexp { v.s }
-		.object { '[object Object]' }
-	}
-}
-
-fn (v SvcfgValue) get(key string) ?SvcfgValue {
-	for k, name in v.keys {
-		if name == key {
-			return v.values[k]
-		}
-	}
-	return none
-}
-
 // SvcfgEval is an Evaluated: a literal (`value`) or an object literal (its node), without the
 // properties `omitted` when it is the rest of a pattern (`rest` in `const {a, ...rest} = obj`).
 struct SvcfgEval {
 	is_object bool
-	value     SvcfgValue
+	value     JsAny
 	node      int = -1
 	omitted   []string
 }
@@ -265,11 +209,12 @@ mut:
 	// cached: the properties of the objects, by object node and key; statics: the static objects
 	// (`none` for one that is not, and for one being evaluated: a cyclic object).
 	cached  map[string]SvcfgFound
-	statics map[int]?SvcfgValue
+	statics map[int]?JsAny
 	// tracked: getIdentifierDefinitions' map.
 	tracked map[int][]SvcfgDef
 	// resolving: the names being evaluated (a variable that refers to itself is unknown).
 	resolving map[int]bool
+	realm     JsRealm
 }
 
 // config is parseAst and parseSvelteConfigExpression.
@@ -296,8 +241,8 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 		if compiler.is_object {
 			if r := ev.property(compiler, 'runes') {
 				if value := ev.static_of(r) {
-					if value.kind !in [.undefined, .null] {
-						runes = if value.truthy() { 1 } else { 0 }
+					if !stv_is_nullish(value) {
+						runes = if stv_to_boolean(value) { 1 } else { 0 }
 					}
 				}
 			}
@@ -305,7 +250,7 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 				if experimental.is_object {
 					if option := ev.property(experimental, 'async') {
 						if value := ev.static_of(option) {
-							async = value.kind == .boolean && value.b
+							async = value.kind == .boolean_ && value.boolean
 						}
 					}
 				}
@@ -317,9 +262,10 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 		if kit.is_object {
 			if files := ev.property(kit, 'files') {
 				if value := ev.static_of(files) {
-					if r := value.get('routes') {
-						if value.kind == .object && r.kind == .string {
-							routes = r.s
+					if !stv_is_nullish(value) {
+						path := ev.realm.get(value, 'routes') or { js_any_undefined() }
+						if path.kind == .string_ {
+							routes = js_string_text(path)
 						}
 					}
 				}
@@ -334,45 +280,31 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 }
 
 // literal is an EvaluatedLiteral of a Literal node's value.
-fn (ev &SvcfgEvaluator) literal(i int) SvcfgValue {
+fn (ev &SvcfgEvaluator) literal(i int) JsAny {
 	value := ev.t.get(i, .value)
-	return match value {
+	match value {
 		string {
-			SvcfgValue{
-				kind: .string
-				s:    value
-			}
+			return js_any_text(value)
 		}
 		f64 {
-			SvcfgValue{
-				kind: .number
-				n:    value
-			}
+			return js_any_number(value)
 		}
 		bool {
-			SvcfgValue{
-				kind: .boolean
-				b:    value
-			}
+			return js_any_bool(value)
 		}
 		estree.BigIntValue {
-			SvcfgValue{
-				kind: .bigint
-				s:    value.digits
-			}
+			return js_any_bigint(big.integer_from_string(value.digits) or { big.zero_int })
 		}
 		estree.RegExpValue {
-			SvcfgValue{
-				kind: .regexp
-				s:    ev.t.src[ev.t.nodes[i].start..ev.t.nodes[i].end]
+			text := ev.t.src[ev.t.nodes[i].start..ev.t.nodes[i].end]
+			end := text.last_index_u8(`/`)
+			if re := jsregexp.regexp_new(utf16_units(text[1..end]), text[end + 1..]) {
+				return js_new_regexp(re)
 			}
 		}
-		else {
-			SvcfgValue{
-				kind: .null
-			}
-		}
+		else {}
 	}
+	return js_any_null()
 }
 
 // expression is parseExpression.
@@ -464,7 +396,7 @@ fn (mut ev SvcfgEvaluator) scan_property(node int, key string) SvcfgFound {
 						if found.state != .maybe {
 							return found
 						}
-					} else if evaluated.value.kind in [.null, .undefined] {
+					} else if stv_is_nullish(evaluated.value) {
 						// Spreading `null` or `undefined` adds no properties.
 						continue
 					}
@@ -489,85 +421,53 @@ fn (mut ev SvcfgEvaluator) key_of(prop int) ?string {
 	}
 	evaluated := ev.expression(key)?
 	value := ev.static_of(evaluated)?
-	return value.key_string()
+	return ev.realm.to_key(value)
 }
 
 // static_of is getStatic: the value, when the whole of it is static.
-fn (mut ev SvcfgEvaluator) static_of(e SvcfgEval) ?SvcfgValue {
+fn (mut ev SvcfgEvaluator) static_of(e SvcfgEval) ?JsAny {
 	if !e.is_object {
 		return e.value
 	}
 	if e.node !in ev.statics {
 		// A cyclic object gives unknown.
-		ev.statics[e.node] = ?SvcfgValue(none)
+		ev.statics[e.node] = ?JsAny(none)
 		ev.statics[e.node] = ev.evaluate_static(e.node)
 	}
 	value := (ev.statics[e.node] or { return none })?
 	if e.omitted.len == 0 {
 		return value
 	}
-	mut keys := []string{}
-	mut values := []SvcfgValue{}
-	for k, name in value.keys {
-		if name !in e.omitted {
-			keys << name
-			values << value.values[k]
-		}
+	object := js_new_object()
+	ev.realm.assign(object, value)?
+	for name in e.omitted {
+		ev.realm.delete(object, name)
 	}
-	return SvcfgValue{
-		kind:   .object
-		keys:   keys
-		values: values
-	}
+	return object
 }
 
-fn (mut ev SvcfgEvaluator) evaluate_static(node int) ?SvcfgValue {
+fn (mut ev SvcfgEvaluator) evaluate_static(node int) ?JsAny {
 	t := ev.t
-	mut keys := []string{}
-	mut values := []SvcfgValue{}
+	object := js_new_object()
 	for prop in t.list(node, .properties) or { []int{} } {
 		match t.typ(prop) {
 			.property {
 				name := ev.key_of(prop)?
 				evaluated := ev.expression(t.node(prop, .value) or { -1 })?
-				value := ev.static_of(evaluated)?
-				svcfg_assign(mut keys, mut values, name, value)
+				// `__proto__` is the setter of Object.prototype.
+				ev.realm.put(object, name, ev.static_of(evaluated)?)?
 			}
 			.spread_element {
 				evaluated := ev.expression(t.node(prop, .argument) or { -1 })?
 				value := ev.static_of(evaluated)?
-				// Object.assign: an object's own properties; a string's characters.
-				if value.kind == .object {
-					for k, name in value.keys {
-						svcfg_assign(mut keys, mut values, name, value.values[k])
-					}
-				} else if value.kind == .string {
-					for k, ch in value.s.runes() {
-						svcfg_assign(mut keys, mut values, k.str(), SvcfgValue{
-							kind: .string
-							s:    ch.str()
-						})
-					}
+				if !stv_is_nullish(value) {
+					ev.realm.assign(object, js_to_object(value)?)?
 				}
 			}
 			else {}
 		}
 	}
-	return SvcfgValue{
-		kind:   .object
-		keys:   keys
-		values: values
-	}
-}
-
-fn svcfg_assign(mut keys []string, mut values []SvcfgValue, key string, value SvcfgValue) {
-	at := keys.index(key)
-	if at >= 0 {
-		values[at] = value
-	} else {
-		keys << key
-		values << value
-	}
+	return object
 }
 
 // identifier is parseIdentifier.
@@ -612,7 +512,7 @@ fn (mut ev SvcfgEvaluator) variable(def SvcfgDef) ?SvcfgEval {
 				result = ev.property(result, step.member)?
 			}
 			.assignment {
-				if !result.is_object && result.value.kind == .undefined {
+				if !result.is_object && js_is_undefined(result.value) {
 					result = ev.expression(t.node(step.node, .right) or { -1 })?
 				}
 			}
@@ -738,7 +638,7 @@ fn (mut ev SvcfgEvaluator) pattern_path(target int, root int) SvcfgPath {
 				if value.state == .absent {
 					continue
 				}
-				// An array rest gives an array, which is not evaluated.
+				// svelte-eslint-parser does not evaluate the array that an array rest gives.
 				if value.state != .found || t.typ(element) == .rest_element {
 					return svcfg_unknown_path
 				}

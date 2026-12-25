@@ -37,7 +37,7 @@ fn unweb_jsx_attribute_name(t &estree.EsTree, attribute int) string {
 // unweb_static_string is the value of a found string.
 fn unweb_static_string(result ?StaticValue) ?string {
 	found := result?
-	return if found.value.kind == .string_ { stv_units_string(found.value.units) } else { none }
+	return if found.value.kind == .string_ { js_string_text(found.value) } else { none }
 }
 
 // unweb_jsx_string_value is the string of a JSX attribute: a string literal, or an expression

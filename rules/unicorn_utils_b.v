@@ -685,6 +685,8 @@ fn (mut c Checker) unb_has_side_effectful_const_reference(root C.vt_node, t &est
 	return false
 }
 
+const unb_max_constants = 2000
+
 // unb_has_side_effectful_const_initializer ports hasSideEffectfulConstInitializer.
 fn (mut c Checker) unb_has_side_effectful_const_initializer(root C.vt_node, t &estree.EsTree, node int, mut visited map[int]bool) bool {
 	v, init := c.unb_const_definition(root, t, node) or {
@@ -692,8 +694,8 @@ fn (mut c Checker) unb_has_side_effectful_const_initializer(root C.vt_node, t &e
 			&& c.unb_has_side_effectful_const_reference(root, t, node, mut visited)
 	}
 	// Upstream the stack overflows (a RangeError) through constants thousands deep; veslint stops
-	// at stv_max_depth of them, where getStaticValue would stop too: not static.
-	if visited[v] || visited.len >= stv_max_depth {
+	// at unb_max_constants of them, where its own stack is safe: not static.
+	if visited[v] || visited.len >= unb_max_constants {
 		return true
 	}
 	visited[v] = true
@@ -4760,7 +4762,7 @@ fn (mut c Checker) unb_static_regexp(root C.vt_node, t &estree.EsTree, node int)
 	}
 	if value := c.unb_static_value_for_control_flow(root, t, node) {
 		if value.value.kind == .regexp_ {
-			return value.value.regexp
+			return js_regexp(value.value)
 		}
 	}
 	mut initializer := -1
@@ -4779,7 +4781,11 @@ fn (mut c Checker) unb_static_regexp(root C.vt_node, t &estree.EsTree, node int)
 		return none
 	}
 	result := c.un_static_value(t, node)
-	return if result.found && result.value.kind == .regexp_ { result.value.regexp } else { none }
+	return if result.found && result.value.kind == .regexp_ {
+		js_regexp(result.value)
+	} else {
+		none
+	}
 }
 
 // unb_escape_string ports escapeString (utils/escape-string.js), which is
@@ -5465,9 +5471,9 @@ fn unb_jsdoc_boolean_state(annotation UnbJsdocAnnotation, allow_nullish bool, fu
 // the constants it reads and, when the parser has a program, its type. Where JavaScript's call
 // stack would overflow (alias chains thousands of constants long), the check fails with an error,
 // as the RangeError does upstream; veslint stops at unb_boolean_max_depth nested expressions (or
-// constants of getKnownExpressionKind), where its stack is safe (as stv_max_depth).
+// constants of getKnownExpressionKind), where its stack is safe.
 
-const unb_boolean_max_depth = 100
+const unb_boolean_max_depth = 2000
 
 const unb_boolean_binary_operators = ['>', '>=', '<', '<=', '==', '===', '!=', '!==', 'in', 'instanceof']
 

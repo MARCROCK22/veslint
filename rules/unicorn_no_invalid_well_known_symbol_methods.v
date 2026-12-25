@@ -121,8 +121,7 @@ fn (mut c Checker) uniwk_could_match(root C.vt_node, t &estree.EsTree, key int, 
 		return name in names
 	}
 	result := c.unb_static_value_for_control_flow(root, t, key) or { return true }
-	return result.value.kind == .symbol_ && !result.value.registered
-		&& result.value.name in names.map('Symbol.${it}')
+	return js_symbol_name(result.value) in names.map('Symbol.${it}')
 }
 
 // uniwk_has_collision ports hasPossibleSymbolCollision: renaming the member could show another one, or

@@ -50,10 +50,7 @@ fn nlop_loses_precision(raw string, value f64) bool {
 		} else {
 			8
 		}
-		digits := stv_number_to_string(value, JsAny{
-			kind:   .number_
-			number: f64(base)
-		}) or { return false }
+		digits := stv_number_to_string(value, f64(base)) or { return false }
 		return !upper.ends_with(digits.to_upper())
 	}
 	// baseTenLosesPrecision.

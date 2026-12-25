@@ -981,7 +981,7 @@ fn (mut c Checker) mpa_is_first_split_element_present(m &MpaCtx, object int) boo
 	}
 	args := t.list(object, .arguments) or { return false }
 	separator := c.un_static_value(t, args[0])
-	if !separator.found || separator.value.kind != .string_ || separator.value.units.len == 0 {
+	if !separator.found || separator.value.kind != .string_ || js_string_length(separator.value) == 0 {
 		return false
 	}
 	callee := t.node(object, .callee) or { return false }

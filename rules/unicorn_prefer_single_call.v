@@ -241,8 +241,8 @@ fn (mut c Checker) upsg_should_use_suggestion(mut ctx UnCtx, first int, second i
 		for argument in t.list(second, .arguments) or { []int{} } {
 			// isValidClassListToken
 			result := c.un_static_value_if_no_side_effects(mut ctx, argument) or { return true }
-			if result.value.kind != .string_ || result.value.units.len == 0
-				|| result.value.units.any(it in [u16(`\t`), `\n`, 0x0C, `\r`, ` `]) {
+			if result.value.kind != .string_ || js_string_length(result.value) == 0
+				|| js_units(result.value).any(it in [u16(`\t`), `\n`, 0x0C, `\r`, ` `]) {
 				return true
 			}
 		}

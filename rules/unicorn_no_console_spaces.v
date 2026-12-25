@@ -68,7 +68,7 @@ fn (mut c Checker) uncs_has_format_substitution(mut ctx UnCtx, from int) bool {
 			// An interpolation can itself supply part of a format specifier.
 			return t.typ(node) == .template_literal
 		}
-		stv_units_string(result.value.units)
+		js_string_text(result.value)
 	}
 	// `/%[%Ocdfijos]/g`
 	mut i := 0

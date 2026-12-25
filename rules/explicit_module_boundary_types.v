@@ -213,10 +213,10 @@ fn (mut c Checker) embt_member_key(t &estree.EsTree, node int) ?string {
 		return none
 	}
 	if result.value.kind == .symbol_ {
-		if result.value.registered {
-			return 'yr' + stv_units_string(result.value.units)
+		if js_symbol_is_registered(result.value) {
+			return 'yr' + js_any_string_value(result.value)?
 		}
-		return 'yw' + result.value.name
+		return 'yw' + js_symbol_name(result.value)
 	}
 	return 's' + js_any_string_value(result.value)?
 }

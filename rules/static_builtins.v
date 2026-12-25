@@ -2,13 +2,12 @@ module rules
 
 import jsregexp
 import math
+import math.big
 
-// More callAllowed functions for static_value.v, with their exceptions (`none`, which ends the
-// evaluation like eslint-utils' try/catch): the URI functions and escape/unescape (ECMA-262's
-// Encode and Decode, and Annex B), String.fromCodePoint, String.raw called as a function,
-// Array.prototype.flat, Object.prototype.isPrototypeOf, Math.f16round and
-// Number.prototype.toString (V8's DoubleToRadixCString for a radix other than 10).
-
+// What the builtin functions of static_functions.v and static_string.v compute, with their
+// exceptions (`none`): the URI functions and escape/unescape (ECMA-262's Encode and Decode, and
+// Annex B), Math.f16round, Number.prototype.toString (V8's DoubleToRadixCString for a radix other
+// than 10), toFixed, toExponential and toPrecision, parseInt and parseFloat.
 // What encodeURIComponent leaves as it is: the ASCII word characters and `-.!~*'()`.
 const stv_uri_unreserved = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-.!~*'()"
 
@@ -222,91 +221,6 @@ fn stv_unescape(s []u16) []u16 {
 	return out
 }
 
-// stv_from_code_point ports String.fromCodePoint: what is not an integral number from 0 to
-// 0x10FFFF is a RangeError.
-fn stv_from_code_point(args []JsAny) ?[]u16 {
-	mut out := []u16{cap: args.len}
-	for a in args {
-		n := stv_to_number(a)?
-		if math.is_nan(n) || math.is_inf(n, 0) || n != math.trunc(n) || n < 0 || n > 0x10FFFF {
-			return none
-		}
-		jsregexp.append_utf16(mut out, u32(n))
-	}
-	return out
-}
-
-// stv_length_of_array_like ports LengthOfArrayLike: ToLength(Get(object, "length")).
-fn stv_length_of_array_like(object JsAny) ?f64 {
-	length := stv_to_integer(stv_get(object, js_any_text('length'))?)?
-	return if length <= 0 { 0.0 } else { math.min(length, 9007199254740991.0) }
-}
-
-// stv_string_raw_call ports String.raw(template, ...substitutions) called as a function: the
-// `raw` strings of the template with the substitutions between them. A result of more than
-// stv_string_max_length units is not evaluated (the long-string limit).
-fn stv_string_raw_call(args []JsAny) ?[]u16 {
-	// ToObject(template) is a TypeError for undefined and null; a primitive has no `raw`, and
-	// ToObject(undefined) is a TypeError too.
-	if args.len == 0 || stv_is_nullish(args[0]) {
-		return none
-	}
-	raw := stv_get(args[0], js_any_text('raw'))?
-	if stv_is_nullish(raw) {
-		return none
-	}
-	count := stv_length_of_array_like(raw)?
-	if count > f64(stv_string_max_length) {
-		return none
-	}
-	mut out := []u16{}
-	for i := 0; i < int(count); i++ {
-		out << stv_to_string(stv_get(raw, js_any_number(i))?)?
-		if i + 1 == int(count) {
-			break
-		}
-		if i + 1 < args.len {
-			out << stv_to_string(args[i + 1])?
-		}
-		if out.len > stv_string_max_length {
-			return none
-		}
-	}
-	return out
-}
-
-// stv_flatten ports FlattenIntoArray: holes are left out, and the arrays among the elements are
-// flattened `depth` more levels.
-fn stv_flatten(mut out []JsAny, elements []JsAny, depth f64, level int) ? {
-	if level > stv_max_depth {
-		return none
-	}
-	for e in elements {
-		if e.kind == .hole_ {
-			continue
-		}
-		if depth > 0 && e.kind == .array_ {
-			stv_flatten(mut out, e.elements, depth - 1, level + 1)?
-		} else {
-			out << e
-		}
-	}
-}
-
-// stv_is_prototype_of ports Object.prototype.isPrototypeOf(value): false for a value that is not
-// an object, a TypeError for an undefined or null receiver, and false otherwise, since no value
-// veslint models is the prototype of another (the prototype objects, like `Array.prototype`, are
-// the builtin-property limit).
-fn stv_is_prototype_of(this JsAny, has_receiver bool, value JsAny) ?bool {
-	if !stv_is_object(value) {
-		return false
-	}
-	if !has_receiver || stv_is_nullish(this) {
-		return none
-	}
-	return false
-}
-
 // stv_f16round ports Math.f16round: the nearest IEEE 754 binary16 value, ties to even, as a
 // double. From 65520 (the largest one, 65504, and half a unit) on, it is an infinity.
 fn stv_f16round(x f64) f64 {
@@ -330,23 +244,6 @@ fn stv_f16round(x f64) f64 {
 	}
 	result := rounded * quantum
 	return if x < 0 { -result } else { result }
-}
-
-// stv_number_to_string ports Number.prototype.toString(radix) on the number `x`: ToString for no
-// radix and for 10, a RangeError for a radix outside 2..36, and V8's DoubleToRadixCString for the
-// others.
-fn stv_number_to_string(x f64, radix JsAny) ?string {
-	if radix.kind == .undefined_ {
-		return js_number_to_string(x)
-	}
-	r := stv_to_integer(radix)?
-	if r == 10 {
-		return js_number_to_string(x)
-	}
-	if r < 2 || r > 36 {
-		return none
-	}
-	return stv_number_to_radix(x, int(r))
 }
 
 // stv_double_exponent ports V8's Double::Exponent: the exponent of the double as an integer
@@ -432,4 +329,384 @@ fn stv_number_to_radix(value f64, radix int) string {
 		out << fraction_digits
 	}
 	return out.bytestr()
+}
+
+// stv_number_to_string ports Number.prototype.toString(radix) on the number `x`: ToString for 10, a
+// RangeError for a radix outside 2..36, and V8's DoubleToRadixCString for the others.
+fn stv_number_to_string(x f64, radix f64) ?string {
+	if radix == 10 {
+		return js_number_to_string(x)
+	}
+	if !(radix >= 2 && radix <= 36) {
+		return none
+	}
+	return stv_number_to_radix(x, int(radix))
+}
+
+// stv_parse_int ports parseInt(string, radix), V8's StringToIntHelper: exact for the radix 10 and
+// the powers of 2, and for the others with the rounding of its parts of 32 bits.
+fn stv_parse_int(input []u16, radix_number f64) f64 {
+	mut i := 0
+	for i < input.len && is_js_space(rune(input[i])) {
+		i++
+	}
+	mut negative := false
+	if i < input.len && (input[i] == `-` || input[i] == `+`) {
+		negative = input[i] == `-`
+		i++
+	}
+	mut radix := int(stv_to_int32(radix_number))
+	if radix != 0 && (radix < 2 || radix > 36) {
+		return math.nan()
+	}
+	if (radix == 0 || radix == 16) && i + 1 < input.len && input[i] == `0`
+		&& (input[i + 1] == `x` || input[i + 1] == `X`) {
+		i += 2
+		radix = 16
+	}
+	if radix == 0 {
+		radix = 10
+	}
+	mut digits := []u8{}
+	first := i
+	for i < input.len {
+		c := input[i]
+		digit := if c >= `0` && c <= `9` {
+			int(c - `0`)
+		} else if c >= `a` && c <= `z` {
+			int(c - `a`) + 10
+		} else if c >= `A` && c <= `Z` {
+			int(c - `A`) + 10
+		} else {
+			99
+		}
+		if digit >= radix {
+			break
+		}
+		if digit > 0 || digits.len > 0 {
+			digits << u8(digit)
+		}
+		i++
+	}
+	if i == first {
+		return math.nan()
+	}
+	mut value := 0.0
+	if radix == 10 || radix & (radix - 1) == 0 {
+		if digits.len > 1100 {
+			value = math.inf(1)
+		} else {
+			mut n := big.zero_int
+			base := big.integer_from_int(radix)
+			for d in digits {
+				n = n * base + big.integer_from_int(int(d))
+			}
+			value = integer_to_f64(n)
+		}
+	} else {
+		mut at := 0
+		for {
+			mut part := u32(0)
+			mut multiplier := u32(1)
+			for at < digits.len {
+				m := multiplier * u32(radix)
+				if m > u32(0xffffffff) / 36 {
+					break
+				}
+				part = part * u32(radix) + digits[at]
+				multiplier = m
+				at++
+			}
+			value = value * multiplier + part
+			if at >= digits.len || math.is_inf(value, 1) {
+				break
+			}
+		}
+	}
+	return if negative { -value } else { value }
+}
+
+// stv_to_fixed ports Number.prototype.toFixed with exact arithmetic; none for the RangeError of a
+// number of digits outside 0..100.
+fn stv_to_fixed(x f64, digits f64) ?string {
+	if math.is_nan(digits) || digits < 0 || digits > 100 {
+		return none
+	}
+	if math.is_nan(x) || math.is_inf(x, 0) || math.abs(x) >= 1e21 {
+		return js_number_to_string(x)
+	}
+	f := int(digits)
+	// |x| is mantissa × 2^exponent.
+	bits := math.f64_bits(math.abs(x))
+	biased := int((bits >> 52) & 0x7ff)
+	fraction := bits & 0xfffffffffffff
+	mantissa := if biased == 0 { fraction } else { fraction | (u64(1) << 52) }
+	exponent := if biased == 0 { -1074 } else { biased - 1075 }
+	mut n := big.integer_from_u64(mantissa) * big.integer_from_int(10).pow(u32(f))
+	if exponent >= 0 {
+		n = n.left_shift(u32(exponent))
+	} else {
+		divisor := big.one_int.left_shift(u32(-exponent))
+		quotient, remainder := n.div_mod(divisor)
+		// The integer closest to x × 10^f; of two equally close, the larger one.
+		n = if remainder.left_shift(1) >= divisor { quotient + big.one_int } else { quotient }
+	}
+	mut text := n.str()
+	if f > 0 {
+		if text.len <= f {
+			text = '0'.repeat(f + 1 - text.len) + text
+		}
+		text = text[..text.len - f] + '.' + text[text.len - f..]
+	}
+	return if x < 0 { '-' + text } else { text }
+}
+
+// stv_significant gives, for a finite x > 0, the integer n of `count` decimal digits and the
+// exponent e with n × 10^(e - count + 1) as close to x as possible (of two, the larger one): the
+// digits of toExponential and toPrecision, with exact arithmetic.
+fn stv_significant(x f64, count int) (string, int) {
+	bits := math.f64_bits(x)
+	biased := int((bits >> 52) & 0x7ff)
+	fraction := bits & 0xfffffffffffff
+	mantissa := if biased == 0 { fraction } else { fraction | (u64(1) << 52) }
+	exponent := if biased == 0 { -1074 } else { biased - 1075 }
+	// x = numerator / denominator
+	mut numerator := big.integer_from_u64(mantissa)
+	mut denominator := big.one_int
+	if exponent >= 0 {
+		numerator = numerator.left_shift(u32(exponent))
+	} else {
+		denominator = denominator.left_shift(u32(-exponent))
+	}
+	ten := big.integer_from_int(10)
+	// e with 10^e <= x < 10^(e + 1), from an estimate corrected exactly.
+	mut e := int(math.floor(math.log10(x)))
+	for {
+		low_ok := if e >= 0 {
+			numerator >= ten.pow(u32(e)) * denominator
+		} else {
+			numerator * ten.pow(u32(-e)) >= denominator
+		}
+		if !low_ok {
+			e--
+			continue
+		}
+		high_ok := if e + 1 >= 0 {
+			numerator < ten.pow(u32(e + 1)) * denominator
+		} else {
+			numerator * ten.pow(u32(-(e + 1))) < denominator
+		}
+		if !high_ok {
+			e++
+			continue
+		}
+		break
+	}
+	// n = round(x / 10^k), half up.
+	k := e - count + 1
+	mut dividend := numerator
+	mut divisor := denominator
+	if k >= 0 {
+		divisor = divisor * ten.pow(u32(k))
+	} else {
+		dividend = dividend * ten.pow(u32(-k))
+	}
+	quotient, remainder := dividend.div_mod(divisor)
+	mut n := if remainder.left_shift(1) >= divisor { quotient + big.one_int } else { quotient }
+	if n == ten.pow(u32(count)) {
+		n = ten.pow(u32(count - 1))
+		e++
+	}
+	return n.str(), e
+}
+
+// stv_exponent_text is the `e+N` or `e-N` of an exponential notation.
+fn stv_exponent_text(e int) string {
+	return if e < 0 { 'e-${-e}' } else { 'e+${e}' }
+}
+
+// stv_to_exponential ports Number.prototype.toExponential; none for the RangeError of a number of
+// digits outside 0..100. Without digits, the shortest ones that give the number back.
+fn stv_to_exponential(x f64, digits f64, shortest bool) ?string {
+	if math.is_nan(x) || math.is_inf(x, 0) {
+		return js_number_to_string(x)
+	}
+	if digits < 0 || digits > 100 {
+		return none
+	}
+	sign := if x < 0 { '-' } else { '' }
+	value := math.abs(x)
+	mut text := ''
+	mut e := 0
+	if value == 0 {
+		text = '0'.repeat(if shortest { 1 } else { int(digits) + 1 })
+	} else if shortest {
+		// The digits of Number::toString: its text without the point, the exponent and the zeros
+		// at both ends.
+		shown := js_number_to_string(value)
+		mantissa := shown.all_before('e')
+		shown_exponent := if shown.contains('e') { shown.all_after('e').int() } else { 0 }
+		point := mantissa.index('.') or { mantissa.len }
+		all_digits := mantissa.replace('.', '')
+		leading := all_digits.len - all_digits.trim_left('0').len
+		text = all_digits.trim_left('0').trim_right('0')
+		e = point - 1 - leading + shown_exponent
+	} else {
+		text, e = stv_significant(value, int(digits) + 1)
+	}
+	if text.len > 1 {
+		text = text[..1] + '.' + text[1..]
+	}
+	return sign + text + stv_exponent_text(e)
+}
+
+// stv_to_precision ports Number.prototype.toPrecision with a precision; none for the RangeError of
+// one outside 1..100.
+fn stv_to_precision(x f64, precision f64) ?string {
+	if math.is_nan(x) || math.is_inf(x, 0) {
+		return js_number_to_string(x)
+	}
+	if precision < 1 || precision > 100 {
+		return none
+	}
+	p := int(precision)
+	sign := if x < 0 { '-' } else { '' }
+	value := math.abs(x)
+	mut text := '0'.repeat(p)
+	mut e := 0
+	if value != 0 {
+		text, e = stv_significant(value, p)
+		if e < -6 || e >= p {
+			if p > 1 {
+				text = text[..1] + '.' + text[1..]
+			}
+			return sign + text + stv_exponent_text(e)
+		}
+	}
+	if e == p - 1 {
+		return sign + text
+	}
+	if e >= 0 {
+		return sign + text[..e + 1] + '.' + text[e + 1..]
+	}
+	return sign + '0.' + '0'.repeat(-(e + 1)) + text
+}
+
+fn stv_math_unary(name string, x f64) f64 {
+	if math.is_nan(x) {
+		return x
+	}
+	return match name {
+		'Math.abs' {
+			// The sign bit cleared: Math.abs(-0) is +0, where math.abs gives -0.
+			math.f64_from_bits(math.f64_bits(x) & 0x7fffffffffffffff)
+		}
+		'Math.ceil' {
+			math.ceil(x)
+		}
+		'Math.floor' {
+			math.floor(x)
+		}
+		'Math.sign' {
+			if x > 0 {
+				1
+			} else if x < 0 {
+				-1
+			} else {
+				x
+			}
+		}
+		'Math.trunc' {
+			math.trunc(x)
+		}
+		else {
+			// Math.round: ties toward +Infinity, and -0 for -0.5 <= x < 0.
+			if math.is_inf(x, 0) || x == math.floor(x) {
+				x
+			} else if x < 0 && x >= -0.5 {
+				-0.0
+			} else {
+				r := math.floor(x)
+				if x - r >= 0.5 { r + 1 } else { r }
+			}
+		}
+	}
+}
+
+fn stv_math_extreme(max bool, numbers []f64) f64 {
+	mut result := if max { math.inf(-1) } else { math.inf(1) }
+	for n in numbers {
+		if math.is_nan(n) {
+			return n
+		}
+		if max {
+			if n > result || (n == 0 && result == 0 && !math.signbit(n)) {
+				result = n
+			}
+		} else if n < result || (n == 0 && result == 0 && math.signbit(n)) {
+			result = n
+		}
+	}
+	return result
+}
+
+// stv_parse_float ports parseFloat(string): the longest StrDecimalLiteral prefix.
+fn stv_parse_float(input []u16) f64 {
+	s := js_trim(stv_units_string(input)) + ' '
+	mut i := 0
+	if s[i] == `+` || s[i] == `-` {
+		i++
+	}
+	if s[i..].starts_with('Infinity') {
+		return if s[0] == `-` { math.inf(-1) } else { math.inf(1) }
+	}
+	mut digits := 0
+	for i < s.len && s[i].is_digit() {
+		i++
+		digits++
+	}
+	if i < s.len && s[i] == `.` {
+		i++
+		for i < s.len && s[i].is_digit() {
+			i++
+			digits++
+		}
+	}
+	if digits == 0 {
+		return math.nan()
+	}
+	mut end := i
+	if i < s.len && (s[i] == `e` || s[i] == `E`) {
+		mut j := i + 1
+		if j < s.len && (s[j] == `+` || s[j] == `-`) {
+			j++
+		}
+		start := j
+		for j < s.len && s[j].is_digit() {
+			j++
+		}
+		if j > start {
+			end = j
+		}
+	}
+	mut text := s[..end]
+	if text.ends_with('.') {
+		text += '0'
+	}
+	if text.starts_with('.') || text.starts_with('-.') || text.starts_with('+.') {
+		text = text.replace('.', '0.')
+	}
+	return js_atof64(text) or { math.nan() }
+}
+
+// stv_clamp_index ports the relative index of slice/at: negatives count from the end.
+fn stv_relative(value f64, len int) int {
+	if value < 0 {
+		return int(math.max(f64(len) + value, 0))
+	}
+	return int(math.min(value, f64(len)))
+}
+
+fn stv_clamp(value f64, len int) int {
+	return int(math.min(math.max(value, 0), f64(len)))
 }

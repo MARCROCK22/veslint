@@ -508,8 +508,8 @@ fn (mut c Checker) un_is_known_numeric_property_mutation(mut ctx UnCtx, identifi
 	if t.typ(parent) == .for_of_statement {
 		right := t.node(parent, .right) or { return false }
 		value := c.un_static_value_for_control_flow(mut ctx, right) or { return false }
-		return value.value.kind == .array_ && value.value.elements.len > 0
-			&& value.value.elements.all(un_is_safe_non_negative_integer(it))
+		elements := js_elements(value.value)
+		return elements.len > 0 && elements.all(un_is_safe_non_negative_integer(it))
 	}
 	value := c.un_assignment_value(t, node) or { -1 }
 	return c.un_is_known_non_negative_integer(mut ctx, value)
@@ -729,15 +729,8 @@ fn (mut c Checker) un_is_known_non_collection_length_or_size(mut ctx UnCtx, memb
 		return unknown_effect
 	}
 	static_object := c.un_static_value_if_no_side_effects(mut ctx, init) or { return false }
-	if static_object.value.kind != .object_ {
-		return false
-	}
-	index := static_object.value.keys.index(name)
-	if index < 0 {
-		// `undefined` is not a safe integer.
-		return true
-	}
-	property_value := static_object.value.values[index]
+	mut r := JsRealm{}
+	property_value := r.get(static_object.value, name) or { return false }
 	return !un_is_safe_integer(property_value) || property_value.number < 0
 }
 

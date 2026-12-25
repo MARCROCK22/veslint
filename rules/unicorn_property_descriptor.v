@@ -29,7 +29,7 @@ fn undesc_is_primitive(value JsAny) bool {
 fn undesc_value_key(value JsAny) ?string {
 	if value.kind == .symbol_ {
 		text := js_any_string_value(value)?
-		return if value.registered { 'registered:${text}' } else { 'symbol:${text}' }
+		return if js_symbol_is_registered(value) { 'registered:${text}' } else { 'symbol:${text}' }
 	}
 	return undesc_string_key(js_any_string_value(value)?)
 }

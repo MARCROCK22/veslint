@@ -124,7 +124,7 @@ fn (mut c Checker) untxpd_repeat(f &UntxpdFile, node int) ?UntxpdRepeat {
 	}
 	padding := t.node(t.node(node, .callee)?, .object)?
 	value := c.untxpd_static_value(f, padding)?
-	if value.value.kind != .string_ || value.value.units.len != 1 {
+	if value.value.kind != .string_ || js_string_length(value.value) != 1 {
 		return none
 	}
 	arguments := t.list(node, .arguments)?

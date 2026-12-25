@@ -390,7 +390,7 @@ fn (mut c Checker) unparams_arguments(x &UnparamsCtx, target UnfunctionsTarget, 
 			properties := unparams_properties(t, object)?
 			property := properties[parameter.property_name] or { -1 }
 			// A property that is not there can still come from Object.prototype.
-			if property < 0 && parameter.property_name in stv_object_prototype {
+			if property < 0 && stv_in_object_prototype(parameter.property_name) {
 				return none
 			}
 			found << UnparamsArgument{
