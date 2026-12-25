@@ -109,8 +109,5 @@ fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 	if index := c.file_es_by_ts[node_key(n)] {
 		return index
 	}
-	if node_kind(n) != 'parenthesized_expression' {
-		return none
-	}
 	return c.file_es_by_ts[node_key(unwrap_parens(n))] or { return none }
 }
