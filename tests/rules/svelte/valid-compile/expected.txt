@@ -82,6 +82,7 @@ tests/rules/svelte/valid-compile/js-errors/label-label-function/cases.svelte:3:8
 tests/rules/svelte/valid-compile/js-errors/let-function/cases.svelte:3:18	svelte/valid-compile	error	Identifier 'f' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
 tests/rules/svelte/valid-compile/js-errors/let-name/cases.svelte:3:8	svelte/valid-compile	error	The keyword 'let' is reserved\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
 tests/rules/svelte/valid-compile/js-errors/mixed-coalesce/cases.svelte:3:13	svelte/valid-compile	error	Logical expressions and coalesce expressions cannot be mixed. Wrap either by parentheses\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
+tests/rules/svelte/valid-compile/js-errors/namespace-export-equals/cases.svelte:3:37	svelte/valid-compile	error	'import' and 'export' may only appear at the top level\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
 tests/rules/svelte/valid-compile/js-errors/new-target-arrow/cases.svelte:3:18	svelte/valid-compile	error	'new.target' can only be used in functions and class static block\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
 tests/rules/svelte/valid-compile/js-errors/new-target/cases.svelte:3:2	svelte/valid-compile	error	'new.target' can only be used in functions and class static block\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
 tests/rules/svelte/valid-compile/js-errors/object-getter-params/cases.svelte:3:13	svelte/valid-compile	error	getter should have no params\nhttps://svelte.dev/e/js_parse_error(js_parse_error)
