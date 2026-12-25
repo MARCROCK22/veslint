@@ -795,8 +795,6 @@ eslint	sort-array-includes/i143	disables rule-to-test/sort-array-includes, the n
 veslint	sort-array-includes/i143	disables rule-to-test/sort-array-includes, the name the tester gives the rule
 eslint	sort-array-includes/i145	disables rule-to-test/sort-array-includes, the name the tester gives the rule
 veslint	sort-array-includes/i145	disables rule-to-test/sort-array-includes, the name the tester gives the rule
-# perfectionist: an alphabet with lone surrogates (Alphabet.generateRecommendedAlphabet), which
-# veslint's JSON reader (json2) refuses in the configuration.
 # perfectionist/sort-sets: as for sort-array-includes.
 eslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
 veslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
