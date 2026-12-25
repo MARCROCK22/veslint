@@ -22,6 +22,8 @@
 <p hidden={used} class={active ? 'a' : isTitle} onclick={() => toggle(true)}>{completed}{ready()}{$store}{$isStore}{hidden}</p>
 {#each [true] as checked, isIndex (isIndex)}{checked}{@const local = checked}{@const isLocal = 'a'}{local}{isLocal}{/each}
 {#each [{ a: true }] as { a: flagged }}{flagged}{/each}
+{#each [['a', 1]] as [key, value]}{key}{value}{/each}
+{#each [1] as isItem}{isItem}{/each}
 {#await Promise.resolve(true) then loaded}{loaded}{:catch isError}{isError}{/await}
 {#snippet snippet(enabled: boolean, isParam: string)}{enabled}{isParam}{/snippet}
 {@render snippet(true, 'a')}

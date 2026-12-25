@@ -447,8 +447,8 @@ const UNICORN_DOM_TESTS = new Set([
 // of filename-case that name the extension.
 const UNICORN_FILENAME_TESTS = new Set(['filename-case', 'name-replacements']);
 // The rules of unicorn whose cases are linted by the project service in the directory of a fixture of
-// their tests with modules the cases import: here the case is the dummy.ts (dummy.tsx with JSX) of
-// that fixture's program (unicorn/<rule> of tests/upstream/fixtures).
+// their tests with modules the cases import: here the case is the dummy.ts (component.tsx with JSX)
+// of that fixture's program (unicorn/<rule> of tests/upstream/fixtures).
 const UNICORN_MODULE_TESTS = new Set(['no-non-function-verb-prefix']);
 // The rules of unicorn with more than one test file.
 const UNICORN_MORE_TESTS = { 'consistent-boolean-name': ['consistent-boolean-name-boolean-wrappers.js'] };
@@ -533,7 +533,7 @@ function normalize(run, raw, kind, index, prefix, source) {
     parserOptions.projectService = { defaultProject: 'lib-dom/tsconfig.json', ...parserOptions.projectService };
   }
   if (unicornProject) filename = unicornFixture(test.filename) ?? filename;
-  if (unicornModules) filename = `unicorn/${prefix.split('/')[0]}/dummy${path.extname(filename)}`;
+  if (unicornModules) filename = `unicorn/${prefix.split('/')[0]}/${filename.endsWith('x') ? 'component.tsx' : 'dummy.ts'}`;
   const named = readsFilename ? unicornFilename(test.filename, parserOptions.ecmaFeatures?.jsx) : {};
   if (named.filename) filename = named.filename;
   // eslint-plugin-regexp's cases with espree, or with typescript-eslint's parser and a `project`,
@@ -660,7 +660,8 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (named.skip && !test.language && !run.config.language) out.skip = named.skip;
   else if (!jsTests && /\.[cm]?jsx?$/.test(filename)) out.skip = 'a JavaScript file: not TypeScript';
   else if (programs) out.skip = 'types of JavaScript (checkJs): not TypeScript';
-  else if (unicornModules && /\.[cm]?js$/.test(test.filename) && /\/\*\* @(?:param|type)\b/.test(test.code)) out.skip = 'types of JavaScript (JSDoc): not TypeScript';
+  // A type of JSDoc that only TypeScript reads, and only in JavaScript.
+  else if (source.unicorn && via && /\.[cm]?js$/.test(test.filename) && (unicornModules ? /\/\*\* @(?:param|type)\b/ : /@typedef\b/).test(test.code)) out.skip = 'types of JavaScript (JSDoc): not TypeScript';
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
   else if (out.parser === 'babel-flow') out.skip = 'Flow (@babel/eslint-parser): not TypeScript';

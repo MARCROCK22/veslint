@@ -87,5 +87,7 @@ tests/rules/unicorn/no-non-function-verb-prefix/svelte/cases.svelte:20:40	unicor
 tests/rules/unicorn/no-non-function-verb-prefix/svelte/cases.svelte:21:19	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getEvent` starts with `get`, so it should be a function.	end	21	35
 tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:2:7	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getModule` starts with `get`, so it should be a function.	end	2	16
 tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:8:7	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getName` starts with `get`, so it should be a function.	end	8	14
-tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:9:14	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getX` starts with `get`, so it should be a function.	end	9	26
-tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:10:11	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getX` starts with `get`, so it should be a function.	end	10	15
+tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:9:46	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getText` starts with `get`, so it should be a function.	end	9	61
+tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:11:16	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`setRenamed` starts with `set`, so it should be a function.	end	11	26
+tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:12:14	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getX` starts with `get`, so it should be a function.	end	12	26
+tests/rules/unicorn/no-non-function-verb-prefix/vue/cases.vue:13:11	unicorn/no-non-function-verb-prefix	no-non-function-verb-prefix	`getX` starts with `get`, so it should be a function.	end	13	15

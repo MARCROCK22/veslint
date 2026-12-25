@@ -6,6 +6,9 @@ export default { name: 'some-name', props: ['getX'], data: () => ({ getX: 1 }) }
 <script setup lang="ts">
 import { ref } from 'vue';
 const getName = 'a', getRef = ref(1), getFunction = () => 1;
+const getTyped: () => string = () => 'name', getText: string = 'name';
+const { setTitle }: { setTitle: boolean } = { setTitle: true };
+const { title: setRenamed }: { title: boolean } = { title: true };
 function run(getX: number, getY: () => void) {}
 class A { getX = 1; }
 </script>

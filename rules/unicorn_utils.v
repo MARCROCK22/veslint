@@ -383,9 +383,7 @@ const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'de
 
 // un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	runes := name.runes()
-	return runes.len > 0 && name !in un_reserved_names && un_is_id_start_rune(runes[0])
-		&& runes.all(un_is_id_part_rune(it))
+	return name !in un_reserved_names && unb_is_identifier(name)
 }
 
 // un_scopes ports getScopes: the scope and all the scopes inside it, level by level.

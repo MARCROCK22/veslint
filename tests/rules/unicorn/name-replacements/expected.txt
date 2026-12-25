@@ -247,3 +247,5 @@ tests/rules/unicorn/name-replacements/vue/cases.vue:8:45	unicorn/name-replacemen
 tests/rules/unicorn/name-replacements/vue/cases.vue:8:52	unicorn/name-replacements	replace	The variable `ErrBtn` should be named `ErrorButton`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/vue/cases.vue:9:5	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/vue/cases.vue:10:10	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:12:7	unicorn/name-replacements	replace	The variable `goToPrev` should be named `goToPrevious`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:12:28	unicorn/name-replacements	replace	The variable `unusedPrev` should be named `unusedPrevious`. A more descriptive name will do too.

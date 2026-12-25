@@ -769,8 +769,8 @@ fn (mut c Checker) uncbn_type_definitions(x &UncbnContext, name string, scope in
 	mut out := []int{}
 	for def in tree.variables[v].defs {
 		if def.kind == .type_definition {
-			node := c.es_index_of(x.t, def.node) or { -1 }
-			out << node
+			// By the name: a type parameter without a constraint has the node of the source of it.
+			out << unnames_parent(x.t, c.es_index_of(x.t, def.name) or { -1 })
 		}
 	}
 	return out
@@ -2586,7 +2586,7 @@ fn (mut c Checker) uncbn_property_name(x &UncbnContext, node int) string {
 	if t.typ(node) !in [.property, .method_definition, .property_definition] {
 		return ''
 	}
-	return c.un_property_name(t, node) or { '' }
+	return c.un_property_name_in(t, node) or { '' }
 }
 
 // uncbn_getter_state ports getGetterBooleanState.
