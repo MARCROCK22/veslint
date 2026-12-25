@@ -28,6 +28,9 @@ import { pathToFileURL } from 'node:url';
 import { check, fixPasses } from '../tests/rules/upstream_expect.mjs';
 
 const ROOT = path.resolve(import.meta.dir, '..');
+// With CI=true typescript-estree takes this for a single run, where a file it parses again (the cases
+// share the files of their fixtures) gets an isolated program, without TypeScript's libs.
+process.env.TSESTREE_SINGLE_RUN = 'false';
 const DEPENDENCIES = path.join(ROOT, 'build/eval/spider-byte/node_modules');
 
 // Its real path: the test files name it through __dirname, which the runtime resolves (the clone
@@ -432,6 +435,7 @@ const UNICORN_DOM_TESTS = new Set([
   'no-invalid-boolean-attribute-value',
   'no-invalid-dom-token',
   'no-invalid-url-protocol-comparison',
+  'no-null',
   'no-transition-all',
   'no-unnecessary-fetch-options',
   'no-unused-iterator-helper',

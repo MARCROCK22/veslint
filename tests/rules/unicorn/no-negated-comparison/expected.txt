@@ -1,0 +1,93 @@
+tests/rules/unicorn/no-negated-comparison/cases.ts:6:23	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:6:35	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:6:47	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:6:58	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:6:107	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:9:26	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:9:39	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:9:53	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:9:69	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:27	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:55	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:68	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:80	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:104	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:138	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:164	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:194	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:10:211	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:12:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:13:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:14:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:15:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:16:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:17:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:20:6	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:21:7	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:23:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:26:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:30:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:34:10	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:38:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:42:7	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:45:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:49:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:50:16	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:53:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:54:7	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:55:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:57:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:59:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:60:9	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:65:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:67:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:69:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:71:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:72:8	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:73:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:74:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:75:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:76:29	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/cases.ts:76:48	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:6:24	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:6:47	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:6:70	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:6:91	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:7:93	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:9:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:10:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:11:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:12:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:13:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:14:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:15:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:16:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:17:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:18:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:21:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:22:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:23:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:24:2	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:26:27	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:26:66	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:26:89	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:26:117	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:26:145	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:27:26	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:32:8	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:35:9	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:39:8	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:43:8	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:45:8	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:49:1	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/logical/cases.ts:51:1	unicorn/no-negated-comparison	no-negated-comparison/logical-error	Prefer the opposite comparisons instead of negating the whole logical expression.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:2:17	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:7:15	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:8:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:11:2	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:12:3	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:13:14	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:13:37	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/svelte/cases.svelte:13:72	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/vue/cases.vue:2:22	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.
+tests/rules/unicorn/no-negated-comparison/vue/cases.vue:6:1	unicorn/no-negated-comparison	no-negated-comparison/error	Prefer the opposite comparison instead of negating the whole comparison.

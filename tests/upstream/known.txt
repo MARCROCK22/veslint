@@ -1428,6 +1428,15 @@ eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc c
 eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/no-null: two groups import parse5, and a `file.js` case has a finding only in a JavaScript file.
+eslint	no-null/r3/v8	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r7/v2	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r7/v3	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r5/i0	the case is a JavaScript file, linted here as TypeScript
+veslint	no-null/r3/v8	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r7/v2	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r7/v3	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r5/i0	the case is a JavaScript file, linted here as TypeScript
 # unicorn/no-unsafe-string-replacement: a case with DOMTokenList, linted upstream with the DOM library, which the fixtures'
 # tsconfig.json leaves out: the type is an error there. tests/rules/unicorn/no-unsafe-string-replacement/cases.ts has it with the library.
 eslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type

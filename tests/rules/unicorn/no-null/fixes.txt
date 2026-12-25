@@ -1,0 +1,259 @@
+tests/rules/unicorn/no-null/arguments/cases.ts:12:6	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	201	205	undefined	end	12	10
+tests/rules/unicorn/no-null/arguments/cases.ts:13:12	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	220	224	undefined	end	13	16
+tests/rules/unicorn/no-null/arguments/cases.ts:14:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	235	239	undefined	end	14	13
+tests/rules/unicorn/no-null/arguments/cases.ts:15:10	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	252	256	undefined	end	15	14
+tests/rules/unicorn/no-null/arguments/cases.ts:16:5	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	265	269	undefined	end	16	9
+tests/rules/unicorn/no-null/arguments/cases.ts:17:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	283	287	undefined	end	17	9
+tests/rules/unicorn/no-null/arguments/cases.ts:18:1	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	304	308	undefined	end	18	5
+tests/rules/unicorn/no-null/arguments/cases.ts:19:11	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	325	329	undefined	end	19	15
+tests/rules/unicorn/no-null/arguments/cases.ts:19:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	331	335	undefined	end	19	21
+tests/rules/unicorn/no-null/arguments/cases.ts:20:7	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	346	350	undefined	end	20	11
+tests/rules/unicorn/no-null/arguments/cases.ts:21:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	361	365	undefined	end	21	12
+tests/rules/unicorn/no-null/arguments/cases.ts:25:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	499	503	undefined	end	25	24
+tests/rules/unicorn/no-null/arguments/cases.ts:26:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	531	535	undefined	end	26	31
+tests/rules/unicorn/no-null/arguments/cases.ts:26:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	544	549		suggestion	replace	Replace `null` with `undefined`.	545	549	undefined	end	26	45
+tests/rules/unicorn/no-null/arguments/cases.ts:27:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	557	561	undefined	end	27	9
+tests/rules/unicorn/no-null/cases.ts:2:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	36	40	undefined	end	2	30
+tests/rules/unicorn/no-null/cases.ts:9:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	345	349	undefined	end	9	19
+tests/rules/unicorn/no-null/cases.ts:10:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	363	367	undefined	end	10	17
+tests/rules/unicorn/no-null/cases.ts:11:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	388	392	undefined	end	11	24
+tests/rules/unicorn/no-null/cases.ts:12:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	414	421		suggestion	replace	Replace `null` with `undefined`.	417	421	undefined	end	12	17
+tests/rules/unicorn/no-null/cases.ts:13:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	443	447	undefined	end	13	25
+tests/rules/unicorn/no-null/cases.ts:13:28	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	447	454		suggestion	replace	Replace `null` with `undefined`.	450	454	undefined	end	13	32
+tests/rules/unicorn/no-null/cases.ts:14:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	480	484	undefined	end	14	29
+tests/rules/unicorn/no-null/cases.ts:15:22	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	507	511	undefined	end	15	26
+tests/rules/unicorn/no-null/cases.ts:16:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	524	535		suggestion	replace	Replace `null` with `undefined`.	529	533	undefined	end	16	21
+tests/rules/unicorn/no-null/cases.ts:16:34	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	542	551		suggestion	replace	Replace `null` with `undefined`.	546	550	undefined	end	16	38
+tests/rules/unicorn/no-null/cases.ts:17:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	578	582	undefined	end	17	22
+tests/rules/unicorn/no-null/cases.ts:17:46	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	603	610		suggestion	replace	Replace `null` with `undefined`.	606	610	undefined	end	17	50
+tests/rules/unicorn/no-null/cases.ts:18:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	624	628	undefined	end	18	17
+tests/rules/unicorn/no-null/cases.ts:18:34	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	645	649	undefined	end	18	38
+tests/rules/unicorn/no-null/cases.ts:19:12	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	663	667	undefined	end	19	16
+tests/rules/unicorn/no-null/cases.ts:20:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	684	688	undefined	end	20	19
+tests/rules/unicorn/no-null/cases.ts:21:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	725	729	undefined	end	21	29
+tests/rules/unicorn/no-null/cases.ts:21:43	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	743	747	undefined	end	21	47
+tests/rules/unicorn/no-null/cases.ts:21:76	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	776	780	undefined	end	21	80
+tests/rules/unicorn/no-null/cases.ts:22:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	793	800		suggestion	replace	Replace `null` with `undefined`.	796	800	undefined	end	22	18
+tests/rules/unicorn/no-null/cases.ts:23:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	827	831	undefined	end	23	22
+tests/rules/unicorn/no-null/cases.ts:23:35	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	844	848	undefined	end	23	39
+tests/rules/unicorn/no-null/cases.ts:24:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	871	875	undefined	end	24	22
+tests/rules/unicorn/no-null/cases.ts:25:48	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	924	928	undefined	end	25	52
+tests/rules/unicorn/no-null/cases.ts:25:61	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	936	941		suggestion	replace	Replace `null` with `undefined`.	937	941	undefined	end	25	65
+tests/rules/unicorn/no-null/cases.ts:26:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	968	972	undefined	end	26	28
+tests/rules/unicorn/no-null/cases.ts:26:53	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	997	1001	undefined	end	26	57
+tests/rules/unicorn/no-null/cases.ts:26:60	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1004	1008	undefined	end	26	64
+tests/rules/unicorn/no-null/cases.ts:26:76	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1020	1024	undefined	end	26	80
+tests/rules/unicorn/no-null/cases.ts:26:98	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1042	1046	undefined	end	26	102
+tests/rules/unicorn/no-null/cases.ts:26:112	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1056	1060	undefined	end	26	116
+tests/rules/unicorn/no-null/cases.ts:28:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1102	1106	undefined	end	28	19
+tests/rules/unicorn/no-null/cases.ts:28:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1110	1114	undefined	end	28	27
+tests/rules/unicorn/no-null/cases.ts:28:47	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1134	1138	undefined	end	28	51
+tests/rules/unicorn/no-null/cases.ts:28:56	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1143	1147	undefined	end	28	60
+tests/rules/unicorn/no-null/cases.ts:28:63	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1150	1154	undefined	end	28	67
+tests/rules/unicorn/no-null/cases.ts:29:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1199	1203	undefined	end	29	25
+tests/rules/unicorn/no-null/cases.ts:30:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1244	1248	undefined	end	30	20
+tests/rules/unicorn/no-null/cases.ts:31:8	unicorn/no-null	error	Use `undefined` instead of `null`.	end	31	12
+tests/rules/unicorn/no-null/cases.ts:32:10	unicorn/no-null	error	Use `undefined` instead of `null`.	end	32	14
+tests/rules/unicorn/no-null/cases.ts:33:9	unicorn/no-null	error	Use `undefined` instead of `null`.	end	33	13
+tests/rules/unicorn/no-null/cases.ts:34:18	unicorn/no-null	error	Use `undefined` instead of `null`.	end	34	22
+tests/rules/unicorn/no-null/cases.ts:35:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1338	1342	undefined	end	35	13
+tests/rules/unicorn/no-null/cases.ts:36:6	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1353	1357	undefined	end	36	10
+tests/rules/unicorn/no-null/cases.ts:36:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1360	1364	undefined	end	36	17
+tests/rules/unicorn/no-null/cases.ts:36:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1373	1377	undefined	end	36	30
+tests/rules/unicorn/no-null/cases.ts:36:33	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1380	1384	undefined	end	36	37
+tests/rules/unicorn/no-null/cases.ts:39:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1423	1428		suggestion	replace	Replace `null` with `undefined`.	1424	1428	undefined	end	39	30
+tests/rules/unicorn/no-null/cases.ts:40:36	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1465	1472		suggestion	replace	Replace `null` with `undefined`.	1467	1471	undefined	end	40	40
+tests/rules/unicorn/no-null/cases.ts:41:38	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1513	1517	undefined	end	41	42
+tests/rules/unicorn/no-null/cases.ts:42:32	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1553	1557	undefined	end	42	36
+tests/rules/unicorn/no-null/cases.ts:43:30	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1601	1606		suggestion	replace	Replace `null` with `undefined`.	1602	1606	undefined	end	43	34
+tests/rules/unicorn/no-null/cases.ts:44:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1646	1650	undefined	end	44	30
+tests/rules/unicorn/no-null/cases.ts:45:31	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1696	1700	undefined	end	45	35
+tests/rules/unicorn/no-null/cases.ts:46:32	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1736	1740	undefined	end	46	36
+tests/rules/unicorn/no-null/cases.ts:47:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1764	1768	undefined	end	47	25
+tests/rules/unicorn/no-null/cases.ts:47:50	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1792	1798		suggestion	replace	Replace `null` with `undefined`.	1793	1797	undefined	end	47	54
+tests/rules/unicorn/no-null/cases.ts:48:49	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1847	1854		end	48	53
+tests/rules/unicorn/no-null/cases.ts:48:66	unicorn/no-null	error	Use `undefined` instead of `null`.	end	48	70
+tests/rules/unicorn/no-null/cases.ts:48:81	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1881	1886		end	48	85
+tests/rules/unicorn/no-null/cases.ts:48:92	unicorn/no-null	error	Use `undefined` instead of `null`.	end	48	96
+tests/rules/unicorn/no-null/cases.ts:48:118	unicorn/no-null	error	Use `undefined` instead of `null`.	end	48	122
+tests/rules/unicorn/no-null/cases.ts:49:50	unicorn/no-null	error	Use `undefined` instead of `null`.	end	49	54
+tests/rules/unicorn/no-null/cases.ts:49:66	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	1992	1997		suggestion	replace	Replace `null` with `undefined`.	1993	1997	undefined	end	49	70
+tests/rules/unicorn/no-null/cases.ts:50:50	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	2049	2054		suggestion	replace	Replace `null` with `undefined`.	2050	2054	undefined	end	50	54
+tests/rules/unicorn/no-null/cases.ts:53:12	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	2086	2090	undefined	end	53	16
+tests/rules/unicorn/no-null/cases.ts:54:5	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	2099	2103	undefined	end	54	9
+tests/rules/unicorn/no-null/cases.ts:55:13	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	2127	2131	undefined	end	55	17
+tests/rules/unicorn/no-null/cases.ts:56:12	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2148	2152	undefined	end	56	16
+tests/rules/unicorn/no-null/cases.ts:56:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2157	2161	undefined	end	56	25
+tests/rules/unicorn/no-null/cases.ts:58:11	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2275	2279	undefined	end	58	15
+tests/rules/unicorn/no-null/cases.ts:58:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2289	2293	undefined	end	58	29
+tests/rules/unicorn/no-null/cases.ts:58:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2305	2309	undefined	end	58	45
+tests/rules/unicorn/no-null/cases.ts:59:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2328	2332	undefined	end	59	18
+tests/rules/unicorn/no-null/cases.ts:60:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2342	2346	undefined	end	60	13
+tests/rules/unicorn/no-null/cases.ts:61:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2360	2364	undefined	end	61	17
+tests/rules/unicorn/no-null/cases.ts:61:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2368	2372	undefined	end	61	25
+tests/rules/unicorn/no-null/cases.ts:62:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2395	2399	undefined	end	62	25
+tests/rules/unicorn/no-null/cases.ts:62:43	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2417	2421	undefined	end	62	47
+tests/rules/unicorn/no-null/cases.ts:63:7	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2430	2434	undefined	end	63	11
+tests/rules/unicorn/no-null/cases.ts:67:39	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2531	2535	undefined	end	67	43
+tests/rules/unicorn/no-null/cases.ts:71:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2634	2638	undefined	end	71	20
+tests/rules/unicorn/no-null/cases.ts:72:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2657	2661	undefined	end	72	21
+tests/rules/unicorn/no-null/cases.ts:73:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2681	2685	undefined	end	73	22
+tests/rules/unicorn/no-null/cases.ts:74:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2707	2711	undefined	end	74	24
+tests/rules/unicorn/no-null/cases.ts:75:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2728	2732	undefined	end	75	19
+tests/rules/unicorn/no-null/cases.ts:76:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2759	2763	undefined	end	76	19
+tests/rules/unicorn/no-null/cases.ts:77:19	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2792	2796	undefined	end	77	23
+tests/rules/unicorn/no-null/cases.ts:80:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2890	2894	undefined	end	80	27
+tests/rules/unicorn/no-null/cases.ts:82:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	2962	2966	undefined	end	82	29
+tests/rules/unicorn/no-null/cases.ts:85:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3052	3056	undefined	end	85	29
+tests/rules/unicorn/no-null/cases.ts:86:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3076	3080	undefined	end	86	22
+tests/rules/unicorn/no-null/cases.ts:87:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3113	3117	undefined	end	87	30
+tests/rules/unicorn/no-null/cases.ts:89:10	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3143	3147	undefined	end	89	14
+tests/rules/unicorn/no-null/cases.ts:91:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3184	3188	undefined	end	91	19
+tests/rules/unicorn/no-null/cases.ts:93:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3225	3229	undefined	end	93	12
+tests/rules/unicorn/no-null/cases.ts:93:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3231	3235	undefined	end	93	18
+tests/rules/unicorn/no-null/cases.ts:94:12	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3249	3253	undefined	end	94	16
+tests/rules/unicorn/no-null/cases.ts:99:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3424	3428	undefined	end	99	30
+tests/rules/unicorn/no-null/cases.ts:102:36	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3562	3566	undefined	end	102	40
+tests/rules/unicorn/no-null/cases.ts:106:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3722	3726	undefined	end	106	28
+tests/rules/unicorn/no-null/cases.ts:109:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	3877	3881	undefined	end	109	45
+tests/rules/unicorn/no-null/cases.ts:113:40	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4040	4044	undefined	end	113	44
+tests/rules/unicorn/no-null/cases.ts:114:30	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4076	4080	undefined	end	114	34
+tests/rules/unicorn/no-null/cases.ts:117:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4175	4179	undefined	end	117	19
+tests/rules/unicorn/no-null/cases.ts:126:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4418	4422	undefined	end	126	20
+tests/rules/unicorn/no-null/cases.ts:128:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4482	4486	undefined	end	128	25
+tests/rules/unicorn/no-null/cases.ts:129:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4517	4521	undefined	end	129	18
+tests/rules/unicorn/no-null/cases.ts:130:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4543	4547	undefined	end	130	24
+tests/rules/unicorn/no-null/cases.ts:131:10	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4559	4563	undefined	end	131	14
+tests/rules/unicorn/no-null/cases.ts:132:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4580	4584	undefined	end	132	19
+tests/rules/unicorn/no-null/cases.ts:133:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4607	4611	undefined	end	133	25
+tests/rules/unicorn/no-null/cases.ts:134:10	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4626	4630	undefined	end	134	14
+tests/rules/unicorn/no-null/cases.ts:135:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4649	4653	undefined	end	135	21
+tests/rules/unicorn/no-null/cases.ts:136:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4672	4676	undefined	end	136	21
+tests/rules/unicorn/no-null/cases.ts:136:30	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4685	4689	undefined	end	136	34
+tests/rules/unicorn/no-null/cases.ts:137:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4710	4714	undefined	end	137	21
+tests/rules/unicorn/no-null/cases.ts:138:34	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4750	4754	undefined	end	138	38
+tests/rules/unicorn/no-null/cases.ts:140:19	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4816	4820	undefined	end	140	23
+tests/rules/unicorn/no-null/cases.ts:141:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4853	4857	undefined	end	141	31
+tests/rules/unicorn/no-null/cases.ts:142:37	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	4896	4900	undefined	end	142	41
+tests/rules/unicorn/no-null/cases.ts:146:7	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5124	5128	undefined	end	146	11
+tests/rules/unicorn/no-null/cases.ts:147:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5139	5143	undefined	end	147	13
+tests/rules/unicorn/no-null/cases.ts:148:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5160	5164	undefined	end	148	19
+tests/rules/unicorn/no-null/cases.ts:149:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5186	5190	undefined	end	149	24
+tests/rules/unicorn/no-null/cases.ts:150:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5215	5219	undefined	end	150	27
+tests/rules/unicorn/no-null/cases.ts:151:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5248	5252	undefined	end	151	31
+tests/rules/unicorn/no-null/cases.ts:153:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5408	5412	undefined	end	153	18
+tests/rules/unicorn/no-null/cases.ts:154:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5431	5435	undefined	end	154	21
+tests/rules/unicorn/no-null/cases.ts:155:56	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5493	5497	undefined	end	155	60
+tests/rules/unicorn/no-null/cases.ts:160:33	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5652	5656	undefined	end	160	37
+tests/rules/unicorn/no-null/cases.ts:162:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5717	5721	undefined	end	162	31
+tests/rules/unicorn/no-null/cases.ts:169:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	5996	6000	undefined	end	169	25
+tests/rules/unicorn/no-null/cases.ts:170:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6018	6022	undefined	end	170	21
+tests/rules/unicorn/no-null/cases.ts:172:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6060	6064	undefined	end	172	18
+tests/rules/unicorn/no-null/cases.ts:173:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6092	6096	undefined	end	173	31
+tests/rules/unicorn/no-null/cases.ts:174:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6114	6118	undefined	end	174	21
+tests/rules/unicorn/no-null/cases.ts:175:28	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6147	6151	undefined	end	175	32
+tests/rules/unicorn/no-null/cases.ts:177:22	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6199	6203	undefined	end	177	26
+tests/rules/unicorn/no-null/cases.ts:178:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6230	6234	undefined	end	178	29
+tests/rules/unicorn/no-null/cases.ts:181:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6278	6282	undefined	end	181	27
+tests/rules/unicorn/no-null/cases.ts:182:33	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6316	6320	undefined	end	182	37
+tests/rules/unicorn/no-null/cases.ts:184:31	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6374	6378	undefined	end	184	35
+tests/rules/unicorn/no-null/cases.ts:185:30	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6410	6414	undefined	end	185	34
+tests/rules/unicorn/no-null/cases.ts:186:34	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6450	6454	undefined	end	186	38
+tests/rules/unicorn/no-null/cases.ts:186:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6457	6461	undefined	end	186	45
+tests/rules/unicorn/no-null/cases.ts:186:53	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6469	6473	undefined	end	186	57
+tests/rules/unicorn/no-null/cases.ts:187:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6502	6506	undefined	end	187	25
+tests/rules/unicorn/no-null/cases.ts:187:35	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6516	6520	undefined	end	187	39
+tests/rules/unicorn/no-null/cases.ts:188:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6550	6554	undefined	end	188	30
+tests/rules/unicorn/no-null/cases.ts:188:39	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6563	6567	undefined	end	188	43
+tests/rules/unicorn/no-null/cases.ts:188:66	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6590	6594	undefined	end	188	70
+tests/rules/unicorn/no-null/cases.ts:188:84	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6608	6612	undefined	end	188	88
+tests/rules/unicorn/no-null/cases.ts:189:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6655	6659	undefined	end	189	30
+tests/rules/unicorn/no-null/cases.ts:189:40	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6669	6673	undefined	end	189	44
+tests/rules/unicorn/no-null/cases.ts:189:47	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6676	6680	undefined	end	189	51
+tests/rules/unicorn/no-null/cases.ts:195:22	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6879	6883	undefined	end	195	26
+tests/rules/unicorn/no-null/cases.ts:196:22	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6909	6913	undefined	end	196	26
+tests/rules/unicorn/no-null/cases.ts:197:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6949	6953	undefined	end	197	28
+tests/rules/unicorn/no-null/cases.ts:198:31	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	6991	6995	undefined	end	198	35
+tests/rules/unicorn/no-null/cases.ts:199:29	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7031	7035	undefined	end	199	33
+tests/rules/unicorn/no-null/cases.ts:200:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7065	7069	undefined	end	200	27
+tests/rules/unicorn/no-null/cases.ts:201:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7102	7106	undefined	end	201	30
+tests/rules/unicorn/no-null/cases.ts:202:22	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7148	7152	undefined	end	202	26
+tests/rules/unicorn/no-null/cases.ts:203:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7177	7181	undefined	end	203	22
+tests/rules/unicorn/no-null/cases.ts:203:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	7183	7187	undefined	end	203	28
+tests/rules/unicorn/no-null/loose/cases.ts:3:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	76	80	undefined	end	3	19
+tests/rules/unicorn/no-null/loose/cases.ts:4:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	100	104	undefined	end	4	22
+tests/rules/unicorn/no-null/loose/cases.ts:5:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	122	126	undefined	end	5	20
+tests/rules/unicorn/no-null/loose/cases.ts:6:28	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	156	160	undefined	end	6	32
+tests/rules/unicorn/no-null/loose/cases.ts:7:25	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	192	196	undefined	end	7	29
+tests/rules/unicorn/no-null/loose/cases.ts:8:45	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	242	246	undefined	end	8	49
+tests/rules/unicorn/no-null/loose/cases.ts:10:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	289	293	undefined	end	10	25
+tests/rules/unicorn/no-null/loose/cases.ts:10:28	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	293	300		suggestion	replace	Replace `null` with `undefined`.	296	300	undefined	end	10	32
+tests/rules/unicorn/no-null/packages/cases.ts:6:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	209	213	undefined	end	6	22
+tests/rules/unicorn/no-null/packages/cases.ts:9:10	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	263	267	undefined	end	9	14
+tests/rules/unicorn/no-null/packages/cases.ts:10:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	277	281	undefined	end	10	12
+tests/rules/unicorn/no-null/packages/cases.ts:11:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	292	296	undefined	end	11	13
+tests/rules/unicorn/no-null/packages/cases.ts:12:19	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	317	321	undefined	end	12	23
+tests/rules/unicorn/no-null/packages/cases.ts:13:12	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	335	339	undefined	end	13	16
+tests/rules/unicorn/no-null/packages/cases.ts:16:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	386	390	undefined	end	16	20
+tests/rules/unicorn/no-null/packages/cases.ts:20:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	471	475	undefined	end	20	9
+tests/rules/unicorn/no-null/packages/cases.ts:23:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	546	550	undefined	end	23	21
+tests/rules/unicorn/no-null/packages/cases.ts:26:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	614	618	undefined	end	26	17
+tests/rules/unicorn/no-null/packages/cases.ts:27:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	632	636	undefined	end	27	17
+tests/rules/unicorn/no-null/packages/cases.ts:34:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	848	852	undefined	end	34	22
+tests/rules/unicorn/no-null/packages/cases.ts:37:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	943	947	undefined	end	37	20
+tests/rules/unicorn/no-null/packages/cases.ts:42:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1112	1116	undefined	end	42	22
+tests/rules/unicorn/no-null/strict-equality/cases.ts:3:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	47	51	undefined	end	3	17
+tests/rules/unicorn/no-null/strict-equality/cases.ts:4:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	60	64	undefined	end	4	9
+tests/rules/unicorn/no-null/strict-equality/cases.ts:5:13	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	89	93	undefined	end	5	17
+tests/rules/unicorn/no-null/strict-equality/cases.ts:6:6	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	103	107	undefined	end	6	10
+tests/rules/unicorn/no-null/strict-equality/cases.ts:7:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	134	138	undefined	end	7	18
+tests/rules/unicorn/no-null/strict-equality/cases.ts:8:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	155	159	undefined	end	8	9
+tests/rules/unicorn/no-null/strict-equality/cases.ts:8:29	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	179	183	undefined	end	8	33
+tests/rules/unicorn/no-null/strict-equality/cases.ts:9:5	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	192	196	undefined	end	9	9
+tests/rules/unicorn/no-null/strict-equality/cases.ts:10:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	207	211	undefined	end	10	13
+tests/rules/unicorn/no-null/strict-equality/cases.ts:10:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	214	218	undefined	end	10	20
+tests/rules/unicorn/no-null/strict-equality/cases.ts:12:52	unicorn/no-null	error	Use `undefined` instead of `null`.	end	12	56
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:5:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	102	106	undefined	end	5	12
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:6:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	137	141	undefined	end	6	13
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:7:31	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	197	201	undefined	end	7	35
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:9:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	257	261	undefined	end	9	22
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:9:34	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	273	277	undefined	end	9	38
+tests/rules/unicorn/no-null/svelte-arguments/cases.svelte:9:59	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	298	302	undefined	end	9	63
+tests/rules/unicorn/no-null/svelte/cases.svelte:2:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	49	53	undefined	end	2	28
+tests/rules/unicorn/no-null/svelte/cases.svelte:6:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	125	129	undefined	end	6	45
+tests/rules/unicorn/no-null/svelte/cases.svelte:7:17	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	195	199	undefined	end	7	21
+tests/rules/unicorn/no-null/svelte/cases.svelte:8:29	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	230	234	undefined	end	8	33
+tests/rules/unicorn/no-null/svelte/cases.svelte:8:36	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	234	241		suggestion	replace	Replace `null` with `undefined`.	237	241	undefined	end	8	40
+tests/rules/unicorn/no-null/svelte/cases.svelte:10:16	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	325	329	undefined	end	10	20
+tests/rules/unicorn/no-null/svelte/cases.svelte:11:29	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	360	364	undefined	end	11	33
+tests/rules/unicorn/no-null/svelte/cases.svelte:12:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	397	401	undefined	end	12	30
+tests/rules/unicorn/no-null/svelte/cases.svelte:13:27	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	428	433		suggestion	replace	Replace `null` with `undefined`.	429	433	undefined	end	13	31
+tests/rules/unicorn/no-null/svelte/cases.svelte:14:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	457	461	undefined	end	14	25
+tests/rules/unicorn/no-null/svelte/cases.svelte:15:15	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	477	481	undefined	end	15	19
+tests/rules/unicorn/no-null/svelte/cases.svelte:18:15	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	508	512	undefined	end	18	19
+tests/rules/unicorn/no-null/svelte/cases.svelte:18:21	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	514	518	undefined	end	18	25
+tests/rules/unicorn/no-null/svelte/cases.svelte:18:53	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	546	550	undefined	end	18	57
+tests/rules/unicorn/no-null/svelte/cases.svelte:19:18	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	574	578	undefined	end	19	22
+tests/rules/unicorn/no-null/svelte/cases.svelte:19:40	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	596	600	undefined	end	19	44
+tests/rules/unicorn/no-null/svelte/cases.svelte:19:65	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	621	625	undefined	end	19	69
+tests/rules/unicorn/no-null/svelte/cases.svelte:19:77	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	633	637	undefined	end	19	81
+tests/rules/unicorn/no-null/svelte/cases.svelte:20:38	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	691	698		suggestion	replace	Replace `null` with `undefined`.	694	698	undefined	end	20	42
+tests/rules/unicorn/no-null/svelte/cases.svelte:20:68	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	724	728	undefined	end	20	72
+tests/rules/unicorn/no-null/svelte/cases.svelte:20:81	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	736	741		suggestion	replace	Replace `null` with `undefined`.	737	741	undefined	end	20	85
+tests/rules/unicorn/no-null/svelte/cases.svelte:21:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	805	809	undefined	end	21	13
+tests/rules/unicorn/no-null/svelte/cases.svelte:22:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	840	844	undefined	end	22	12
+tests/rules/unicorn/no-null/svelte/cases.svelte:23:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	875	879	undefined	end	23	13
+tests/rules/unicorn/no-null/svelte/cases.svelte:24:30	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	934	938	undefined	end	24	34
+tests/rules/unicorn/no-null/svelte/cases.svelte:24:37	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	941	945	undefined	end	24	41
+tests/rules/unicorn/no-null/svelte/cases.svelte:24:59	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	963	967	undefined	end	24	63
+tests/rules/unicorn/no-null/svelte/cases.svelte:25:14	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1005	1009	undefined	end	25	18
+tests/rules/unicorn/no-null/svelte/cases.svelte:26:8	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1019	1023	undefined	end	26	12
+tests/rules/unicorn/no-null/svelte/cases.svelte:27:7	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	1031	1035	undefined	end	27	11
+tests/rules/unicorn/no-null/vue/cases.vue:2:23	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	41	45	undefined	end	2	27
+tests/rules/unicorn/no-null/vue/cases.vue:7:45	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	154	158	undefined	end	7	49
+tests/rules/unicorn/no-null/vue/cases.vue:8:9	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	170	177		suggestion	replace	Replace `null` with `undefined`.	173	177	undefined	end	8	13
+tests/rules/unicorn/no-null/vue/cases.vue:13:26	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	remove	Remove `null`.	359	364		suggestion	replace	Replace `null` with `undefined`.	360	364	undefined	end	13	30
+tests/rules/unicorn/no-null/vue/cases.vue:14:20	unicorn/no-null	error	Use `undefined` instead of `null`.	fix	387	391	undefined	end	14	24
+tests/rules/unicorn/no-null/vue/cases.vue:15:20	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	424	428	undefined	end	15	24
+tests/rules/unicorn/no-null/vue/cases.vue:16:35	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	464	468	undefined	end	16	39
+tests/rules/unicorn/no-null/vue/cases.vue:16:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	470	474	undefined	end	16	45
