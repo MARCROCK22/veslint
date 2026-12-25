@@ -4983,6 +4983,10 @@ const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	// The rules of @eslint/css run on the .css files (css_file.v).
+	if is_css_rule(rule) {
+		return []Finding{}
+	}
 	match rule {
 		no_floating_promises { return c.lint_no_floating_promises(root, abs_path, mut stats)! }
 		await_thenable { return c.lint_await_thenable(root, abs_path, mut stats)! }
@@ -8598,13 +8602,6 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_prefer_keyboard_event_key {
 			return c.lint_unicorn_prefer_keyboard_event_key(root, abs_path, mut stats)!
-		}
-		else {
-			// The rules of @eslint/css run on the .css files (css_file.v).
-			if is_css_rule(rule) {
-				return []Finding{}
-			}
-			return error('unknown rule: ${rule}')
 		}
 		unicorn_no_array_splice {
 			return c.lint_unicorn_no_array_splice(root, abs_path, mut stats)!
