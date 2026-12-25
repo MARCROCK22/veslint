@@ -150,7 +150,7 @@ fn (mut c Checker) lint_stylistic_list_style(root C.vt_node, abs_path string, mu
 		options: options
 	}
 	for step in t.steps() {
-		if step.leave {
+		if step.leave || c.svelte_wrapper_function(t, step.node) {
 			continue
 		}
 		node := step.node

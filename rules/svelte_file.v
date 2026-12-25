@@ -310,7 +310,11 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 		// says of the aliases' own tokens is not ESLint's.
 		if doc.lint_generics_start >= 0 && f.stmt.start_byte >= doc.lint_generics_start
 			&& f.rule in svelte_generics_alias_rules {
-			continue
+			// The `;` between the members of a type of the attribute are its own.
+			if f.rule != stylistic_semi_spacing
+				|| !c.svelte_in_one_piece(f.stmt.start_byte - 1, f.stmt.end_byte) {
+				continue
+			}
 		}
 		mut start := if f.stmt.row < 0 {
 			f.stmt.start_byte
@@ -366,6 +370,13 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 		out << moved
 	}
 	return out
+}
+
+// svelte_in_one_piece: the lint code has the file's text from `start` to the character at `end`.
+fn (c &Checker) svelte_in_one_piece(start int, end int) bool {
+	from := c.svelte.doc.lint_to_file(start, false)
+	to := c.svelte.doc.lint_to_file(end, false)
+	return from >= 0 && to >= 0 && to - from == end - start
 }
 
 // svelte_move_fix moves a fix of the lint code to the file; none when it touches a wrapper.
@@ -762,6 +773,23 @@ fn (c &Checker) svelte_wrapper_statement(n C.vt_node) bool {
 // svelte_wrapper_es_statement is svelte_wrapper_statement for an ESTree node.
 fn (c &Checker) svelte_wrapper_es_statement(t &estree.EsTree, node int) bool {
 	return c.is_svelte() && c.svelte.doc.lint_to_file(t.nodes[node].start, false) < 0
+}
+
+// svelte_function_bindings: the SequenceExpression is the `() => a, (v) => b` of a `bind:` directive,
+// a SvelteFunctionBindingsExpression for ESLint.
+fn (c &Checker) svelte_function_bindings(t &estree.EsTree, node int) bool {
+	if !c.is_svelte() || t.typ(node) != .sequence_expression {
+		return false
+	}
+	target := c.svelte.doc.lint_parents[t.nodes[node].start] or { return false }
+	return c.svelte.doc.nodes[target].function_bindings
+}
+
+// svelte_wrapper_function: the function is a wrapper of the lint code (of {#each}, let:, {:then},
+// {:catch} or {#snippet}): for ESLint its parameters are of a Svelte node, not of a function.
+fn (c &Checker) svelte_wrapper_function(t &estree.EsTree, node int) bool {
+	return t.typ(node) in [.arrow_function_expression, .function_declaration]
+		&& c.svelte_wrapper_es_statement(t, node)
 }
 
 // svelte_outer_statements: the statements of the node are for ESLint in a Svelte node (the <script>

@@ -80,7 +80,8 @@ fn (mut c Checker) nid_lint(root C.vt_node, o NidOptions, mut stats Stats) ![]Fi
 				}
 			}
 		}
-		if nid_valid_parent(parent) {
+		// The parent of a statement of a .svelte file's script is its SvelteScriptElement.
+		if nid_valid_parent(parent) && !(c.is_svelte() && node_kind(parent) == 'program') {
 			continue
 		}
 		findings << Finding{
