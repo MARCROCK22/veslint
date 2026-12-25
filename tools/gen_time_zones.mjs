@@ -171,9 +171,10 @@ function zone(name) {
 	}
 	const [explicit, from, halves] = finalRule(changes);
 	const isDaylight = (time) => time >= 0 && time < limit && spans.findLast(([start]) => start <= time)[1] === daylight;
-	// Each change of the offset or of the name.
+	// Each change of the offset or of the name, which can already be the one of the daylight saving time
+	// at the first of the times that have a name of their own (0).
 	const end = from === null ? Infinity : Date.UTC(from, 0, 1) / 1000;
-	const times = new Set([...explicit.map(([time]) => time), ...spans.map(([start]) => start).filter((time) => time < end && time > 0)]);
+	const times = new Set([...explicit.map(([time]) => time), ...spans.map(([start]) => start).filter((time) => time < end && time >= 0)]);
 	const types = [];
 	const typeOf = (offset, advanced) => {
 		const type = offset + (advanced ? '*' : '');
