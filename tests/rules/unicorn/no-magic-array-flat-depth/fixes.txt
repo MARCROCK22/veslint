@@ -14,8 +14,6 @@ tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:20:24	unicorn/no-magic-ar
 tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:21:23	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	21	25
 tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:22:12	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	22	13
 tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:23:31	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	23	32
-tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:24:12	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	24	13
-tests/rules/unicorn/no-magic-array-flat-depth/cases.ts:27:2	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	27	3
 tests/rules/unicorn/no-magic-array-flat-depth/svelte/cases.svelte:3:15	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	3	16
 tests/rules/unicorn/no-magic-array-flat-depth/svelte/cases.svelte:9:30	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	9	31
 tests/rules/unicorn/no-magic-array-flat-depth/svelte/cases.svelte:12:22	unicorn/no-magic-array-flat-depth	no-magic-array-flat-depth	Magic number as depth is not allowed.	end	12	23

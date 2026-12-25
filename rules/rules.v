@@ -1272,6 +1272,14 @@ pub const unicorn_no_confusing_array_splice = 'unicorn/no-confusing-array-splice
 pub const unicorn_no_confusing_array_with = 'unicorn/no-confusing-array-with'
 pub const unicorn_no_return_array_push = 'unicorn/no-return-array-push'
 pub const unicorn_no_magic_array_flat_depth = 'unicorn/no-magic-array-flat-depth'
+pub const unicorn_no_negated_array_predicate = 'unicorn/no-negated-array-predicate'
+pub const unicorn_no_unnecessary_array_flat_map = 'unicorn/no-unnecessary-array-flat-map'
+pub const unicorn_no_boolean_sort_comparator = 'unicorn/no-boolean-sort-comparator'
+pub const unicorn_require_array_sort_compare = 'unicorn/require-array-sort-compare'
+pub const unicorn_prefer_simple_sort_comparator = 'unicorn/prefer-simple-sort-comparator'
+pub const unicorn_prefer_single_array_predicate = 'unicorn/prefer-single-array-predicate'
+pub const unicorn_prefer_flat_math_min_max = 'unicorn/prefer-flat-math-min-max'
+pub const unicorn_no_two_element_array_literal_loop = 'unicorn/no-two-element-array-literal-loop'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1680,7 +1688,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_array_fill_with_reference_type, unicorn_no_array_from_fill,
 	unicorn_no_array_front_mutation, unicorn_no_array_reduce, unicorn_no_array_sort_for_min_max,
 	unicorn_no_array_splice, unicorn_no_unnecessary_splice, unicorn_no_confusing_array_splice,
-	unicorn_no_confusing_array_with, unicorn_no_return_array_push, unicorn_no_magic_array_flat_depth]
+	unicorn_no_confusing_array_with, unicorn_no_return_array_push, unicorn_no_magic_array_flat_depth,
+	unicorn_no_negated_array_predicate, unicorn_no_unnecessary_array_flat_map,
+	unicorn_no_boolean_sort_comparator, unicorn_require_array_sort_compare,
+	unicorn_prefer_simple_sort_comparator, unicorn_prefer_single_array_predicate,
+	unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2034,7 +2046,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_dom_node_remove, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector,
 	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
 	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html,
-	unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill]
+	unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill, unicorn_prefer_flat_math_min_max,
+	unicorn_no_two_element_array_literal_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3314,6 +3327,14 @@ pub const default_options = {
 	unicorn_no_confusing_array_with:                        '[]'
 	unicorn_no_return_array_push:                           '[]'
 	unicorn_no_magic_array_flat_depth:                      '[]'
+	unicorn_no_negated_array_predicate:                     '[]'
+	unicorn_no_unnecessary_array_flat_map:                  '[]'
+	unicorn_no_boolean_sort_comparator:                     '[]'
+	unicorn_require_array_sort_compare:                     '[]'
+	unicorn_prefer_simple_sort_comparator:                  '[]'
+	unicorn_prefer_single_array_predicate:                  '[]'
+	unicorn_prefer_flat_math_min_max:                       '[]'
+	unicorn_no_two_element_array_literal_loop:              '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4790,6 +4811,14 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_confusing_array_with { uncaw_messages }
 		unicorn_no_return_array_push { unrap_messages }
 		unicorn_no_magic_array_flat_depth { unmafd_messages }
+		unicorn_no_negated_array_predicate { unnap_messages }
+		unicorn_no_unnecessary_array_flat_map { unuafm_messages }
+		unicorn_no_boolean_sort_comparator { unbsc_messages }
+		unicorn_require_array_sort_compare { unrasc_messages }
+		unicorn_prefer_simple_sort_comparator { unpssc_messages }
+		unicorn_prefer_single_array_predicate { unpsap_messages }
+		unicorn_prefer_flat_math_min_max { unpfmm_messages }
+		unicorn_no_two_element_array_literal_loop { unteal_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8937,6 +8966,30 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_magic_array_flat_depth {
 			return c.lint_unicorn_no_magic_array_flat_depth(root, abs_path, mut stats)!
+		}
+		unicorn_no_negated_array_predicate {
+			return c.lint_unicorn_no_negated_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_array_flat_map {
+			return c.lint_unicorn_no_unnecessary_array_flat_map(root, abs_path, mut stats)!
+		}
+		unicorn_no_boolean_sort_comparator {
+			return c.lint_unicorn_no_boolean_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_require_array_sort_compare {
+			return c.lint_unicorn_require_array_sort_compare(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_simple_sort_comparator {
+			return c.lint_unicorn_prefer_simple_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_array_predicate {
+			return c.lint_unicorn_prefer_single_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_flat_math_min_max {
+			return c.lint_unicorn_prefer_flat_math_min_max(root, abs_path, mut stats)!
+		}
+		unicorn_no_two_element_array_literal_loop {
+			return c.lint_unicorn_no_two_element_array_literal_loop(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
