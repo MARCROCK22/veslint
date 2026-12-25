@@ -1257,12 +1257,13 @@ enum UnbKind {
 // isTargetTypeAnnotation, isTargetType): those of utils/is-array.js, utils/is-number.js,
 // utils/is-bigint.js, utils/is-string.js (possible_string is that of its hasStringType),
 // utils/is-reg-exp.js or isKnownNonBoolean of utils/is-boolean.js, or none for a builtin. A rule with
-// a checker of its own takes `builtin` and gives its hooks (the *_hook fields of UnbTypeOptions).
+// a checker of its own takes `builtin`, the one of UnbTypeOptions without a family, and gives its
+// hooks (the *_hook fields of UnbTypeOptions).
 enum UnbFamily {
+	builtin
 	array
 	indexed_collection
 	bigint_typed_array
-	builtin
 	number_
 	bigint_
 	string_

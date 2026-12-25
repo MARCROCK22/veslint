@@ -1,7 +1,6 @@
 module rules
 
 import estree
-import esquery
 import jsregexp
 import time
 import x.json2
@@ -138,7 +137,7 @@ fn (mut c Checker) lint_stylistic_no_extra_parens(root C.vt_node, abs_path strin
 	}
 	mut ignored := map[int]bool{}
 	if options.ignored_nodes.len > 0 {
-		for m in esquery.run(t, options.ignored_nodes)! {
+		for m in c.selector_matches(t, options.ignored_nodes)! {
 			ignored[m.node] = true
 		}
 	}
@@ -586,7 +585,7 @@ fn (x &SnepCtx) is_fixable(node int) bool {
 	if grand < 0 {
 		return true
 	}
-	if x.t.typ(grand) == .program {
+	if unb_is_in_program(x.t, parent) {
 		return false
 	}
 	if x.t.typ(grand) == .block_statement {

@@ -103,25 +103,38 @@ fn (d ScopeDefinition) node_kind_is_for_head() bool {
 }
 
 // rx_dereference_variable ports dereferenceVariable: the initializer of a const, or of a var or
-// let only read after its initialization, followed.
+// let only read after its initialization, followed. Names that only refer to each other
+// (`const a: any = b; const b: any = a`) end at one of them; ESLint's stack overflows there.
 fn (mut c Checker) rx_dereference_variable(root C.vt_node, t &estree.EsTree, expression int) int {
+	mut at := expression
+	mut seen := []int{}
+	for at !in seen {
+		seen << at
+		at = c.rx_variable_value(root, t, at) or { return at }
+	}
+	return at
+}
+
+// rx_variable_value is one step of rx_dereference_variable: the initializer of the variable the
+// identifier names; none where it stops.
+fn (mut c Checker) rx_variable_value(root C.vt_node, t &estree.EsTree, expression int) ?int {
 	if expression < 0 || t.typ(expression) != .identifier {
-		return expression
+		return none
 	}
 	v := c.rx_find_simple_variable(root, t, expression)
 	if v < 0 {
-		return expression
+		return none
 	}
 	tree := c.scope_tree(root)
 	variable := tree.variables[v]
 	def := variable.defs[0]
-	init := def.init or { return expression }
+	init := def.init?
 	init_node := c.rx_es_of(t, init)
 	if init_node < 0 {
-		return expression
+		return none
 	}
 	if def.parent_kind == 'const' {
-		return c.rx_dereference_variable(root, t, init_node)
+		return init_node
 	}
 	mut inits := 0
 	mut reads := 0
@@ -135,14 +148,15 @@ fn (mut c Checker) rx_dereference_variable(root C.vt_node, t &estree.EsTree, exp
 		}
 	}
 	if inits == 1 && reads + inits == variable.references.len {
-		return c.rx_dereference_variable(root, t, init_node)
+		return init_node
 	}
-	return expression
+	return none
 }
 
 // rx_static_value ports getStaticValue of ast-utils/utils.ts: `+` of two static values,
 // `.source` of a static RegExp, a template literal of static values and a constant variable are
-// followed; anything else is eslint-utils' getStaticValue.
+// followed; anything else is eslint-utils' getStaticValue. A constant whose value needs itself (as in
+// "const s: string = `${s}${s}`") has none; ESLint's stack overflows there, and it lints nothing.
 fn (mut c Checker) rx_static_value(root C.vt_node, t &estree.EsTree, node int) StaticValue {
 	if node < 0 {
 		return StaticValue{}
@@ -192,7 +206,13 @@ fn (mut c Checker) rx_static_value(root C.vt_node, t &estree.EsTree, node int) S
 		.identifier {
 			de_ref := c.rx_dereference_variable(root, t, node)
 			if de_ref != node {
-				return c.rx_static_value(root, t, de_ref)
+				if node in c.rx_file.evaluating {
+					return StaticValue{}
+				}
+				c.rx_file.evaluating << node
+				value := c.rx_static_value(root, t, de_ref)
+				c.rx_file.evaluating.pop()
+				return value
 			}
 		}
 		else {}

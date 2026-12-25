@@ -45,6 +45,9 @@ tests/rules/@typescript-eslint/no-unnecessary-qualifier/import-type/cases.ts:6:3
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/import-type/cases.ts:8:26	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'x' is in scope.
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/import-type/cases.ts:11:46	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'y' is in scope.
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/import-type/cases.ts:12:28	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'y' is in scope.
+tests/rules/@typescript-eslint/no-unnecessary-qualifier/module-names/cases.ts:14:22	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'x' is in scope.
+tests/rules/@typescript-eslint/no-unnecessary-qualifier/module-names/cases.ts:15:22	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'x' is in scope.
+tests/rules/@typescript-eslint/no-unnecessary-qualifier/module-names/cases.ts:20:12	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'N' is in scope.
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/scopes-module/cases.ts:10:20	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'x' is in scope.
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/scopes-module/cases.ts:11:19	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'T' is in scope.
 tests/rules/@typescript-eslint/no-unnecessary-qualifier/scopes-module/cases.ts:12:20	@typescript-eslint/no-unnecessary-qualifier	unnecessaryQualifier	Qualifier is unnecessary since 'star' is in scope.

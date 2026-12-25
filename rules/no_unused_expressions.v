@@ -58,13 +58,14 @@ fn (mut c Checker) lint_no_unused_expressions(root C.vt_node, abs_path string, m
 		checked++
 		// A directive of typescript-estree (`directive` is set), or, with ignoreDirectives, a
 		// statement that looks like one at the start of a function or a module (isDirective).
-		if nuex_in_prologue(statement, true) {
+		in_script := c.svelte_in_script_body(statement)
+		if nuex_in_prologue(statement, true) && !(in_script && c.svelte.doc.before_script) {
 			continue
 		}
 		if !c.nuex_is_disallowed(expression, o, 0) {
 			continue
 		}
-		if o.ignore_directives && nuex_in_prologue(statement, false) {
+		if o.ignore_directives && !in_script && nuex_in_prologue(statement, false) {
 			continue
 		}
 		findings << Finding{

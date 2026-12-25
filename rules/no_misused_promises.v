@@ -897,15 +897,20 @@ fn heritage_span(first C.vt_node, end int, kind u32) Span {
 }
 
 // member_span covers what TypeScript considers the member: its decorators (which in tree-sitter
-// come before, as siblings) and the `;` or `,` that closes it.
+// come before, as siblings, with comments in between) and the `;` or `,` that closes it.
 fn member_span(member C.vt_node) Span {
 	mut first := member
+	mut node := member
 	for {
-		prev := prev_sibling(first) or { break }
-		if node_kind(prev) != 'decorator' {
+		node = prev_sibling(node) or { break }
+		kind := node_kind(node)
+		if kind == 'comment' {
+			continue
+		}
+		if kind != 'decorator' {
 			break
 		}
-		first = prev
+		first = node
 	}
 	mut end := node_end(member)
 	if node_kind(member) != 'method_definition' {

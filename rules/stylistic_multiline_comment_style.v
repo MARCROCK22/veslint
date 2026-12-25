@@ -161,8 +161,13 @@ fn (x &SmcsCtx) block_lines(comment SourceToken) []string {
 	return slay_split_lines(x.c.slay_token_value(comment))
 }
 
-// initial_offset ports getInitialOffset.
+// initial_offset ports getInitialOffset: the text from the start of the line of the comment, which in a
+// .vue file only a line feed ends (`loc` of vue-eslint-parser).
 fn (x &SmcsCtx) initial_offset(comment SourceToken) string {
+	if x.c.is_vue() {
+		before := x.src[..comment.start]
+		return before[(before.last_index('\n') or { -1 }) + 1..]
+	}
 	return x.src[x.lines[x.start_line(comment) - 1].start..comment.start]
 }
 

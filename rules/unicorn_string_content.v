@@ -1,6 +1,5 @@
 module rules
 
-import esquery
 import estree
 import json2
 import jsregexp
@@ -233,11 +232,9 @@ fn (mut c Checker) lint_unicorn_string_content(root C.vt_node, abs_path string, 
 			.literal,
 			.template_element,
 		])
-	} else if c.is_svelte() {
-		nodes = c.svelte_selected(t, opts.selectors, [.literal, .template_element])!
 	} else {
 		mut checked := map[int]bool{}
-		for m in esquery.run(t, opts.selectors)! {
+		for m in c.selector_matches(t, opts.selectors)! {
 			if m.node !in checked && t.typ(m.node) in [.literal, .template_element] {
 				checked[m.node] = true
 				nodes << m.node

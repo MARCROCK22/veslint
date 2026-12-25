@@ -46,30 +46,37 @@ fn svelte_selector_matches(doc &svelte.Document, traversal []SvelteStep, sources
 	return out
 }
 
-// svelte_selected are the nodes of the types a rule's selectors match in a .svelte file, once each, as
-// nodes of the tree of the lint code.
-fn (mut c Checker) svelte_selected(t &estree.EsTree, selectors []string, types []estree.NodeType) ![]int {
+// selector_matches are the calls ESLint makes to the listeners a rule names by the selectors of an option,
+// on the nodes of `t`, the tree of the file's code (Checker.es_tree).
+fn (mut c Checker) selector_matches(t &estree.EsTree, sources []string) ![]esquery.Match {
+	if !c.is_svelte() {
+		return esquery.run(t, sources)!
+	}
+	// The selectors see the nodes of the document, of which `t` has the ones of ESTree in another place.
 	doc := c.svelte.doc
-	mut by_range := map[u64]int{}
+	mut by_range := map[u64][]int{}
 	for i, node in t.nodes {
-		if node.typ in types {
-			start := doc.lint_to_file(node.start, false)
-			end := doc.lint_to_file(node.end, true)
-			if start >= 0 && end >= 0 {
-				by_range[u64(start) << 32 | u64(end)] = i
-			}
+		start := doc.lint_to_file(node.start, false)
+		end := doc.lint_to_file(node.end, true)
+		if start >= 0 && end >= 0 {
+			by_range[u64(start) << 32 | u64(end)] << i
 		}
 	}
-	mut out := []int{}
-	mut seen := map[int]bool{}
-	for m in svelte_selector_matches(doc, c.sv_steps(), selectors)! {
-		if !m.node.es || m.node.idx in seen {
+	mut out := []esquery.Match{}
+	for m in svelte_selector_matches(doc, c.sv_steps(), sources)! {
+		if !m.node.es {
 			continue
 		}
-		seen[m.node.idx] = true
 		node := doc.es.nodes[m.node.idx]
-		if node.typ in types {
-			out << by_range[u64(node.start) << 32 | u64(node.end)] or { continue }
+		for i in by_range[u64(node.start) << 32 | u64(node.end)] or { continue } {
+			if t.typ(i) == node.typ {
+				out << esquery.Match{
+					node:     i
+					selector: m.selector
+					exit:     sources[m.selector].ends_with(':exit')
+				}
+				break
+			}
 		}
 	}
 	return out
@@ -164,8 +171,7 @@ fn svelte_flag_prop(name string, value bool) estree.ForeignProp {
 	}
 }
 
-// props are the properties of a Svelte node (those svelte/json.v writes), but for the list of strings of
-// a SvelteDirectiveKey (`modifiers`).
+// props are the properties of a Svelte node (those svelte/json.v writes).
 fn (mut tree SvelteSelectorTree) props(n &svelte.SNode) []estree.ForeignProp {
 	mut out := []estree.ForeignProp{}
 	match n.typ {
@@ -304,6 +310,11 @@ fn (mut tree SvelteSelectorTree) props(n &svelte.SNode) []estree.ForeignProp {
 		}
 		.directive_key {
 			out << tree.node('name', n.key)
+			out << estree.ForeignProp{
+				name:       'modifiers'
+				strings:    n.modifiers
+				is_strings: true
+			}
 		}
 	}
 	return out

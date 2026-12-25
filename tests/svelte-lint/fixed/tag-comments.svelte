@@ -7,10 +7,14 @@
 <button
 	// TODO: a label
 	// tight
-	/* tight*/
+	/*
+	 * tight
+	 */
 	/* global tagged */
 	// @ts-ignore
-	/* a  : comment's*/
+	/*
+	 * a  : comment's
+	 */
 
 	onclick={() => {
 

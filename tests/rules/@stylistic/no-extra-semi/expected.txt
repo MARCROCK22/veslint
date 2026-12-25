@@ -24,3 +24,6 @@ tests/rules/@stylistic/no-extra-semi/cases.ts:38:25	@stylistic/no-extra-semi	une
 tests/rules/@stylistic/no-extra-semi/cases.ts:39:19	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
 tests/rules/@stylistic/no-extra-semi/cases.ts:40:9	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
 tests/rules/@stylistic/no-extra-semi/cases.ts:41:6	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:3:5	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:5:4	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:9:4	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.
