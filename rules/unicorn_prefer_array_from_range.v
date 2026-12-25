@@ -53,7 +53,7 @@ fn (mut c Checker) lint_unicorn_prefer_array_from_range(root C.vt_node, abs_path
 		// Explicit type arguments of `Array.from` can make the result wider than the mapper infers.
 		if !unb_has_type_arguments(t, node)
 			&& !c.unb_would_remove_comments(tokens, unb_node_range(t, node), [unb_node_range(t,
-			length)], false) {
+				length)], false) {
 			property := if upsp_is_identifier_named(t, length, 'length') {
 				'length'
 			} else {

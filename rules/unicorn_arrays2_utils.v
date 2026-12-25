@@ -4,9 +4,8 @@ import estree
 import tsgo { TypeResponse }
 
 // Helpers of eslint-plugin-unicorn 81.0.2 that the rules about arrays and loops share
-// (shared/for-of-collection-loop.js, array-range.js, iterator-helpers.js, array-iteration-call.js and
-// negative-index.js), besides those of unicorn_utils*.v. A node is an index of the ESTree, -1 for
-// none.
+// (shared/for-of-collection-loop.js, array-range.js, array-iteration-call.js, negative-index.js and
+// substring.js), besides those of unicorn_utils*.v. A node is an index of the ESTree, -1 for none.
 
 // unarrays2_object and unarrays2_property are `call.callee.object` and `call.callee.property`.
 fn unarrays2_object(t &estree.EsTree, call int) int {
@@ -52,6 +51,14 @@ fn (c &Checker) unarrays2_with_suggestion(finding Finding, message_id string, da
 	} else {
 		finding
 	}
+}
+
+// unarrays2_is_reference ports isReference (utils/comparison.js): a name, a member, `this` or `super`,
+// maybe in TypeScript wrappers.
+fn unarrays2_is_reference(t &estree.EsTree, node int) bool {
+	return node >= 0
+		&& t.typ(un_unwrap_ts_expression(t, node)) in [.identifier, .member_expression, .super,
+			.this_expression]
 }
 
 // ---- shared/for-of-collection-loop.js
@@ -178,149 +185,35 @@ fn (c &Checker) unarrays2_remove_length_node(t &estree.EsTree, tokens &SourceTok
 	return fix_remove_range(start, c.un_remove_spaces_after(end).end)
 }
 
-// ---- shared/iterator-helpers.js
-
-const unarrays2_iterator_type_names = ['ArrayIterator', 'Generator', 'IterableIterator', 'Iterator',
-	'IteratorObject', 'MapIterator', 'RegExpStringIterator', 'SetIterator', 'StringIterator']
-
-// unarrays2_is_global_iterator_reference ports isGlobalIteratorReference: `Iterator` or
-// `globalThis.Iterator`.
-fn (mut c Checker) unarrays2_is_global_iterator_reference(ctx &UnCtx, from int) bool {
-	t := ctx.t
-	node := unuita_unwrap(t, from)
-	if node < 0 {
-		return false
-	}
-	if t.typ(node) == .identifier {
-		return upsp_is_identifier_named(t, node, 'Iterator')
-			&& c.es_is_global_reference(ctx.root, t.ts_node(node) or { return false })
-	}
-	if !un_is_member(t, node, properties: ['Iterator'], optional: false) {
-		return false
-	}
-	object := unuita_unwrap(t, t.node(node, .object) or { return false })
-	return upsp_is_identifier_named(t, object, 'globalThis')
-		&& c.es_is_global_reference(ctx.root, t.ts_node(object) or { return false })
-}
-
-// unarrays2_is_iterator_method_call ports isIteratorMethodCall.
-fn unarrays2_is_iterator_method_call(t &estree.EsTree, node int) bool {
-	return un_is_method_call(t, node,
-		methods:          ['entries', 'keys', 'values']
-		arguments_length: 0
-		computed:         false
-	) || un_is_method_call(t, node,
-		methods:           ['matchAll']
-		maximum_arguments: 1
-		computed:          false
-	)
-}
-
-// unarrays2_is_lazy_iterator_helper_call ports isLazyIteratorHelperCall: `iterator.map(…)` and the
-// like.
-fn (mut c Checker) unarrays2_is_lazy_iterator_helper_call(mut ctx UnCtx, node int, mut visited map[int]bool) bool {
-	t := ctx.t
-	return un_is_method_call(t, node,
-		methods:           ['drop', 'filter', 'flatMap', 'map', 'take']
-		minimum_arguments: 1
-		computed:          false
-	) && c.unarrays2_is_iterator_expression(mut ctx, unarrays2_object(t, node), mut visited)
-}
-
-// unarrays2_immutable_value ports getImmutableValue: the initializer of a plain `const` without an
-// annotation, or a function declaration never written; -1 for none.
-fn (mut c Checker) unarrays2_immutable_value(ctx &UnCtx, node int) int {
-	t := ctx.t
-	if !un_is_type(t, node, .identifier) {
+// unarrays2_substring_index ports getSubstringSingleCharacterIndex (shared/substring.js): the index of
+// the only character of `string.substring(index, index + 1)`, -1 for none.
+fn (mut c Checker) unarrays2_substring_index(t &estree.EsTree, node int) int {
+	if !un_is_method_call(t, node, methods: ['substring'], arguments_length: 2) {
 		return -1
 	}
-	v := c.un_find_variable(ctx, node)
-	def := c.un_only_definition(ctx, v) or { return -1 }
-	if unb_has_write_after_initialization(c.scope_tree(ctx.root), v) {
-		return -1
-	}
-	if def.kind == .function_name {
-		function := c.un_es_of(ctx, def.node)
-		return if un_is_type(t, function, .function_declaration) { function } else { -1 }
-	}
-	if def.kind != .variable || def.parent_kind != 'const' || !unb_is_simple_declarator(def) {
-		return -1
-	}
-	name := c.un_es_of(ctx, def.name)
-	if name < 0 || t.node(name, .type_annotation) != none {
-		return -1
-	}
-	return c.un_es_of(ctx, def.init)
-}
-
-// unarrays2_is_generator_function ports isSynchronousGeneratorFunction.
-fn (mut c Checker) unarrays2_is_generator_function(ctx &UnCtx, from int, mut visited map[int]bool) bool {
-	t := ctx.t
-	mut node := from
-	for node >= 0 {
-		node = unuita_unwrap(t, node)
-		if visited[node] {
-			return false
+	arguments := upsp_arguments(t, node)
+	first := arguments[0]
+	second := arguments[1]
+	if upssl_is_non_negative_integer(t, first) && upssl_is_non_negative_integer(t, second) {
+		start := t.get(first, .value) as f64
+		end := t.get(second, .value) as f64
+		if start - end == 1 || end - start == 1 {
+			return if start < end { first } else { second }
 		}
-		visited[node] = true
-		if unc_is_non_arrow_function(t, node) {
-			return (t.flag(node, .generator) or { false }) && !(t.flag(node, .async) or { false })
-		}
-		node = c.unarrays2_immutable_value(ctx, node)
 	}
-	return false
-}
-
-// unarrays2_is_iterator_type ports isKnownIteratorTypeExpression: the type of the node is one of the
-// iterators of the default libraries (a name the file declares is not).
-fn (mut c Checker) unarrays2_is_iterator_type(mut ctx UnCtx, node int) bool {
-	if c.un_is_array(mut ctx, node) {
-		return false
+	if c.upssl_index_from_plus_one(t, second, first) {
+		return first
 	}
-	tree := c.scope_tree(ctx.root)
-	mut type_names := unarrays2_iterator_type_names.clone()
-	mut scope := c.un_scope_of(ctx, node)
-	for scope >= 0 {
-		type_names = type_names.filter(!unarrays2_scope_declares(tree, scope, it))
-		scope = tree.scopes[scope].upper
+	if c.upssl_index_from_plus_one(t, first, second) {
+		return second
 	}
-	return c.unb_is_target(ctx.t, node, UnbTypeOptions{
-		family:                            .builtin
-		allow_nullish_in_mixed_union:      true
-		prefer_type_reference_definitions: true
-		target_type_names:                 type_names
-	}, mut ctx.types)
-}
-
-fn unarrays2_scope_declares(tree &ScopeTree, scope int, name string) bool {
-	v := tree.set_get(scope, name) or { return false }
-	return tree.variables[v].defs.len > 0
-}
-
-// unarrays2_is_iterator ports isIteratorExpression(expression, context).
-fn (mut c Checker) unarrays2_is_iterator(mut ctx UnCtx, expression int) bool {
-	mut visited := map[int]bool{}
-	return c.unarrays2_is_iterator_expression(mut ctx, expression, mut visited)
-}
-
-// unarrays2_is_iterator_expression ports isIteratorExpression: the expression gives an iterator, by
-// its syntax, by the plain constants it goes through or by its type.
-fn (mut c Checker) unarrays2_is_iterator_expression(mut ctx UnCtx, expression int, mut visited map[int]bool) bool {
-	t := ctx.t
-	node := unuita_unwrap(t, expression)
-	if node < 0 || visited[node] {
-		return false
+	// getIndexFromMinusOne
+	if t.typ(first) == .binary_expression && (t.string_of(first, .operator) or { '' }) == '-'
+		&& upssl_is_literal_one(t, t.node(first, .right) or { return -1 })
+		&& c.un_is_same_reference(t, t.node(first, .left) or { return -1 }, second) {
+		return first
 	}
-	visited[node] = true
-	immutable := c.unarrays2_immutable_value(ctx, node)
-	return (un_is_method_call(t, node, methods: ['concat', 'from', 'zip', 'zipKeyed'], computed: false)
-		&& c.unarrays2_is_global_iterator_reference(ctx, unarrays2_object(t, node)))
-		|| unarrays2_is_iterator_method_call(t, node)
-		|| c.unarrays2_is_lazy_iterator_helper_call(mut ctx, node, mut visited)
-		|| (immutable >= 0 && c.unarrays2_is_iterator_expression(mut ctx, immutable, mut visited))
-		|| (t.typ(node) == .call_expression && !(t.flag(node, .optional) or { false })
-		&& c.unarrays2_is_generator_function(ctx, t.node(node, .callee) or { -1 }, mut visited))
-		|| c.unarrays2_is_iterator_type(mut ctx, expression)
+	return -1
 }
 
 // ---- shared/array-iteration-call.js
@@ -339,7 +232,8 @@ fn (mut c Checker) unarrays2_is_array_iteration_call(mut ctx UnCtx, node int) bo
 		return false
 	}
 	object := unarrays2_object(t, node)
-	return !c.unarrays2_is_iterator(mut ctx, object)
+	mut visited := map[int]bool{}
+	return !c.unuita_is_iterator_expression(mut ctx, object, mut visited)
 		&& !c.un_is_known_non_indexed_collection(mut ctx, object)
 }
 

@@ -58,8 +58,8 @@ fn (mut c Checker) lint_unicorn_prefer_array_last_methods(root C.vt_node, abs_pa
 		// The indexes of the reversed array are not those of the array: that is left to the caller.
 		if method !in ['findIndex', 'indexOf']
 			&& !c.unb_would_remove_comments(tokens, unb_node_range(t, reversing), [
-			c.unb_parenthesized_range(t, tokens, array),
-		], false) {
+				c.unb_parenthesized_range(t, tokens, array),
+			], false) {
 			fixes << unarrays2_replace(t, property, replacement)
 			fixes << c.un_remove_method_call(t, tokens, reversing)
 		}
