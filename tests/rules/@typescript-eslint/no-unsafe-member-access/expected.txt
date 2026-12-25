@@ -1,11 +1,11 @@
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:7:10	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .a on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:8:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .b on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:10:10	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .a on an `any` value.
-tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:12:10	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:12:10	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [key] on an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:12:10	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:13:17	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .c on an `any` value.
-tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:14:13	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:14:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [key] on an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:14:13	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:15:15	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .b on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:16:14	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .b on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/allow-optional-chaining/cases.ts:19:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .b on an `any` value.
@@ -49,8 +49,8 @@ tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:49:20	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .y on a type that cannot be resolved.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:49:22	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [anyValue] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:52:20	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .y on an `any` value.
-tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:54:20	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [anyValue] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:54:20	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [anyValue] on an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:54:20	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [anyValue] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:55:19	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .y on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:57:31	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .y on a type that cannot be resolved.
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts:59:21	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .y on a type that cannot be resolved.
@@ -65,11 +65,11 @@ tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:12:12	@typescrip
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:13:12	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [1] on an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:14:15	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:16:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .a on an `any` value.
-tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:17:14	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:17:14	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [key] on an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:17:14	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:18:21	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .x on an `any` value.
-tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:19:12	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:19:12	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access [key] on an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:19:12	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:21:8	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [index] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:22:17	@typescript-eslint/no-unsafe-member-access	unsafeComputedMemberAccess	Computed name [key] resolves to an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-member-access/cases.ts:23:11	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .x on a type that cannot be resolved.

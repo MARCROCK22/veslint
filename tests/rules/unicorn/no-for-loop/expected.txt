@@ -48,5 +48,8 @@ tests/rules/unicorn/no-for-loop/svelte/cases.svelte:3:5	unicorn/no-for-loop	no-f
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:12:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:16:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:22:26	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:5:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:8:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:13:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/vue/cases.vue:3:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
 tests/rules/unicorn/no-for-loop/vue/cases.vue:10:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.
