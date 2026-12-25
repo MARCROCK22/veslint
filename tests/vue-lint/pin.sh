@@ -6,6 +6,8 @@
 #   - expected.txt: ESLint's problems with those rules and the types of the project service, as
 #     `veslint --fixes` lines (sorted);
 #   - fixed/<file>.vue: each file after `eslint --fix`, and fixed/expected.txt what is left.
+# The wrappers of eslint-plugin-vue are those of @stylistic/eslint-plugin in expected.txt
+# (eslint_each.mjs loads the plugin where it resolves) and those of ESLint core in fixed/.
 # Run it after changing the fixtures or the rules, and check the differences: veslint must give the
 # same. It needs what tests/vue-lint/compare.sh needs.
 set -uo pipefail

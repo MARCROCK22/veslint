@@ -50,7 +50,7 @@ const jsonTypes = ['array', 'boolean', 'integer', 'null', 'number', 'object', 's
 const supported = new Set(['type', 'enum', 'const', 'maximum', 'minimum', 'properties', 'additionalProperties', 'required', 'items',
   'additionalItems', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'minProperties',
   'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum',
-  'dependencies', 'if', 'then', 'else']);
+  'dependencies', 'propertyNames', 'if', 'then', 'else']);
 const annotations = new Set(['description', 'title', '$defs', 'definitions',
   // Not a keyword: react-hooks/exhaustive-deps has this option beside `properties` too, and ajv
   // ignores it there.
@@ -141,6 +141,7 @@ export function checkSchema(schema, where, defaultOptions = undefined, valuePath
       case 'else':
         checkSchema(value, at, defaultOptions, null);
         break;
+      case 'propertyNames':
       case 'not':
       case 'if':
         checkSchema(value, at, defaultOptions, null, true);
