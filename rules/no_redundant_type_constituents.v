@@ -1,6 +1,5 @@
 module rules
 
-import strings
 import time
 import tsgo { TypeResponse }
 import treesitter { node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
@@ -186,7 +185,7 @@ fn (c &Checker) nrtc_syntactic_part(n C.vt_node) ?NrtcPart {
 					value := cooked_string(text[1..text.len - 1], false) or { text[1..text.len - 1] }
 					return NrtcPart{
 						flags: type_flag_string_literal
-						name:  nrtc_json_string(value)
+						name:  pssew_json_string(utf16_units(value))
 					}
 				}
 				'number' {
@@ -236,7 +235,7 @@ fn (mut c Checker) nrtc_union_parts_unless_boolean(t TypeResponse) ![]TypeRespon
 fn (mut c Checker) nrtc_describe_type(t TypeResponse) !string {
 	value := t.value
 	if t.flags & type_flag_string_literal != 0 {
-		return nrtc_json_string(if value is string { value } else { '' })
+		return pssew_json_string(utf16_units(if value is string { value } else { '' }))
 	}
 	flags := c.type_flags(t)!
 	if flags & type_flag_bigint_literal != 0 {
@@ -267,47 +266,6 @@ fn (mut c Checker) nrtc_describe_type(t TypeResponse) !string {
 		return 'false'
 	}
 	return 'literal type'
-}
-
-// nrtc_json_string ports JSON.stringify of a string.
-fn nrtc_json_string(s string) string {
-	mut sb := strings.new_builder(s.len + 2)
-	sb.write_u8(`"`)
-	for b in s.bytes() {
-		match b {
-			`"` {
-				sb.write_string('\\"')
-			}
-			`\\` {
-				sb.write_string('\\\\')
-			}
-			`\n` {
-				sb.write_string('\\n')
-			}
-			`\r` {
-				sb.write_string('\\r')
-			}
-			`\t` {
-				sb.write_string('\\t')
-			}
-			8 {
-				sb.write_string('\\b')
-			}
-			12 {
-				sb.write_string('\\f')
-			}
-			else {
-				if b < 0x20 {
-					sb.write_string('\\u00')
-					sb.write_string('${b:02x}')
-				} else {
-					sb.write_u8(b)
-				}
-			}
-		}
-	}
-	sb.write_u8(`"`)
-	return sb.str()
 }
 
 // nrtc_literal_primitive ports literalToPrimitiveTypeFlags (0 for other flags).

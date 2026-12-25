@@ -1084,10 +1084,17 @@ fn test_cooked_string() {
 	assert cooked_string('c\r\nd', true) or { '' } == 'c\nd'
 	assert cooked_string('plain', false) or { '' } == 'plain'
 	assert cooked_string('é\\é', false) or { '' } == 'éé'
+	// A surrogate alone, and pairs in several ways.
+	assert cooked_string('a\\uD83Db', false) or { '' } == 'a' + jsregexp.string_of_point(0xd83d) + 'b'
+	assert cooked_string('\\uDE00\\uD83D', false) or { '' } == jsregexp.string_of_point(0xde00) +
+		jsregexp.string_of_point(0xd83d)
+	assert cooked_string('\\u{D83D}\\u{de00}', false) or { '' } == '😀'
+	assert cooked_string('\\uD83D\\\n\\uDE00', false) or { '' } == '😀'
+	assert cooked_units('\\uD83D!', false) or { []u16{} } == [u16(0xd83d), `!`]
 }
 
 fn test_cooked_string_invalid() {
-	for raw in ['\\1', '\\01', '\\uD83D', '\\uDE00', '\\u{110000}', '\\x4', '\\u{}', 'fin\\'] {
+	for raw in ['\\1', '\\01', '\\u{110000}', '\\x4', '\\u{}', 'fin\\'] {
 		if got := cooked_string(raw, false) {
 			assert false, '${raw}: expected none, got ${got}'
 		}

@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import math
 import math.big
 import strconv
@@ -10,10 +11,12 @@ import strings
 
 // cooked_string is the value of a string or of a template without substitutions; `raw` comes
 // without the delimiters. It applies the escapes and, in a template, normalizes CRLF and CR to LF.
-// none for an invalid escape, a legacy octal (`\1`) or a lone UTF-16 surrogate.
+// A UTF-16 surrogate that has no pair is as in jsregexp.string_of_units. none for an invalid escape or a
+// legacy octal (`\1`).
 fn cooked_string(raw string, template bool) ?string {
 	src := if template { raw.replace('\r\n', '\n').replace('\r', '\n') } else { raw }
 	mut out := strings.new_builder(src.len)
+	mut has_surrogates := false
 	mut i := 0
 	for i < src.len {
 		if src[i] != `\\` {
@@ -63,23 +66,15 @@ fn cooked_string(raw string, template bool) ?string {
 				i += 2
 			}
 			`u` {
-				mut code, next := unicode_escape(src, i)?
+				code, next := unicode_escape(src, i)?
 				i = next
 				// A UTF-16 surrogate pair (`😀`) is a single character.
-				if code >= 0xd800 && code <= 0xdbff {
-					if i + 1 >= src.len || src[i] != `\\` || src[i + 1] != `u` {
-						return none
-					}
-					low, after := unicode_escape(src, i + 2)?
-					if low < 0xdc00 || low > 0xdfff {
-						return none
-					}
-					code = 0x10000 + ((code - 0xd800) << 10) + (low - 0xdc00)
-					i = after
-				} else if code >= 0xdc00 && code <= 0xdfff {
-					return none
+				if code >= 0xd800 && code <= 0xdfff {
+					has_surrogates = true
+					out.write_string(jsregexp.string_of_point(code))
+				} else {
+					out.write_rune(rune(code))
 				}
-				out.write_rune(rune(code))
 			}
 			`\r` {
 				// Line continuation: `\` followed by a line break adds nothing.
@@ -103,40 +98,17 @@ fn cooked_string(raw string, template bool) ?string {
 			}
 		}
 	}
-	return out.str()
+	// Two of them may be a pair, with nothing between them or with a line continuation.
+	return if has_surrogates {
+		jsregexp.string_of_units(utf16_units(out.str()))
+	} else {
+		out.str()
+	}
 }
 
-// cooked_units is cooked_string in UTF-16 units, which is what a JavaScript string is: it also
-// gives the value of a literal with a surrogate that has no pair (`'\ud800'`), which a V string
-// cannot hold. Each escape of a surrogate is one unit, and the text between them is cooked as it
-// is.
+// cooked_units is cooked_string in UTF-16 units, which is what a JavaScript string is.
 fn cooked_units(raw string, template bool) ?[]u16 {
-	if value := cooked_string(raw, template) {
-		return utf16_units(value)
-	}
-	mut out := []u16{}
-	mut start := 0
-	mut i := 0
-	for i < raw.len {
-		if raw[i] != `\\` || i + 1 >= raw.len {
-			i++
-			continue
-		}
-		if raw[i + 1] != `u` {
-			// Any other escape: the character after the backslash is part of it.
-			i += 2
-			continue
-		}
-		code, next := unicode_escape(raw, i + 2)?
-		if code >= 0xd800 && code <= 0xdfff {
-			out << utf16_units(cooked_string(raw[start..i], template)?)
-			out << u16(code)
-			start = next
-		}
-		i = next
-	}
-	out << utf16_units(cooked_string(raw[start..], template)?)
-	return out
+	return utf16_units(cooked_string(raw, template)?)
 }
 
 // unicode_escape reads what follows `\u` at `i`: four hex digits or `{…}`. Returns the code point
