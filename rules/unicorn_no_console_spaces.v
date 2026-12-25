@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import time
 
 // Port of the `unicorn/no-console-spaces` rule of eslint-plugin-unicorn 81.0.2 (it has no
