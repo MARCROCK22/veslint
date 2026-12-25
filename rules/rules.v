@@ -9972,7 +9972,7 @@ mut:
 	check_ast_path                          string                             // with VESLINT_CHECK_DECODE, the file whose whole AST check_ast is
 	check_ast                               SourceFileAst                      // whole AST of check_ast_path
 	nodes                                   NodeTable                          // what was asked of tsgo about each node key (per file)
-	visited                                 Visit                                // where a rule that may throw is (visiting)
+	visited                                 Visit                              // where a rule that may throw is (visiting)
 	thrown                                  ?NodeThrow                         // the first thing a rule threw at a node of the file
 	late_unmatched                          int                                // nodes late_type could not analyze (per rule)
 	too_deep                                int                                // expressions not analyzed because they are nested too deeply, or because TypeScript reads another kind of node there (per rule)
