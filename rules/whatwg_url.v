@@ -3,13 +3,10 @@ module rules
 // The basic URL parser and the URL serializer of the URL Standard (https://url.spec.whatwg.org/),
 // as `new URL(input, base).href` runs them in Node 26 (ada 4.0.0), for unicorn/relative-url-style:
 // special and non-special schemes, credentials, ports, the percent-encode sets, `.` and `..`
-// segments, Windows drive letters of file URLs, opaque paths, and IPv4, IPv6, opaque and ASCII
-// domain hosts. A domain that needs UTS #46 (a non-ASCII one, or a label that starts with `xn--`)
-// is not ported: parsing it fails with `wu_unsupported`. tools/gen_whatwg_url_cases.mjs checks
-// this file against Node's URL (tests/whatwg_url_cases.json, the whatwg_url_test.v part of rules/rules_test.v).
+// segments, Windows drive letters of file URLs, opaque paths, and IPv4, IPv6, opaque and domain
+// hosts (idna.v has UTS #46). tools/gen_whatwg_url_cases.mjs checks this file against Node's URL
+// (tests/whatwg_url_cases.json, the whatwg_url_test.v part of rules/rules_test.v).
 
-// wu_unsupported is the error of a parse that needs a part of the standard that is not ported.
-const wu_unsupported = 'unsupported URL'
 const wu_failure = 'invalid URL'
 // wu_eof stands for the EOF code point.
 const wu_eof = rune(0x110000)
@@ -691,18 +688,7 @@ fn wu_parse_host(input string, is_opaque bool) !string {
 		bytes << input[i]
 		i++
 	}
-	domain := bytes.bytestr()
-	if bytes.any(it >= 0x80) {
-		// UTF-8 that is not valid decodes to U+FFFD, which UTS #46 disallows.
-		if wu_string(wu_code_points(domain)) != domain {
-			return error(wu_failure)
-		}
-		return error(wu_unsupported)
-	}
-	ascii := domain.to_lower()
-	if ascii.split('.').any(it.starts_with('xn--')) {
-		return error(wu_unsupported)
-	}
+	ascii := idna_to_ascii(bytes.bytestr()) or { return error(wu_failure) }
 	if ascii == '' || ascii.bytes().any(wu_is_forbidden_domain_code_point(it)) {
 		return error(wu_failure)
 	}
@@ -966,25 +952,10 @@ fn wu_serialize_ipv6(address []int) string {
 
 // wu_is_safe_to_add_dot_slash ports isSafeToAddDotSlashToUrl of unicorn/relative-url-style:
 // whether `new URL(url, base).href === new URL('./' + url, base).href` (false when one of them
-// throws); none when that needs a part of the URL Standard this file does not port.
-fn wu_is_safe_to_add_dot_slash(url string, base string) ?bool {
-	parsed_base := wu_parse(base, false, WuUrl{}) or {
-		return if err.msg() == wu_unsupported { none } else { false }
-	}
-	mut unsupported := false
-	mut hrefs := []string{}
-	for input in [url, './' + url] {
-		parsed := wu_parse(input, true, parsed_base) or {
-			if err.msg() != wu_unsupported {
-				return false
-			}
-			unsupported = true
-			continue
-		}
-		hrefs << wu_href(parsed)
-	}
-	if unsupported {
-		return none
-	}
-	return hrefs[0] == hrefs[1]
+// throws).
+fn wu_is_safe_to_add_dot_slash(url string, base string) bool {
+	parsed_base := wu_parse(base, false, WuUrl{}) or { return false }
+	plain := wu_parse(url, true, parsed_base) or { return false }
+	dotted := wu_parse('./' + url, true, parsed_base) or { return false }
+	return wu_href(plain) == wu_href(dotted)
 }

@@ -5,9 +5,7 @@ import json2
 import time
 
 // Port of the `unicorn/prefer-https` rule of eslint-plugin-unicorn 81.0.2, with its fix and its option
-// (`ignore`). A host that needs UTS #46 (a non-ASCII one, or with a label that starts with `xn--`) is
-// mapped with NFKC and its other characters are taken for letters: whatwg_url.v does not port Punycode,
-// and the rule only needs to know whether the host is valid, and what its last label is.
+// (`ignore`).
 
 const unph_messages = {
 	'prefer-https': 'Prefer HTTPS over HTTP.'
@@ -151,62 +149,10 @@ fn unph_urls(text string) []UnphUrl {
 	return urls
 }
 
-// unph_mapped_host is the host of an authority in ASCII when it needs UTS #46: with the characters NFKC
-// gives (the full-width ones, the ideographic full stops), and a letter for any other. None when it has
-// one that UTS #46 does not allow.
-fn unph_mapped_host(host string) ?string {
-	mut bytes := []u8{cap: host.len}
-	for i := 0; i < host.len; i++ {
-		if host[i] == `%` && i + 2 < host.len && wu_is_hex(host[i + 1]) && wu_is_hex(host[i + 2]) {
-			bytes << u8(wu_hex_value(host[i + 1]) * 16 + wu_hex_value(host[i + 2]))
-			i += 2
-		} else {
-			bytes << host[i]
-		}
-	}
-	normalized := utf16_to_string(js_normalize(utf16_units(bytes.bytestr()), 'NFKC'))
-	mut out := ''
-	for r in normalized.runes() {
-		if r in [`\u00ad`, `\u200b`, `\u2060`, `\ufeff`] || (r >= 0xfe00 && r <= 0xfe0f) {
-			// Ignored.
-			continue
-		}
-		if r == 0x3002 {
-			out += '.'
-			continue
-		}
-		if (r >= 0x80 && r < 0xa0) || (r >= 0xd800 && r < 0xf900) || (r >= 0xfff0 && r <= 0xffff)
-			|| (r >= 0x2000 && r <= 0x206f) || r >= 0xe0000 {
-			return none
-		}
-		out += if r < 0x80 { r.str() } else { 'a' }
-	}
-	// Not the prefix of Punycode.
-	return out.to_lower_ascii().split('.').map(if it.starts_with('xn--') {
-		'xnaa' + it[4..]
-	} else {
-		it
-	}).join('.')
-}
-
 // unph_hostname ports getHostname: `new URL('http://' + authority).hostname`, none for an invalid one.
 fn unph_hostname(authority string) ?string {
-	mut failure := ''
-	url := wu_parse(unph_scheme + authority, false, WuUrl{}) or {
-		failure = err.msg()
-		WuUrl{}
-	}
-	if failure == '' {
-		return url.host
-	}
-	if failure != wu_unsupported {
-		return none
-	}
-	host_start := (authority.last_index('@') or { -1 }) + 1
-	host_end := authority.index_after(':', host_start) or { authority.len }
-	host := unph_mapped_host(authority[host_start..host_end])?
-	mapped := wu_parse(unph_scheme + host + authority[host_end..], false, WuUrl{}) or { return none }
-	return mapped.host
+	url := wu_parse(unph_scheme + authority, false, WuUrl{}) or { return none }
+	return url.host
 }
 
 // unph_should_report ports shouldReport: the host is valid and has a public top-level domain.

@@ -4,8 +4,7 @@ import estree
 import time
 
 // Port of the `unicorn/no-url-in-search-params` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
-// with its suggestions. Like unicorn's, it reads types when the parser has a program. A URL whose
-// domain needs UTS #46 (wu_unsupported) counts as one that parses.
+// with its suggestions. Like unicorn's, it reads types when the parser has a program.
 
 const unuisp_messages = {
 	'no-url-in-search-params': '`URLSearchParams` does not parse full URLs.'
@@ -164,7 +163,7 @@ fn unuisp_is_full_url(value string) bool {
 		|| !scheme.bytes().all(it.is_alnum() || it in [`+`, `-`, `.`]) {
 		return false
 	}
-	wu_parse(value, false, WuUrl{}) or { return err.msg() == wu_unsupported }
+	wu_parse(value, false, WuUrl{}) or { return false }
 	return true
 }
 
