@@ -13,7 +13,6 @@ tests/rules/unicorn/no-canvas-to-image/svelte/cases.svelte:2:62	unicorn/no-canva
 tests/rules/unicorn/no-canvas-to-image/svelte/cases.svelte:6:21	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
 tests/rules/unicorn/no-canvas-to-image/svelte/cases.svelte:9:42	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
 tests/rules/unicorn/no-canvas-to-image/svelte/cases.svelte:9:93	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
-tests/rules/unicorn/no-canvas-to-image/svelte/cases.svelte:12:25	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
 tests/rules/unicorn/no-canvas-to-image/vue/cases.vue:2:73	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
 tests/rules/unicorn/no-canvas-to-image/vue/cases.vue:6:19	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.
 tests/rules/unicorn/no-canvas-to-image/vue/cases.vue:8:19	unicorn/no-canvas-to-image	no-canvas-to-image	Prefer drawing the canvas directly with `drawImage()`.

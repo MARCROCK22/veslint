@@ -12,6 +12,6 @@
 <button onclick={() => { button.onclick = () => {}; }}>a</button>
 <button onclick={() => (button.onclick = () => {})}>a</button>
 {#if button}
-  {@const last = (button.onkeyup = () => {})}
+  {@const last = [button.onkeyup = () => {}]}
   {last} {button.onfocus = () => {}}
 {/if}

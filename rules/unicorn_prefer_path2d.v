@@ -557,7 +557,7 @@ fn (mut c Checker) unevp2d_function_variables(t &estree.EsTree, node int, ctx &U
 	}
 	parent := t.nodes[node].parent
 	if un_is_type(t, parent, .variable_declarator)
-		&& (t.string_of(t.nodes[parent].parent, .kind) or { '' }) == 'const'
+		&& c.unevents_is_const_declaration(t, t.nodes[parent].parent)
 		&& t.node(parent, .init) or { -1 } == node {
 		variable := c.unb_find_variable(ctx.root, t, t.node(parent, .id) or { -1 })
 		if variable >= 0 {

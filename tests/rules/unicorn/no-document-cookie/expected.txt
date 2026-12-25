@@ -13,7 +13,11 @@ tests/rules/unicorn/no-document-cookie/cases.ts:19:1	unicorn/no-document-cookie	
 tests/rules/unicorn/no-document-cookie/cases.ts:21:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
 tests/rules/unicorn/no-document-cookie/cases.ts:23:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
 tests/rules/unicorn/no-document-cookie/cases.ts:27:12	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
-tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:12:41	eslint	fatal	Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:3:28	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:7:3	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:8:3	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:10:25	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:12:19	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:3:26	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:6:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:8:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.

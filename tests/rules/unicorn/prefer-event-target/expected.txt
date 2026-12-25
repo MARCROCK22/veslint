@@ -21,6 +21,8 @@ tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:5:23	unicorn/prefer-
 tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:6:19	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
 tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:8:28	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
 tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:8:49	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
+tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:11:33	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
+tests/rules/unicorn/prefer-event-target/svelte/cases.svelte:12:8	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
 tests/rules/unicorn/prefer-event-target/vue/cases.vue:2:24	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
 tests/rules/unicorn/prefer-event-target/vue/cases.vue:5:21	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.
 tests/rules/unicorn/prefer-event-target/vue/cases.vue:6:17	unicorn/prefer-event-target	prefer-event-target	Prefer `EventTarget` over `EventEmitter`.

@@ -83,8 +83,7 @@ fn (mut c Checker) unevcti_source(root C.vt_node, t &estree.EsTree, from int) in
 		return -1
 	}
 	declaration := t.nodes[declarator].parent
-	if !un_is_type(t, declaration, .variable_declaration)
-		|| (t.string_of(declaration, .kind) or { '' }) != 'const'
+	if !c.unevents_is_const_declaration(t, declaration)
 		|| t.nodes[identifier].start > t.nodes[node].start {
 		return -1
 	}

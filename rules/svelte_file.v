@@ -313,10 +313,13 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 		}
 		mut suggestions := []Suggestion{cap: f.suggestions.len}
 		for s in f.suggestions {
-			moved := svelte_move_fix(doc, s.fix) or { continue }
+			mut moved_fix := s.fix
+			if !f.fix_in_file {
+				moved_fix = svelte_move_fix(doc, s.fix) or { continue }
+			}
 			suggestions << Suggestion{
 				...s
-				fix: moved
+				fix: moved_fix
 			}
 		}
 		moved := Finding{

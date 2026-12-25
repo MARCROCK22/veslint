@@ -13,6 +13,5 @@ tests/rules/unicorn/no-blob-to-file/cases.ts:49:16	unicorn/no-blob-to-file	no-bl
 tests/rules/unicorn/no-blob-to-file/cases.ts:59:17	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.
 tests/rules/unicorn/no-blob-to-file/svelte/cases.svelte:11:19	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.
 tests/rules/unicorn/no-blob-to-file/svelte/cases.svelte:16:16	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.
-tests/rules/unicorn/no-blob-to-file/svelte/cases.svelte:20:18	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.
 tests/rules/unicorn/no-blob-to-file/vue/cases.vue:3:13	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.
 tests/rules/unicorn/no-blob-to-file/vue/cases.vue:8:13	unicorn/no-blob-to-file	no-blob-to-file	Use the original `Blob` instead of converting it to a `File`.

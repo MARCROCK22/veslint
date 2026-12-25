@@ -51,15 +51,14 @@ fn (mut c Checker) unevpet_variable_node(root C.vt_node, t &estree.EsTree, node 
 }
 
 // unevpet_is_const_id ports isConstVariableDeclarationId.
-fn unevpet_is_const_id(t &estree.EsTree, node int) bool {
+fn (c &Checker) unevpet_is_const_id(t &estree.EsTree, node int) bool {
 	declarator := t.nodes[node].parent
 	if !un_is_type(t, declarator, .variable_declarator)
 		|| t.node(declarator, .id) or { -1 } != node {
 		return false
 	}
 	declaration := t.nodes[declarator].parent
-	return un_is_type(t, declaration, .variable_declaration)
-		&& (t.string_of(declaration, .kind) or { '' }) == 'const'
+	return c.unevents_is_const_declaration(t, declaration)
 }
 
 // unevpet_is_import_or_require ports isAwaitImportOrRequireFromIgnoredPackages.
@@ -97,13 +96,13 @@ fn (mut c Checker) unevpet_is_from_ignored_package(t &estree.EsTree, node int) b
 		pattern := t.nodes[parent].parent
 		if un_is_type(t, key, .identifier)
 			&& (t.string_of(key, .name) or { '' }) == 'EventEmitter'
-			&& un_is_type(t, pattern, .object_pattern) && unevpet_is_const_id(t, pattern)
+			&& un_is_type(t, pattern, .object_pattern) && c.unevpet_is_const_id(t, pattern)
 			&& unevpet_is_import_or_require(t, t.node(t.nodes[pattern].parent, .init) or { -1 }) {
 			return true
 		}
 	}
 	// `const EventEmitter = (…).EventEmitter`
-	if !unevpet_is_const_id(t, node) {
+	if !c.unevpet_is_const_id(t, node) {
 		return false
 	}
 	init := t.node(parent, .init) or { return false }

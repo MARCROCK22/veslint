@@ -33,8 +33,7 @@ fn (mut c Checker) lint_unicorn_no_blob_to_file(root C.vt_node, abs_path string,
 // file is in a SvelteScriptElement, not in the Program.)
 fn (c &Checker) unevbtf_is_standalone(t &estree.EsTree, declarator int) bool {
 	declaration := t.nodes[declarator].parent
-	if !un_is_type(t, declaration, .variable_declaration)
-		|| (t.string_of(declaration, .kind) or { '' }) != 'const'
+	if !c.unevents_is_const_declaration(t, declaration)
 		|| (t.list(declaration, .declarations) or { []int{} }).len != 1 {
 		return false
 	}
@@ -85,9 +84,13 @@ fn (mut c Checker) unevbtf_problem(root C.vt_node, t &estree.EsTree, tokens &Sou
 		file_name := (t.list(init, .arguments)?)[1]
 		fixes << c.un_append_argument(t, tokens, call, c.un_text(t, file_name))?
 	}
-	_, fix := c.merge_fixes(fixes) or { return problem }
+	has_fix, fix := c.unevents_merge_fixes(fixes) or { return problem }
+	if !has_fix {
+		return problem
+	}
 	return Finding{
 		...problem
+		fix_in_file: c.is_svelte()
 		suggestions: [Suggestion{
 			message_id: 'suggestion'
 			fix:        fix

@@ -116,7 +116,11 @@ fn (mut c Checker) unevents_function_of(t &estree.EsTree, def ScopeDefinition) i
 	if t.typ(node) in [.method_definition, .property] {
 		node = t.node(node, .value) or { return -1 }
 	}
-	return if unb_is_function(t, node) { node } else { -1 }
+	// The arrow functions around an `{#each}` or a `{#snippet}` of a .svelte file are veslint's.
+	if !unb_is_function(t, node) || c.svelte_wrapper_es_statement(t, node) {
+		return -1
+	}
+	return node
 }
 
 const unevents_react_event_types = ['AnimationEvent', 'BaseSyntheticEvent', 'ChangeEvent',
@@ -173,14 +177,37 @@ fn unevents_next_statement(t &estree.EsTree, statement int) int {
 	return if statement in statements { unb_sibling(t, statement, 1) } else { -1 }
 }
 
+// unevents_is_const_declaration tells a `const` declaration. The declarator of a `{@const}` of a
+// .svelte file is in a SvelteConstTag, which has no `kind`.
+fn (c &Checker) unevents_is_const_declaration(t &estree.EsTree, declaration int) bool {
+	if !un_is_type(t, declaration, .variable_declaration)
+		|| (t.string_of(declaration, .kind) or { '' }) != 'const' {
+		return false
+	}
+	if !c.is_svelte() {
+		return true
+	}
+	declarators := t.list(declaration, .declarations) or { return true }
+	return declarators.len == 0
+		|| t.nodes[declarators[0]].start !in c.svelte.doc.lint_const_tags
+}
+
+// unevents_merge_fixes is merge_fixes for a suggestion whose pieces can be in the script and in the
+// template of a .svelte file; its finding has `fix_in_file: c.is_svelte()`.
+fn (c &Checker) unevents_merge_fixes(fixes []Fix) !(bool, Fix) {
+	if c.is_svelte() {
+		return c.svelte_merge_fixes(fixes)
+	}
+	return c.merge_fixes(fixes)
+}
+
 // unevents_is_abort_controller_declarator ports isAbortControllerDeclarator: `const controller = new
 // AbortController()`, alone in its declaration and where the global `AbortSignal` is available.
 fn (mut c Checker) unevents_is_abort_controller_declarator(root C.vt_node, t &estree.EsTree, declarator int) bool {
 	declaration := t.nodes[declarator].parent
 	id := t.node(declarator, .id) or { return false }
 	init := t.node(declarator, .init) or { return false }
-	return un_is_type(t, declaration, .variable_declaration)
-		&& (t.string_of(declaration, .kind) or { '' }) == 'const'
+	return c.unevents_is_const_declaration(t, declaration)
 		&& (t.list(declaration, .declarations) or { []int{} }).len == 1
 		&& t.typ(id) == .identifier && un_is_new(t, init,
 		names:            ['AbortController']
@@ -367,9 +394,13 @@ fn (mut c Checker) unevents_abort_controller_problem(root C.vt_node, t &estree.E
 		fixes << fix_replace_range(t.nodes[member].start, t.nodes[member].end, replacement_name)
 	}
 	fixes << c.unc_remove_statement(t, tokens, o.statements[0], last_statement, false)
-	_, fix := c.merge_fixes(fixes) or { return problem }
+	has_fix, fix := c.unevents_merge_fixes(fixes) or { return problem }
+	if !has_fix {
+		return problem
+	}
 	return Finding{
 		...problem
+		fix_in_file: c.is_svelte()
 		suggestions: [Suggestion{
 			message_id: o.suggestion_id
 			fix:        fix

@@ -9,6 +9,6 @@
 </script>
 <button onclick={() => (document.cookie = 'a=b')}>{document.cookie}</button>
 {#if page}
-  {@const last = (document.cookie = 'a=b')}
+  {@const last = [document.cookie = 'a=b']}
   {last}
 {/if}
