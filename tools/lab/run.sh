@@ -158,7 +158,7 @@ lint_fixtures() {
 		[[ ${#group[@]} -gt 0 ]] || return 0
 		args=(--rule "$rule")
 		linter=''
-		[[ $rule != @eslint-community/eslint-comments/* ]] || linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		[[ $rule != @eslint-community/eslint-comments/* && $rule != unicorn/no-abusive-eslint-disable ]] || linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
 		if [[ -n $group_key || -n $linter ]]; then
 			options='[]'
 			[[ -z $group_key ]] || options=$(< "$group_key")

@@ -603,6 +603,11 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_expiring_todo_comments { unetc_options(options)! }
 		unicorn_no_adjacent_block_comments { unnabc_options(options)! }
 		unicorn_single_line_block_comment_style { unslbcs_check_options(options)! }
+		unicorn_no_empty_file { unnef_check_options(options)! }
+		unicorn_prefer_https { unph_options(options)! }
+		unicorn_no_missing_local_resource { unnmlr_check_options(options)! }
+		unicorn_template_indent { unti_check_options(options)! }
+		unicorn_consistent_export_decorator_position { uncedp_check_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

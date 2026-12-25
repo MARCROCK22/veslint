@@ -28,8 +28,6 @@ tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:414:5	unicorn/no-manua
 tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:421:2	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.
 tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:478:2	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.
 tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:488:4	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.
-tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:506:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'unicorn/no-manually-wrapped-comments').	warning
-tests/rules/unicorn/no-manually-wrapped-comments/cases.ts:511:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'unicorn/no-manually-wrapped-comments').	warning
 tests/rules/unicorn/no-manually-wrapped-comments/coverage/cases.ts:1:1	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.
 tests/rules/unicorn/no-manually-wrapped-comments/crlf/cases.ts:1:1	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.
 tests/rules/unicorn/no-manually-wrapped-comments/crlf/cases.ts:5:4	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.

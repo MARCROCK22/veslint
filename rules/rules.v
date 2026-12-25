@@ -1301,6 +1301,14 @@ pub const unicorn_no_manually_wrapped_comments = 'unicorn/no-manually-wrapped-co
 pub const unicorn_no_adjacent_block_comments = 'unicorn/no-adjacent-block-comments'
 pub const unicorn_single_line_block_comment_style = 'unicorn/single-line-block-comment-style'
 pub const unicorn_no_asterisk_prefix_in_documentation_comments = 'unicorn/no-asterisk-prefix-in-documentation-comments'
+pub const unicorn_no_abusive_eslint_disable = 'unicorn/no-abusive-eslint-disable'
+pub const unicorn_no_empty_file = 'unicorn/no-empty-file'
+pub const unicorn_no_leading_empty_lines = 'unicorn/no-leading-empty-lines'
+pub const unicorn_empty_brace_spaces = 'unicorn/empty-brace-spaces'
+pub const unicorn_prefer_https = 'unicorn/prefer-https'
+pub const unicorn_no_missing_local_resource = 'unicorn/no-missing-local-resource'
+pub const unicorn_template_indent = 'unicorn/template-indent'
+pub const unicorn_consistent_export_decorator_position = 'unicorn/consistent-export-decorator-position'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1720,7 +1728,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_single_array_predicate, unicorn_prefer_flat_math_min_max,
 	unicorn_no_two_element_array_literal_loop, unicorn_comment_content, unicorn_expiring_todo_comments,
 	unicorn_no_manually_wrapped_comments, unicorn_no_adjacent_block_comments,
-	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments]
+	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
+	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
+	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
+	unicorn_template_indent, unicorn_consistent_export_decorator_position]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2078,7 +2089,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop,
 	unicorn_comment_content, unicorn_expiring_todo_comments, unicorn_no_manually_wrapped_comments,
 	unicorn_no_adjacent_block_comments, unicorn_single_line_block_comment_style,
-	unicorn_no_asterisk_prefix_in_documentation_comments]
+	unicorn_no_asterisk_prefix_in_documentation_comments, unicorn_no_abusive_eslint_disable,
+	unicorn_no_empty_file, unicorn_no_leading_empty_lines, unicorn_empty_brace_spaces,
+	unicorn_prefer_https, unicorn_no_missing_local_resource, unicorn_template_indent,
+	unicorn_consistent_export_decorator_position]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3387,6 +3401,14 @@ pub const default_options = {
 	unicorn_no_adjacent_block_comments:                     '[{"ignore":[]}]'
 	unicorn_single_line_block_comment_style:                '["multiline",{"ignore":[]}]'
 	unicorn_no_asterisk_prefix_in_documentation_comments:   '[]'
+	unicorn_no_abusive_eslint_disable:                      '[]'
+	unicorn_no_empty_file:                                  '[{"allowComments":false}]'
+	unicorn_no_leading_empty_lines:                         '[]'
+	unicorn_empty_brace_spaces:                             '[]'
+	unicorn_prefer_https:                                   '[{"ignore":[]}]'
+	unicorn_no_missing_local_resource:                      '[{"ignore":[]}]'
+	unicorn_template_indent:                                '[{"tags":["outdent","dedent","gql","sql","html","styled"],"functions":["dedent","stripIndent"],"selectors":[],"comments":["HTML","indent"]}]'
+	unicorn_consistent_export_decorator_position:           '["above"]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4902,6 +4924,14 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_adjacent_block_comments { unnabc_messages }
 		unicorn_single_line_block_comment_style { unslbcs_messages }
 		unicorn_no_asterisk_prefix_in_documentation_comments { unnapdc_messages }
+		unicorn_no_abusive_eslint_disable { unnaed_messages }
+		unicorn_no_empty_file { unnef_messages }
+		unicorn_no_leading_empty_lines { unnlel_messages }
+		unicorn_empty_brace_spaces { unebs_messages }
+		unicorn_prefer_https { unph_messages }
+		unicorn_no_missing_local_resource { unnmlr_messages }
+		unicorn_template_indent { unti_messages }
+		unicorn_consistent_export_decorator_position { uncedp_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9101,6 +9131,30 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_asterisk_prefix_in_documentation_comments {
 			return c.lint_unicorn_no_asterisk_prefix_in_documentation_comments(root, abs_path, mut stats)!
+		}
+		unicorn_no_abusive_eslint_disable {
+			return c.lint_unicorn_no_abusive_eslint_disable(root, abs_path, mut stats)!
+		}
+		unicorn_no_empty_file {
+			return c.lint_unicorn_no_empty_file(root, abs_path, mut stats)!
+		}
+		unicorn_no_leading_empty_lines {
+			return c.lint_unicorn_no_leading_empty_lines(root, abs_path, mut stats)!
+		}
+		unicorn_empty_brace_spaces {
+			return c.lint_unicorn_empty_brace_spaces(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_https {
+			return c.lint_unicorn_prefer_https(root, abs_path, mut stats)!
+		}
+		unicorn_no_missing_local_resource {
+			return c.lint_unicorn_no_missing_local_resource(root, abs_path, mut stats)!
+		}
+		unicorn_template_indent {
+			return c.lint_unicorn_template_indent(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_export_decorator_position {
+			return c.lint_unicorn_consistent_export_decorator_position(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
