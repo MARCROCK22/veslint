@@ -148,3 +148,15 @@ const objectLiteral = {
   arrow: (a: readonly string[]) => {},
   set value(a: string[]) {},
 };
+// A RestElement starts at its decorators, the other parameters after them.
+declare const dec: any;
+class DecoratedParameters {
+  constructor(
+    @dec items: string[],
+    @dec
+    two = [1],
+  ) {}
+  rest(@dec one: string[], @dec @dec ...others: string[]) {}
+  comment(@dec /* why */ ...others: string[]) {}
+  allowed(@dec ...others: readonly string[]) {}
+}

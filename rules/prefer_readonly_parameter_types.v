@@ -157,6 +157,10 @@ fn (c &Checker) prpt_place(report C.vt_node) Ident {
 			if _ := node_field(parent, 'value') {
 				return c.position_range(node_start(report), c.es_end(parent))
 			}
+			if node_kind(report) == 'rest_pattern' {
+				// A RestElement has the range of the parameter, with its decorators.
+				return c.position_range(node_start(parent), c.es_binding_end(report))
+			}
 		}
 	}
 	return c.es_binding_position(report)

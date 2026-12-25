@@ -148,6 +148,11 @@ tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:144:49	@
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:146:10	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:147:23	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:149:13	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:155:10	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:157:5	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:159:13	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:159:28	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/cases.ts:160:11	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/conditional-imported/cases.ts:27:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/conditional-imported/cases.ts:28:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/conditional-imported/cases.ts:29:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.
