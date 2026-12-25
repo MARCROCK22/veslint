@@ -1187,6 +1187,20 @@ for out in json.loads(open(sys.argv[1], encoding="utf-8").readline())["stdout"].
 	fi
 fi
 
+# A <style lang="postcss"> of a Svelte file with a PostCSS configuration without plugins, with one that
+# has them, and without PostCSS (rules/svelte_postcss.v), as eslint-plugin-svelte compiles it (pinned by
+# tests/svelte-lint/postcss/pin.sh).
+for config in file none off plugins; do
+	(cd tests/svelte-lint/postcss && ../../../veslint --config "$config.json" --fixes ./*.svelte 2>> "$TMP/svelte-postcss.err") |
+		sed "s|^\./||; s|^|$config: |"
+done | sorted > "$TMP/svelte-postcss.out"
+if diff -u tests/svelte-lint/postcss/expected.txt "$TMP/svelte-postcss.out"; then
+	ok "Svelte files: a <style lang=\"postcss\"> with PostCSS's configuration ($(wc -l < tests/svelte-lint/postcss/expected.txt) lines)"
+else
+	ko "Svelte files: a <style lang=\"postcss\"> with PostCSS's configuration"
+	cat "$TMP/svelte-postcss.err"
+fi
+
 # Svelte files (svelte_files.v, rules/svelte_file.v): the scripts and the template expressions of
 # tests/svelte-lint/fixtures, with every rule of tests/svelte-lint/rules.json and the types of their
 # project, give what ESLint gives with svelte-eslint-parser and typescript-eslint's parser: the

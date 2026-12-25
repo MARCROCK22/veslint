@@ -1,5 +1,7 @@
 module svelte
 
+import acorn
+
 // The AST the Svelte 5.63.0 compiler's parser builds (`parse(code, {modern: true})`), as far as
 // svelte-eslint-parser 1.13.0 reads it, in an arena: CAst.nodes are the template nodes,
 // attributes and directives, CAst.exprs the JavaScript expressions and patterns (only their
@@ -130,17 +132,21 @@ pub mut:
 	parameters      []int
 	// DebugTag: identifiers (CExprs).
 	identifiers []int
-	// ConstTag: the declarator's id and init (CExprs) and the declaration's range.
-	decl_id    int = -1
-	decl_init  int = -1
-	decl_start int
-	decl_end   int
-	// DeclarationTag: the declaration (`kind` and its range).
-	decl_kind string
+	// ConstTag: the declarator's id and init (CExprs) and its end, and the declaration's range.
+	decl_id        int = -1
+	decl_init      int = -1
+	declarator_end int
+	decl_start     int
+	decl_end       int
+	// DeclarationTag: the declaration (`kind`, its range and its node in CAst.js).
+	decl_kind   string
+	declaration int = -1
 	// Script: `context` ('default' or 'module'), the content range.
 	script_module bool
 	content_start int
 	content_end   int
+	// Script: the Program in CAst.js, of parse_component.
+	program int = -1
 	// SvelteOptions: runes when given (`runes` attribute).
 	runes     bool
 	has_runes bool
@@ -151,15 +157,11 @@ pub enum ExprKind as u8 {
 	other
 	identifier
 	sequence
-	call       // a CallExpression
-	chain_call // a ChainExpression whose expression is a CallExpression
-	literal    // a string Literal made by the compiler for `this="…"`
-	member
-	assignment
+	call           // a CallExpression
+	chain_call     // a ChainExpression whose expression is a CallExpression
+	literal        // a string Literal made by the compiler for `this="…"`
 	object_pattern // a `{…}` pattern
 	array_pattern  // a `[…]` pattern
-	ts_as
-	arrow
 }
 
 // CExpr is an expression or a pattern of the compiler AST: its extent (after the compiler's
@@ -168,10 +170,15 @@ pub enum ExprKind as u8 {
 // over them) and, for a pattern with a TypeScript annotation, the annotation's range.
 pub struct CExpr {
 pub mut:
-	kind      ExprKind
+	kind ExprKind
+	// typ: its type in the compiler's AST; node: its node in CAst.js (-1: made by the compiler, or not
+	// kept).
+	typ       string
+	node      int = -1
 	start     int
 	end       int
-	name      string // Identifier: name
+	name      string   // Identifier: name; Literal: the value of a string
+	names     []string // a pattern of read_pattern: the names it declares
 	leading   []int
 	trailing  []int
 	elems     []int // SequenceExpression: expressions (CExprs)
@@ -199,6 +206,8 @@ pub mut:
 	fragments [][]int
 	exprs     []CExpr
 	comments  []CComment
+	// js: the JavaScript of the scripts and of the expressions, of parse_component.
+	js []acorn.Node
 	// root: fragment, options (a SvelteOptions node or -1), instance, module, css.
 	fragment int
 	options  int = -1
@@ -206,11 +215,16 @@ pub mut:
 	module   int = -1
 	css      int = -1
 	ts       bool
+	// ts_css: with the error that suggests `lang="ts"`, where the contents of the <style> start in the
+	// component read again as TypeScript, and the error there is without the suggestion (which needs
+	// that <style> to parse).
+	ts_css     int = -1
+	without_ts ?CompileError
+	// var_only: the scripts were transpiled for ES5, where `let`, `const` and `class` are `var`.
+	var_only bool
 	// warnings: the warnings of the parse phase (element_implicitly_closed,
 	// svelte_element_invalid_this, script_unknown_attribute), in the order they are emitted.
 	warnings []CWarning
-	// snippet_error: the error at the type parameters of a snippet of a component without `lang="ts"`.
-	snippet_error ?CompileError
 }
 
 // CWarning is a warning of the compiler's parser: its code, range and message arguments.

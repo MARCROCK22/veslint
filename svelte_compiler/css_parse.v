@@ -48,7 +48,7 @@ fn (mut p CssParser) read_until(needle string) !string {
 	return p.src[start..i]
 }
 
-// build_stylesheet parses the <style> element `css` of the compiler AST.
+// stylesheet parses the <style> element `css` of the compiler AST.
 fn (mut b Builder) stylesheet(css svelte.CNode) !int {
 	// The parser reads the source (trimmed at the end), from the start of the content.
 	src := b.c.src[..js_trim_end_len(b.c.src)]
@@ -70,6 +70,18 @@ fn (mut b Builder) stylesheet(css svelte.CNode) !int {
 	b.c.css_content_start = css.content_start
 	b.c.css_content_end = p.index
 	return i
+}
+
+// stylesheet_error is the error of the contents of a <style> that start at `start`.
+fn (mut b Builder) stylesheet_error(start int) ! {
+	mut p := CssParser{
+		t:     &b.c.t
+		src:   b.c.src[..js_trim_end_len(b.c.src)]
+		index: start
+	}
+	p.read_body(fn (p &CssParser) bool {
+		return p.match_('</style') || p.index >= p.src.len
+	})!
 }
 
 fn js_trim_end_len(s string) int {

@@ -2,6 +2,7 @@ module rules
 
 import svelte
 import svelte_compiler
+import tsgo
 
 // Port of eslint-plugin-svelte 3.24.1's shared/svelte-compile-warns (index.ts, ignore-comment.ts,
 // extract-leading-comments.ts): the Svelte compiler's warnings for the file, with the
@@ -11,10 +12,9 @@ import svelte_compiler
 //
 // What eslint-plugin-svelte compiles is the file with the svelte-ignore comments that name codes
 // blanked (it applies them itself), the contents of a <style> whose lang is not css stripped
-// when it cannot transform them (veslint transforms none: sass, less, stylus and postcss are not
-// ported), and every <script> transpiled by TypeScript (the parser services have a program):
-// svelte_compiler reads TypeScript as the transpiled JavaScript would read for the warnings
-// (svelte_compiler.Options.transpiled), and positions in a script map back to themselves.
+// when it cannot transform them (sass, less and stylus are not ported, and PostCSS is without plugins:
+// svelte_postcss.v), and every <script> transpiled by TypeScript (the parser services have a program),
+// with the places taken back through its source map (svelte_compile_remap.v).
 // Of svelte.config.js, compilerOptions.runes and compilerOptions.experimental.async are read
 // (svelte_config.v), not onwarn nor warningFilter.
 
@@ -35,17 +35,6 @@ struct SvcWarning {
 	message string
 	start   int = svelte_compiler.no_pos
 	end     int = svelte_compiler.no_pos
-}
-
-// svc_remapped is what remapLocs leaves of the positions of a warning when a script went through a
-// transformation: it takes the offset 0 of the file, for the start or for the last character, as no
-// position, so a warning of the element a file starts with has only its end.
-fn svc_remapped(w SvcWarning) SvcWarning {
-	return SvcWarning{
-		...w
-		start: if w.start == 0 { svelte_compiler.no_pos } else { w.start }
-		end:   if w.end == 1 { svelte_compiler.no_pos } else { w.end }
-	}
 }
 
 // SvcResult is SvelteCompileWarnings.
@@ -248,6 +237,7 @@ fn (mut c Checker) svc_compute() SvcResult {
 	// The <style> elements whose lang is not css: their contents are stripped.
 	mut strip := []svelte.Token{}
 	mut strip_styles := []int{}
+	mut transforms := []SvcTransform{}
 	for child in c.svelte_program_body() {
 		n := doc.nodes[child]
 		if n.typ != .style_element {
@@ -256,6 +246,19 @@ fn (mut c Checker) svc_compute() SvcResult {
 		lang := c.sv_lang_value(child) or { continue }
 		if lang.to_lower() == 'css' {
 			continue
+		}
+		if lang.to_lower() in ['postcss', 'pcss'] {
+			start := doc.nodes[n.start_tag].end
+			end := if n.end_tag >= 0 { doc.nodes[n.end_tag].start } else { n.end }
+			if output := c.svpc_transform(src[start..end]) {
+				transforms << SvcTransform{
+					start:    start
+					end:      end
+					output:   output
+					mappings: svpc_no_plugin_mappings
+				}
+				continue
+			}
 		}
 		strip_styles << child
 		for t in n.children {
@@ -289,30 +292,57 @@ fn (mut c Checker) svc_compute() SvcResult {
 		}
 		text = b.bytestr()
 	}
-	mut has_script := false
+	mut remap := SvcRemap{
+		text: text
+	}
 	for child in c.svelte_program_body() {
-		if doc.nodes[child].typ == .script_element {
-			has_script = true
+		n := doc.nodes[child]
+		if n.typ != .script_element {
+			continue
+		}
+		start := doc.nodes[n.start_tag].end
+		end := if n.end_tag >= 0 { doc.nodes[n.end_tag].start } else { n.end }
+		// TypeScript 7 has no ES5: `let`, `const` and `class` are left to svelte_compiler.
+		script := tsgo.transpile_module(text[start..end], if c.script_target <= 1 {
+			2
+		} else {
+			c.script_target
+		}) or { continue }
+		transforms << SvcTransform{
+			start:    start
+			end:      end
+			output:   script.output
+			mappings: script.mappings
 		}
 	}
+	transformed := transforms.len > 0
+	if transformed {
+		transforms.sort(a.start < b.start)
+		for transform in transforms {
+			remap.append_original(transform.start)
+			remap.append_transpiled(transform.end, transform.output, transform.mappings)
+		}
+		remap.append_original(text.len)
+		text = remap.code
+	}
 	config := c.svelte_config(c.sv_file_path(c.svelte.ts_path))
-	compiled := svc_compile(text, doc, c.svelte.parsers, svelte_compiler.Options{
+	compiled := svc_compile(text, svelte_compiler.Options{
 		custom_element: c.svc_custom_element()
-		transpiled:     true
 		runes:          config.runes
 		async:          config.async
 	}, c.script_target <= 1)
-	found := if has_script {
-		compiled.warnings.map(svc_remapped(it))
-	} else {
-		compiled.warnings
+	mut found := compiled.warnings.clone()
+	if transformed {
+		for i in 0 .. found.len {
+			found[i] = remap.warning(found[i])
+		}
 	}
 	if compiled.is_error {
 		return SvcResult{
 			warnings:       found
 			unused_ignores: ignore_items
 			is_error:       true
-			transformed:    has_script
+			transformed:    transformed
 		}
 	}
 	mut warnings := []SvcWarning{}
@@ -360,7 +390,7 @@ fn (mut c Checker) svc_compute() SvcResult {
 		warnings:       warnings
 		unused_ignores: unused
 		runes:          runes
-		transformed:    has_script
+		transformed:    transformed
 	}
 }
 
@@ -370,34 +400,9 @@ struct SvcCompiled {
 	runes    bool
 }
 
-// svc_compile runs the port of compile() on `text` (the file, or the file with parts blanked).
-fn svc_compile(text string, doc &svelte.Document, parsers &svelte.Parsers, opts svelte_compiler.Options, es5 bool) SvcCompiled {
-	mut d := unsafe { doc }
-	mut own := false
-	if text != doc.src {
-		mut use := unsafe { parsers }
-		if use == unsafe { nil } {
-			use = svelte.new_parsers() or { return SvcCompiled{} }
-		}
-		defer {
-			if use != parsers {
-				use.close()
-			}
-		}
-		// Parsed as the file was (its runes options).
-		d = svelte.parse_svelte_options(text, use, doc.options) or { return SvcCompiled{} }
-		own = true
-	}
-	defer {
-		if own {
-			d.free()
-		}
-	}
-	if _ := d.error {
-		// The blanked text no longer parses (it should not happen): no warnings.
-		return SvcCompiled{}
-	}
-	component := svelte_compiler.build_component_with(d, true, es5) or {
+// svc_compile runs the port of compile() on `text`. `es5`: its scripts were transpiled for ES5.
+fn svc_compile(text string, opts svelte_compiler.Options, es5 bool) SvcCompiled {
+	component := svelte_compiler.build_component(text, es5) or {
 		if err is svelte_compiler.CompileError {
 			return SvcCompiled{
 				warnings: [

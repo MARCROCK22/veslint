@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import acorn { Key }
+
 // The analysis walk (2-analyze/index.js `visitors`): the universal visitor (svelte-ignore
 // comments, the scope of a node) around each node's visitor, and the visitors of JavaScript
 // nodes (2-analyze/visitors/*.js). Template visitors are in visit_template.v.

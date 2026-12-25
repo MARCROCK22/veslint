@@ -54,7 +54,12 @@ fn (d &Document) json_error(mut b strings.Builder, e ParseError) {
 		b.write_string('{"fatal":{"ts":true,"code":${estree.quote(d.pre_u16)},"message":${estree.quote(e.message)},"index":${u},"lineNumber":${line},"column":${col},"sourceLines":${json_bool(d.inserted_line_breaks)}}}')
 		return
 	}
-	u := if e.index < 0 { e.index } else { d.utf16(e.index) }
+	if e.index < 0 {
+		// An error without a place.
+		b.write_string('{"fatal":{"message":${estree.quote(e.message)},"index":null,"lineNumber":null,"column":null}}')
+		return
+	}
+	u := d.utf16(e.index)
 	l := d.lc.loc_u16(u)
 	b.write_string('{"fatal":{"message":${estree.quote(e.message)},"index":${u},"lineNumber":${l.line},"column":${l.column}}}')
 }

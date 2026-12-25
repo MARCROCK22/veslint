@@ -1,5 +1,3 @@
-# Svelte's compiler refuses an error of JavaScript that TypeScript's parser takes, here a function as the body of a label.
-only eslint	tests/rules/svelte/no-inner-declarations/cases.svelte:20:9	svelte/valid-compile	error	Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	20	9
 # ESLint throws in that rule there: the file is compared without it.
 not compared	tests/rules/@typescript-eslint/no-extraneous-class/allow-with-decorator/cases.ts	@stylistic/keyword-spacing	Cannot read properties of undefined (reading 'before')
 not compared	tests/rules/@typescript-eslint/no-extraneous-class/cases.ts	@stylistic/keyword-spacing	Cannot read properties of undefined (reading 'before')
@@ -75,8 +73,6 @@ only veslint	tests/rules/unicorn/prefer-uint8array-hex/cases.ts:33:12	@typescrip
 only veslint	tests/rules/unicorn/prefer-uint8array-hex/cases.ts:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	34	24
 only veslint	tests/rules/unicorn/prefer-uint8array-hex/no-decoding/cases.ts:33:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	33	33
 only veslint	tests/rules/unicorn/prefer-uint8array-hex/no-decoding/cases.ts:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	34	24
-# eslint-plugin-svelte gives Svelte's compiler the script as JavaScript of ES2022, where a `using` is a `var`: its export is a prop there.
-only eslint	tests/rules/unicorn/no-using-resource-escape/svelte/cases.svelte:15:2	svelte/valid-compile	error	Legacy mode is deprecated. Declare props with `$props()` instead of exporting variables\nhttps://svelte.dev/e/legacy_mode_deprecated(legacy_mode_deprecated)	end	15	18
 # On purpose: the parentheses of a statement that would start a declaration without them (fixes.known.txt of the rule).
 only eslint	tests/rules/@stylistic/no-extra-parens/cases.ts:182:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4115	4139	type satisfies unknown	end	182	2
 only eslint	tests/rules/@stylistic/no-extra-parens/cases.ts:184:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4160	4182	namespace as unknown	end	184	2
