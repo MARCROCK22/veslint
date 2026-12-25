@@ -60,6 +60,16 @@ tests/rules/unicorn/no-unnecessary-nested-ternary/cases.ts:117:2	unicorn/no-unne
 tests/rules/unicorn/no-unnecessary-nested-ternary/cases.ts:118:1	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
 tests/rules/unicorn/no-unnecessary-nested-ternary/cases.ts:120:10	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
 tests/rules/unicorn/no-unnecessary-nested-ternary/cases.ts:125:12	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:76:185	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:80:191	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:84:225	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:88:209	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:92:182	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:96:177	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:100:198	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:108:2	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:116:18	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
+tests/rules/unicorn/no-unnecessary-nested-ternary/guards/cases.ts:123:2	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
 tests/rules/unicorn/no-unnecessary-nested-ternary/svelte/cases.svelte:2:52	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
 tests/rules/unicorn/no-unnecessary-nested-ternary/svelte/cases.svelte:6:25	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
 tests/rules/unicorn/no-unnecessary-nested-ternary/svelte/cases.svelte:8:11	unicorn/no-unnecessary-nested-ternary	no-unnecessary-nested-ternary	Do not use unnecessary nested ternary expressions.
