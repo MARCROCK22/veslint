@@ -1429,6 +1429,10 @@ pub const unicorn_no_nonstandard_builtin_properties = 'unicorn/no-nonstandard-bu
 pub const unicorn_prefer_while_loop_condition = 'unicorn/prefer-while-loop-condition'
 pub const unicorn_no_break_in_nested_loop = 'unicorn/no-break-in-nested-loop'
 pub const unicorn_no_unused_builtin_method_return = 'unicorn/no-unused-builtin-method-return'
+pub const unicorn_no_invalid_intl_options = 'unicorn/no-invalid-intl-options'
+pub const unicorn_no_invalid_temporal_arithmetic = 'unicorn/no-invalid-temporal-arithmetic'
+pub const unicorn_prefer_temporal = 'unicorn/prefer-temporal'
+pub const unicorn_prefer_temporal_conversion = 'unicorn/prefer-temporal-conversion'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1903,7 +1907,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
 	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
 	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
-	unicorn_no_unused_builtin_method_return]
+	unicorn_no_unused_builtin_method_return, unicorn_no_invalid_intl_options,
+	unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
+	unicorn_prefer_temporal_conversion]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -3730,6 +3736,10 @@ pub const default_options = {
 	unicorn_prefer_while_loop_condition:                    '[]'
 	unicorn_no_break_in_nested_loop:                        '[{"checkContinue":false}]'
 	unicorn_no_unused_builtin_method_return:                '[]'
+	unicorn_no_invalid_intl_options:                        '[]'
+	unicorn_no_invalid_temporal_arithmetic:                 '[]'
+	unicorn_prefer_temporal:                                '[{"checkDateNow":false,"checkReferences":false,"checkMethods":false}]'
+	unicorn_prefer_temporal_conversion:                     '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5373,6 +5383,10 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_while_loop_condition { upwlc_messages }
 		unicorn_no_break_in_nested_loop { unbinl_messages }
 		unicorn_no_unused_builtin_method_return { unubmr_messages }
+		unicorn_no_invalid_intl_options { uniio_messages }
+		unicorn_no_invalid_temporal_arithmetic { unitar_messages }
+		unicorn_prefer_temporal { uptemp_messages }
+		unicorn_prefer_temporal_conversion { uptconv_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9956,6 +9970,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_unused_builtin_method_return {
 			return c.lint_unicorn_no_unused_builtin_method_return(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_intl_options {
+			return c.lint_unicorn_no_invalid_intl_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_temporal_arithmetic {
+			return c.lint_unicorn_no_invalid_temporal_arithmetic(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_temporal {
+			return c.lint_unicorn_prefer_temporal(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_temporal_conversion {
+			return c.lint_unicorn_prefer_temporal_conversion(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
