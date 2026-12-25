@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import time
 import tsgo { TypeResponse }
 
@@ -521,7 +522,7 @@ fn udba_name(text []rune, start int) (int, string) {
 		}
 		i = end
 	}
-	return i, out.string()
+	return i, jsregexp.string_of_runes(out)
 }
 
 // udba_skip_comments is the offset after the comments at `start`.
@@ -540,7 +541,7 @@ fn udba_skip_comments(text []rune, start int) int {
 // udba_selector_tag is the tag of a selector with only a type and then classes and ids, in a list of
 // its own; none for any other selector and for what css-tree does not parse.
 fn udba_selector_tag(selector string) ?string {
-	text := selector.runes()
+	text := jsregexp.runes_of_string(selector)
 	mut i := if udba_char(text, 0) in [rune(0xfeff), rune(0xfffe)] { 1 } else { 0 }
 	for {
 		next := udba_skip_comments(text, i)

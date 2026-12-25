@@ -462,7 +462,7 @@ pub fn regexp_test(prog RegexpProgram, text string) !bool {
 pub fn regexp_search(prog RegexpProgram, text string) !(bool, int, int) {
 	mut m := RxMatcher{
 		prog:  prog
-		input: text.runes().map(u32(it))
+		input: runes_of_string(text).map(u32(it))
 	}
 	start := m.search(0, false) or { return error('${err.msg()} on `${text}`') }
 	return start >= 0, math.max(start, 0), m.end

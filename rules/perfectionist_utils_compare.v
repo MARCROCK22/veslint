@@ -503,7 +503,7 @@ fn pf_natural_chunks(value string) []string {
 fn pf_natural_alpha_chunk(chunk string) string {
 	mut runes := []rune{}
 	mut in_space := false
-	for r in chunk.runes() {
+	for r in jsregexp.runes_of_string(chunk) {
 		if is_js_space(r) {
 			if !in_space {
 				runes << ` `
@@ -514,7 +514,7 @@ fn pf_natural_alpha_chunk(chunk string) string {
 		in_space = false
 		runes << r
 	}
-	return js_trim(runes.string())
+	return js_trim(jsregexp.string_of_runes(runes))
 }
 
 // pf_natural_numeric_chunk ports normalizeNumericChunk.

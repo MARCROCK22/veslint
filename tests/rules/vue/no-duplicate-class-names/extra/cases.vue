@@ -14,5 +14,7 @@
     <div :class.prop="'v v'" class="v" />
     <div :class="['w', ...ws, 'w']" />
     <div class="a b" :class="[`a`, 'b b', c ? 'a' : d]" />
+    <div :class="'\ud83d \ud83e'" />
+    <div :class="'\ud83d x \ud83d'" />
   </div>
 </template>

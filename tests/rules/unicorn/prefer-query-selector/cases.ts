@@ -82,6 +82,8 @@ document.getElementById?.('foo');
 document.querySelector('#foo');
 getElementById('foo');
 [].getElementById('foo');
+document.getElementsByClassName('\ud83d a');
+document.getElementById('\ud83d');
 
 declare function getElementById(id: string): void;
 export {};

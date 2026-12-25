@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import time
 
 // Port of the `regexp/sort-flags` rule of eslint-plugin-regexp 3.3.3 (it has no options), with its
@@ -23,9 +24,9 @@ fn (mut c Checker) lint_regexp_sort_flags(root C.vt_node, abs_path string, mut s
 		if re.flags_string == '' || !re.owns_flags {
 			continue
 		}
-		mut flags := re.flags_string.runes()
+		mut flags := jsregexp.runes_of_string(re.flags_string)
 		flags.sort(a < b)
-		sorted := flags.string()
+		sorted := jsregexp.string_of_runes(flags)
 		if sorted == re.flags_string {
 			continue
 		}

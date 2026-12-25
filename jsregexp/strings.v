@@ -95,6 +95,42 @@ pub fn characters(s string) []string {
 	})
 }
 
+// runes_of_string are the code points of a string as `[...s]` reads them: `s.runes()` gives three
+// U+FFFD for half of a surrogate pair.
+pub fn runes_of_string(s string) []rune {
+	return if has_half(s) {
+		utf16_code_points(units_of_string(s)).map(rune(it))
+	} else {
+		s.runes()
+	}
+}
+
+// string_of_runes is the string of code points, where two halves next to each other are a pair:
+// `points.string()` gives U+FFFD for each.
+pub fn string_of_runes(points []rune) string {
+	if !points.any(it >= 0xd800 && it <= 0xdfff) {
+		return points.string()
+	}
+	mut units := []u16{cap: points.len + 1}
+	for point in points {
+		append_utf16(mut units, u32(point))
+	}
+	return string_of_units(units)
+}
+
+// has_half tells whether a string has half of a surrogate pair.
+fn has_half(s string) bool {
+	mut from := s.index_u8(0xed)
+	for from >= 0 && from + 1 < s.len {
+		if s[from + 1] >= 0xa0 {
+			return true
+		}
+		next := s[from + 1..].index_u8(0xed)
+		from = if next < 0 { -1 } else { from + 1 + next }
+	}
+	return false
+}
+
 // string_of_units is the string of UTF-16 units.
 pub fn string_of_units(units []u16) string {
 	mut out := []u8{cap: units.len * 3}

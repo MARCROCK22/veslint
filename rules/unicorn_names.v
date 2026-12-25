@@ -91,7 +91,7 @@ fn ucc_replace_all(re &jsregexp.JsRegex, input []rune, groups bool) []rune {
 
 // ucc_split ports `split` of change-case: the words of a string.
 fn ucc_split(re &UccRegexes, value string) [][]rune {
-	mut result := js_trim(value).runes()
+	mut result := jsregexp.runes_of_string(js_trim(value))
 	result = ucc_replace_all(&re.lower_upper, result, true)
 	result = ucc_replace_all(&re.upper_upper, result, true)
 	result = ucc_replace_all(&re.strip, result, false)

@@ -34,6 +34,21 @@ fn test_units_of_strings() {
 	assert characters('a😀' + half + 'é') == ['a', '😀', half, 'é']
 }
 
+fn test_runes_of_strings() {
+	low := string_of_units([u16(0xde00)])
+	assert runes_of_string('a€😀퟿').map(u32(it)) == [u32(`a`), 0x20ac, 0x1f600, 0xd7ff]
+	assert runes_of_string('퟿' + half + 'a').map(u32(it)) == [u32(0xd7ff), 0xd83d, `a`]
+	assert runes_of_string('') == []rune{}
+	assert string_of_runes([rune(0xd83d), `a`, rune(0x1f600)]) == half + 'a😀'
+	assert string_of_runes([rune(0xd83d), rune(0xde00)]) == '😀'
+	assert string_of_runes([rune(0xde00), rune(0xd83d)]) == low + half
+	assert string_of_runes([]rune{}) == ''
+	// A regular expression with `u` reads half of a pair as one character.
+	dot := regexp_compile('^.$')!
+	assert regexp_test(dot, half)!
+	assert !regexp_test(dot, half + low + 'a')!
+}
+
 fn test_well_formed() {
 	assert well_formed('a' + half) == 'a\ufffd'
 	assert well_formed(half + string_of_units([u16(0xde00)])) == '😀'

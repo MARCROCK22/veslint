@@ -127,11 +127,7 @@ fn mpa_is_decimal_integer_node(t &estree.EsTree, node int) bool {
 
 // mpa_utf16_length is the `length` of a string value (WTF-8, a lone surrogate is one unit).
 fn mpa_utf16_length(s string) f64 {
-	mut n := 0
-	for r in s.runes() {
-		n += if r > 0xffff { 2 } else { 1 }
-	}
-	return f64(n)
+	return f64(utf16_units(s).len)
 }
 
 // --- utils/is-same-reference.js (the fork's) ----------------------------------------------------

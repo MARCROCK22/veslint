@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import math
 import time
 
@@ -238,7 +239,7 @@ fn (mut c Checker) upsethas_from_size(mut ctx UnCtx, arguments []int) ?f64 {
 		return if upsethas_has_spread(t, elements) { none } else { f64(elements.len) }
 	}
 	if text := un_static_string_value(t, source) {
-		return f64(text.runes().len)
+		return f64(jsregexp.runes_of_string(text).len)
 	}
 	// getObjectLength: `{length: 3}`.
 	if t.typ(source) != .object_expression {

@@ -9,3 +9,6 @@ declare const o: { a: string; b: string };
 ['2020-01-02', '2020-01-01'].includes(value);
 ['v1_000', 'v999'].includes(value);
 ['é2', 'e10'].includes(value);
+['\ud83e', '\ud83d'].includes(value);
+['\ud83d2', '\ud83d10', '\ufffd1'].includes(value);
+['a \ude00', 'a\ud83d'].includes(value);

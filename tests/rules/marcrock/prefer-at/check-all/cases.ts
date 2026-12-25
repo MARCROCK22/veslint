@@ -477,6 +477,11 @@ label: {
 	a[1];
 }
 
+// Half of a surrogate pair is one unit.
+const half = '\ud83d';
+const halves = 'a\ud83db';
+export const u1 = [half[0], half[1], half[2], half.charAt(0), half.charAt(1), half.charAt(2)];
+export const u2 = [halves[2], halves[3], halves.charAt(2), halves.charAt(3), '\ud83d'[1], `\ud83d`.charAt(1)];
 export { f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, K1 };
 export { h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20 };
 export { h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38 };

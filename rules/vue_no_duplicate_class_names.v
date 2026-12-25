@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `vue/no-duplicate-class-names` rule of eslint-plugin-vue 10.14.0 (no options): a
@@ -108,16 +109,16 @@ fn vndcn_split_keep(s string) []string {
 	mut out := []string{}
 	mut current := []rune{}
 	mut in_space := false
-	for r in s.runes() {
+	for r in jsregexp.runes_of_string(s) {
 		space := is_js_space(r)
 		if space != in_space {
-			out << current.string()
+			out << jsregexp.string_of_runes(current)
 			current = []rune{}
 			in_space = space
 		}
 		current << r
 	}
-	out << current.string()
+	out << jsregexp.string_of_runes(current)
 	if in_space {
 		out << ''
 	}

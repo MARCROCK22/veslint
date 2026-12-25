@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `jsx-a11y/anchor-ambiguous-text` rule of eslint-plugin-jsx-a11y 6.10.2: the text of a
 // link says where it goes.
 
@@ -10,7 +12,7 @@ fn jaat_standard(value JsAny) !string {
 	text := jau_string(value) or { return jau_throws() }
 	mut out := []rune{}
 	mut spaces := []rune{}
-	for c in js_trim(text).runes() {
+	for c in jsregexp.runes_of_string(js_trim(text)) {
 		if c in [`,`, `.`, `?`, `¿`, `!`, `‽`, `¡`, `;`, `:`] {
 			continue
 		}
@@ -27,7 +29,7 @@ fn jaat_standard(value JsAny) !string {
 	if spaces.len > 0 {
 		out << if spaces.len == 1 { spaces[0] } else { ` ` }
 	}
-	return jau_lower(out.string())
+	return jau_lower(jsregexp.string_of_runes(out))
 }
 
 // jaat_text is getAccessibleChildText of a JSXElement.
