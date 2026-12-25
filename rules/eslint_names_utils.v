@@ -79,6 +79,12 @@ fn (file &CnaFile) comment_value(comment SourceToken) string {
 	return file.src[comment.start + 2..end]
 }
 
+// cna_line is the line of `loc` at an offset of the file, from 0. The ones of vue-eslint-parser only end at a
+// line feed.
+fn (c &Checker) cna_line(t &estree.EsTree, offset int) int {
+	return if c.is_vue() { c.vue.doc.loc(offset).line - 1 } else { t.line_of(offset) }
+}
+
 // cna_id is the Identifier or the JSXIdentifier (a node of the file's AST) of a reference or a definition
 // of the scope tree. In a .svelte file, whose scope tree is the one of the lint code, it is the name at the
 // same place, and none for a name only the lint code has.

@@ -164,7 +164,7 @@ fn (mut c Checker) lint_vue_sort_keys(root C.vt_node, abs_path string, mut stats
 		prev_node := stack[ti].prev_node
 		mut blank := stack[ti].prev_blank_line
 		if prev_node >= 0 && !blank {
-			blank = skeys_blank_line_between(t, tokens, prev_node, node)
+			blank = c.skeys_blank_line_between(t, tokens, prev_node, node)
 		}
 		stack[ti].prev_node = node
 		mut has_name := false

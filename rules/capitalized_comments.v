@@ -92,7 +92,7 @@ fn (mut c Checker) lint_capitalized_comments(root C.vt_node, abs_path string, mu
 		if options.ignore_inline {
 			if before := previous {
 				if after := file.tokens.after(comment.end, true) {
-					if sty_same_line(file.t, before, comment) && sty_same_line(file.t, comment, after) {
+					if c.cna_line(file.t, before.end) == c.cna_line(file.t, comment.start) && c.cna_line(file.t, comment.end) == c.cna_line(file.t, after.start) {
 						continue
 					}
 				}

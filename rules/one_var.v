@@ -210,7 +210,7 @@ fn ovar_same_kind(t &estree.EsTree, a int, b int) bool {
 }
 
 // split ports splitDeclarations: a declaration for each declarator.
-fn (x &OvarCtx) split(node int, declarators []int) []Fix {
+fn (x &OvarCtx) split(c &Checker, node int, declarators []int) []Fix {
 	t := x.file.t
 	parent := cna_parent(t, node)
 	is_exported := cna_is(t, parent, .export_named_declaration)
@@ -236,7 +236,7 @@ fn (x &OvarCtx) split(node int, declarators []int) []Fix {
 		if next.start == comma.end {
 			// `var x,y`
 			fixes << fix_replace_range(comma.start, comma.end, '; ${head} ')
-		} else if next.is_comment() || t.line_of(next.start) > t.line_of(comma.end) {
+		} else if next.is_comment() || c.cna_line(t, next.start) > c.cna_line(t, comma.end) {
 			// The name is in another line, or after comments: they stay where they are.
 			name := tokens.after(comma.end, false) or { continue }
 			fixes << fix_replace_range(comma.start, name.start, ';${x.file.src[comma.end..name.start]}${head} ')
@@ -302,11 +302,11 @@ fn (mut x OvarCtx) check(c &Checker, node int) ! {
 		return
 	}
 	if mode.initialized == 'never' && mode.uninitialized == 'never' {
-		x.report(c, node, 'split', x.split(node, declarators))!
+		x.report(c, node, 'split', x.split(c, node, declarators))!
 	} else if mode.initialized == 'never' && counts.initialized > 0 {
-		x.report(c, node, 'splitInitialized', x.split(node, declarators))!
+		x.report(c, node, 'splitInitialized', x.split(c, node, declarators))!
 	} else if mode.uninitialized == 'never' && counts.uninitialized > 0 {
-		x.report(c, node, 'splitUninitialized', x.split(node, declarators))!
+		x.report(c, node, 'splitUninitialized', x.split(c, node, declarators))!
 	}
 }
 

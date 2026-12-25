@@ -25,6 +25,7 @@ tests/rules/sort-keys/all-options/cases.ts:49:147	sort-keys	sortKeys	Expected ob
 tests/rules/sort-keys/all-options/cases.ts:50:22	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.
 tests/rules/sort-keys/all-options/cases.ts:50:28	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'd' should be before 'b'.
 tests/rules/sort-keys/all-options/cases.ts:50:64	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'a'.
+tests/rules/sort-keys/bom/cases.svelte:2:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.
 tests/rules/sort-keys/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.
@@ -459,6 +460,13 @@ tests/rules/sort-keys/natural/cases.ts:49:101	sort-keys	sortKeys	Expected object
 tests/rules/sort-keys/natural/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'B' should be before 'constructor'.
 tests/rules/sort-keys/natural/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.
 tests/rules/sort-keys/natural/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:1:67	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a_a' should be before 'b_b'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:2:68	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:8:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:9:88	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:9:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:12:102	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.
+tests/rules/sort-keys/svelte-crlf/cases.svelte:17:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte-groups/cases.svelte:2:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte-groups/cases.svelte:6:51	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte-groups/cases.svelte:6:62	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.
@@ -482,6 +490,14 @@ tests/rules/sort-keys/svelte-groups/cases.svelte:28:31	sort-keys	sortKeys	Expect
 tests/rules/sort-keys/svelte-groups/cases.svelte:28:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.
 tests/rules/sort-keys/svelte-groups/cases.svelte:28:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.
 tests/rules/sort-keys/svelte-groups/cases.svelte:28:108	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:1:67	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a_a' should be before 'b_b'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:2:68	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:8:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:9:88	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:9:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:12:102	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.
+tests/rules/sort-keys/svelte-template-first/cases.svelte:17:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/svelte-template-only/cases.svelte:2:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte/cases.svelte:2:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte/cases.svelte:6:51	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/svelte/cases.svelte:6:62	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.
@@ -507,6 +523,13 @@ tests/rules/sort-keys/svelte/cases.svelte:28:31	sort-keys	sortKeys	Expected obje
 tests/rules/sort-keys/svelte/cases.svelte:28:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.
 tests/rules/sort-keys/svelte/cases.svelte:28:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.
 tests/rules/sort-keys/svelte/cases.svelte:28:108	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.
+tests/rules/sort-keys/vue-crlf/cases.vue:9:87	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.
+tests/rules/sort-keys/vue-crlf/cases.vue:9:93	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.
+tests/rules/sort-keys/vue-crlf/cases.vue:16:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/vue-separators/cases.vue:6:84	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
+tests/rules/sort-keys/vue-template-first/cases.vue:9:87	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.
+tests/rules/sort-keys/vue-template-first/cases.vue:9:93	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.
+tests/rules/sort-keys/vue-template-first/cases.vue:16:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/vue/cases.vue:2:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'data' should be before 'name'.
 tests/rules/sort-keys/vue/cases.vue:2:53	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.
 tests/rules/sort-keys/vue/cases.vue:2:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.

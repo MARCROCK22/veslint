@@ -32,15 +32,27 @@ fn (mut c Checker) lint_no_inline_comments(root C.vt_node, abs_path string, mut 
 		}
 		stats.checked++
 		// The text of the lines of the comment before and after it.
-		for lines[first].end < comment.start {
-			first++
+		mut preamble := ''
+		mut postamble := ''
+		if c.is_vue() {
+			// The lines of `loc` are vue-eslint-parser's, which only end at a line feed.
+			start := c.vue.doc.loc(comment.start)
+			end := c.vue.doc.loc(comment.end)
+			line := lines[start.line - 1]
+			last := lines[end.line - 1]
+			preamble = js_trim(file.src[line.start..slay_offset_at(file.src, line, start.column)])
+			postamble = js_trim(file.src[slay_offset_at(file.src, last, end.column)..last.end])
+		} else {
+			for lines[first].end < comment.start {
+				first++
+			}
+			mut last := first
+			for lines[last].end < comment.end {
+				last++
+			}
+			preamble = js_trim(file.src[lines[first].start..comment.start])
+			postamble = js_trim(file.src[comment.end..lines[last].end])
 		}
-		mut last := first
-		for lines[last].end < comment.end {
-			last++
-		}
-		preamble := js_trim(file.src[lines[first].start..comment.start])
-		postamble := js_trim(file.src[comment.end..lines[last].end])
 		if preamble == '' && postamble == '' {
 			continue
 		}

@@ -57,15 +57,15 @@ fn skeys_property_name(t &estree.EsTree, node int) ?string {
 
 // skeys_blank_line_between tells whether there is a blank line between two properties: between the first
 // one, the tokens and comments after it, and the second one.
-fn skeys_blank_line_between(t &estree.EsTree, tokens &SourceTokens, left int, right int) bool {
+fn (c &Checker) skeys_blank_line_between(t &estree.EsTree, tokens &SourceTokens, left int, right int) bool {
 	mut end := t.nodes[left].end
 	for token in tokens.inside(end, t.nodes[right].start, true) {
-		if t.line_of(token.start) - t.line_of(end) > 1 {
+		if c.cna_line(t, token.start) - c.cna_line(t, end) > 1 {
 			return true
 		}
 		end = token.end
 	}
-	return t.line_of(t.nodes[right].start) - t.line_of(end) > 1
+	return c.cna_line(t, t.nodes[right].start) - c.cna_line(t, end) > 1
 }
 
 fn (mut c Checker) lint_sort_keys(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -101,7 +101,7 @@ fn (mut c Checker) lint_sort_keys(root C.vt_node, abs_path string, mut stats Sta
 		state := stack[last]
 		blank_line := state.prev_blank_line
 			|| (o.allow_line_separated_groups && state.prev_node >= 0
-				&& skeys_blank_line_between(t, file.tokens, state.prev_node, node))
+				&& c.skeys_blank_line_between(t, file.tokens, state.prev_node, node))
 		stack[last].prev_node = node
 		this_name := skeys_property_name(t, node)
 		if name := this_name {

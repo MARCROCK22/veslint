@@ -1,3 +1,4 @@
+tests/rules/one-var/bom/cases.svelte:3:26	one-var	split	Split 'let' declarations into multiple statements.
 tests/rules/one-var/by-kind-other/cases.ts:1:1	one-var	split	Split 'const' declarations into multiple statements.
 tests/rules/one-var/by-kind-other/cases.ts:2:11	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/by-kind-other/cases.ts:2:22	one-var	combine	Combine this with the previous 'var' statement.
@@ -804,6 +805,8 @@ tests/rules/one-var/separate-requires/cases.ts:44:34	one-var	combine	Combine thi
 tests/rules/one-var/separate-requires/cases.ts:45:12	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/separate-requires/cases.ts:45:20	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/separate-requires/cases.ts:46:1	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/separators/cases.ts:11:23	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/separators/cases.ts:18:1	one-var	split	Split 'let' declarations into multiple statements.
 tests/rules/one-var/svelte-consecutive/cases.svelte:2:15	one-var	combine	Combine this with the previous 'const' statement.
 tests/rules/one-var/svelte-consecutive/cases.svelte:4:2	one-var	combine	Combine this with the previous 'let' statement.
 tests/rules/one-var/svelte-consecutive/cases.svelte:9:9	one-var	combine	Combine this with the previous 'let' statement.
@@ -814,6 +817,24 @@ tests/rules/one-var/svelte-consecutive/cases.svelte:16:73	one-var	combine	Combin
 tests/rules/one-var/svelte-consecutive/cases.svelte:17:74	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/svelte-consecutive/cases.svelte:18:42	one-var	combine	Combine this with the previous 'let' statement.
 tests/rules/one-var/svelte-consecutive/cases.svelte:19:22	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/svelte-crlf/cases.svelte:1:77	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-crlf/cases.svelte:7:2	one-var	split	Split 'const' declarations into multiple statements.
+tests/rules/one-var/svelte-crlf/cases.svelte:7:87	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-crlf/cases.svelte:8:9	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-first-always/cases.svelte:7:58	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:7:87	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:8:9	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:9:63	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:17:2	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:17:38	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:17:59	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-always/cases.svelte:20:53	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:7:58	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:7:87	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:9:63	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:17:38	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:17:59	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/svelte-first-consecutive/cases.svelte:20:53	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/svelte-never/cases.svelte:2:15	one-var	split	Split 'const' declarations into multiple statements.
 tests/rules/one-var/svelte-never/cases.svelte:4:2	one-var	split	Split 'let' declarations into multiple statements.
 tests/rules/one-var/svelte-never/cases.svelte:8:2	one-var	split	Split 'const' declarations into multiple statements.
@@ -824,6 +845,11 @@ tests/rules/one-var/svelte-never/cases.svelte:16:27	one-var	split	Split 'let' de
 tests/rules/one-var/svelte-never/cases.svelte:16:73	one-var	split	Split 'const' declarations into multiple statements.
 tests/rules/one-var/svelte-never/cases.svelte:17:74	one-var	split	Split 'var' declarations into multiple statements.
 tests/rules/one-var/svelte-never/cases.svelte:19:22	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-template-first/cases.svelte:1:77	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-template-first/cases.svelte:7:2	one-var	split	Split 'const' declarations into multiple statements.
+tests/rules/one-var/svelte-template-first/cases.svelte:7:87	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-template-first/cases.svelte:8:9	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/svelte-template-only/cases.svelte:3:26	one-var	split	Split 'let' declarations into multiple statements.
 tests/rules/one-var/svelte/cases.svelte:2:15	one-var	combine	Combine this with the previous 'const' statement.
 tests/rules/one-var/svelte/cases.svelte:3:16	one-var	combine	Combine this with the previous 'let' statement.
 tests/rules/one-var/svelte/cases.svelte:4:2	one-var	combine	Combine this with the previous 'let' statement.
@@ -900,9 +926,26 @@ tests/rules/one-var/using/cases.ts:36:1	one-var	combine	Combine this with the pr
 tests/rules/one-var/vue-consecutive/cases.vue:2:14	one-var	combine	Combine this with the previous 'const' statement.
 tests/rules/one-var/vue-consecutive/cases.vue:4:34	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/vue-consecutive/cases.vue:9:8	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/vue-crlf/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.
+tests/rules/one-var/vue-crlf/cases.vue:8:86	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/vue-first-always/cases.vue:8:57	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-always/cases.vue:8:86	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/vue-first-always/cases.vue:9:62	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/vue-first-always/cases.vue:16:1	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-always/cases.vue:16:37	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-always/cases.vue:16:58	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-consecutive/cases.vue:8:57	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-consecutive/cases.vue:8:86	one-var	combine	Combine this with the previous 'let' statement.
+tests/rules/one-var/vue-first-consecutive/cases.vue:9:62	one-var	combine	Combine this with the previous 'var' statement.
+tests/rules/one-var/vue-first-consecutive/cases.vue:16:37	one-var	combine	Combine this with the previous 'const' statement.
+tests/rules/one-var/vue-first-consecutive/cases.vue:16:58	one-var	combine	Combine this with the previous 'const' statement.
 tests/rules/one-var/vue-never/cases.vue:2:14	one-var	split	Split 'const' declarations into multiple statements.
 tests/rules/one-var/vue-never/cases.vue:4:34	one-var	split	Split 'var' declarations into multiple statements.
 tests/rules/one-var/vue-never/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.
+tests/rules/one-var/vue-separators/cases.vue:10:24	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/vue-separators/cases.vue:13:1	one-var	split	Split 'let' declarations into multiple statements.
+tests/rules/one-var/vue-template-first/cases.vue:8:1	one-var	split	Split 'const' declarations into multiple statements.
+tests/rules/one-var/vue-template-first/cases.vue:8:86	one-var	split	Split 'let' declarations into multiple statements.
 tests/rules/one-var/vue/cases.vue:2:14	one-var	combine	Combine this with the previous 'const' statement.
 tests/rules/one-var/vue/cases.vue:4:34	one-var	combine	Combine this with the previous 'var' statement.
 tests/rules/one-var/vue/cases.vue:8:1	one-var	combine	Combine this with the previous 'const' statement.

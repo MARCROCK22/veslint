@@ -177,10 +177,23 @@ tests/rules/sort-imports/separated-groups/cases.ts:45:1	sort-imports	sortImports
 tests/rules/sort-imports/separated-groups/cases.ts:45:17	sort-imports	sortMembersAlphabetically	Member 'K3' of the import declaration should be sorted alphabetically.	fix	1526	1535	K, K3, k2	end	45	19
 tests/rules/sort-imports/separated-groups/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
 tests/rules/sort-imports/separated-groups/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/separators/cases.ts:13:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	13	19
+tests/rules/sort-imports/svelte-crlf/cases.svelte:5:16	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	333	341	y_y, z_z	end	5	19
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	6	20
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:30	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	6	55
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:42	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	427	431	v, w	end	6	43
+tests/rules/sort-imports/svelte-crlf/cases.svelte:16:21	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	16	46
+tests/rules/sort-imports/svelte-crlf/cases.svelte:16:33	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	931	935	t, u	end	16	34
 tests/rules/sort-imports/svelte-groups/cases.svelte:2:14	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	36	40	a, b	end	2	15
 tests/rules/sort-imports/svelte-groups/cases.svelte:8:2	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	8	55
 tests/rules/sort-imports/svelte-groups/cases.svelte:8:14	sort-imports	sortMembersAlphabetically	Member 'c' of the import declaration should be sorted alphabetically.	end	8	15
 tests/rules/sort-imports/svelte-groups/cases.svelte:9:14	sort-imports	sortMembersAlphabetically	Member 'f' of the import declaration should be sorted alphabetically.	fix	188	192	f, g	end	9	15
+tests/rules/sort-imports/svelte-template-first/cases.svelte:5:16	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	329	337	y_y, z_z	end	5	19
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	6	20
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:30	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	6	55
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:42	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	422	426	v, w	end	6	43
+tests/rules/sort-imports/svelte-template-first/cases.svelte:16:21	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	16	46
+tests/rules/sort-imports/svelte-template-first/cases.svelte:16:33	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	916	920	t, u	end	16	34
 tests/rules/sort-imports/svelte/cases.svelte:2:14	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	36	40	a, b	end	2	15
 tests/rules/sort-imports/svelte/cases.svelte:7:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	20
 tests/rules/sort-imports/svelte/cases.svelte:8:2	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	8	55
@@ -227,6 +240,20 @@ tests/rules/sort-imports/syntax-order/cases.ts:45:17	sort-imports	sortMembersAlp
 tests/rules/sort-imports/syntax-order/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
 tests/rules/sort-imports/syntax-order/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
 tests/rules/sort-imports/syntax-order/cases.ts:46:61	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	46	89
+tests/rules/sort-imports/vue-crlf/cases.vue:6:15	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	115	123	y_y, z_z	end	6	18
+tests/rules/sort-imports/vue-crlf/cases.vue:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	19
+tests/rules/sort-imports/vue-crlf/cases.vue:7:29	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	7	54
+tests/rules/sort-imports/vue-crlf/cases.vue:7:41	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	208	212	v, w	end	7	42
+tests/rules/sort-imports/vue-crlf/cases.vue:15:20	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	45
+tests/rules/sort-imports/vue-crlf/cases.vue:15:32	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	563	567	t, u	end	15	33
+tests/rules/sort-imports/vue-separators/cases.vue:10:58	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	10	76
+tests/rules/sort-imports/vue-separators/cases.vue:10:78	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	10	96
+tests/rules/sort-imports/vue-template-first/cases.vue:6:15	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	110	118	y_y, z_z	end	6	18
+tests/rules/sort-imports/vue-template-first/cases.vue:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	19
+tests/rules/sort-imports/vue-template-first/cases.vue:7:29	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	7	54
+tests/rules/sort-imports/vue-template-first/cases.vue:7:41	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	202	206	v, w	end	7	42
+tests/rules/sort-imports/vue-template-first/cases.vue:15:20	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	45
+tests/rules/sort-imports/vue-template-first/cases.vue:15:32	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	549	553	t, u	end	15	33
 tests/rules/sort-imports/vue/cases.vue:2:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	28	32	a, b	end	2	14
 tests/rules/sort-imports/vue/cases.vue:8:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	8	19
 tests/rules/sort-imports/vue/cases.vue:9:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	9	26

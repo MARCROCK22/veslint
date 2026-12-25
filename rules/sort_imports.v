@@ -79,7 +79,7 @@ fn (mut c Checker) lint_sort_imports(root C.vt_node, abs_path string, mut stats 
 		specifiers := t.list(node, .specifiers) or { []int{} }
 		if !o.ignore_declaration_sort {
 			if previous >= 0 && o.allow_separated_groups
-				&& t.line_of(t.nodes[node].start) - t.line_of(t.nodes[previous].end) > 1 {
+				&& c.cna_line(t, t.nodes[node].start) - c.cna_line(t, t.nodes[previous].end) > 1 {
 				previous = -1
 			}
 			if previous >= 0 {
