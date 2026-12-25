@@ -177,12 +177,31 @@ fn locale_cases() []string {
 }
 
 // sorted_places are the places of the strings in the order of a collator.
+// sorted_places is the places of the strings in order, by the same merges as in the generator. Another way
+// to sort may give another order, because that of ICU is not always one: with `kn`, `𝟎𝟎` and `𝟎` are equal
+// to `0`, and not to each other.
 fn sorted_places(collator &Collator, strings []string) []int {
 	mut places := []int{len: strings.len, init: index}
-	places.sort_with_compare(fn [collator, strings] (a &int, b &int) int {
-		order := collator.compare(strings[*a], strings[*b])
-		return if order != 0 { order } else { *a - *b }
-	})
+	mut merged := []int{len: strings.len}
+	for width := 1; width < places.len; width *= 2 {
+		for start := 0; start < places.len; start += 2 * width {
+			middle := if start + width < places.len { start + width } else { places.len }
+			end := if middle + width < places.len { middle + width } else { places.len }
+			mut i := start
+			mut j := middle
+			for k in start .. end {
+				if i < middle && (j == end
+					|| collator.compare(strings[places[i]], strings[places[j]]) <= 0) {
+					merged[k] = places[i]
+					i++
+				} else {
+					merged[k] = places[j]
+					j++
+				}
+			}
+		}
+		places = merged.clone()
+	}
 	return places
 }
 
@@ -218,9 +237,14 @@ fn test_orders_like_node() {
 			start += eighth
 		}
 		if digests.join(' ') != fields[4] {
-			// The order, for a look at it.
+			// The order, for a look at it: each string after how it compares with the one before.
 			path := os.join_path(os.temp_dir(), 'collation-${locale}.txt')
-			os.write_lines(path, places.map(hex_points(strings[it]))) or { panic(err) }
+			mut lines := []string{cap: places.len}
+			for i, place in places {
+				before := strings[places[if i > 0 { i - 1 } else { 0 }]]
+				lines << '${collator.compare(before, strings[place])}\t${hex_points(strings[place])}'
+			}
+			os.write_lines(path, lines) or { panic(err) }
 			failures << '${locale}: ${digests.join(' ')}, Node ${fields[4]}: the order is in ${path}'
 		}
 	}
@@ -274,7 +298,7 @@ fn chosen_locale(locales []string) string {
 		.lower { 'lower' }
 		.upper { 'upper' }
 	}
-	return '${resolved.locale} ${kind} ${collator.numeric} ${case_first}'
+	return '${resolved.locale.trim_string_right('-posix')} ${kind} ${collator.numeric} ${case_first}'
 }
 
 fn test_the_default_locale() {

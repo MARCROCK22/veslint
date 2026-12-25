@@ -112,12 +112,18 @@ fn (c &Collator) is_unsafe_backward(cp u32) bool {
 	if t.lccc(cp) != 0 {
 		return true
 	}
-	// The mappings of a locale do not have the digits that are not ASCII, and there ICU does not see them.
-	return c.numeric && (if cp < 0x660 {
-		cp >= `0` && cp <= `9`
+	if !c.numeric {
+		return false
+	}
+	if cp < 0x660 {
+		return cp >= `0` && cp <= `9`
+	}
+	// The digits that a locale does not map are not digits for ICU here.
+	return if isnil(c.tailoring) || c.tailoring.cps.len == 0 {
+		digit_value(cp) >= 0
 	} else {
-		(isnil(c.tailoring) || c.tailoring.cps.len == 0) && digit_value(cp) >= 0
-	})
+		c.tailoring.digits.any(cp >= it && cp < it + 10)
+	}
 }
 
 // first_unit is the first UTF-16 unit of a code point.

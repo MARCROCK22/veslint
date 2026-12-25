@@ -128,34 +128,35 @@ fn (mut t LocaleTag) read_variants(parts []string, start int) ?int {
 fn (mut t LocaleTag) read_keywords(values []string) ? {
 	mut attributes := []string{}
 	mut keys := []string{}
-	mut types := map[string][]string{}
-	mut key := ''
+	mut types := [][]string{}
 	for value in values {
 		if value.len == 2 && value[1].is_letter() {
-			key = value
-			// Only the first one of a key counts.
-			if key in keys {
-				key = '-'
-			} else {
-				keys << key
-			}
-		} else if key == '-' {
-			// What follows a key that does not count is not checked.
-			continue
+			keys << value
+			types << []string{}
+		} else if keys.len > 0 {
+			types[types.len - 1] << value
 		} else if value.len < 3 {
 			return none
-		} else if key == '' {
-			attributes << value
 		} else {
-			types[key] << value
+			attributes << value
 		}
 	}
-	for name in keys {
-		value := types[name] or { []string{} }.join('-')
-		// The variant POSIX has a key of its own, which is not one when there are other variants.
-		if name == 'va' && value == 'posix' && t.variants.len == 0 {
-			t.variants << 'posix'
+	// The variant POSIX has a key of its own, which is not one when there are other variants.
+	has_variants := t.variants.len > 0
+	mut seen := []string{}
+	for k, name in keys {
+		value := types[k].join('-')
+		if name == 'va' && value == 'posix' && !has_variants {
+			t.variants = ['posix']
 			continue
+		}
+		// Only the first one of a key counts, and the types of the others are not checked.
+		if name in seen {
+			continue
+		}
+		seen << name
+		if types[k].any(it.len < 3) {
+			return none
 		}
 		t.keywords[name] = value
 		t.rest << 'u-${name}-${if value == 'true' { '' } else { value }}'
@@ -397,7 +398,7 @@ fn (mut d Locales) load() {
 
 // ResolvedLocale is what the order depends on.
 struct ResolvedLocale {
-	locale     string = 'en-US' // without its variants and its extensions
+	locale     string = 'en-US' // the available one: `en-US-posix` with the variant POSIX
 	collation  string = 'standard'
 	tailoring  int
 	numeric    bool
@@ -421,10 +422,12 @@ fn resolve(tags []LocaleTag) ResolvedLocale {
 		if parts.len == 0 || tag.language == '' {
 			continue
 		}
-		name := parts.join('-')
+		mut name := parts.join('-')
 		// The variant POSIX is a key of the extension, which comes after what was found.
-		is_posix := tag.variants == ['posix'] || (tag.keywords['va'] or { '' }) == 'posix'
-		types := d.types[d.available[if is_posix && name == 'en-US' { 'en-US-posix' } else { name }]].clone()
+		if name == 'en-US' && (tag.variants == ['posix'] || (tag.keywords['va'] or { '' }) == 'posix') {
+			name = 'en-US-posix'
+		}
+		types := d.types[d.available[name]].clone()
 		mut kind := tag.keywords['co'] or { 'standard' }
 		if kind !in types || kind == 'search' {
 			kind = 'standard'

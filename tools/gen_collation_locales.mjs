@@ -8,9 +8,10 @@
 // - locales: the lines of what the locale is chosen with: the locales that Intl.Collator has with the
 //   tailoring of each of their types, and the aliases of metadata.txt;
 // - tailorings: a stream of numbers in LEB128 with the pairs of secondary and tertiary weights, the
-//   length of each tailoring, then each tailoring: its options, its order of the scripts, and what it
-//   maps in another way than the root (the code points in order; the contexts of each one; their
-//   elements, with the primary as a difference from the last one);
+//   length of each tailoring, then each tailoring: its options, the digits it maps
+//   that are not ASCII, its order of the scripts, and what it maps in another way than the root (the code
+//   points in order; the contexts of each one; their elements, with the primary as a difference from the
+//   last one);
 // - lists: one stream for each tailoring of a Han order: the code points in the order of the
 //   tailoring, and the element of each one as steps from the one before.
 //
@@ -40,7 +41,7 @@ for (const line of lines) {
     if (variableTop !== 0x0bffffff || numeric !== 0x10000000) throw new Error(`the variable top or the numeric primary of ${line}`);
     // Neither a case level nor a strength that is not the tertiary one.
     if ((options & 0x400) !== 0 || options >> 12 !== 2) throw new Error(`the options of ${line}`);
-    tailorings.push({ name: fields[2], options, reorder: [], points: new Map() });
+    tailorings.push({ name: fields[2], options, reorder: [], digits: [], points: new Map() });
     continue;
   }
   const t = tailorings.at(-1);
@@ -53,6 +54,7 @@ for (const line of lines) {
     if (digits.has(cp) && digits.get(cp) !== Number(fields[2])) throw new Error(`the value of ${hex(cp)}`);
     if (!digits.has(cp) && tailorings.length > 1) throw new Error(`${hex(cp)} is a digit of ${t.name} only`);
     digits.set(cp, Number(fields[2]));
+    if (cp >= 0x660) t.digits.push([cp, Number(fields[2])]);
   } else if (fields[0] === 'C') {
     const cp = parseInt(fields[1], 16);
     const context = field => (field === '-' ? [] : field.split('.').map(h => parseInt(h, 16)));
@@ -191,8 +193,16 @@ let contextCount = 0;
 function writeTailoring(t) {
   const s = new Bytes();
   s.num(t.options);
-  s.num(t.reorder.length);
   let previous = 0;
+  const zeros = t.digits.filter(([, value]) => value === 0).map(([cp]) => cp);
+  if (t.digits.length !== zeros.length * 10 || t.digits.some(([cp, value]) => !zeros.includes(cp - value))) throw new Error(`${t.name} maps a part of ten digits`);
+  s.num(zeros.length);
+  for (const cp of zeros) {
+    s.num(cp - previous);
+    previous = cp;
+  }
+  s.num(t.reorder.length);
+  previous = 0;
   for (const [from, difference] of t.reorder) {
     s.num(from - previous);
     s.signed(difference);

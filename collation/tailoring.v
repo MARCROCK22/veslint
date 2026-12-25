@@ -85,6 +85,8 @@ mut:
 	elements []u64
 	contexts [][]Context
 	latin    []u64
+	// The digits it maps that are not ASCII: the zero of each ten.
+	digits []u32
 	// As Tables.unsafe_backward, for its own contractions.
 	unsafe_backward map[u32]bool
 	// Two ASCII strings compare as in the root.
@@ -197,6 +199,11 @@ fn (all &Tailorings) load_tailoring(number int) &Tailoring {
 	}
 	mut t := &Tailoring{
 		options: u32(b.num())
+	}
+	mut digit := u32(0)
+	for _ in 0 .. b.int() {
+		digit += u32(b.num())
+		t.digits << digit
 	}
 	mut from := u32(0)
 	for _ in 0 .. b.int() {

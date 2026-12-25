@@ -75,6 +75,24 @@ const number = () => {
   return digits;
 };
 const letters = [...'aAbBcCzZ éÉßłŁ-.,_/'].map(c => c.codePointAt(0));
+// sortedPlaces is the places of the strings in order, with merges of its own, which collation_test.v does too:
+// the order of ICU is not always one (with `kn`, `𝟎𝟎` and `𝟎` are equal to `0`, and not to each other), and
+// then the result is that of the way to sort.
+function sortedPlaces(strings, collator) {
+  let places = strings.map((_, i) => i);
+  for (let width = 1; width < places.length; width *= 2) {
+    const merged = [];
+    for (let start = 0; start < places.length; start += 2 * width) {
+      const middle = Math.min(start + width, places.length);
+      const end = Math.min(middle + width, places.length);
+      let i = start;
+      let j = middle;
+      while (i < middle || j < end) merged.push(i < middle && (j === end || collator.compare(strings[places[i]], strings[places[j]]) <= 0) ? places[i++] : places[j++]);
+    }
+    places = merged;
+  }
+  return places;
+}
 const lines = [];
 function order(locale, t) {
   const own = new Set();
@@ -100,7 +118,7 @@ function order(locale, t) {
   const first = lines.length % step;
   const strings = [...base.filter((_, i) => i % step === first), ...own];
   const collator = new Intl.Collator(locale);
-  const sorted = strings.map((_, i) => i).sort((a, b) => collator.compare(strings[a], strings[b]) || a - b);
+  const sorted = sortedPlaces(strings, collator);
   const eighth = Math.ceil(sorted.length / 8);
   const digests = [];
   for (let start = 0; start < sorted.length; start += eighth) {
