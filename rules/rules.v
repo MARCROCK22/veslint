@@ -1706,12 +1706,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_url_protocol_comparison, unicorn_prefer_url_can_parse,
 	unicorn_prefer_url_search_parameters, unicorn_no_unsafe_json_serialization,
 	unicorn_consistent_json_file_read, unicorn_prefer_json_import,
-	unicorn_no_unsafe_sqlite_interpolation,
-	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
-	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
-	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
-	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
-	css_use_layers]
+	unicorn_no_unsafe_sqlite_interpolation, css_font_family_fallbacks, css_no_duplicate_imports,
+	css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important,
+	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
+	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
+	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2069,12 +2068,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_invalid_file_input_accept, unicorn_no_invalid_integrity,
 	unicorn_no_conflicting_constraints, unicorn_no_shorthand_property_overrides,
 	unicorn_prefer_url_can_parse, unicorn_consistent_json_file_read, unicorn_prefer_json_import,
-	unicorn_no_unsafe_sqlite_interpolation,
-	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
-	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
-	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
-	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
-	css_use_layers]
+	unicorn_no_unsafe_sqlite_interpolation, css_font_family_fallbacks, css_no_duplicate_imports,
+	css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important,
+	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
+	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
+	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
