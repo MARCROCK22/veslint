@@ -270,6 +270,11 @@ fn nuq_access(n C.vt_node) ?NuqAccess {
 			}
 		}
 		'nested_identifier' {
+			// The name of `namespace A.B.C {}`: TypeScript has a module in another, and no node for
+			// `A.B`; the module of a qualifier there is never one that is in scope.
+			if nuq_is_module_name(n) {
+				return none
+			}
 			return NuqAccess{
 				node:      n
 				qualifier: node_field(n, 'object')?
@@ -280,6 +285,20 @@ fn nuq_access(n C.vt_node) ?NuqAccess {
 			return none
 		}
 	}
+}
+
+// nuq_is_module_name: the nested_identifier is the name of a namespace declaration, or part of it.
+fn nuq_is_module_name(n C.vt_node) bool {
+	mut node := n
+	for _ in 0 .. max_expression_depth {
+		node = node_parent(node) or { return false }
+		match node_kind(node) {
+			'nested_identifier' {}
+			'internal_module', 'module' { return true }
+			else { return false }
+		}
+	}
+	return false
 }
 
 // nuq_in_import_type: a member_expression of the names after `import('…')` in a type, which

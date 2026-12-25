@@ -669,8 +669,11 @@ fn nuta_is_type_literal(t TypeResponse) bool {
 // nuta_is_skip_parent: SKIP_PARENT_TYPES (TSAsExpression, TSTypeAssertion, SpreadElement,
 // TSSatisfiesExpression).
 fn nuta_is_skip_parent(parent C.vt_node) bool {
-	return node_kind(parent) in ['as_expression', 'type_assertion', 'spread_element',
-		'satisfies_expression']
+	if node_kind(parent) == 'spread_element' {
+		// A JSXSpreadAttribute (or a JSXSpreadChild), not a SpreadElement.
+		return node_kind(node_parent(parent) or { return true }) != 'jsx_expression'
+	}
+	return node_kind(parent) in ['as_expression', 'type_assertion', 'satisfies_expression']
 }
 
 // nuta_implicitly_narrowed_literal ports isImplicitlyNarrowedLiteralDeclaration.
