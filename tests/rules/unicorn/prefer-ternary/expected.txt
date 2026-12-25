@@ -94,6 +94,10 @@ tests/rules/unicorn/prefer-ternary/minimal/cases.ts:267:17	unicorn/prefer-ternar
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:268:17	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:273:17	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:280:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/nested/cases.ts:4:2	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/nested/cases.ts:7:2	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/nested/cases.ts:9:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/nested/cases.ts:10:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:10:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:27:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:61:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.

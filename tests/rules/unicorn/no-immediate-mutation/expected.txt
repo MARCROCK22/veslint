@@ -27,6 +27,9 @@ tests/rules/unicorn/no-immediate-mutation/cases.ts:39:38	unicorn/no-immediate-mu
 tests/rules/unicorn/no-immediate-mutation/cases.ts:40:32	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.
 tests/rules/unicorn/no-immediate-mutation/cases.ts:41:27	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.
 tests/rules/unicorn/no-immediate-mutation/cases.ts:42:32	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.
+tests/rules/unicorn/no-immediate-mutation/collections/cases.ts:11:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/collections/cases.ts:13:1	unicorn/no-immediate-mutation	error	Immediate mutation on object is not allowed.
+tests/rules/unicorn/no-immediate-mutation/collections/cases.ts:16:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:4:36	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:5:36	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:6:36	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
