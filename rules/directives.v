@@ -674,6 +674,9 @@ fn js_string_of_json(value json2.Any) string {
 	if value is map[string]json2.Any {
 		return '[object Object]'
 	}
+	if value is f64 {
+		return js_number_to_string(value)
+	}
 	return value.json_str()
 }
 

@@ -1,0 +1,1 @@
+{"rules": {"unicorn/filename-case": ["error", {"ignore": ["^x", {}], "directoryRoots": [{}]}], "no-var": "error"}}

@@ -4,3 +4,5 @@ order code.ts
 selector code.ts
 specifier plain.ts code.ts
 first two.ts
+pattern plain.ts code.ts
+text plain.ts

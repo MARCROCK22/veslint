@@ -1,0 +1,2 @@
+Error while loading rule 'unicorn/filename-case': The `ignore` option only accepts strings and regular expressions.
+Occurred while linting <root>/plain.ts

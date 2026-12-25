@@ -44,6 +44,8 @@ pub fn option_throw(rule string, problem string) string {
 	if message.starts_with('Invalid regular expression: /')
 		|| message.starts_with('Invalid flags supplied to RegExp constructor')
 		|| message.starts_with(selector_error) || message == unph_scheme_error
+		|| message == unph_text_error || message == unc_pattern_error('ignore')
+		|| message == unc_pattern_error('directoryRoots')
 		|| (message == empty_selector && (rule in selector_rules || rule in document_selector_rules)) {
 		return message
 	}

@@ -1,0 +1,2 @@
+Error while loading rule 'unicorn/prefer-https': value.startsWith is not a function
+Occurred while linting <root>/plain.ts

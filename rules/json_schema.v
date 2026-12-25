@@ -66,7 +66,8 @@ pub fn rule_options_problems(name string, options []json2.Any) string {
 
 // schema_fill_defaults ports ajv's useDefaults, which ESLint's validator has: a property missing
 // from an object gets the `default` of its schema in `properties` (after the others, in the order
-// of the schema), within `items` and `allOf` but not in `anyOf`, `oneOf`, `not` or `if`. ajv
+// of the schema), and so does an undefined item of a list whose `items` tell one by one what it has,
+// within `items` and `allOf` but not in `anyOf`, `oneOf`, `not` or `if`. ajv
 // validates (and its errors print) the filled value. The rules of ESLint core that
 // eslint-plugin-vue's wrapper rules take have such defaults, and some of eslint-plugin-svelte,
 // eslint-plugin-import-x, eslint-plugin-react and eslint-plugin-jsx-a11y (tools/gen_rule_schemas.mjs).
@@ -157,7 +158,12 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 				} else {
 					items
 				}
-				filled << schema_fill_defaults(sub, item)
+				given := if items is []json2.Any && js_is_undefined(item) && sub is map[string]json2.Any {
+					sub['default'] or { item }
+				} else {
+					item
+				}
+				filled << schema_fill_defaults(sub, given)
 			}
 			out = json2.Any(filled)
 		}
