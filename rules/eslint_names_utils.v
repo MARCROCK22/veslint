@@ -43,18 +43,15 @@ fn (mut c Checker) cna_file(root C.vt_node, abs_path string) ?CnaFile {
 			src:      c.src
 		}
 	}
-	document := svelte_selector_tree(c.svelte.doc)
-	mut steps := []estree.Step{}
-	for step in c.sv_steps() {
-		steps << estree.Step{
-			node:  document.index(step.node)
-			leave: step.leave
+	if c.svelte.document_tree == unsafe { nil } {
+		document := svelte_selector_tree(c.svelte.doc)
+		for step in c.sv_steps() {
+			c.svelte.document_steps << estree.Step{
+				node:  document.index(step.node)
+				leave: step.leave
+			}
 		}
-	}
-	return CnaFile{
-		root:     root
-		abs_path: abs_path
-		t:        &estree.EsTree{
+		c.svelte.document_tree = &estree.EsTree{
 			nodes:         document.t.nodes
 			lists:         document.t.lists
 			root:          document.t.root
@@ -64,7 +61,12 @@ fn (mut c Checker) cna_file(root C.vt_node, abs_path string) ?CnaFile {
 			foreign:       document.t.foreign
 			foreign_props: document.t.foreign_props
 		}
-		steps:    steps
+	}
+	return CnaFile{
+		root:     root
+		abs_path: abs_path
+		t:        c.svelte.document_tree
+		steps:    c.svelte.document_steps
 		tokens:   c.svelte_source_tokens()
 		src:      c.svelte.doc.src
 		svelte:   true

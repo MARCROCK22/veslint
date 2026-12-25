@@ -54,6 +54,9 @@ mut:
 	// (svelte_file_tree), built on first use.
 	tokens    &SourceTokens  = unsafe { nil }
 	file_tree &estree.EsTree = unsafe { nil }
+	// The whole document as one tree, with its traversal (cna_file), built on first use.
+	document_tree  &estree.EsTree = unsafe { nil }
+	document_steps []estree.Step
 	// The end of the last statement of the script, and the one svelte-eslint-parser gives it when
 	// comments follow it (svelte_extend_last_statement); -1 without them.
 	last_end     int = -1
