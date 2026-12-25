@@ -128,6 +128,20 @@ fn (x &Virt) through_has(name string) bool {
 	return false
 }
 
+// javascript_mark ends the code of a component without `lang`: the parser of the linked TypeScript
+// (tsgo/inproc/parser.patch) reads a file that ends with it as JavaScript.
+const javascript_mark = '\n//# veslint: javascript'
+
+// program_code is what TypeScript's program has for the component: the virtual code, as JavaScript for
+// one without `lang` (getJavaScriptParserOptions of svelte-eslint-parser), where what cannot be inferred
+// is `any` and not `unknown`. veslint lints one only when it has no script.
+pub fn (d &Document) program_code() string {
+	if d.lang == '' || d.lang == 'js' || d.lang == 'javascript' {
+		return d.virtual_code + javascript_mark
+	}
+	return d.virtual_code
+}
+
 // build_virtual builds the virtual code (Document.virtual_code and its maps).
 fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	mut doc := c.doc

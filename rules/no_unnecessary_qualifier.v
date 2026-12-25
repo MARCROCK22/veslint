@@ -7,9 +7,10 @@ import treesitter { Ident, children, has_child_kind, next_sibling, node_end, nod
 // Port of the `no-unnecessary-qualifier` rule of typescript-eslint 8.77.0 (it has no options),
 // with its fix.
 //
-// checker.getSymbolsInScope is not in the tsgo API, so getSymbolInScope
-// (`getSymbolsInScope(qualifier, accessed.flags).find(name)`) is ported over
-// resolveName(name, accessed.flags, location): both look the name up from the innermost scope
+// getSymbolInScope (`getSymbolsInScope(qualifier, accessed.flags).find(name)`) is asked to TypeScript
+// linked into veslint (symbol_in_scope). The API of a process of its own answers with every symbol in
+// scope, thousands with those of the libraries, for each access: there it is ported over
+// resolveName(name, accessed.flags, location). Both look the name up from the innermost scope
 // outwards, but getSymbolsInScope takes every local of every scope whose flags share a bit with
 // those of the accessed symbol, and resolveName differs in these ways (nuq_symbol_in_scope):
 //   - it does not see the locals of a function from its parameters, its return type or its
@@ -476,6 +477,10 @@ fn nuq_outer_functions(n C.vt_node) []C.vt_node {
 // name, from the innermost scope, whose flags share a bit with `meaning`.
 fn (mut c Checker) nuq_symbol_in_scope(a NuqAccess, meaning int) !SymbolResponse {
 	name := c.text(a.name)
+	if c.client.linked() {
+		location := c.nodes.handle_or_empty(a.qualifier_key())
+		return c.client.symbol_in_scope(c.snapshot, c.project, location, meaning, escape_leading_underscores(name))!
+	}
 	mut found := c.client.resolve_name_at(c.snapshot, c.project, name, meaning, c.nodes.handle_or_empty(a.qualifier_key()),
 		false)!
 	// A local of a function resolveName does not see from where the qualifier is: asked from the

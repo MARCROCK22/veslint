@@ -1,0 +1,449 @@
+--- a/checker.go
++++ b/checker.go
+@@ -561,7 +561,10 @@
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 2
++// veslint: 2 in TypeScript 7. TypeScript 6 has no limit, and the text of a type in the text of another one
++// may be what finds a circularity (see checkPropertyAccessExpressionOrQualifiedName). One is kept because
++// a Go program cannot recover from a stack overflow.
++const maxSerializationLevel = 100
+ 
+ type Program interface {
+ 	Host
+@@ -6516,9 +6519,8 @@
+ 			iterationTypes := c.getIterationTypesOfIterableWorker(constituent, use, nil)
+ 			if !iterationTypes.hasTypes() {
+ 				if errorNode != nil {
+-					c.addDeferredDiagnostic(func() {
+-						c.reportTypeNotIterableError(errorNode, t, use&IterationUseAllowsAsyncIterablesFlag != 0)
+-					})
++					// veslint: reported at once, as TypeScript 6 (see checkPropertyAccessExpressionOrQualifiedName).
++					c.reportTypeNotIterableError(errorNode, t, use&IterationUseAllowsAsyncIterablesFlag != 0)
+ 				}
+ 				return IterationTypes{}
+ 			}
+@@ -6567,14 +6569,11 @@
+ 		}
+ 	}
+ 	if errorNode != nil {
+-		// We defer the diagnostic because TypeToString may attempt to resolve symbols that are already being
+-		// resolved, possibly causing circularities.
+-		c.addDeferredDiagnostic(func() {
+-			diagnostic := c.reportTypeNotIterableError(errorNode, t, use&IterationUseAllowsAsyncIterablesFlag != 0)
+-			for _, d := range diags {
+-				diagnostic.AddRelatedInfo(d)
+-			}
+-		})
++		// veslint: reported at once, as TypeScript 6 (see checkPropertyAccessExpressionOrQualifiedName).
++		diagnostic := c.reportTypeNotIterableError(errorNode, t, use&IterationUseAllowsAsyncIterablesFlag != 0)
++		for _, d := range diags {
++			diagnostic.AddRelatedInfo(d)
++		}
+ 	}
+ 	return IterationTypes{}
+ }
+@@ -8215,9 +8214,11 @@
+ 	}
+ 	var evaluated any
+ 	if !ast.IsTaggedTemplateExpression(node.Parent) {
+-		evaluated = c.evaluate(node, node).Value
++		// veslint: without a location, as TypeScript 6: a constant declared after the template has its value
++		// too. An empty text is not a value for 6.
++		evaluated = c.evaluate(node, nil).Value
+ 	}
+-	if evaluated != nil {
++	if evaluated != nil && evaluated != "" {
+ 		return c.getFreshTypeOfLiteralType(c.getStringLiteralType(evaluated.(string)))
+ 	}
+ 	if c.isConstContext(node) || c.isTemplateLiteralContext(node) || someType(core.OrElse(c.getContextualType(node, ContextFlagsNone), c.unknownType), c.isTemplateLiteralContextualType) {
+@@ -11619,10 +11620,10 @@
+ 				return c.anyType
+ 			}
+ 			if right.Text() != "" && !c.checkAndReportErrorForExtendingInterface(node) {
+-				c.addDeferredDiagnostic(func() {
+-					// must be deferred because reporting this error can cause us to materialize the containing type completely (to print it), leading to erroneous circularity errors
+-					c.reportNonexistentProperty(right, core.IfElse(isThisTypeParameter(leftType), apparentType, leftType), isUncheckedJS)
+-				})
++				// veslint: reported at once, as TypeScript 6. 7 defers it because the text of the error has the
++				// containing type, whose members it may be in the middle of resolving: the circularities found then
++				// are `any` in 6 (`const a = this.b` in a method of an object literal without `b`).
++				c.reportNonexistentProperty(right, core.IfElse(isThisTypeParameter(leftType), apparentType, leftType), isUncheckedJS)
+ 			}
+ 			return c.errorType
+ 		}
+@@ -13907,8 +13908,8 @@
+ 
+ func (c *Checker) isConstContext(node *ast.Node) bool {
+ 	parent := node.Parent
++	// veslint: without 7's isInlineImportAttributes (`import('a', { with: { type: 'json' } })`), which TypeScript 6 does not have.
+ 	return ast.IsConstAssertion(parent) ||
+-		c.isInlineImportAttributes(node) ||
+ 		c.isValidConstAssertionArgument(node) && c.isConstTypeVariable(c.getContextualType(node, ContextFlagsNone), 0) ||
+ 		(ast.IsParenthesizedExpression(parent) || ast.IsArrayLiteralExpression(parent) || ast.IsSpreadElement(parent)) && c.isConstContext(parent) ||
+ 		(ast.IsPropertyAssignment(parent) || ast.IsShorthandPropertyAssignment(parent) || ast.IsTemplateSpan(parent)) && c.isConstContext(parent.Parent)
+@@ -18610,6 +18611,11 @@
+ )
+ 
+ func (c *Checker) getWidenedTypeForAssignmentDeclaration(symbol *ast.Symbol) *Type {
++	// veslint: the initializers TypeScript 6 takes as containers, which it reads without the others and
++	// without the `f.p` of `f.p = f.p || function () {}`.
++	if container := veslintAssignedExpandoInitializer(symbol.ValueDeclaration()); container != nil {
++		return c.getWidenedLiteralType(c.checkExpressionCached(container))
++	}
+ 	var t *Type
+ 	kind, location := c.isConstructorDeclaredThisProperty(symbol)
+ 	switch kind {
+@@ -21750,6 +21756,10 @@
+ 		forEachType(c.getLowerBoundOfKeyType(constraintType), addMemberForKeyType)
+ 	}
+ 	c.setStructuredTypeMembers(t, members, nil, nil, indexInfos)
++	if !c.isMappedTypeWithKeyofConstraintDeclaration(t) {
++		// veslint: the keys come from a union, whose order is not TypeScript 6's: here 7's is closer.
++		c.sortSymbols(t.AsStructuredType().properties)
++	}
+ }
+ 
+ func (c *Checker) getTypeOfMappedSymbol(symbol *ast.Symbol) *Type {
+@@ -22921,7 +22931,8 @@
+ 			result = append(result, symbol)
+ 		}
+ 	}
+-	c.sortSymbols(result)
++	// veslint: in the order they were added, as TypeScript 6. 7 sorts them by declaration, which is another
++	// order for an object literal with a spread.
+ 	return result
+ }
+ 
+@@ -30992,7 +31003,8 @@
+ 		// by the type of the left operand, except for the special case of Javascript declarations of the form
+ 		// `namespace.prop = namespace.prop || {}`.
+ 		t := c.getContextualType(binary.AsNode(), contextFlags)
+-		if node == binary.Right && (t == nil || c.patternForType[t] != nil) {
++		// veslint: the special case, as TypeScript 6 (see getWidenedTypeForAssignmentDeclaration).
++		if node == binary.Right && (t == nil && !veslintIsDefaultedExpandoInitializer(binary) || t != nil && c.patternForType[t] != nil) {
+ 			return c.getTypeOfExpression(binary.Left)
+ 		}
+ 		return t
+--- a/nodebuilderimpl.go
++++ b/nodebuilderimpl.go
+@@ -710,7 +710,7 @@
+ 
+ 		attributes := b.createImportAttributesForModuleSpecifier(specifierResult, importModeOverride)
+ 		lit := b.f.NewLiteralTypeNode(b.newStringLiteral(specifierResult.specifier.AsString()))
+-		b.ctx.approximateLength += len(specifierResult.specifier) + 10 // specifier + import("")
++		b.ctx.approximateLength += veslintLength(specifierResult.specifier) + 10 // specifier + import("")
+ 		if nonRootParts == nil || ast.IsEntityName(nonRootParts) {
+ 			if nonRootParts != nil {
+ 				// !!! TODO: smuggle type arguments out
+@@ -767,7 +767,7 @@
+ 	if index == 0 {
+ 		b.ctx.flags |= nodebuilder.FlagsInInitialEntityName
+ 		symbolName = b.getNameOfSymbolAsWritten(symbol)
+-		b.ctx.approximateLength += len(symbolName) + 1
++		b.ctx.approximateLength += veslintLength(symbolName) + 1
+ 		b.ctx.flags ^= nodebuilder.FlagsInInitialEntityName
+ 	} else {
+ 		// lookup a ref to symbol within parent to handle export aliases
+@@ -818,7 +818,7 @@
+ 		symbolName = b.getNameOfSymbolAsWritten(symbol)
+ 		exportName = symbol.Name()
+ 	}
+-	b.ctx.approximateLength += len(symbolName) + 1
++	b.ctx.approximateLength += veslintLength(symbolName) + 1
+ 
+ 	if (b.ctx.flags&nodebuilder.FlagsForbidIndexedAccessSymbolReferences == 0) && parent != nil &&
+ 		b.ch.getMembersOfSymbol(parent) != nil && b.ch.getMembersOfSymbol(parent).Get(symbol.Name()) != nil &&
+@@ -887,14 +887,14 @@
+ 
+ 	if startsWithSingleOrDoubleQuote(symbolName) && core.Some(symbol.Declarations(), hasNonGlobalAugmentationExternalModuleSymbol) {
+ 		specifierResult := b.getSpecifierForModuleSymbol(symbol, core.ResolutionModeNone)
+-		b.ctx.approximateLength += 2 + len(specifierResult.specifier)
++		b.ctx.approximateLength += 2 + veslintLength(specifierResult.specifier)
+ 		return b.newStringLiteral(specifierResult.specifier.AsString())
+ 	}
+ 
+ 	if index == 0 || canUsePropertyAccess(symbolName) {
+ 		identifier := b.newIdentifier(symbolName, symbol)
+ 		b.e.AddEmitFlags(identifier, printer.EFNoAsciiEscaping)
+-		b.ctx.approximateLength += 1 + len(symbolName)
++		b.ctx.approximateLength += 1 + veslintLength(symbolName)
+ 		b.setDisplayTypeArgumentsIfAny(identifier, typeParameterNodes)
+ 		if index > 0 {
+ 			result := b.f.NewPropertyAccessExpression(b.createExpressionFromSymbolChain(chain, index-1), nil, identifier, ast.NodeFlagsNone)
+@@ -911,16 +911,16 @@
+ 	var expression *ast.Expression
+ 	if startsWithSingleOrDoubleQuote(symbolName) && symbol.Flags()&ast.SymbolFlagsEnumMember == 0 {
+ 		literalText := stringutil.UnquoteString(symbolName)
+-		b.ctx.approximateLength += len(literalText) + 2
++		b.ctx.approximateLength += veslintLength(literalText) + 2
+ 		expression = b.newStringLiteralEx(literalText, symbolName[0] == '\'')
+ 	} else if jsnum.IsNumericLiteralName(symbolName) {
+ 		// TODO: the follwing in strada would assert if the number is negative, but no such assertion exists here
+ 		// Moreover, what's even guaranteeing the name *isn't* -1 here anyway? Needs double-checking.
+-		b.ctx.approximateLength += len(symbolName)
++		b.ctx.approximateLength += veslintLength(symbolName)
+ 		expression = b.f.NewNumericLiteral(symbolName, ast.TokenFlagsNone)
+ 	}
+ 	if expression == nil {
+-		b.ctx.approximateLength += len(symbolName)
++		b.ctx.approximateLength += veslintLength(symbolName)
+ 		expression = b.newIdentifier(symbolName, symbol)
+ 		b.e.AddEmitFlags(expression, printer.EFNoAsciiEscaping)
+ 		b.setDisplayTypeArgumentsIfAny(expression, typeParameterNodes)
+@@ -1706,7 +1706,7 @@
+ 	if t == nil {
+ 		return b.f.NewKeywordTypeNode(ast.KindAnyKeyword)
+ 	}
+-	if !b.isActivelyExpanding() && typeNode != nil && b.getTypeFromTypeNode(typeNode, false) == t {
++	if !b.isActivelyExpanding() && typeNode != nil && b.getTypeFromTypeNode(typeNode, false) == t && b.veslintCanReuseTypeNode(typeNode) {
+ 		reused := b.tryReuseExistingNodeHelper(typeNode)
+ 		if reused != nil {
+ 			b.checkTypeExpandability(t)
+@@ -1792,7 +1792,7 @@
+ 		parameterTypeNode,
+ 		/*initializer*/ nil,
+ 	)
+-	b.ctx.approximateLength += len(parameterSymbol.Name()) + 3
++	b.ctx.approximateLength += veslintLength(parameterSymbol.Name()) + 3
+ 	return parameterNode
+ }
+ 
+@@ -1838,6 +1838,9 @@
+ 
+ 	if !ast.NodeIsSynthesized(visited) {
+ 		visited = b.f.DeepCloneNode(visited)
++		if ast.IsStringLiteral(visited) {
++			visited.AsStringLiteral().TokenFlags &^= ast.TokenFlagsSingleQuote // veslint: `{ "a": b }`, as TypeScript 6
++		}
+ 	}
+ 
+ 	b.e.SetEmitFlags(visited, printer.EFSingleLine|printer.EFNoAsciiEscaping)
+@@ -2149,6 +2152,16 @@
+ 		returnType = b.ch.getReturnTypeOfSignature(signature)
+ 	}
+ 	if !(suppressAny && IsTypeAny(returnType)) {
++		if !b.isActivelyExpanding() && tryReuse && b.ctx.enclosingDeclaration == nil && signature.declaration != nil && !ast.NodeIsSynthesized(signature.declaration) {
++			// veslint: as TypeScript 6
++			restore := b.addSymbolTypeToContext(b.ch.getSymbolOfDeclaration(signature.declaration), returnType)
++			if signature.declaration.Kind == ast.KindGetAccessor {
++				returnTypeNode = b.veslintNodeOfAccessor(signature.declaration)
++			} else {
++				returnTypeNode = b.veslintNodeOfReturn(signature.declaration)
++			}
++			restore()
++		}
+ 		if !b.isActivelyExpanding() && tryReuse && b.ctx.enclosingDeclaration != nil && signature.declaration != nil && !ast.NodeIsSynthesized(signature.declaration) {
+ 			declarationSymbol := b.ch.getSymbolOfDeclaration(signature.declaration)
+ 			restore := b.addSymbolTypeToContext(declarationSymbol, returnType)
+@@ -2258,7 +2271,7 @@
+ 	if indexInfo.valueType == nil && b.ctx.flags&nodebuilder.FlagsAllowEmptyIndexInfoType == 0 {
+ 		b.ctx.encounteredError = true
+ 	}
+-	b.ctx.approximateLength += len(name) + 4
++	b.ctx.approximateLength += veslintLength(name) + 4
+ 	var modifiers *ast.ModifierList
+ 	if indexInfo.isReadonly {
+ 		b.ctx.approximateLength += 9
+@@ -2335,6 +2348,12 @@
+ 	var result *ast.Node
+ 	var reportedInferenceFallback bool
+ 	// !!! expandable hover support
++	if !b.isActivelyExpanding() && tryReuse && b.ctx.enclosingDeclaration == nil && symbol != nil && declaration != nil && !ast.NodeIsSynthesized(declaration) && (t.ObjectFlags()&ObjectFlagsRequiresWidening) == 0 {
++		// veslint: as TypeScript 6
++		remove := b.addSymbolTypeToContext(symbol, t)
++		result = b.veslintNodeOfDeclaration(declaration, symbol)
++		remove()
++	}
+ 	if !b.isActivelyExpanding() && tryReuse && b.ctx.enclosingDeclaration != nil && declaration != nil && (ast.IsAccessor(declaration) || (ast.HasInferredType(declaration) && !ast.NodeIsSynthesized(declaration) && (t.ObjectFlags()&ObjectFlagsRequiresWidening) == 0)) {
+ 		var remove func()
+ 		if symbol != nil {
+@@ -2650,7 +2669,7 @@
+ 	}
+ 	propertyName := b.getPropertyNameNodeForSymbol(propertySymbol, saveEnclosingDeclaration)
+ 	b.ctx.enclosingDeclaration = saveEnclosingDeclaration
+-	b.ctx.approximateLength += len(ast.SymbolName(propertySymbol)) + 1
++	b.ctx.approximateLength += veslintLength(ast.SymbolName(propertySymbol)) + 1
+ 
+ 	if propertySymbol.Flags()&ast.SymbolFlagsAccessor != 0 {
+ 		writeType := b.ch.getWriteTypeOfSymbol(propertySymbol)
+@@ -2898,7 +2917,6 @@
+ 		return ast.IsStatic(declaration) && !b.ch.isLateBindableIndexSignature(ast.GetNameOfDeclaration(declaration))
+ 	})
+ 	isNonLocalFunctionSymbol := false
+-	isFunctionExpressionSymbol := false
+ 	if symbol.Flags()&ast.SymbolFlagsFunction != 0 {
+ 		if symbol.Parent() != nil {
+ 			isNonLocalFunctionSymbol = true
+@@ -2908,21 +2926,11 @@
+ 					isNonLocalFunctionSymbol = true
+ 					break
+ 				}
+-				if ast.IsFunctionExpressionOrArrowFunction(declaration) && ast.IsVariableDeclaration(declaration.Parent) &&
+-					ast.IsVariableDeclarationList(declaration.Parent.Parent) && ast.IsVariableStatement(declaration.Parent.Parent.Parent) &&
+-					declaration.Parent.Parent.Parent.Parent != nil &&
+-					(declaration.Parent.Parent.Parent.Parent.Kind == ast.KindSourceFile || declaration.Parent.Parent.Parent.Parent.Kind == ast.KindModuleBlock) {
+-					isNonLocalFunctionSymbol = true
+-					isFunctionExpressionSymbol = true
+-					break
+-				}
++				// veslint: without 7.1's `typeof` of the variable of a function expression
+ 			}
+ 		}
+ 	}
+ 	if isStaticMethodSymbol || isNonLocalFunctionSymbol {
+-		if isFunctionExpressionSymbol && symbol.ValueDeclaration() != nil && symbol.ValueDeclaration().Parent != nil && symbol.ValueDeclaration().Parent != b.ctx.enclosingDeclaration {
+-			symbol = b.ch.getMergedSymbol(symbol.ValueDeclaration().Parent.Symbol())
+-		}
+ 		// typeof is allowed only for static/non local functions
+ 		return (b.ctx.flags&nodebuilder.FlagsUseTypeOfFunction != 0 || b.ctx.visitedTypes.Has(typeId)) && // it is type of the symbol uses itself recursively
+ 			(b.ctx.flags&nodebuilder.FlagsUseStructuralFallback == 0 || b.ch.IsValueSymbolAccessible(symbol, b.ctx.enclosingDeclaration)), symbol // And the build is going to succeed without visibility error or there is no structural fallback allowed
+@@ -2938,7 +2946,8 @@
+ 	if forceExpansion {
+ 		return false, symbol
+ 	}
+-	nonFunctionResult := symbol.Flags()&ast.SymbolFlagsClass != 0 && !forceClassExpansion && b.ch.getBaseTypeVariableOfClass(symbol) == nil && !(symbol.ValueDeclaration() != nil && ast.IsClassLike(symbol.ValueDeclaration()) && b.ctx.flags&nodebuilder.FlagsWriteClassExpressionAsTypeLiteral != 0 && (!ast.IsClassDeclaration(symbol.ValueDeclaration()) || b.ch.IsSymbolAccessible(symbol, b.ctx.enclosingDeclaration, isInstanceType, false /*shouldComputeAliasesToMakeVisible*/).Accessibility != printer.SymbolAccessibilityAccessible)) || symbol.Flags()&(ast.SymbolFlagsEnum|ast.SymbolFlagsValueModule) != 0
++	nonFunctionResult := symbol.Flags()&ast.SymbolFlagsClass != 0 && !forceClassExpansion && b.ch.getBaseTypeVariableOfClass(symbol) == nil && !(symbol.ValueDeclaration() != nil && ast.IsClassLike(symbol.ValueDeclaration()) && b.ctx.flags&nodebuilder.FlagsWriteClassExpressionAsTypeLiteral != 0 && (!ast.IsClassDeclaration(symbol.ValueDeclaration()) || b.ch.IsSymbolAccessible(symbol, b.ctx.enclosingDeclaration, isInstanceType, false /*shouldComputeAliasesToMakeVisible*/).Accessibility != printer.SymbolAccessibilityAccessible)) || symbol.Flags()&(ast.SymbolFlagsEnum|ast.SymbolFlagsValueModule) != 0 ||
++		veslintHasTopLevelAssignments(symbol) // veslint: a value module too in TypeScript 6
+ 	if nonFunctionResult {
+ 		return true, symbol
+ 	}
+@@ -3055,9 +3064,7 @@
+ }
+ 
+ func (b *NodeBuilderImpl) conditionalTypeToTypeNode(_t *Type) *ast.TypeNode {
+-	if b.checkTruncationLength() {
+-		return b.createElidedInformationPlaceholder()
+-	}
++	// veslint: without 7.1.2's check of the truncation length, which TypeScript 6 does not have here.
+ 	t := _t.AsConditionalType()
+ 	checkTypeNode := b.typeToTypeNode(t.checkType)
+ 	b.ctx.approximateLength += 15
+@@ -3264,10 +3271,7 @@
+ }
+ 
+ func (b *NodeBuilderImpl) visitAndTransformType(t *Type, transform func(b *NodeBuilderImpl, t *Type) *ast.TypeNode) *ast.TypeNode {
+-	if b.checkTruncationLength() {
+-		return b.createElidedInformationPlaceholder()
+-	}
+-
++	// veslint: without 7.1.2's check of the truncation length, which TypeScript 6 does not have here.
+ 	typeId := t.id
+ 	isArrayOrTuple := b.ch.isArrayOrTupleType(t)
+ 	if isArrayOrTuple {
+@@ -3476,7 +3480,7 @@
+ 		expandingEnum = true
+ 	}
+ 	if t.flags&TypeFlagsStringLiteral != 0 {
+-		b.ctx.approximateLength += len(t.AsLiteralType().value.(string)) + 2
++		b.ctx.approximateLength += veslintLength(t.AsLiteralType().value.(string)) + 2
+ 		lit := b.newStringLiteral(t.AsLiteralType().value.(string))
+ 		b.e.AddEmitFlags(lit, printer.EFNoAsciiEscaping)
+ 		return b.f.NewLiteralTypeNode(lit)
+@@ -3595,7 +3599,7 @@
+ 			return result
+ 		}
+ 		if t.flags&TypeFlagsTypeParameter != 0 && slices.Contains(b.ctx.inferTypeParameters, t) {
+-			b.ctx.approximateLength += len(ast.SymbolName(t.symbol)) + 6
++			b.ctx.approximateLength += veslintLength(ast.SymbolName(t.symbol)) + 6
+ 			var constraintNode *ast.TypeNode
+ 			constraint := b.ch.getConstraintOfTypeParameter(t)
+ 			if constraint != nil {
+@@ -3613,7 +3617,7 @@
+ 		}
+ 		if b.ctx.flags&nodebuilder.FlagsGenerateNamesForShadowedTypeParams != 0 && t.flags&TypeFlagsTypeParameter != 0 {
+ 			name := b.typeParameterToName(t)
+-			b.ctx.approximateLength += len(name.Text)
++			b.ctx.approximateLength += veslintLength(name.Text)
+ 			return b.f.NewTypeReferenceNode(b.newIdentifier(name.Text, t.symbol), nil /*typeArguments*/)
+ 		}
+ 		// Ignore constraint/default when creating a usage (as opposed to declaration) of a type parameter.
+@@ -3670,8 +3674,8 @@
+ 	if t.flags&TypeFlagsTemplateLiteral != 0 {
+ 		texts := t.AsTemplateLiteralType().texts
+ 		types := t.AsTemplateLiteralType().types
++		// veslint: without 7's EFNoAsciiEscaping, as TypeScript 6 (`\u00E9${string}`)
+ 		templateHead := b.f.NewTemplateHead(texts[0], "", ast.TokenFlagsNone)
+-		b.e.AddEmitFlags(templateHead, printer.EFNoAsciiEscaping)
+ 		templateSpans := b.f.NewNodeList(core.MapIndex(types, func(t *Type, i int) *ast.Node {
+ 			var res *ast.TemplateMiddleOrTail
+ 			if i < len(types)-1 {
+@@ -3679,7 +3683,6 @@
+ 			} else {
+ 				res = b.f.NewTemplateTail(texts[i+1], "", ast.TokenFlagsNone)
+ 			}
+-			b.e.AddEmitFlags(res, printer.EFNoAsciiEscaping)
+ 			return b.f.NewTemplateLiteralTypeSpan(b.typeToTypeNode(t), res)
+ 		}))
+ 		b.ctx.approximateLength += 2
+--- a/nodecopy.go
++++ b/nodecopy.go
+@@ -206,7 +206,7 @@
+ 	b.ctx.tracker = bound.oldTracker
+ 	b.ctx.trackedSymbols = bound.oldTrackedSymbols
+ 	b.ctx.encounteredError = bound.oldEncounteredError
+-	b.ctx.approximateLength = bound.oldApproximateLength
++	// veslint: the length keeps what the types written inside have added, as in TypeScript 6
+ 
+ 	for _, f := range bound.deferredReports {
+ 		f()
+@@ -228,7 +228,7 @@
+ 	if !b.finalizeBoundary(bound) {
+ 		return nil
+ 	}
+-	b.ctx.approximateLength += existing.Loc.End() - existing.Loc.Pos()
++	b.ctx.approximateLength += veslintNodeLength(existing)
+ 	return transformed
+ }
+ 
+@@ -813,15 +813,15 @@
+ 		}
+ 
+ 		if ast.IsStringLiteralLike(node) {
+-			// Preserve the original characters of the literal (e.g. emojis) in declaration emit
+-			// rather than escaping them as ASCII Unicode escapes. Mirrors TypeScript's behavior
+-			// for synthesized string literal types in the node builder (checker.ts:6853).
++			// veslint: TypeScript 6 writes it with double quotes whatever the file has, and with escapes
++			// for the characters that are not ASCII; 7 keeps both.
+ 			c := node.Clone(b.f)
+-			if ast.IsStringLiteral(node) && b.ctx.flags&nodebuilder.FlagsUseSingleQuotesForStringLiteralType != 0 && node.AsStringLiteral().TokenFlags&ast.TokenFlagsSingleQuote == 0 {
+-				// set single quote on string literals
+-				c.AsStringLiteral().TokenFlags ^= ast.TokenFlagsSingleQuote
++			if ast.IsStringLiteral(node) {
++				c.AsStringLiteral().TokenFlags &^= ast.TokenFlagsSingleQuote
++				if b.ctx.flags&nodebuilder.FlagsUseSingleQuotesForStringLiteralType != 0 {
++					c.AsStringLiteral().TokenFlags |= ast.TokenFlagsSingleQuote
++				}
+ 			}
+-			b.e.AddEmitFlags(c, printer.EFNoAsciiEscaping)
+ 			return c
+ 		}
+ 
+@@ -866,6 +866,9 @@
+ 		//  would make the printer print invalid spans for literals and identifiers, and the formatter would
+ 		//  choke on the mismatched positonal spans between a parent and an injected child from another file).
+ 		result = b.setTextRange(result, node)
++		if ast.IsNoSubstitutionTemplateLiteral(result) && ast.IsNoSubstitutionTemplateLiteral(node) {
++			result.TemplateLiteralLikeData().RawText = veslintRawText(node) // veslint: a copy has none
++		}
+ 
+ 		if bound.hadError {
+ 			if ast.IsTypeNode(node) && !ast.IsTypePredicateNode(node) {
+--- a/printer.go
++++ b/printer.go
+@@ -108,11 +108,12 @@
+ 	if noTruncation {
+ 		maxLength = noTruncationMaximumTruncationLength * 2
+ 	}
+-	if maxLength > 0 && result != "" && len(result) >= maxLength {
++	// veslint: the length in UTF-16 units, as TypeScript 6
++	if maxLength > 0 && result != "" && len(result) >= maxLength && veslintLength(result) >= maxLength {
+ 		if vc != nil {
+ 			vc.Truncated = true
+ 		}
+-		return result[0:maxLength-len("...")] + "..."
++		return veslintCut(result, maxLength-len("...")) + "..."
+ 	}
+ 	return result
+ }

@@ -1,0 +1,8 @@
+[{"allowForKnownSafePromises": [
+  {"from": "package", "name": ["OuterA", "OuterReferenced", "OuterRelative"], "package": "outer"},
+  {"from": "package", "name": ["NestedInOuter", "NestedReferencedInOuter", "NestedRelativeInOuter", "DeepInOuter", "FileInOuter"], "package": "outer"},
+  {"from": "package", "name": ["NestedInOwn", "NestedReferencedInOwn", "NestedRelativeInOwn"], "package": "nested-name"},
+  {"from": "package", "name": "DeepInOwn", "package": "deep-name"},
+  {"from": "package", "name": "FileInOwn", "package": "file-name"},
+  {"from": "package", "name": "BareInOwn", "package": "@scope/bare"}
+]}]

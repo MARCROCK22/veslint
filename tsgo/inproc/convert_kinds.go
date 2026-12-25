@@ -288,7 +288,7 @@ func (c *VeslintConverter) statement(n *ast.Node, field uint16) {
 			c.emptyStatement(c.field(fInitializer))
 		} else if s.Initializer.Kind == ast.KindVariableDeclarationList {
 			// The declaration takes the `;` as its own.
-			c.declarationList(s.Initializer, c.field(fInitializer), -1, true)
+			c.declarationList(s.Initializer, c.field(fInitializer), nil, c.start(s.Initializer), -1, true)
 		} else {
 			c.expressions(s.Initializer, c.field(fInitializer))
 			c.tok(0)
@@ -451,6 +451,7 @@ func (c *VeslintConverter) statement(n *ast.Node, field uint16) {
 	case ast.KindExportAssignment:
 		s := n.AsExportAssignment()
 		c.open(c.named(sExportStatement), field, c.start(n))
+		c.modifiers(modifierList(n))
 		c.tok(0)
 		if s.IsExportEquals {
 			c.tok(0)
@@ -462,6 +463,7 @@ func (c *VeslintConverter) statement(n *ast.Node, field uint16) {
 		c.closeStatement(n.End())
 	case ast.KindNamespaceExportDeclaration:
 		c.open(c.named(sExportStatement), field, c.start(n))
+		c.modifiers(modifierList(n))
 		c.tok(0)
 		c.tok(0)
 		c.tok(0)
@@ -497,8 +499,10 @@ func (c *VeslintConverter) blockIn(n *ast.Node, field uint16, ctx asiContext) {
 	for _, s := range n.Statements() {
 		c.statement(s, 0)
 	}
-	c.flush(n.End())
-	c.absorbComments(ctx)
+	if n.Pos() < n.End() {
+		c.flush(n.End())
+		c.absorbComments(ctx)
+	}
 	c.closeHere()
 }
 
@@ -510,55 +514,41 @@ func (c *VeslintConverter) parenthesized(e *ast.Node, field uint16) {
 	c.closeAfter(ast.KindCloseParenToken)
 }
 
-// hasModifier tells whether `n` has a modifier of `kind`.
-func hasModifier(n *ast.Node, kind ast.Kind) bool {
-	if mods := n.Modifiers(); mods != nil {
-		for _, m := range mods.Nodes {
-			if m.Kind == kind {
-				return true
-			}
-		}
-	}
-	return false
-}
-
 // declarationStatement writes a declaration with what tree-sitter has around it: `export`
-// (export_statement, with the decorators before it) and `declare` (ambient_declaration).
+// (export_statement, with the decorators before it) and `declare` (ambient_declaration). As in
+// typescript-estree's fixExports, a declaration is exported when its first modifier, without the
+// decorators, is `export`, by default when the second is `default`, and starts after them. The
+// modifiers that only the checker reports, a second `export` or one before it (`async export function
+// f() {}`), are tokens of the declaration.
 func (c *VeslintConverter) declarationStatement(n *ast.Node, field uint16) {
-	mods := n.Modifiers()
-	exported := hasModifier(n, ast.KindExportKeyword)
-	isDefault := hasModifier(n, ast.KindDefaultKeyword)
-	declared := hasModifier(n, ast.KindDeclareKeyword)
-	consumed := 0 // the modifiers written by the wrappers
+	mods := modifierList(n)
 	inner := field
 	wrappers := 0
-	if exported {
+	// next returns the first modifier from `from` that is not a decorator, and its index.
+	next := func(from int) (ast.Kind, int) {
+		for i := from; i < len(mods); i++ {
+			if mods[i].Kind != ast.KindDecorator {
+				return mods[i].Kind, i
+			}
+		}
+		return ast.KindUnknown, len(mods)
+	}
+	consumed := 0 // the modifiers written by the wrappers
+	wrap := func(to int) {
+		for ; consumed < to; consumed++ {
+			c.decorator(mods[consumed], c.field(fDecorator))
+		}
+		c.tokNode(mods[consumed], 0)
+		consumed++
+	}
+	if kind, i := next(0); kind == ast.KindExportKeyword {
 		c.open(c.named(sExportStatement), field, c.start(n))
 		wrappers++
-		for i, m := range mods.Nodes {
-			if m.Kind == ast.KindDecorator {
-				c.decorator(m, c.field(fDecorator))
-				continue
-			}
-			if m.Kind == ast.KindExportKeyword {
-				c.tokNode(m, 0)
-				consumed = i + 1
-				break
-			}
-			break
-		}
+		wrap(i)
 		inner = c.field(fDeclaration)
 		// `export @a default class {}`: the decorators before `default` are the export's too.
-		next := consumed
-		for next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDecorator {
-			next++
-		}
-		if isDefault && next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDefaultKeyword {
-			for ; consumed < next; consumed++ {
-				c.decorator(mods.Nodes[consumed], c.field(fDecorator))
-			}
-			c.tokNode(mods.Nodes[consumed], 0)
-			consumed++
+		if kind, i := next(consumed); kind == ast.KindDefaultKeyword {
+			wrap(i)
 			if anonymousDefault(n) {
 				inner = c.field(fValue)
 			}
@@ -567,21 +557,16 @@ func (c *VeslintConverter) declarationStatement(n *ast.Node, field uint16) {
 	// What follows the wrappers' modifiers starts the declaration.
 	start := c.start(n)
 	if consumed > 0 {
-		start = scanner.SkipTrivia(c.text, mods.Nodes[consumed-1].End())
+		start = scanner.SkipTrivia(c.text, mods[consumed-1].End())
 	}
-	if declared && consumed < len(mods.Nodes) && mods.Nodes[consumed].Kind == ast.KindDeclareKeyword {
+	if consumed < len(mods) && mods[consumed].Kind == ast.KindDeclareKeyword {
 		c.open(c.named(sAmbientDeclaration), inner, start)
 		wrappers++
-		c.tokNode(mods.Nodes[consumed], 0)
-		consumed++
+		wrap(consumed)
 		inner = 0
-		start = scanner.SkipTrivia(c.text, mods.Nodes[consumed-1].End())
+		start = scanner.SkipTrivia(c.text, mods[consumed-1].End())
 	}
-	var rest []*ast.Node
-	if mods != nil {
-		rest = mods.Nodes[consumed:]
-	}
-	c.declaration(n, inner, rest, start)
+	c.declaration(n, inner, mods[consumed:], start)
 	for ; wrappers > 0; wrappers-- {
 		c.closeHere()
 	}
@@ -609,7 +594,7 @@ func anonymousDefault(n *ast.Node) bool {
 func (c *VeslintConverter) declaration(n *ast.Node, field uint16, mods []*ast.Node, start int) {
 	switch n.Kind {
 	case ast.KindVariableStatement:
-		c.declarationList(n.AsVariableStatement().DeclarationList, field, n.End(), false)
+		c.declarationList(n.AsVariableStatement().DeclarationList, field, mods, start, n.End(), false)
 	case ast.KindFunctionDeclaration:
 		c.function(n, field, mods, true, start)
 	case ast.KindClassDeclaration:
@@ -631,7 +616,9 @@ func (c *VeslintConverter) declaration(n *ast.Node, field uint16, mods []*ast.No
 				c.close(h.End())
 			}
 		}
-		c.objectType(s.Members, c.named(sInterfaceBody), c.field(fBody), c.peekStart())
+		if c.openBody(c.named(sInterfaceBody), c.field(fBody), s.Members) {
+			c.typeMembers(s.Members)
+		}
 		c.close(n.End())
 	case ast.KindTypeAliasDeclaration:
 		s := n.AsTypeAliasDeclaration()
@@ -649,21 +636,21 @@ func (c *VeslintConverter) declaration(n *ast.Node, field uint16, mods []*ast.No
 		c.modifiers(mods)
 		c.tok(0)
 		c.identifier(s.Name(), c.named(sIdentifier), c.field(fName))
-		c.openNext(c.named(sEnumBody), c.field(fBody))
-		c.tok(0)
-		for _, m := range s.Members.Nodes {
-			e := m.AsEnumMember()
-			if e.Initializer == nil {
+		if c.openBody(c.named(sEnumBody), c.field(fBody), s.Members) {
+			for _, m := range s.Members.Nodes {
+				e := m.AsEnumMember()
+				if e.Initializer == nil {
+					c.propertyName(e.Name(), c.field(fName))
+					continue
+				}
+				c.open(c.named(sEnumAssignment), 0, c.start(m))
 				c.propertyName(e.Name(), c.field(fName))
-				continue
+				c.tok(0)
+				c.expression(e.Initializer, c.field(fValue))
+				c.close(m.End())
 			}
-			c.open(c.named(sEnumAssignment), 0, c.start(m))
-			c.propertyName(e.Name(), c.field(fName))
-			c.tok(0)
-			c.expression(e.Initializer, c.field(fValue))
-			c.close(m.End())
+			c.close(n.End())
 		}
-		c.close(n.End())
 		c.close(n.End())
 	case ast.KindModuleDeclaration:
 		c.module(n, field, mods, start)
@@ -675,13 +662,15 @@ func (c *VeslintConverter) declaration(n *ast.Node, field uint16, mods []*ast.No
 }
 
 // declarationList writes a VariableDeclarationList as lexical_declaration or
-// variable_declaration, ending at `end` (-1: after its `;`, in a for statement's head).
-func (c *VeslintConverter) declarationList(list *ast.Node, field uint16, end int, forHead bool) {
+// variable_declaration from `start`, with the modifiers `mods`, to `end` (-1: after its `;`, in a for
+// statement's head).
+func (c *VeslintConverter) declarationList(list *ast.Node, field uint16, mods []*ast.Node, start int, end int, forHead bool) {
 	symbol := c.named(sLexicalDeclaration)
 	if list.Flags&ast.NodeFlagsBlockScoped == 0 {
 		symbol = c.named(sVariableDeclaration)
 	}
-	c.open(symbol, field, c.start(list))
+	c.open(symbol, field, start)
+	c.modifiers(mods)
 	c.declarationKind(list)
 	for _, d := range list.AsVariableDeclarationList().Declarations.Nodes {
 		c.variableDeclarator(d)
@@ -777,13 +766,15 @@ func (c *VeslintConverter) function(n *ast.Node, field uint16, mods []*ast.Node,
 	f := n.FunctionLikeData()
 	body := n.Body()
 	generator := n.BodyData().AsteriskToken != nil
+	// Without a name, the value of an `export default`.
+	declared := declaration && (n.Name() != nil || field != c.field(fValue))
 	var symbol uint16
 	switch {
 	case body == nil:
 		symbol = c.named(sFunctionSignature)
-	case declaration && n.Name() != nil && generator:
+	case declared && generator:
 		symbol = c.named(sGeneratorFunctionDeclaration)
-	case declaration && n.Name() != nil:
+	case declared:
 		symbol = c.named(sFunctionDeclaration)
 	case generator:
 		symbol = c.named(sGeneratorFunction)
@@ -917,7 +908,8 @@ func (c *VeslintConverter) peekStart() int {
 func (c *VeslintConverter) class(n *ast.Node, field uint16, mods []*ast.Node, declaration bool, start int) {
 	s := n.ClassLikeData()
 	symbol := c.named(sClass)
-	if declaration && n.Name() != nil {
+	if declaration && (n.Name() != nil || field != c.field(fValue)) {
+		// Without a name and not the value of an export: `export export default class {}`.
 		symbol = c.named(sClassDeclaration)
 		for _, m := range mods {
 			if m.Kind == ast.KindAbstractKeyword {
@@ -961,15 +953,15 @@ func (c *VeslintConverter) class(n *ast.Node, field uint16, mods []*ast.Node, de
 		}
 		c.closeHere()
 	}
-	c.openNext(c.named(sClassBody), c.field(fBody))
-	c.tok(0)
-	for _, m := range s.Members.Nodes {
-		c.classMember(m)
-	}
-	c.closeAfter(ast.KindCloseBraceToken)
-	if symbol != c.named(sClass) {
-		// class_declaration ends with an optional automatic semicolon.
-		c.absorbComments(asiBlock)
+	if c.openBody(c.named(sClassBody), c.field(fBody), s.Members) {
+		for _, m := range s.Members.Nodes {
+			c.classMember(m)
+		}
+		c.closeAfter(ast.KindCloseBraceToken)
+		if symbol != c.named(sClass) {
+			// class_declaration ends with an optional automatic semicolon.
+			c.absorbComments(asiBlock)
+		}
 	}
 	c.closeHere()
 }
@@ -1267,18 +1259,13 @@ func (c *VeslintConverter) memberChain(parts []*ast.Node, field uint16) {
 }
 
 func (c *VeslintConverter) moduleBody(body *ast.Node, field uint16) {
-	c.open(c.named(sStatementBlock), field, c.start(body))
-	for _, s := range body.Statements() {
-		c.statement(s, 0)
-	}
-	c.flush(body.End())
-	c.absorbComments(asiBlock)
-	c.closeHere()
+	c.blockIn(body, field, asiBlock)
 }
 
 func (c *VeslintConverter) importDeclaration(n *ast.Node, field uint16) {
 	s := n.AsImportDeclaration()
 	c.open(c.named(sImportStatement), field, c.start(n))
+	c.modifiers(modifierList(n))
 	c.tok(0)
 	if s.ImportClause != nil {
 		ic := s.ImportClause.AsImportClause()
@@ -1362,6 +1349,7 @@ func (c *VeslintConverter) attributesObject(a *ast.ImportAttributes, field uint1
 func (c *VeslintConverter) exportDeclaration(n *ast.Node, field uint16) {
 	s := n.AsExportDeclaration()
 	c.open(c.named(sExportStatement), field, c.start(n))
+	c.modifiers(modifierList(n))
 	c.tok(0)
 	if s.IsTypeOnly {
 		c.tok(0)
@@ -1465,6 +1453,9 @@ func (c *VeslintConverter) expression(n *ast.Node, field uint16) {
 		c.identifier(n, c.named(sPrivatePropertyIdentifier), field)
 	case ast.KindThisKeyword:
 		c.identifier(n, c.named(sThis), field)
+	case ast.KindImportKeyword:
+		// Without its call (`import < 'a'`).
+		c.identifier(n, c.named(sImport), field)
 	case ast.KindSuperKeyword:
 		c.identifier(n, c.named(sSuper), field)
 	case ast.KindTrueKeyword:
@@ -1614,18 +1605,14 @@ func (c *VeslintConverter) expression(n *ast.Node, field uint16) {
 		c.expression(n.Expression(), 0)
 		c.tok(0)
 		t := n.Type()
-		if t.Kind == ast.KindTypeReference && t.AsTypeReferenceNode().TypeName.Kind == ast.KindIdentifier && t.AsTypeReferenceNode().TypeName.Text() == "const" && t.AsTypeReferenceNode().TypeArguments == nil {
-			c.tok(0)
-		} else {
-			c.typ(t, 0)
-		}
+		c.assertedType(t)
 		c.close(n.End())
 	case ast.KindTypeAssertionExpression:
 		e := n.AsTypeAssertion()
 		c.open(c.named(sTypeAssertion), field, c.start(n))
 		c.openNext(c.named(sTypeArguments), 0)
 		c.tokLess(0)
-		c.typ(e.Type, 0)
+		c.assertedType(e.Type)
 		c.closeAfter(ast.KindGreaterThanToken)
 		c.expression(e.Expression, 0)
 		c.close(n.End())
@@ -1683,6 +1670,18 @@ func (c *VeslintConverter) arguments(args *ast.NodeList, field uint16) {
 		c.expression(a, 0)
 	}
 	c.closeAfter(ast.KindCloseParenToken)
+}
+
+// assertedType writes the type of an assertion: the `const` of `x as const` and `<const>x` is a
+// keyword in tree-sitter's grammar.
+func (c *VeslintConverter) assertedType(t *ast.Node) {
+	if t.Kind == ast.KindTypeReference {
+		if r := t.AsTypeReferenceNode(); r.TypeName.Kind == ast.KindIdentifier && r.TypeName.Text() == "const" && r.TypeArguments == nil {
+			c.tok(0)
+			return
+		}
+	}
+	c.typ(t, 0)
 }
 
 func (c *VeslintConverter) binary(n *ast.Node, field uint16) {
@@ -2091,11 +2090,6 @@ func (c *VeslintConverter) typ(n *ast.Node, field uint16) {
 		c.close(n.End())
 	case ast.KindTypeReference:
 		t := n.AsTypeReferenceNode()
-		if t.TypeArguments == nil && t.TypeName.Kind == ast.KindIdentifier && t.TypeName.Text() == "const" {
-			// `<const>x`: the keyword is a type of its own in tree-sitter.
-			c.tokAs(c.l.tokens[ast.KindConstKeyword], field, 0)
-			return
-		}
 		if t.TypeArguments != nil {
 			c.open(c.named(sGenericType), field, c.start(n))
 			c.entityName(t.TypeName, c.field(fName), true)
@@ -2177,7 +2171,15 @@ func (c *VeslintConverter) typ(n *ast.Node, field uint16) {
 			c.open(c.named(sReadonlyType), field, c.start(n))
 			c.tok(0)
 			c.typ(t.Type, 0)
-		default: // unique symbol
+		default:
+			if t.Type.Kind != ast.KindSymbolKeyword {
+				// `unique T`, which the checker reports and the grammar does not have: an
+				// index_type_query with `unique` for its `keyof`.
+				c.open(c.named(sIndexTypeQuery), field, c.start(n))
+				c.tok(0)
+				c.typ(t.Type, 0)
+				break
+			}
 			c.open(c.named(sPredefinedType), field, c.start(n))
 			c.tokAs(c.anonymous(aUniqueSymbol), 0, 0)
 			c.tokAs(c.anonymous(aUniqueSymbol), 0, 0)
@@ -2230,35 +2232,46 @@ func (c *VeslintConverter) typ(n *ast.Node, field uint16) {
 
 // jsdocType writes the JSDoc types TypeScript's parser reads in a TypeScript file (its checker
 // reports them) as tree-sitter's grammar has them: `T!` a non_null_type, `?T` a flow_maybe_type, `*`
-// an existential_type. The others (`!T`, `T?` outside a tuple) are syntax errors for the grammar,
-// which has no node of them.
+// an existential_type. The others are syntax errors for the grammar, and take the same nodes with
+// their own tokens: `!T` a non_null_type, `T?` (outside a tuple) a flow_maybe_type, `?` an
+// existential_type.
 func (c *VeslintConverter) jsdocType(n *ast.Node, field uint16) {
 	switch n.Kind {
 	case ast.KindJSDocAllType:
-		// The node and its `*` token.
-		c.open(c.named(sExistentialType), field, c.start(n))
-		c.tok(0)
+		// The node and its `*` or `?` token, which the scanner may read with what follows
+		// (`let a: *=1;`).
+		start := c.start(n)
+		c.open(c.named(sExistentialType), field, start)
+		c.leaf(c.punctuation(start), 0, 0, start, start+1)
 		c.close(n.End())
-		return
 	case ast.KindJSDocNonNullableType:
-		inner := n.AsJSDocNonNullableType().Type
-		if c.start(inner) == c.start(n) {
-			c.open(c.named(sNonNullType), field, c.start(n))
-			c.typ(inner, 0)
-			c.close(n.End())
-			return
-		}
+		c.postfixType(n.AsJSDocNonNullableType().Type, c.named(sNonNullType), n, field)
 	case ast.KindJSDocNullableType:
-		inner := n.AsJSDocNullableType().Type
-		if c.start(inner) != c.start(n) {
-			c.open(c.named(sFlowMaybeType), field, c.start(n))
-			c.tok(0)
-			c.typ(inner, 0)
-			c.close(n.End())
-			return
-		}
+		c.postfixType(n.AsJSDocNullableType().Type, c.named(sFlowMaybeType), n, field)
 	}
-	c.generic(n, field)
+}
+
+// postfixType writes the node of a JSDoc type with a token before or after its type.
+func (c *VeslintConverter) postfixType(inner *ast.Node, symbol uint16, n *ast.Node, field uint16) {
+	start := c.start(n)
+	c.open(symbol, field, start)
+	if c.start(inner) != start {
+		// One character: `??T` is `?` before `?T`.
+		c.leaf(c.punctuation(start), 0, 0, start, start+1)
+	}
+	c.typ(inner, 0)
+	c.close(n.End())
+}
+
+// punctuation is the symbol of the `*`, `?` or `!` of a JSDoc type at `start`.
+func (c *VeslintConverter) punctuation(start int) uint16 {
+	switch c.text[start] {
+	case '*':
+		return c.l.tokens[ast.KindAsteriskToken]
+	case '?':
+		return c.l.tokens[ast.KindQuestionToken]
+	}
+	return c.l.tokens[ast.KindExclamationToken]
 }
 
 func (c *VeslintConverter) typeQueryName(n *ast.Node, field uint16) {
@@ -2482,6 +2495,10 @@ func (c *VeslintConverter) typeArguments(args *ast.NodeList, field uint16) {
 	if args == nil {
 		return
 	}
+	if kind, _, _ := c.peek(); kind == ast.KindDotToken {
+		// The dot of JSDoc's `Foo.<T>`: the arguments start at the `<`.
+		c.tok(0)
+	}
 	c.openNext(c.named(sTypeArguments), field)
 	c.tokLess(0)
 	for _, t := range args.Nodes {
@@ -2522,6 +2539,10 @@ func (c *VeslintConverter) typeParameters(tps *ast.NodeList, field uint16) {
 func (c *VeslintConverter) objectType(members *ast.NodeList, symbol, field uint16, start int) {
 	c.open(symbol, field, start)
 	c.tok(0)
+	c.typeMembers(members)
+}
+
+func (c *VeslintConverter) typeMembers(members *ast.NodeList) {
 	for _, m := range members.Nodes {
 		c.typeMember(m)
 	}

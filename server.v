@@ -659,7 +659,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 				errors.writeln(svelte_javascript_warning(path))
 				continue
 			}
-			s.set_twin(rules.svelte_twin_path(abs_path), sdoc.virtual_code)
+			s.set_twin(rules.svelte_twin_path(abs_path), sdoc.program_code())
 			sdocs[path] = sdoc
 		}
 		named := if project_override == '' {
@@ -1166,7 +1166,7 @@ fn (mut s Server) update_twins(request map[string]json2.Any) {
 				mut sdoc := s.svelte_parsers.parse(src, s.svelte_options[os.abs_path(path)] or {
 					svelte.ParseOptions{}
 				}) or { continue }
-				code := sdoc.virtual_code
+				code := sdoc.program_code()
 				sdoc.free()
 				s.set_twin(twin, code)
 				continue

@@ -378,7 +378,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 			sdoc = w.svelte_parsers.parse(src, f.svelte_options) or {
 				return error('${f.path}: ${err.msg()}')
 			}
-			w.client.serve(f.ts_path, sdoc.virtual_code)
+			w.client.serve(f.ts_path, sdoc.program_code())
 		} else if f.module.inserted > 0 || module.inserted > 0 {
 			// The module's virtual code is made again from the fixed text.
 			module = w.svelte_parsers.module_virtual(src) or {

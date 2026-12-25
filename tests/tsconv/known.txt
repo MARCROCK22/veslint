@@ -7,6 +7,14 @@ build/eval/spider-byte-mut-return-await/src/locales/en-US/common.ts	`await` outs
 build/eval/spider-byte-mut-return-await/src/locales/es-419/common.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 build/eval/spider-byte-mut-return-await/src/utils/images/_.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 build/eval/spider-byte-mut-return-await/src/utils/images/ranked.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
+tests/estree/cases/import-types.ts	tree-sitter reads the argument of these import types as part of a call (tests/estree/known.txt)
+tests/estree/cases/jsdoc-types.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/late-export.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/modifiers.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/odd.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/reserved.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/script-namespace.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/estree/cases/unique-types.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/@stylistic/jsx-closing-bracket-location/after/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/@stylistic/jsx-closing-bracket-location/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/@stylistic/jsx-closing-bracket-location/crlf/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
@@ -32,9 +40,17 @@ tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts	`awai
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/restrict-template-expressions/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/arrow-body-style/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/complexity/maximum-zero/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/import-x/no-anonymous-default-export/class/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/import-x/no-empty-named-blocks/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/jsx-a11y/aria-props/cases.tsx	tree-sitter ends the name of a JSX attribute at a letter that is not ASCII
+tests/rules/no-await-in-loop/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/no-magic-numbers/array-indexes/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/no-ternary/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/no-undef-init/cases.ts	tree-sitter reads `undefined` written with an escape as another identifier
+tests/rules/no-undef/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/no-undefined/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/no-unused-private-class-members/suggestions/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/perfectionist/sort-decorators/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/perfectionist/sort-interfaces/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/react/jsx-tag-spacing/all/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
@@ -44,50 +60,198 @@ tests/rules/unicorn/class-reference-in-static-methods/cases.ts	tree-sitter has a
 tests/rules/unicorn/consistent-export-decorator-position/default-7-above/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/unicorn/consistent-export-decorator-position/default-7-after/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/unicorn/consistent-export-decorator-position/default-7-before/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/no-double-comparison/cases.ts	tree-sitter goes on after `a++` when the next line starts with `(` or `[` (tests/estree/known.txt)
 tests/rules/unicorn/no-magic-escape-sequences/jsx/cases.tsx	tree-sitter puts the white space before a character reference of a JSX string in the reference
 tests/rules/unicorn/no-this-outside-of-class/cases.ts	`this` in the expression of a decorator is an identifier for tree-sitter
 tests/rules/unicorn/no-top-level-side-effects/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/unicorn/no-undeclared-class-members/cases.ts	`this` in the expression of a decorator is an identifier for tree-sitter
+tests/rules/unicorn/no-unnecessary-boolean-comparison/cases.ts	tree-sitter goes on after `a++` when the next line starts with `(` or `[` (tests/estree/known.txt)
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/unicorn/prefer-export-from/defer/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/unicorn/prefer-named-character-references/jsx/cases.tsx	tree-sitter puts the white space before a character reference of a JSX string in the reference
+tests/rules/unicorn/prefer-promise-static-methods/cases.ts	`new C()(⏎)` is a call of `new C()` in TypeScript (tests/estree/known.txt)
 tests/scope/await-outside.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 up/0011a62ef8dd94fd.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/00b98753103dd28e.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/02000947b7e8c8b4.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/02610384a37b5acb.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/0385b5745255ba64.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/074b37d68dd15492.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/079a7143fcefb7e4.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/082061ef1280cdc5.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(` (tests/estree/known.txt)
+up/09c343d6550eba18.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/0a3793b9eaef3a2b.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/0b2d11c3e99f0344.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/0b39fa55c86c21c5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/10acefc8d404c924.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
-up/110b4253061bfd97.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/10ad7e226e91fe19.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/10afa2cd31d430d7.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/123ddc4b86a979c5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/12952594727dc4f1.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/12dd7cb668e0f1e9.ts	`new C()(⏎)` is a call of `new C()` in TypeScript (tests/estree/known.txt)
-up/136b14c730aa4fa5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/13b00c0eab51605f.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/140230812d85b3a6.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/1462b54c25ca434b.ts	`yield` outside a generator is a name in TypeScript (tests/estree/known.txt)
 up/148a167986441806.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/14d8b9590e84b7eb.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/17dee34487bc0928.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/19b4557bfc5f3702.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/1be8216fb56f4368.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/1d5b02f8bc4bc4f2.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/21d22ecfb55ea930.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/239a8f4c34df8ce8.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/24abc1fc6d4d27ce.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/25fffd2a315d7e6b.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/260e86288e12facc.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/2ab53b7efe93dbd9.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/2c28a2ec18d8f827.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/2efecda6e1c08689.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/3492b92c5d528ee4.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/390aaae0fa7c7256.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/396d6aebcd9a0891.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/3bb12bb05660abc8.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/3d081e86e7072c17.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/3d706d18b1b0899c.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/3ed239ea4e73d0d3.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/3ed907bffd32667d.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/40c0ab34cb976ed3.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/427b9ac39f4197b0.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/43023c9f510e8ffe.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/445fd2424958c05d.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/44975b4991d5ef22.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/46304dfd48b61682.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/47ac0eff501c07c5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/493aedeb962020ec.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/49cd194f98a02185.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/4bcd50792f29d244.ts	`yield` outside a generator is a name in TypeScript (tests/estree/known.txt)
+up/4da738d791bb8ff5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/505f9aae9f5174d1.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/5400351ab44c78e2.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/54b1e4a345888682.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/54bfdd9e99694f1a.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/5591efeabd68476c.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/5704851a87f15947.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/591c4b51aebed18f.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/5e14692a5fb1bc9b.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/5e5dead82da4ff1a.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/6258d7ee240de363.ts	tree-sitter goes on after `a++` when the next line starts with `(` or `[` (tests/estree/known.txt)
+up/62838633ed4e3f0a.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/64db7cc5d79f310c.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/650e36cc4c950d7f.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/652c08b6a178e8dd.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/689cbddcff403a0f.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/68d72f6d4ab69271.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/6ab3b4e444f98a54.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/6c1a3406c7599623.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/6dc3ce348bbaf8b0.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/6e128e261cfa6be5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/6f2bfe97e89c7ca9.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/714b9884b65d7356.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/7220a38a2c0b3092.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/75a63ab3395c57bc.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/768de5989321c30b.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/76e004c71d747755.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/776d030b8f16cf9b.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/78a794d35f7f0b2d.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(` (tests/estree/known.txt)
+up/7903b87eb7eb4722.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/7a1e3243771d8ee1.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/7afbf52f30eef83d.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/7c179283619603aa.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/7db2e99917b1c1ac.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/7e7e0a46488a1b73.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/826c26d0265c332e.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/84e806ac48318856.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/84fc4e1d617a402a.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/85273ddc940e7007.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/880d99f0c47ee3ae.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/8a00a21c5ce29d0c.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/8a4a78d2e74cc049.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
 up/8b0c0015e5db69e9.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/8d29e8147dd38aa6.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/8eb45be7312e2b8d.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/8edfa7f47ef4db81.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(` (tests/estree/known.txt)
+up/8fa9c4c50c22b6b0.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/915cfdd48a7ade54.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/91e740c65c2b7369.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/92dee31d45d43d61.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/94f43adbcd990d9b.ts	TypeScript reads again a statement of a script with `await {` and leaves its `;` as an empty statement
+up/95f9d961232aeff2.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/98aa2fb918687869.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/9b3fdb6da0e253da.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/9c153220f86a0b48.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/9c1ac1bb733993a4.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/9d3a544100a75692.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/9ec651ee0e45d394.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a0470f9c0dd220c9.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a210cd3b2f5c2988.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a2366ea904f9c939.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/a398eb2bd1c6114d.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a617ac001e826f72.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a78b8c5c860ddde2.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a91d5f47c87ca3c2.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/a9774f9ed7928cc6.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/aa77a2bab50e3206.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/abe8c91f862514eb.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ae5f32591544a6af.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ae7c0b6e3c39b959.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/afa7dd7f63f775cf.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b4bad8b89ca50a46.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b4dfdf35d58954a9.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b4f618bd93757422.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b6c1bcf669f1d18c.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b7979d03abe00493.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/b9d7119a11920f82.ts	tree-sitter reads `[key in Object]: string` in an interface as an index signature (tests/estree/known.txt)
+up/b9f2b8ce1427c3d1.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ba6d923696bff5d5.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/bb35bd7fb41901c2.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/bc5d330a77afb977.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/bda437dc9c1394c1.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/c21543fbdabf4e9a.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c288ef2c0201b61a.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/c2b9c212a9d358c0.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c35a8e33a071eb75.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/c4933d785a3901a5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c4f72178c660367e.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/c51276f78ede7f37.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c54c88c9d198caf5.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c5eb17f6d81c7f13.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/c78bac2872ea2aab.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c8052126d69cd78f.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/c83fd3471c8af0fb.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/c937390282bd2c83.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ccdea2214b6dcfad.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/cf4ca48ecbb06470.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/cfb8fc387cfe5b25.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d0537ac8040d54e8.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d08a0b4ea1e396ac.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/d2522502ddf49c78.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/d26e742d4f422607.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d27fe73f61af090c.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/d36d14754f1083d4.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d4153f5dd6cbfb3c.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d6d6016967c2a033.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/d776539220bcc563.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/d889bdcacef67c94.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/dd476738af2b080c.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/dda41dc37d80196d.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/ddacad012482a57a.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
-up/de5247d1f7f372de.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/de4e7c4c241d0d80.ts	`new C()(⏎)` is a call of `new C()` in TypeScript (tests/estree/known.txt)
+up/e0b26506cccbb7c6.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/e1cc8ba5473e017b.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/e26d3c59b5f817e1.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/e3145719ee58d961.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/e5355ccac8f62474.ts	TypeScript reads again a statement of a script with `await {` and leaves its `;` as an empty statement
+up/e6e01112f7caea39.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/e86760a7fb77fe00.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/e88f3dcd40392272.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ea0578bafc510194.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/eadad290c6f39a1d.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/eef3af5710597f12.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ef5e47bf7ecc6500.ts	TypeScript reads again a statement of a script with `await {` and leaves its `;` as an empty statement
+up/f0c6443d50430a9e.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/f61b5bc4928a33e9.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/f62abadd8a0dc8de.ts	the `;` after `export default function () {}` or `export default class {}` is an empty statement in TypeScript; tree-sitter puts it in the export
+up/f695a852d3ee45d9.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/f780a6ad3ec4b334.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/fde0bc344f5663b8.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+up/ffc985c8b60b62be.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
