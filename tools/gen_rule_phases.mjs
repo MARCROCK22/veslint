@@ -106,7 +106,13 @@ async function generate(jobs) {
   fs.mkdirSync(cache, { recursive: true });
   // The directory of a rule is the one with an expected.txt, and its path is the rule's id.
   const all = fs.readdirSync('tests/rules', { recursive: true }).filter(file => !file.includes('node_modules'));
-  const rules = all.filter(file => path.basename(file) === 'expected.txt').map(file => path.dirname(file)).sort();
+  // The rules of files in other languages (css/*) are out: their findings are not in this order.
+  const isCases = file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file));
+  const rules = all
+    .filter(file => path.basename(file) === 'expected.txt')
+    .map(file => path.dirname(file))
+    .filter(rule => all.some(file => file.startsWith(`${rule}/`) && isCases(file)))
+    .sort();
   const results = {};
   const missing = [];
   for (const rule of rules) {
@@ -114,7 +120,7 @@ async function generate(jobs) {
     const hash = createHash('sha1');
     for (const file of files) hash.update(file).update(fs.readFileSync(`tests/rules/${file}`));
     const entry = `${cache}/${hash.digest('hex')}.json`;
-    const cases = files.filter(file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file))).map(file => `tests/rules/${file}`);
+    const cases = files.filter(isCases).map(file => `tests/rules/${file}`);
     if (fs.existsSync(entry)) results[rule] = JSON.parse(fs.readFileSync(entry, 'utf8'));
     else missing.push({ rule, entry, cases });
   }
