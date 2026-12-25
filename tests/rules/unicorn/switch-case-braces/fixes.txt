@@ -17,6 +17,9 @@ tests/rules/unicorn/switch-case-braces/cases.ts:53:3	unicorn/switch-case-braces	
 tests/rules/unicorn/switch-case-braces/cases.ts:56:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	895	918	 {\n    f(22); // trailing\n  }	end	56	11
 tests/rules/unicorn/switch-case-braces/cases.ts:58:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	end	58	11
 tests/rules/unicorn/switch-case-braces/cases.ts:61:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	971	980	 {\n    g();\n  }	end	61	11
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:4:5	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	133	146	 {       break;\n    }	end	4	14
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:6:2	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	157	175	 {\n    value.trim();\n\t}	end	6	11
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:8:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	188	206	 {\r    value.trim();\n  }	end	8	12
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:9:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	252	273	 {\n    f(2);\n    break;\n  }	end	9	10
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:12:11	unicorn/switch-case-braces	switch-case-braces/unnecessary	Unnecessary braces in case clause.	fix	283	299	\n    f(3);	end	12	12
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:19:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	end	19	10

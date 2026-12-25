@@ -1,0 +1,120 @@
+tests/rules/unicorn/import-style/cases.ts:3:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:4:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:5:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:7:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:8:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:9:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:12:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:15:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:16:1	unicorn/import-style	importStyle	Use named import for module `node:util`.
+tests/rules/unicorn/import-style/cases.ts:17:1	unicorn/import-style	importStyle	Use named import for module `node:util`.
+tests/rules/unicorn/import-style/cases.ts:21:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:22:1	unicorn/import-style	importStyle	Use default import for module `node:path`.
+tests/rules/unicorn/import-style/cases.ts:23:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:26:1	unicorn/import-style	importStyle	Use default import for module `chalk`.
+tests/rules/unicorn/import-style/cases.ts:28:1	unicorn/import-style	importStyle	Use default import for module `chalk`.
+tests/rules/unicorn/import-style/cases.ts:43:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:44:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:45:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:46:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:47:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:48:1	unicorn/import-style	importStyle	Use named import for module `node:util`.
+tests/rules/unicorn/import-style/cases.ts:50:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:51:6	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:52:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:53:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:55:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:56:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:58:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:59:23	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:60:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:64:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:65:24	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:66:17	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:67:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:68:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:70:7	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:72:7	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:74:18	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:75:23	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:76:12	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:78:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:79:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:80:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:81:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:88:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:90:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:91:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:92:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:96:7	unicorn/import-style	importStyle	Use default import for module `node:path`.
+tests/rules/unicorn/import-style/cases.ts:97:7	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:99:7	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/cases.ts:101:7	unicorn/import-style	importStyle	Use default import for module `chalk`.
+tests/rules/unicorn/import-style/cases.ts:103:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:108:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/cases.ts:108:57	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:3:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/exports/cases.ts:4:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/exports/cases.ts:5:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:9:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/exports/cases.ts:10:1	unicorn/import-style	importStyle	Use named import for module `node:util`.
+tests/rules/unicorn/import-style/exports/cases.ts:12:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:13:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:14:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/exports/cases.ts:15:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:18:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/exports/cases.ts:19:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/exports/cases.ts:24:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/extended/cases.ts:4:1	unicorn/import-style	importStyle	Use named or default import for module `util`.
+tests/rules/unicorn/import-style/extended/cases.ts:7:1	unicorn/import-style	importStyle	Use named or default import for module `util`.
+tests/rules/unicorn/import-style/extended/cases.ts:10:1	unicorn/import-style	importStyle	Use named import for module `chalk`.
+tests/rules/unicorn/import-style/extended/cases.ts:12:1	unicorn/import-style	importStyle	Use namespace import for module `other`.
+tests/rules/unicorn/import-style/extended/cases.ts:14:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `util2`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/extended/cases.ts:15:1	unicorn/import-style	importStyle	Use default or namespace import for module `path/posix`.
+tests/rules/unicorn/import-style/extended/cases.ts:17:1	unicorn/import-style	importStyle	Use default or namespace import for module `node:path/posix`.
+tests/rules/unicorn/import-style/extended/cases.ts:18:7	unicorn/import-style	importStyle	Use named or default import for module `util`.
+tests/rules/unicorn/import-style/extended/cases.ts:21:7	unicorn/import-style	importStyle	Use namespace import for module `other`.
+tests/rules/unicorn/import-style/extended/cases.ts:22:7	unicorn/import-style	importStyleBanned	All import styles are disabled for module `util2`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:6:1	unicorn/import-style	importStyle	Use unassigned import for module `one`.
+tests/rules/unicorn/import-style/styles/cases.ts:7:1	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:8:1	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:10:1	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:11:1	unicorn/import-style	importStyle	Use default, named, or namespace import for module `three`.
+tests/rules/unicorn/import-style/styles/cases.ts:13:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:14:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:15:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:16:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `node:four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:24:1	unicorn/import-style	importStyle	Use named import for module `node:node:eight`.
+tests/rules/unicorn/import-style/styles/cases.ts:25:1	unicorn/import-style	importStyle	Use named import for module `nine`.
+tests/rules/unicorn/import-style/styles/cases.ts:27:1	unicorn/import-style	importStyle	Use other import for module `ten`.
+tests/rules/unicorn/import-style/styles/cases.ts:28:7	unicorn/import-style	importStyle	Use unassigned import for module `one`.
+tests/rules/unicorn/import-style/styles/cases.ts:30:7	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:32:7	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:33:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:35:1	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:36:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:37:7	unicorn/import-style	importStyle	Use unassigned import for module `one`.
+tests/rules/unicorn/import-style/styles/cases.ts:40:7	unicorn/import-style	importStyle	Use named import for module `nine`.
+tests/rules/unicorn/import-style/styles/cases.ts:41:7	unicorn/import-style	importStyle	Use named import for module `nine`.
+tests/rules/unicorn/import-style/styles/cases.ts:42:7	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:44:7	unicorn/import-style	importStyle	Use default, named, or namespace import for module `three`.
+tests/rules/unicorn/import-style/styles/cases.ts:45:1	unicorn/import-style	importStyle	Use unassigned import for module `one`.
+tests/rules/unicorn/import-style/styles/cases.ts:46:1	unicorn/import-style	importStyle	Use default or named import for module `two`.
+tests/rules/unicorn/import-style/styles/cases.ts:47:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:48:1	unicorn/import-style	importStyleBanned	All import styles are disabled for module `four`. Use the `no-restricted-imports` rule to disallow a module.
+tests/rules/unicorn/import-style/styles/cases.ts:50:1	unicorn/import-style	importStyle	Use named import for module `nine`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:2:2	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:9:2	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:11:9	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:13:8	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:14:2	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:17:24	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:18:38	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:18:71	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:20:9	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/svelte/cases.svelte:22:10	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/vue/cases.vue:6:1	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/vue/cases.vue:8:30	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/vue/cases.vue:12:1	unicorn/import-style	importStyle	Use default import for module `path`.
+tests/rules/unicorn/import-style/vue/cases.vue:14:7	unicorn/import-style	importStyle	Use named import for module `util`.
+tests/rules/unicorn/import-style/vue/cases.vue:15:7	unicorn/import-style	importStyle	Use default import for module `path`.

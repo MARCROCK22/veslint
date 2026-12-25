@@ -1,0 +1,57 @@
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:9:25	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	301	315	/a/.exec(text	end	9	30
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:10:25	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	337	354	/a/['exec'](text	end	10	32
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:11:27	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	378	396	/a/i[`exec`](text	end	11	34
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:12:28	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	424	442	/😀/u.exec('ñ 😀'	end	12	33
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:13:28	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	465	481	/a/.exec(read()	end	13	33
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:14:32	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	503	526	/(a)/.exec(object.text	end	14	37
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:15:35	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	559	580	/a/).exec(text + 'b'	end	15	40
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:16:29	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	604	620	/a/.exec(maybe!	end	16	34
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:17:35	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	644	666	/a/).exec(maybe ?? ''	end	17	40
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:18:25	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	688	719	new RegExp('a', 'i').exec(text	end	18	30
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:19:28	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	744	766	RegExp('a').exec(text	end	19	33
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:20:35	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	791	812	/a/.exec(text.trim()	end	20	40
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:21:32	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	848	862	/a/.exec(text	end	21	37
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:22:30	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	895	917	/a/["exec"](text	end	22	42
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:26:30	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1026	1042	known.exec(text	end	26	35
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:26:49	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1045	1060	copy.exec(text	end	26	54
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:26:87	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1083	1111	new RegExp(known).exec(text	end	26	92
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:28:31	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1199	1224	/a/.exec((/* one */ text	end	28	36
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:29:41	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1252	1287	/a/ /* one */ .exec(/* two */ text	end	29	46
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:30:30	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1326	1340	/a/.exec(text	end	30	35
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:31:41	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1368	1394	/a/).exec((log(text), text)	end	31	46
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:42:12	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1899	1913	/a/.exec(text	end	42	17
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:47:13	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2083	2094	/a/.exec(t	end	47	18
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:47:48	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2111	2129	/a/.exec(list[0]!	end	47	53
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:47:109	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2176	2190	/a/.exec(item	end	47	114
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:50:22	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2243	2256	 /a/.exec('a'	end	50	27
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:51:27	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2281	2294	 /a/.exec('a'	end	51	32
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:52:12	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2323	2336	 /a/.exec('a'	end	52	17
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:54:33	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2369	2382	/2/.exec('2'	end	54	38
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:55:39	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2410	2436	/a/).exec(<string>unknown	end	55	44
+tests/rules/unicorn/prefer-regexp-exec/cases.ts:58:6	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	2516	2530	;/a/.exec(text	end	58	11
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:2:27	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	41	70	/(?<letter>f)(oo)/.exec(text	end	2	32
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:7:9	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	204	217	 /2/.exec("2"	end	7	14
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:8:10	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	225	238	/2/.exec("2"	end	8	15
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:10:5	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	246	259	/2/.exec("2"	end	10	10
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:11:20	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	277	290	/2/.exec("2"	end	11	25
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:12:11	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	298	312	/2/).exec("2"	end	12	16
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:13:9	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	319	335	 /2/["exec"]("2"	end	13	16
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:26:77	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	817	833	/foo/.exec(text	end	26	82
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:36:16	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1316	1331	none.exec(text	end	36	21
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:36:34	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1334	1355	ignoreCase.exec(text	end	36	39
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:36:58	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1358	1375	sticky.exec(text	end	36	63
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:43:24	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1553	1570	regexp.exec(text	end	43	29
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:56:18	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1841	1861	/f(o+)/.exec(read()	end	56	23
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:56:41	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1864	1891	RegExp(regexp).exec(read()	end	56	46
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:58:6	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1904	1918	/f/.exec(text	end	58	11
+tests/rules/unicorn/prefer-regexp-exec/node-tests/cases.ts:58:20	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	1904	1932	/f/.exec(text.match(/f/)[0]	end	58	25
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:3:30	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	80	95	/a/.exec(other	end	3	35
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:8:31	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	198	215	/ñ 😀/.exec(text	end	8	36
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:12:16	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	282	296	/a/.exec(text	end	12	21
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:12:50	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	317	330	(/a/).exec('a'	end	12	55
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:12:68	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	333	353	(/foo/)["exec"]("foo"	end	12	75
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:13:28	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	382	396	(/b/).exec(text	end	13	33
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:14:13	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	411	425	/a/.exec(text	end	14	18
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:14:57	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	453	469	(/a/).exec(letter	end	14	62
+tests/rules/unicorn/prefer-regexp-exec/svelte/cases.svelte:15:29	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	502	516	/a/.exec(text	end	15	34
+tests/rules/unicorn/prefer-regexp-exec/vue/cases.vue:3:28	unicorn/prefer-regexp-exec	prefer-regexp-exec	Prefer `RegExp#exec()` over `String#match()`.	fix	69	84	/a/.exec(other	end	3	33

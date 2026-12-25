@@ -1,0 +1,49 @@
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:11:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:13:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:17:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:19:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:21:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:22:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:23:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:25:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:26:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:28:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:29:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:34:29	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:34:55	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:34:77	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:35:19	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:36:14	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:36:20	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:38:31	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:45:25	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:47:11	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:48:11	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:48:26	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:48:52	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:49:11	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:49:35	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:50:11	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:50:31	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:51:21	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:52:8	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:52:15	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:56:17	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:57:11	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:58:16	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:58:21	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/cases.ts:61:21	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:3:14	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:8:32	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:10:11	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:12:9	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:15:21	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:15:34	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:15:43	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:16:16	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:17:32	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:19:28	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/svelte/cases.svelte:20:25	unicorn/no-unreadable-object-destructuring	deep-object	Do not use object destructuring deeper than two levels.
+tests/rules/unicorn/no-unreadable-object-destructuring/vue/cases.vue:3:12	unicorn/no-unreadable-object-destructuring	nested-array	Do not use array destructuring inside object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/vue/cases.vue:9:9	unicorn/no-unreadable-object-destructuring	computed-key	Do not use computed keys in object destructuring.
+tests/rules/unicorn/no-unreadable-object-destructuring/vue/cases.vue:11:7	unicorn/no-unreadable-object-destructuring	property-assignment	Do not assign destructured values to object properties.

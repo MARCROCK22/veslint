@@ -359,10 +359,7 @@ fn un_enter_order(t &estree.EsTree) []int {
 // un_indent_string ports getIndentString: the white space right before the node on its line.
 fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
 	start := t.nodes[node].start
-	mut line_start := start
-	for line_start > 0 && c.src[line_start - 1] !in [`\n`, `\r`] {
-		line_start--
-	}
+	line_start := un_line_start(c.src, start)
 	mut before := c.src[line_start..start].runes()
 	if c.is_vue() && c.parser_line_start(start) != line_start {
 		// `lines[line - 1].slice(0, column)` of another line.
