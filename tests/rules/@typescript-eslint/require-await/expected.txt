@@ -39,6 +39,9 @@ tests/rules/@typescript-eslint/require-await/cases.ts:93:37	@typescript-eslint/r
 tests/rules/@typescript-eslint/require-await/cases.ts:94:25	@typescript-eslint/require-await	missingAwait	Async arrow function 'paren' has no 'await' expression.
 tests/rules/@typescript-eslint/require-await/cases.ts:95:19	@typescript-eslint/require-await	missingAwait	Async arrow function has no 'await' expression.
 tests/rules/@typescript-eslint/require-await/cases.ts:109:24	@typescript-eslint/require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/@typescript-eslint/require-await/cases.ts:113:29	@typescript-eslint/require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/@typescript-eslint/require-await/cases.ts:114:33	@typescript-eslint/require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/@typescript-eslint/require-await/cases.ts:115:31	@typescript-eslint/require-await	missingAwait	Async function 'named' has no 'await' expression.
 tests/rules/@typescript-eslint/require-await/checker-calls/cases.ts:6:3	@typescript-eslint/require-await	missingAwait	Async method 'then' has no 'await' expression.
 tests/rules/@typescript-eslint/require-await/checker-calls/cases.ts:34:30	@typescript-eslint/require-await	missingAwait	Async arrow function 'arrow' has no 'await' expression.
 tests/rules/@typescript-eslint/require-await/key-names/cases.ts:5:3	@typescript-eslint/require-await	missingAwait	Async method 'ab' has no 'await' expression.

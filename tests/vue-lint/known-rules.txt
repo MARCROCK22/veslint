@@ -2,12 +2,16 @@
 not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
 not compared	g02/src/unicorn_no-null.vue	crash	react-hooks/rules-of-hooks: Cannot read properties of undefined (reading 'reachable')
 not compared	g03/src/unicorn_no-useless-undefined.vue	crash	@typescript-eslint/no-deprecated: Cannot read properties of undefined (reading 'kind')
+not compared	g04/src/no-redeclare.vue	crash	import-x/no-namespace: Cannot read properties of undefined (reading 'references')
 not compared	g05/src/_typescript-eslint_no-extraneous-class.vue	crash	@stylistic/keyword-spacing: Cannot read properties of undefined (reading 'before')
+not compared	g05/src/no-undefined.vue	crash	@typescript-eslint/no-use-before-define: Cannot read properties of undefined (reading 'range')
 not compared	g05/src/unicorn_no-exports-in-scripts.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
 not compared	g07/src/_typescript-eslint_triple-slash-reference.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
+not compared	g07/src/no-eval.vue	crash	@typescript-eslint/no-use-before-define: Cannot read properties of undefined (reading 'range')
 not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
 not compared	g10/src/_stylistic_spaced-comment.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
 not compared	s0023/src/_typescript-eslint_ban-ts-comment.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
+not compared	s0060/src/capitalized-comments.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
 # Where a type is a union, TypeScript 7 writes its members in another order than TypeScript 6.
 only eslint	g00/src/_typescript-eslint_non-nullable-type-assertion-style.vue:63:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '"up" | "down"' is more narrow than the original type.	end	63	37
 only eslint	g01/src/unicorn_prefer-uint8array-hex.vue:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<any> | ArrayLike<any>`.	end	34	33
@@ -21,7 +25,7 @@ only eslint	g08/src/unicorn_prefer-type-literal-last.vue:21:38	@typescript-eslin
 only eslint	g14/src/unicorn_class-reference-in-static-methods.vue:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type 'typeof Foo | Foo | 1' is more narrow than the original type.	end	56	37
 only eslint	g14/src/unicorn_no-useless-boolean-cast.vue:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	36	19
 only eslint	g14/src/unicorn_no-useless-boolean-cast.vue:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	44	46
-only eslint	s0268/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	254	27
+only eslint	s0272/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	254	27
 only veslint	g00/src/_typescript-eslint_non-nullable-type-assertion-style.vue:63:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '"down" | "up"' is more narrow than the original type.	end	63	37
 only veslint	g01/src/unicorn_prefer-uint8array-hex.vue:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	34	33
 only veslint	g01/src/unicorn_prefer-uint8array-hex.vue:35:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	35	24
@@ -34,7 +38,7 @@ only veslint	g08/src/unicorn_prefer-type-literal-last.vue:21:38	@typescript-esli
 only veslint	g14/src/unicorn_class-reference-in-static-methods.vue:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '1 | Foo | typeof Foo' is more narrow than the original type.	end	56	37
 only veslint	g14/src/unicorn_no-useless-boolean-cast.vue:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	36	19
 only veslint	g14/src/unicorn_no-useless-boolean-cast.vue:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	44	46
-only veslint	s0268/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	254	27
+only veslint	s0272/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	254	27
 # On purpose: the parentheses of a statement that would start a declaration without them (fixes.known.txt of the rule).
 only eslint	g14/src/_stylistic_no-extra-parens.vue:183:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4134	4158	type satisfies unknown	end	183	2
 only eslint	g14/src/_stylistic_no-extra-parens.vue:185:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4179	4201	namespace as unknown	end	185	2
@@ -44,6 +48,13 @@ only eslint	g14/src/_stylistic_no-extra-parens.vue:188:1	@stylistic/no-extra-par
 # On purpose: a case moves with the cases that fall through to it (fixes.known.txt of the rule).
 only eslint	g01/src/perfectionist_sort-switch-case.vue:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n  case 'y':\n\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
 only veslint	g01/src/perfectionist_sort-switch-case.vue:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n\n  case 'y':\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
+# A name with several declarations that are an error together: TypeScript 6 and 7 take the type of another one (and give other errors).
+only eslint	g04/src/id-length.vue:15:43	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .x on a type that cannot be resolved.	end	15	44
+only eslint	g04/src/id-length.vue:29:30	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	29	43
+only eslint	g04/src/id-length.vue:31:96	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	31	109
+only eslint	g04/src/id-length.vue:42:19	@typescript-eslint/strict-void-return	nonVoidReturn	Value returned in a context where a void return is expected.	end	42	25
+only veslint	g04/src/id-length.vue:31:104	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	31	105
+only veslint	g04/src/id-length.vue:41:72	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	41	77
 # A fix that leaves half of a surrogate pair, which UTF-8 cannot have: veslint takes the whole pair.
 only eslint	g06/src/no-useless-escape.vue:19:19	regexp/no-useless-escape	unnecessary	Unnecessary escape character: \\�.	fix	430	432	�	end	19	20
 only eslint	g06/src/no-useless-escape.vue:19:19	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	430	432	�	end	19	21

@@ -63,6 +63,8 @@ tests/rules/@typescript-eslint/prefer-readonly/cases.ts:264:3	@typescript-eslint
 tests/rules/@typescript-eslint/prefer-readonly/cases.ts:287:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'commented' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/cases.ts:290:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'trailing' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/cases.ts:291:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'last' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/cases.ts:296:15	@typescript-eslint/prefer-readonly	preferReadonly	Member 'undefined: any' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/cases.ts:296:39	@typescript-eslint/prefer-readonly	preferReadonly	Member 'other: any' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/constructor-like/cases.ts:7:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'b' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:40:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'declared' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:41:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'uninitialized' is never reassigned; mark it as `readonly`.

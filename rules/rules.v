@@ -5306,7 +5306,7 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		stats.unmatched += c.too_deep + c.late_unmatched
 	}
 	if svelte_file {
-		findings = c.svelte_move_findings(c.svelte_drop_wrapper_function_findings(root, findings))
+		findings = c.svelte_move_findings(findings)
 	}
 	findings = sort_rule_findings(findings, config.places, inline.added)
 	findings = apply_disable_directives(c.src, findings, inline, config)

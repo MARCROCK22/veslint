@@ -226,3 +226,10 @@ tests/rules/@stylistic/space-before-function-paren/never/cases.ts:85:24	@stylist
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:87:96	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:88:70	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.
 tests/rules/@stylistic/space-before-function-paren/never/cases.ts:89:42	@stylistic/space-before-function-paren	unexpectedSpace	Unexpected space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:3:20	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:26	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:55	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:81	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:7:95	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:8:59	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.
+tests/rules/@stylistic/space-before-function-paren/svelte/cases.svelte:9:45	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.

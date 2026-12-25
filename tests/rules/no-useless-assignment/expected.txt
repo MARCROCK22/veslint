@@ -5,6 +5,9 @@ tests/rules/no-useless-assignment/cases.ts:17:9	no-useless-assignment	unnecessar
 tests/rules/no-useless-assignment/cases.ts:20:7	no-useless-assignment	unnecessaryAssignment	The value assigned to 'result' is not used in subsequent statements.
 tests/rules/no-useless-assignment/cases.ts:31:3	no-useless-assignment	unnecessaryAssignment	The value assigned to 'count' is not used in subsequent statements.
 tests/rules/no-useless-assignment/cases.ts:67:1	no-useless-assignment	unnecessaryAssignment	The value assigned to 'moduleValue' is not used in subsequent statements.
+tests/rules/no-useless-assignment/svelte-reexport/cases.svelte:4:9	no-useless-assignment	unnecessaryAssignment	The value assigned to 'again' is not used in subsequent statements.
+tests/rules/no-useless-assignment/svelte-reexport/cases.svelte:5:7	no-useless-assignment	unnecessaryAssignment	The value assigned to 'own' is not used in subsequent statements.
+tests/rules/no-useless-assignment/svelte-reexport/cases.svelte:6:3	no-useless-assignment	unnecessaryAssignment	The value assigned to 'own' is not used in subsequent statements.
 tests/rules/no-useless-assignment/svelte/cases.svelte:3:32	no-useless-assignment	unnecessaryAssignment	The value assigned to 'inner' is not used in subsequent statements.
 tests/rules/no-useless-assignment/svelte/cases.svelte:3:77	no-useless-assignment	unnecessaryAssignment	The value assigned to 'inner' is not used in subsequent statements.
 tests/rules/no-useless-assignment/svelte/cases.svelte:4:5	no-useless-assignment	unnecessaryAssignment	The value assigned to 'count' is not used in subsequent statements.

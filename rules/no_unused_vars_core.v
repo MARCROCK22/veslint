@@ -146,7 +146,7 @@ fn (mut c Checker) cenuv_finding(x &CenuvCtx, v int) !Finding {
 				// So is a type parameter of the `generics` attribute, a type alias in the lint code.
 				fix_in_file = c.is_svelte() && (ceu_parent(x.t, id) in x.t.wrapper_functions
 					|| (node_kind(parent) == 'type_alias_declaration'
-					&& c.svelte_wrapper_statement(parent)))
+						&& c.svelte_wrapper_statement(parent)))
 			}
 			// A variable written elsewhere would leave those writes behind.
 			mut declared_once := true

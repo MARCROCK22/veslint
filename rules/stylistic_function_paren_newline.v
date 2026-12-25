@@ -68,7 +68,8 @@ fn (mut c Checker) lint_stylistic_function_paren_newline(root C.vt_node, abs_pat
 		node := step.node
 		typ := t.typ(node)
 		if typ !in [.arrow_function_expression, .call_expression, .function_declaration,
-			.function_expression, .import_expression, .new_expression] {
+			.function_expression, .import_expression, .new_expression]
+			|| node in t.wrapper_functions {
 			continue
 		}
 		stats.checked++

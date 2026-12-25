@@ -70,7 +70,10 @@ fn (mut c Checker) unused_marked(root C.vt_node, tree &ScopeTree) map[int]bool {
 				// The `this` parameter, and a parameter property.
 				is_property := has_child_kind(node, 'accessibility_modifier')
 					|| has_child_kind(node, 'readonly') || has_child_kind(node, 'override_modifier')
-				if node_kind(pattern) == 'this' || (is_property && node_kind(pattern) in ['identifier', 'undefined']) {
+				if node_kind(pattern) == 'this' || (is_property && node_kind(pattern) in [
+					'identifier',
+					'undefined',
+				]) {
 					unused_mark(c.nc_name(pattern), pattern, tree, mut marked)
 				}
 			}

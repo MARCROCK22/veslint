@@ -71,6 +71,10 @@ def write_project(d, svelte_types):
     os.symlink(svelte_types, os.path.join(d, "node_modules"))
 
 
+# After it, TypeScript 6 overflows its stack ("Maximum call stack size exceeded") in every file ESLint
+# lints in the same process: the project service keeps it open. Its rule's own fixtures compare it.
+OVERFLOWS = {"no-duplicate-imports"}
+
 SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S | re.I)
 # An import or export declaration at the start of a line (not a dynamic `import(…)`).
 MODULE = re.compile(r"^\s*(export\b|import\b(?!\s*[(.]))", re.M)
@@ -85,11 +89,6 @@ def is_global_script(code):
 
 def safe(name):
     return re.sub(r"[^A-Za-z0-9_.-]", "_", name)
-
-
-# TypeScript 6 overflows its stack ("Maximum call stack size exceeded") when it makes the program with
-# the virtual code of these, and then for each file of their project that comes after them.
-OVERFLOWS = {"no-implicit-globals"}
 
 
 def rule_cases():

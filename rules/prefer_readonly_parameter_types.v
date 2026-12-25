@@ -54,6 +54,10 @@ fn (mut c Checker) lint_prefer_readonly_parameter_types(root C.vt_node, abs_path
 	mut parameters := []PrptParameter{}
 	mut spans := []Span{}
 	for function in c.nodes_of_kinds(root, prpt_function_kinds, []string{}) {
+		if c.svelte_wrapper_statement(function) {
+			// For ESLint the parameters of an {#each}, a {#snippet}… are of no function.
+			continue
+		}
 		for parameter in prpt_parameters(function, options) {
 			parameters << parameter
 			// A parameter that is only its name has the range of that name, whose type is the

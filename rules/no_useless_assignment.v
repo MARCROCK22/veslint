@@ -225,6 +225,10 @@ fn nuas_is_exported(scopes &ScopeTree, v ScopeVariable) bool {
 		}
 	}
 	for r in v.references {
+		if scopes.references[r].virtual {
+			// svelte-eslint-parser's reference to a prop, whose parent is the program.
+			continue
+		}
 		if parent := node_parent(scopes.references[r].identifier) {
 			if node_kind(parent) == 'export_specifier' {
 				return true

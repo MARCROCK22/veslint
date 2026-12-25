@@ -64,6 +64,9 @@ fn (mut c Checker) lint_stylistic_space_before_function_paren(root C.vt_node, ab
 		match t.typ(node) {
 			.arrow_function_expression, .function_declaration, .function_expression,
 			.ts_empty_body_function_expression, .ts_declare_function {
+				if node in t.wrapper_functions {
+					continue
+				}
 				stats.checked++
 				c.ssbfp_check_function(t, tokens, node, options, mut findings)
 			}

@@ -6,3 +6,11 @@ tests/rules/no-sequences/cases.ts:11:10	no-sequences	unexpectedCommaExpression	U
 tests/rules/no-sequences/cases.ts:12:19	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	12	20
 tests/rules/no-sequences/no-parens/cases.ts:5:13	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	5	14
 tests/rules/no-sequences/no-parens/cases.ts:6:7	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	6	8
+tests/rules/no-sequences/svelte/cases.svelte:5:3	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	5	4
+tests/rules/no-sequences/svelte/cases.svelte:5:28	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	5	29
+tests/rules/no-sequences/svelte/cases.svelte:5:37	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	5	38
+tests/rules/no-sequences/svelte/cases.svelte:6:12	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	6	13
+tests/rules/no-sequences/svelte/cases.svelte:6:49	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	6	50
+tests/rules/no-sequences/svelte/cases.svelte:6:90	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	6	91
+tests/rules/no-sequences/svelte/cases.svelte:7:7	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	7	8
+tests/rules/no-sequences/svelte/cases.svelte:9:8	no-sequences	unexpectedCommaExpression	Unexpected use of comma operator.	end	9	9

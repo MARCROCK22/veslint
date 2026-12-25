@@ -880,6 +880,9 @@ tests/rules/no-unused-vars/cases.ts:245:37	no-unused-vars	unusedVar	'resource2' 
 tests/rules/no-unused-vars/cases.ts:246:5	no-unused-vars	unusedVar	'ascaped' is assigned a value but never used.
 tests/rules/no-unused-vars/cases.ts:246:27	no-unused-vars	unusedVar	'ñandú' is assigned a value but never used.
 tests/rules/no-unused-vars/cases.ts:246:38	no-unused-vars	unusedVar	'日本' is assigned a value but never used.
+tests/rules/no-unused-vars/cases.ts:248:51	no-unused-vars	unusedVar	'undefined' is defined but never used.
+tests/rules/no-unused-vars/cases.ts:248:76	no-unused-vars	unusedVar	'other' is defined but never used.
+tests/rules/no-unused-vars/cases.ts:249:43	no-unused-vars	unusedVar	'undefined' is defined but never used.
 tests/rules/no-unused-vars/caught-errors-none/cases.ts:1:11	no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.
 tests/rules/no-unused-vars/caught-errors-none/cases.ts:1:27	no-unused-vars	unusedVar	'usedGlobal' is defined but never used.
 tests/rules/no-unused-vars/caught-errors-none/cases.ts:5:8	no-unused-vars	unusedVar	'UnusedDefault' is defined but never used.
@@ -2715,6 +2718,10 @@ tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:1:9	no-unused-vars	unu
 tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:3:19	no-unused-vars	unusedVar	'middle' is assigned a value but never used.
 tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:4:31	no-unused-vars	unusedVar	'deep' is assigned a value but never used.
 tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:5:11	no-unused-vars	unusedVar	'last' is assigned a value but never used.
+tests/rules/no-unused-vars/svelte-generics/cases.svelte:1:36	no-unused-vars	unusedVar	'Second' is defined but never used.
+tests/rules/no-unused-vars/svelte-generics/cases.svelte:1:70	no-unused-vars	unusedVar	'Third' is defined but never used.
+tests/rules/no-unused-vars/svelte-generics/cases.svelte:1:91	no-unused-vars	unusedVar	'Fourth' is defined but never used.
+tests/rules/no-unused-vars/svelte-generics/cases.svelte:1:111	no-unused-vars	unusedVar	'Last' is defined but never used.
 tests/rules/no-unused-vars/svelte/cases.svelte:2:12	no-unused-vars	unusedVar	'moduleUnused' is defined but never used.
 tests/rules/no-unused-vars/svelte/cases.svelte:3:9	no-unused-vars	unusedVar	'inModule' is assigned a value but never used.
 tests/rules/no-unused-vars/svelte/cases.svelte:9:10	no-unused-vars	unusedVar	'Unused' is defined but never used.
