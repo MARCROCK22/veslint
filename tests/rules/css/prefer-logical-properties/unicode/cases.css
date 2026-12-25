@@ -1,0 +1,8 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there. */
+a { MARGİN-left: 1px; }
+b { MARGIN-LEFT: 1px; }
+c { text-align: rİght; }
+d { text-align: RIGHT; }
+e { width: 10Vİ; }
+f { width: 10VW; }
+g { heİght: 1px; }

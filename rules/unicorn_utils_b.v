@@ -3332,7 +3332,7 @@ fn unb_jsdoc_tag(text []rune, start int, end int) ?UnbJsdocTagStart {
 		// Backtracking cannot help: the name stops before `-` or `!` only to be followed by them.
 		return none
 	}
-	mut name := text[tag_start + 1..j].string().to_lower()
+	mut name := jsregexp.lower_case(text[tag_start + 1..j].string())
 	if name.ends_with('!') {
 		name = name[..name.len - 1]
 	}

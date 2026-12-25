@@ -979,7 +979,7 @@ fn (c &Checker) un_call_tokens(t &estree.EsTree, tokens &SourceTokens, node int)
 // un_node_matches_name_or_path ports isNodeMatchesNameOrPath: `a.b.c` matches that member chain
 // (and `this`, `super` and `new.target` as its first name).
 fn un_node_matches_name_or_path(t &estree.EsTree, from int, name_or_path string) bool {
-	parts := name_or_path.trim_space().split('.')
+	parts := js_trim(name_or_path).split('.')
 	mut node := from
 	for index := parts.len - 1; index >= 0; index-- {
 		name := parts[index]

@@ -1,6 +1,7 @@
 module rules
 
 import css { Node }
+import jsregexp
 
 // Port of the `no-invalid-named-grid-areas` rule of @eslint/css 2.0.1.
 
@@ -14,7 +15,7 @@ fn (mut f CssFile) no_invalid_named_grid_areas() {
 	for i, step in f.steps {
 		node := step.node
 		if step.leaves || node.kind != .declaration || !css_is(node.first, .value)
-			|| node.name.to_lower() !in ['grid-template-areas', 'grid-template', 'grid'] {
+			|| jsregexp.lower_case(node.name) !in ['grid-template-areas', 'grid-template', 'grid'] {
 			continue
 		}
 		strings := node.first.children.filter(it.kind == .string_)

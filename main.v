@@ -1,6 +1,7 @@
 module main
 
 import gcheap
+import jsregexp
 import json2
 import offsets
 import os
@@ -1504,28 +1505,11 @@ fn note_line(path string, note string) string {
 }
 
 // tsv_field escapes a field of an output line: the message may carry source text (`[a,⏎ b]` in
-// no-unsafe-member-access), and a newline or a tab would break the format.
+// no-unsafe-member-access), and a newline or a tab would break the format. A surrogate without its pair
+// (rules keep the half of a character of a regular expression) is U+FFFD, what Node writes for it.
 fn tsv_field(s string) string {
-	return replace_lone_surrogates(s).replace_each(['\\', '\\\\', '\n', '\\n', '\r', '\\r', '\t',
+	return jsregexp.well_formed(s).replace_each(['\\', '\\\\', '\n', '\\n', '\r', '\\r', '\t',
 		'\\t'])
-}
-
-// replace_lone_surrogates writes each surrogate without its pair (three bytes, as rules keep the half
-// of a character of a regular expression) as U+FFFD, which is what Node writes for it as UTF-8.
-fn replace_lone_surrogates(s string) string {
-	if s.index_u8(0xed) < 0 {
-		return s
-	}
-	mut out := []u8{cap: s.len}
-	for i := 0; i < s.len; i++ {
-		if s[i] == 0xed && i + 2 < s.len && s[i + 1] >= 0xa0 {
-			out << [u8(0xef), 0xbf, 0xbd]
-			i += 2
-			continue
-		}
-		out << s[i]
-	}
-	return out.bytestr()
 }
 
 // check_invariant checks that, at each position, tsgo resolved a symbol with the same name as the

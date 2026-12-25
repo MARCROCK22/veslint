@@ -9,3 +9,4 @@ tests/rules/css/no-duplicate-imports/cases.css:11:45	css/no-duplicate-imports	du
 tests/rules/css/no-duplicate-imports/cases.css:14:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'd.css'.	fix	326	356		end	14	30
 tests/rules/css/no-duplicate-imports/cases.css:15:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.	fix	356	375		end	15	19
 tests/rules/css/no-duplicate-imports/cases.css:16:28	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'é.css'.	fix	402	419		end	16	44
+tests/rules/css/no-duplicate-imports/unicode/cases.css:4:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.	fix	151	173		end	4	22

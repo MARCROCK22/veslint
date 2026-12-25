@@ -100,7 +100,7 @@ fn (mut c Checker) lint_switch_exhaustiveness_check(root C.vt_node, abs_path str
 						return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}`: ${err.msg()}')
 					}
 				} else {
-					value.to_lower() == 'no default'
+					value.to_lower_ascii() == 'no default'
 				}
 				if is_default {
 					default_case = position_of(comment)

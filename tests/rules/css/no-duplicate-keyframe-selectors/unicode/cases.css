@@ -1,0 +1,6 @@
+/* `/^(-(o|moz|webkit)-)?keyframes$/i` has no `u`: U+212A is no k. */
+@Keyframes a { from { left: 0; } from { left: 1px; } }
+@KEYFRAMES b { from { left: 0; } FROM { left: 1px; } 0% { top: 0; } 0% { top: 1px; } }
+@-webKit-keyframes c { to { left: 0; } to { left: 1px; } }
+@-WEBKIT-keyframes d { to { left: 0; } TO { left: 1px; } }
+@keyframes e { fröm { left: 0; } FRÖM { left: 1px; } }

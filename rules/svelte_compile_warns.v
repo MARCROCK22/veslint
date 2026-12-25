@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import svelte
 import svelte_compiler
 
@@ -254,7 +255,7 @@ fn (mut c Checker) svc_compute() SvcResult {
 			continue
 		}
 		lang := c.sv_lang_value(child) or { continue }
-		if lang.to_lower() == 'css' {
+		if jsregexp.lower_case(lang) == 'css' {
 			continue
 		}
 		strip_styles << child

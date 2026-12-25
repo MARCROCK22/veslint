@@ -1,0 +1,11 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+@İmport url("a.css");
+@Keyframes a { from { left: 0; } }
+@KEYFRAMES { from { left: 0; } }
+@medİa print { a { top: 0; } }
+@property --a { syntax: "*"; İnherits: false; }
+@property --b { syntax: "*"; inherits: false; İnitial-value: 1; }
+@counter-style x { sysıtem: cyclic; symbols: a; }
+@counter-style y { K: 1; system: cyclic; symbols: a; }
+@font-face { font-family: x; ſrc: url(a); }
+@supports (dİsplay: grid) { a { top: 0; } }

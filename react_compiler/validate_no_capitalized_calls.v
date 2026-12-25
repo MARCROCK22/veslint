@@ -1,5 +1,7 @@
 module react_compiler
 
+import jsregexp
+
 // Port of ValidateNoCapitalizedCalls.ts, for the rule `capitalized-calls`.
 
 fn validate_no_capitalized_calls(func &HIRFunction) ! {
@@ -12,7 +14,7 @@ fn validate_no_capitalized_calls(func &HIRFunction) ! {
 			match value.kind {
 				.load_global {
 					name := value.binding.name
-					if is_capitalized(name) && name.to_upper() != name
+					if is_capitalized(name) && jsregexp.upper_case(name) != name
 						&& name !in env.shapes.globals
 						&& name !in env.config.capitalized_calls_allowed {
 						globals[instr.lvalue.identifier.id] = name

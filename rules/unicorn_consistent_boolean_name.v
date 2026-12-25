@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import time
 import tsgo { SignatureResponse, TypeResponse }
 
@@ -142,7 +143,7 @@ fn uncbn_has_react_reference_suffix(name string) bool {
 fn uncbn_prefix(full string, prefixes []string) string {
 	name := uncbn_strip_underscores(full)
 	for prefix in prefixes {
-		if name.starts_with(prefix.to_upper() + '_') {
+		if name.starts_with(jsregexp.upper_case(prefix) + '_') {
 			return prefix
 		}
 		if name.len > prefix.len && name.starts_with(prefix) {
@@ -160,7 +161,7 @@ fn uncbn_replacement(name string, prefix string) string {
 	rest := uncbn_strip_underscores(name)
 	underscores := name[..name.len - rest.len]
 	return if unnames_is_upper_case(rest) {
-		'${underscores}${prefix.to_upper()}_${rest}'
+		'${underscores}${jsregexp.upper_case(prefix)}_${rest}'
 	} else {
 		underscores + prefix + unnames_upper_first(rest)
 	}

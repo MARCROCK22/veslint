@@ -272,7 +272,7 @@ fn (mut c Checker) os_property(root C.vt_node, o OsOptions, property C.vt_node, 
 		for comment in comments {
 			text := c.src[comment.start..comment.end]
 			if comment.kind == .block_comment && text.len >= 4
-				&& text[2..text.len - 2].trim_left(' \t\n\r\v\f').starts_with('*')
+				&& js_trim_start(text[2..text.len - 2]).starts_with('*')
 				&& text.contains('@type') {
 				return
 			}

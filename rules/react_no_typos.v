@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `react/no-typos` rule of eslint-plugin-react 7.37.5: the names of the static properties,
@@ -128,7 +129,7 @@ fn (mut s RntyState) check_property(value int, key int, is_class bool) {
 		s.check_prop_object(value)
 	}
 	for property in rnty_static_properties {
-		if name != property && name.to_lower() == property.to_lower() {
+		if name != property && jsregexp.lower_case(name) == jsregexp.lower_case(property) {
 			s.report(key, if is_class { 'typoStaticClassProp' } else { 'typoPropDeclaration' }, {})
 		}
 	}
@@ -152,7 +153,7 @@ fn (mut s RntyState) check_method(node int) {
 		return
 	}
 	for method in rea_static_methods {
-		if !(t.flag(node, .static_) or { false }) && name.to_lower() == method.to_lower() {
+		if !(t.flag(node, .static_) or { false }) && jsregexp.lower_case(name) == jsregexp.lower_case(method) {
 			s.report(node, 'staticLifecycleMethod', {
 				'method': name
 			})
@@ -160,7 +161,7 @@ fn (mut s RntyState) check_method(node int) {
 	}
 	for methods in [rea_instance_methods, rea_static_methods] {
 		for method in methods {
-			if name != method && name.to_lower() == method.to_lower() {
+			if name != method && jsregexp.lower_case(name) == jsregexp.lower_case(method) {
 				s.report(node, 'typoLifecycleMethod', {
 					'actual':   name
 					'expected': method
@@ -225,8 +226,8 @@ fn (mut c Checker) lint_react_no_typos(root C.vt_node, abs_path string, mut stat
 			}
 			.member_expression {
 				property := rh_child(t, node, .property)
-				name := rh_name(t, property).to_lower()
-				if !rnty_static_properties.any(it.to_lower() == name) {
+				name := jsregexp.lower_case(rh_name(t, property))
+				if !rnty_static_properties.any(jsregexp.lower_case(it) == name) {
 					continue
 				}
 				stats.checked++

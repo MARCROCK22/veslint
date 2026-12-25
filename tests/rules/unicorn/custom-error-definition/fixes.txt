@@ -31,3 +31,12 @@ tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:16:14	unicor
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:19:3	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.	end	19	32
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:25:15	unicorn/custom-error-definition	error	The `name` property should be set to `WrongError`.	end	25	27
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:30:2	unicorn/custom-error-definition	invalidOptionsParameter	Error constructors should use a non-rest parameter named `options`.	end	30	13
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:2:14	unicorn/custom-error-definition	error	Invalid class name, use `ÑandúError`.	end	2	24
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:8:14	unicorn/custom-error-definition	error	Invalid class name, use `SSError`.	end	8	20
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:14:8	unicorn/custom-error-definition	error	The `name` property should be set to `Érror`.	fix	326	326	\n  name = 'Érror';\n	end	14	36
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:14:14	unicorn/custom-error-definition	error	Invalid class name, use `ÉrrorError`.	end	14	19
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:15:8	unicorn/custom-error-definition	error	The `name` property should be set to `ŉError`.	fix	363	363	\n  name = 'ŉError';\n	end	15	37
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:15:14	unicorn/custom-error-definition	error	Invalid class name, use `ʼNError`.	end	15	20
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:16:8	unicorn/custom-error-definition	error	The `name` property should be set to `ǆErrör`.	fix	400	400	\n  name = 'ǆErrör';\n	end	16	37
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:16:14	unicorn/custom-error-definition	error	Invalid class name, use `ǄErrörError`.	end	16	20
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:17:8	unicorn/custom-error-definition	error	The `name` property should be set to `𝓐Error`.	fix	438	438	\n  name = '𝓐Error';\n	end	17	38

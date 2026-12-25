@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import math
 import refa
 import regexp_ast
@@ -184,7 +185,7 @@ fn (mut s RxsaSorter) sorted_words(alternatives []int) []int {
 		prefixes[alternative] = s.a.longest_prefix(alternative, .ltr, rxsa_prefix)
 		texts[alternative] = s.a.ast.raw16(alternative)
 		if s.a.flags.ignore_case {
-			upper[alternative] = rxsa_upper(texts[alternative])
+			upper[alternative] = jsregexp.js_to_upper(texts[alternative])
 		}
 	}
 	smallest := s.smallest.clone()
@@ -228,10 +229,6 @@ fn rxsa_sort(items []int, compare fn (a int, b int) int) []int {
 		}
 	}
 	return out
-}
-
-fn rxsa_upper(text []u16) []u16 {
-	return regexpp.wtf8_to_utf16(regexpp.utf16_to_wtf8(text).runes().map(it.to_upper()).string())
 }
 
 fn rxsa_compare_units(a []u16, b []u16) int {

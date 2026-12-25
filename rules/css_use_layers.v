@@ -26,7 +26,7 @@ fn (mut f CssFile) use_layers() ! {
 	mut depth := 0
 	for i, step in f.steps {
 		node := step.node
-		if node.kind == .atrule && node.name.to_lower() == 'layer' {
+		if node.kind == .atrule && node.name.to_lower_ascii() == 'layer' {
 			if step.leaves {
 				depth--
 				continue
@@ -41,7 +41,7 @@ fn (mut f CssFile) use_layers() ! {
 		if step.leaves {
 			continue
 		}
-		if node.kind == .atrule && node.name.to_lower() == 'import' {
+		if node.kind == .atrule && node.name.to_lower_ascii() == 'import' {
 			f.at(i, '11Atrule[name=/^import$/i]')
 			layer := unsafe { css_ul_import_layer(node) }
 			if layer == unsafe { nil } {
@@ -81,7 +81,7 @@ fn (mut f CssFile) use_layers() ! {
 fn css_ul_import_layer(node &Node) &Node {
 	if node.first != unsafe { nil } && node.first.children.len > 1 {
 		second := node.first.children[1]
-		if second.kind in [.identifier, .function] && second.name.to_lower() == 'layer' {
+		if second.kind in [.identifier, .function] && jsregexp.lower_case(second.name) == 'layer' {
 			return second
 		}
 	}

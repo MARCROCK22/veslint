@@ -77,7 +77,7 @@ fn (mut c Checker) snbvci_type(root C.vt_node, abs_path string, tag int) ?string
 	doc := c.svelte.doc
 	for a in doc.nodes[tag].attributes {
 		an := doc.nodes[a]
-		if an.typ != .attribute || c.sv_attribute_name(a).to_lower() != 'type' {
+		if an.typ != .attribute || jsregexp.lower_case(c.sv_attribute_name(a)) != 'type' {
 			continue
 		}
 		if an.values.len != 1 {

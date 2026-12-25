@@ -1,5 +1,6 @@
 module svelte_compiler
 
+import jsregexp
 import math
 
 // fuzzymatch is phases/1-parse/utils/fuzzymatch.js (a FuzzySet of 2- and 3-grams): the name of
@@ -36,7 +37,7 @@ fn new_fuzzy_set(arr []string) FuzzySet {
 }
 
 fn (mut s FuzzySet) add(value string) {
-	if value.to_lower() in s.exact_set {
+	if jsregexp.lower_case(value) in s.exact_set {
 		return
 	}
 	for gram_size in 2 .. 4 {
@@ -45,7 +46,7 @@ fn (mut s FuzzySet) add(value string) {
 }
 
 fn (mut s FuzzySet) add_size(value string, gram_size int) {
-	normalized := value.to_lower()
+	normalized := jsregexp.lower_case(value)
 	mut items := s.items[gram_size] or { []FuzzyItem{} }
 	index := items.len
 	grams, counts := gram_counter(normalized, gram_size)
@@ -68,7 +69,7 @@ fn (mut s FuzzySet) add_size(value string, gram_size int) {
 }
 
 fn (s &FuzzySet) get(value string) ?(f64, string) {
-	normalized := value.to_lower()
+	normalized := jsregexp.lower_case(value)
 	if result := s.exact_set[normalized] {
 		if result != '' {
 			return 1.0, result
@@ -89,7 +90,7 @@ struct FuzzyResult {
 }
 
 fn (s &FuzzySet) get_size(value string, gram_size int) []FuzzyResult {
-	normalized := value.to_lower()
+	normalized := jsregexp.lower_case(value)
 	mut matches := map[int]int{}
 	grams, counts := gram_counter(normalized, gram_size)
 	items := s.items[gram_size] or { []FuzzyItem{} }
@@ -157,9 +158,9 @@ fn gram_counter(value string, gram_size int) ([]string, []int) {
 	mut grams := []string{}
 	mut counts := []int{}
 	mut index := map[string]int{}
-	units := simplified.runes()
+	units := jsregexp.units_of_string(simplified)
 	for i := 0; i < units.len - gram_size + 1; i++ {
-		g := units[i..i + gram_size].string()
+		g := jsregexp.string_of_units(units[i..i + gram_size])
 		if k := index[g] {
 			counts[k]++
 		} else {
@@ -229,13 +230,13 @@ fn remove_first_non_word(s string) string {
 }
 
 fn fuzzy_distance(a string, b string) f64 {
-	ua := a.runes()
-	ub := b.runes()
+	ua := jsregexp.units_of_string(a)
+	ub := jsregexp.units_of_string(b)
 	d := levenshtein(ua, ub)
 	return 1.0 - f64(d) / f64(math.max(ua.len, ub.len))
 }
 
-fn levenshtein(s1 []rune, s2 []rune) int {
+fn levenshtein(s1 []u16, s2 []u16) int {
 	mut current := []int{len: s1.len + 1}
 	mut prev := 0
 	for i in 0 .. s2.len + 1 {

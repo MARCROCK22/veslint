@@ -540,10 +540,10 @@ fn (mut p CssParser) read_value() !string {
 			in_url = false
 		} else if quote == 0 && (c == `"` || c == `'`) {
 			quote = c
-		} else if c == `(` && value.len >= 3 && value[value.len - 3..].bytestr().to_lower() == 'url' {
+		} else if c == `(` && value.len >= 3 && value[value.len - 3..].bytestr().to_lower_ascii() == 'url' {
 			in_url = true
 		} else if (c == `;` || c == `{` || c == `}`) && !in_url && quote == 0 {
-			return value.bytestr().trim_space()
+			return svelte.js_trim(value.bytestr())
 		} else if c == `/` && !in_url && quote == 0 && p.index + 1 < s.len && s[p.index + 1] == `*` {
 			p.read_comment()!
 			continue
@@ -576,7 +576,7 @@ fn (mut p CssParser) read_attribute_value() !string {
 			if quote != 0 {
 				p.eat(quote.ascii_str(), true)!
 			}
-			return value.bytestr().trim_space()
+			return svelte.js_trim(value.bytestr())
 		} else {
 			value << c
 		}

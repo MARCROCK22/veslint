@@ -436,11 +436,21 @@ fn (mut c Checker) nith_has_jsdoc_this_tag(root C.vt_node, f C.vt_node) bool {
 // nith_has_this_tag ports /^[\s*]*@this/mu: a line that starts with `@this` after white space and
 // asterisks.
 fn nith_has_this_tag(value string) bool {
-	for line in value.split_any('\n\r  ') {
-		trimmed := line.trim_left(' \t\v\f* ﻿')
-		if trimmed.starts_with('@this') {
-			return true
+	mut from := 0
+	for {
+		at := value.index_after('@this', from) or { return false }
+		mut start := at
+		for {
+			r, len := uncomments_char_before(value, start)
+			if len == 0 || uncomments_is_line_ending(r) {
+				return true
+			}
+			if r != `*` && !is_js_space(r) {
+				break
+			}
+			start -= len
 		}
+		from = at + 1
 	}
 	return false
 }

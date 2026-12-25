@@ -621,7 +621,7 @@ fn (mut c Checker) svnnwr_has_rel_external(ctx &SvnnwrContext, start_tag int) bo
 				}
 			}
 		}
-		return value.split_any(' \t\n\r\f\v ﻿').contains('external')
+		return vue_split_whitespace(value).contains('external')
 	}
 	return false
 }

@@ -2,6 +2,7 @@ module rules
 
 import css { Kind }
 import json2
+import jsregexp
 
 // Port of the `selector-complexity` rule of @eslint/css 2.0.1.
 
@@ -33,9 +34,9 @@ fn (mut f CssFile) selector_complexity() {
 		'maxCombinators',
 		'maxCompounds',
 	].map(css_sc_limit(options, it) or { max_i64 })
-	pseudo_classes := css_list_option(options, 'disallowPseudoClasses').map(it.to_lower())
+	pseudo_classes := css_list_option(options, 'disallowPseudoClasses').map(jsregexp.lower_case(it))
 	combinators := css_list_option(options, 'disallowCombinators')
-	pseudo_elements := css_list_option(options, 'disallowPseudoElements').map(it.to_lower())
+	pseudo_elements := css_list_option(options, 'disallowPseudoElements').map(jsregexp.lower_case(it))
 	attributes := css_list_option(options, 'disallowAttributes')
 	matchers := css_list_option(options, 'disallowAttributeMatchers')
 	for i, step in f.steps {
@@ -64,7 +65,7 @@ fn (mut f CssFile) selector_complexity() {
 			}
 		}
 		for child in node.children {
-			if child.kind == .pseudo_class_selector && child.name.to_lower() in pseudo_classes {
+			if child.kind == .pseudo_class_selector && jsregexp.lower_case(child.name) in pseudo_classes {
 				f.sc_disallowed(child.name, 'pseudo-class', child.start, child.end)
 			}
 		}
@@ -80,7 +81,7 @@ fn (mut f CssFile) selector_complexity() {
 			}
 		}
 		for child in node.children {
-			if child.kind == .pseudo_element_selector && child.name.to_lower() in pseudo_elements {
+			if child.kind == .pseudo_element_selector && jsregexp.lower_case(child.name) in pseudo_elements {
 				f.sc_disallowed(child.name, 'pseudo-element', child.start, child.end)
 			}
 		}

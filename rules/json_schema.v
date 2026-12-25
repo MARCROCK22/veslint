@@ -532,7 +532,7 @@ fn schema_true(s map[string]json2.Any, key string) bool {
 // code points, ucs2length), pattern (lib/dot/pattern.jst: `new RegExp(pattern)`, without flags) and
 // format (lib/dot/format.jst).
 fn (mut v SchemaValidator) string_rules(s map[string]json2.Any, data json2.Any) bool {
-	length := f64(data.str().runes().len)
+	length := f64(jsregexp.utf16_code_points(utf16_units(data.str())).len)
 	if limit := schema_number(s, 'maxLength') {
 		if length > limit {
 			v.add('maxLength', 'should NOT be longer than ${js_number_to_string(limit)} characters',

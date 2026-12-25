@@ -340,7 +340,7 @@ fn (ctx &PfContext) pfsw_block_separator_fixes(cases []PfSortingNode, sorted []P
 			return []Fix{}
 		}
 		separator := ctx.src[ends[i]..starts[i + 1]]
-		if separator.trim_space() != '' {
+		if js_trim(separator) != '' {
 			return []Fix{}
 		}
 		separators << separator

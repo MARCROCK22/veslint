@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The parsers of each node: lib/syntax/node, scope, atrule, pseudo and function of css-tree.
 
 // Grammar is a recognizer of sequences: what a node can be, and what a space between two does.
@@ -723,7 +725,7 @@ fn (mut p Parser) pseudo_selector(element bool) !&Node {
 		node.name = p.consume_function_name()!
 		node.has_children = true
 		if p.lookup_non_ws_type(0) != .right_paren {
-			node.children = p.pseudo_arguments(node.name.to_lower())!
+			node.children = p.pseudo_arguments(jsregexp.lower_case(node.name))!
 		}
 		p.eat(.right_paren)!
 	} else {
@@ -842,7 +844,7 @@ fn (mut p Parser) media_query() !&Node {
 	p.skip_sc()
 	if p.typ == .ident && p.lookup_type_non_sc(1) != .left_paren {
 		ident := p.consume(.ident)!
-		lowered := ident.to_lower()
+		lowered := jsregexp.lower_case(ident)
 		if lowered == 'not' || lowered == 'only' {
 			p.skip_sc()
 			node.name = lowered
@@ -1155,7 +1157,7 @@ fn (mut p Parser) ratio() !&Node {
 fn (mut p Parser) feature_function(kind string) !Maybe {
 	start := p.start
 	name := p.consume_function_name()!
-	lowered := name.to_lower()
+	lowered := jsregexp.lower_case(name)
 	known := match kind {
 		'supports' {
 			lowered in ['selector', 'font-tech', 'font-format', 'at-rule', 'named-feature', 'env']
@@ -1352,7 +1354,7 @@ fn (mut p Parser) import_prelude() ![]&Node {
 fn (mut p Parser) container_prelude() ![]&Node {
 	mut children := []&Node{}
 	if p.typ == .ident {
-		name := slice(p.source, p.start, p.end).to_lower()
+		name := jsregexp.lower_case(slice(p.source, p.start, p.end))
 		if name !in ['none', 'and', 'not', 'or'] {
 			children << p.identifier()!
 		}
@@ -1397,7 +1399,7 @@ fn (mut p Parser) atrule(is_declaration bool, nested_rules bool) !&Node {
 	start := p.start
 	p.eat(.at_keyword)!
 	name := p.to_cursor(start + 1)
-	lowered := name.to_lower()
+	lowered := jsregexp.lower_case(name)
 	mut node := &Node{
 		kind:  .atrule
 		start: start

@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import math
 import math.big
 
@@ -265,16 +266,20 @@ fn js_string_to_number(s string) f64 {
 
 // js_trim removes JavaScript's white space and line terminators from both ends.
 fn js_trim(s string) string {
-	runes := s.runes()
-	mut start := 0
-	mut end := runes.len
-	for start < end && is_js_space(runes[start]) {
-		start++
+	mut end := s.len
+	for {
+		r, len := uncomments_char_before(s, end)
+		if len == 0 || !is_js_space(r) {
+			break
+		}
+		end -= len
 	}
-	for end > start && is_js_space(runes[end - 1]) {
-		end--
-	}
-	return runes[start..end].string()
+	return js_trim_start(s[..end])
+}
+
+// js_trim_start is `s.trimStart()`.
+fn js_trim_start(s string) string {
+	return s[uncomments_skip_space(s, 0)..]
 }
 
 fn is_js_space(r rune) bool {
@@ -294,16 +299,7 @@ fn utf16_less(a string, b string) bool {
 	return x.len < y.len
 }
 
+// utf16_units are the UTF-16 units of a string (WTF-8, so a surrogate without its pair is kept).
 fn utf16_units(s string) []u16 {
-	mut out := []u16{cap: s.len}
-	for r in s.runes() {
-		if r > 0xffff {
-			v := u32(r) - 0x10000
-			out << u16(0xd800 + (v >> 10))
-			out << u16(0xdc00 + (v & 0x3ff))
-		} else {
-			out << u16(r)
-		}
-	}
-	return out
+	return jsregexp.units_of_string(s)
 }

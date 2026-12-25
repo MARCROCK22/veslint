@@ -1,5 +1,8 @@
 module svelte_compiler
 
+import jsregexp
+import svelte
+
 // visitors/shared/a11y/index.js: check_element and its helpers.
 
 // StaticValue is get_static_value's result: null, true, or a string.
@@ -87,7 +90,7 @@ fn (mut z Analyzer) check_element(node int, scope int) {
 		if t.typ(a) != 'Attribute' {
 			continue
 		}
-		aname := t.name(a).to_lower()
+		aname := jsregexp.lower_case(t.name(a))
 		if aname.starts_with('aria-') {
 			if name in invisible_elements {
 				z.warn(a, w_a11y_aria_attributes(name))
@@ -446,7 +449,7 @@ fn (mut z Analyzer) check_autoplay(node int, name string, scope int) {
 fn (t &Tree) is_caption_track(track int) bool {
 	for a in t.list(track, .attributes) {
 		if t.typ(a) == 'SpreadAttribute' || (t.typ(a) == 'Attribute' && t.name(a) == 'kind'
-			&& (t.static_text_value(a) or { '' }).to_lower() == 'captions') {
+			&& jsregexp.lower_case(t.static_text_value(a) or { '' }) == 'captions') {
 			return true
 		}
 	}
@@ -463,7 +466,7 @@ fn (mut z Analyzer) has_media_attribute(node int, name string, scope int) bool {
 			}
 			continue
 		}
-		if t.typ(a) != 'Attribute' || t.name(a).to_lower() != name {
+		if t.typ(a) != 'Attribute' || jsregexp.lower_case(t.name(a)) != name {
 			continue
 		}
 		if t.is_expression_attribute(a) {
@@ -537,12 +540,12 @@ fn is_js_prefix(s string) bool {
 		|| (s[i] >= `0` && s[i] <= `9`) || s[i] == `_`) {
 		i++
 	}
-	return s[i..].to_lower().starts_with('javascript:')
+	return s[i..].to_lower_ascii().starts_with('javascript:')
 }
 
 // is_redundant_img_alt is /\b(image|picture|photo)\b/i.
 fn is_redundant_img_alt(s string) bool {
-	low := s.to_lower()
+	low := s.to_lower_ascii()
 	for word in ['image', 'picture', 'photo'] {
 		mut from := 0
 		for {
@@ -611,7 +614,7 @@ fn js_to_number(s string) f64 {
 	if trimmed == '-Infinity' {
 		return -math_inf
 	}
-	low := trimmed.to_lower()
+	low := trimmed.to_lower_ascii()
 	if low.starts_with('0x') || low.starts_with('0o') || low.starts_with('0b') {
 		base := match low[1] {
 			`x` { 16 }
@@ -802,7 +805,7 @@ fn is_valid_autocomplete(v StaticValue) bool {
 	if v.null_ || v.s == '' {
 		return true
 	}
-	mut tokens := split_js_whitespace(v.s.trim_space().to_lower())
+	mut tokens := split_js_whitespace(jsregexp.lower_case(svelte.js_trim(v.s)))
 	if tokens.len > 0 && tokens[0].starts_with('section-') {
 		tokens.delete(0)
 	}
@@ -855,7 +858,7 @@ fn (z &Analyzer) has_content(element int) bool {
 	for n in t.list(t.get(element, .fragment), .nodes) {
 		typ := t.typ(n)
 		if typ == 'Text' {
-			if t.text(n, .data).trim_space() == '' {
+			if svelte.js_trim(t.text(n, .data)) == '' {
 				continue
 			}
 		}
@@ -951,13 +954,13 @@ fn (mut z Analyzer) validate_aria_attribute_value(attr int, name string, schema 
 			}
 		}
 		'token' {
-			if value.to_lower() !in schema.values {
+			if jsregexp.lower_case(value) !in schema.values {
 				z.warn(attr, w_a11y_incorrect_aria_attribute_type_token(name, js_list(schema.values.map('"${it}"'),
 					'or')))
 			}
 		}
 		'tokenlist' {
-			for part in split_js_whitespace(value.to_lower()) {
+			for part in split_js_whitespace(jsregexp.lower_case(value)) {
 				if part !in schema.values {
 					z.warn(attr, w_a11y_incorrect_aria_attribute_type_tokenlist(name,
 						js_list(schema.values.map('"${it}"'), 'or')))

@@ -55,7 +55,7 @@ fn (mut c Checker) lint_no_unused_labels(root C.vt_node, abs_path string, mut st
 // the body is not a string expression statement where it could become a directive, nor would it
 // continue the statement before (an ASI hazard).
 fn (mut c Checker) nul_is_fixable(root C.vt_node, node C.vt_node, label C.vt_node, body C.vt_node) bool {
-	if c.src[node_end(label)..node_start(body)].trim_space() != ':' {
+	if js_trim(c.src[node_end(label)..node_start(body)]) != ':' {
 		return false
 	}
 	mut ancestor := node_parent(node) or { return true }

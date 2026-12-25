@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The lexer of css-tree (lib/lexer/Lexer.js): it checks the value of a property, the prelude of an
 // at-rule or the value of a descriptor against its definition. The definitions are those of
 // css/tables.v, with what the `customSyntax` of a configuration adds.
@@ -165,7 +167,7 @@ pub fn (mut l Lexer) set_locator(locator &Locator) {
 fn (l &Lexer) is_unit(unit string) bool {
 	for group in unit_groups {
 		for known in l.units[group] {
-			if known.to_lower() == unit {
+			if jsregexp.lower_case(known) == unit {
 				return true
 			}
 		}
@@ -213,12 +215,16 @@ pub fn is_property(name string) bool {
 // property_name is the name of the known property that a name stands for, or an empty text.
 pub fn (l &Lexer) property_name(property string) string {
 	name := property[property_hack(property).len..]
-	return lookup(l.properties, if is_custom_property(name) { name } else { name.to_lower() })
+	return lookup(l.properties, if is_custom_property(name) {
+		name
+	} else {
+		jsregexp.lower_case(name)
+	})
 }
 
 // atrule is what is known of an at-rule.
 pub fn (l &Lexer) atrule(atrule string) ?AtruleSyntax {
-	name := atrule.to_lower()
+	name := jsregexp.lower_case(atrule)
 	if known := l.atrules[name] {
 		return known
 	}
@@ -336,7 +342,7 @@ fn (mut l Lexer) match_definition(definition &Definition, operand Operand, wide_
 	}
 	for token in tokens {
 		if token.typ == .function && token.value.len == 4
-			&& token.value.to_lower() in ['var(', 'env('] {
+			&& token.value.to_lower_ascii() in ['var(', 'env('] {
 			return MatchResult{
 				error: .unsupported
 			}
@@ -476,7 +482,7 @@ pub fn (mut l Lexer) match_atrule_prelude(atrule string, prelude &Node) !MatchRe
 			}
 		}
 	}
-	definition := l.build(.comma, 'a', atrule.to_lower(), known.prelude)!
+	definition := l.build(.comma, 'a', jsregexp.lower_case(atrule), known.prelude)!
 	result := l.match_definition(definition, Operand{ node: prelude }, false)!
 	if prelude == unsafe { nil } && result.error != .no_error {
 		return MatchResult{
@@ -498,13 +504,13 @@ pub fn (mut l Lexer) match_atrule_descriptor(atrule string, descriptor string, v
 			error: .no_descriptors
 		}
 	}
-	name := lookup(known.descriptors, descriptor.to_lower())
+	name := lookup(known.descriptors, jsregexp.lower_case(descriptor))
 	if name == '' {
 		return MatchResult{
 			error: .unknown_name
 		}
 	}
-	definition := l.build(.comma, 'd', atrule.to_lower() + ' ' + name, known.descriptors[name])!
+	definition := l.build(.comma, 'd', jsregexp.lower_case(atrule) + ' ' + name, known.descriptors[name])!
 	return l.match_definition(definition, Operand{ node: value }, false)!
 }
 

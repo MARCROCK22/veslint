@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import offsets
 import treesitter { node_end, node_start }
 
@@ -156,7 +157,7 @@ pub fn apply_fixes(src string, findings []Finding) (bool, string) {
 			continue
 		}
 		out << src[if last < 0 { 0 } else { last }..fix.start].bytes()
-		out << fix.text.bytes()
+		out << jsregexp.well_formed(fix.text).bytes()
 		last = fix.end
 	}
 	// A fix may end past the end of the text, like a range of ESLint (`text.slice` stops there).

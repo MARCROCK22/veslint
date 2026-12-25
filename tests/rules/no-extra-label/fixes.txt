@@ -4,3 +4,8 @@ tests/rules/no-extra-label/cases.ts:12:11	no-extra-label	unexpected	This label '
 tests/rules/no-extra-label/cases.ts:15:16	no-extra-label	unexpected	This label 'D' is unnecessary.	fix	179	181		end	15	17
 tests/rules/no-extra-label/cases.ts:18:23	no-extra-label	unexpected	This label 'E' is unnecessary.	end	18	24
 tests/rules/no-extra-label/cases.ts:22:11	no-extra-label	unexpected	This label 'F' is unnecessary.	fix	262	264		end	22	12
+tests/rules/no-extra-label/unicode/cases.ts:4:9	no-extra-label	unexpected	This label 'A' is unnecessary.	fix	145	147		end	4	10
+tests/rules/no-extra-label/unicode/cases.ts:7:10	no-extra-label	unexpected	This label 'B' is unnecessary.	fix	173	176		end	7	11
+tests/rules/no-extra-label/unicode/cases.ts:10:12	no-extra-label	unexpected	This label 'C' is unnecessary.	fix	205	207		end	10	13
+tests/rules/no-extra-label/unicode/cases.ts:13:17	no-extra-label	unexpected	This label 'D' is unnecessary.	end	13	18
+tests/rules/no-extra-label/unicode/cases.ts:16:9	no-extra-label	unexpected	This label 'É' is unnecessary.	fix	269	271		end	16	10

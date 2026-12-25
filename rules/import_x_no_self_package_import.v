@@ -63,7 +63,7 @@ fn ix_has_invalid_segment(text string) bool {
 			i++
 		}
 		name := if valid { decoded.bytestr() } else { segment }
-		if name.to_lower() in ['.', '..', 'node_modules'] {
+		if name.to_lower_ascii() in ['.', '..', 'node_modules'] {
 			return true
 		}
 	}

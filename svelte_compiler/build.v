@@ -249,7 +249,7 @@ fn (b &Builder) comments_before(start int) []int {
 		next_start = t.nodes[n].start
 		if t.typ(n) == 'Comment' {
 			comments << n
-		} else if t.typ(n) != 'Text' || t.text(n, .data).trim_space() != '' {
+		} else if t.typ(n) != 'Text' || svelte.js_trim(t.text(n, .data)) != '' {
 			break
 		}
 	}

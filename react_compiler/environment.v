@@ -1,5 +1,7 @@
 module react_compiler
 
+import jsregexp
+
 // Port of Environment.ts: what the passes share while they compile one function: the counters of ids,
 // the types of the globals and of the modules, the configuration and the errors recorded so far.
 
@@ -135,7 +137,7 @@ fn (e &Environment) hook_type_if(a string, b string) &Type {
 }
 
 fn is_known_react_module(name string) bool {
-	return name.to_lower() in ['react', 'react-dom']
+	return jsregexp.lower_case(name) in ['react', 'react-dom']
 }
 
 // get_global_declaration is the type of something declared out of the function, or nil.

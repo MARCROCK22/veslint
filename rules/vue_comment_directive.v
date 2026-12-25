@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import offsets
 import vue
 
@@ -151,20 +152,7 @@ fn vcd_parse(value string, line bool) ?VcdParsed {
 }
 
 fn utf16_to_string(units []u16) string {
-	mut runes := []rune{cap: units.len}
-	mut i := 0
-	for i < units.len {
-		u := units[i]
-		if u >= 0xd800 && u < 0xdc00 && i + 1 < units.len && units[i + 1] >= 0xdc00
-			&& units[i + 1] < 0xe000 {
-			runes << rune(0x10000 + ((u32(u) - 0xd800) << 10) + (u32(units[i + 1]) - 0xdc00))
-			i += 2
-			continue
-		}
-		runes << rune(u)
-		i++
-	}
-	return runes.string()
+	return jsregexp.string_of_units(units)
 }
 
 // vcd_key is locToKey.

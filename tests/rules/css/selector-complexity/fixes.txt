@@ -178,3 +178,11 @@ tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity
 tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity	maxSelectors	Exceeded maximum combinator selector. Only 0 allowed.	end	15	3
 tests/rules/css/selector-complexity/none/cases.css:14:16	css/selector-complexity	maxSelectors	Exceeded maximum compound selector. Only 1 allowed.	end	15	3
 tests/rules/css/selector-complexity/none/cases.css:14:17	css/selector-complexity	disallowedSelectors	' ' combinator is not allowed.	end	15	2
+tests/rules/css/selector-complexity/unicode/cases.css:2:2	css/selector-complexity	disallowedSelectors	'lİnk' pseudo-class is not allowed.	end	2	7
+tests/rules/css/selector-complexity/unicode/cases.css:3:2	css/selector-complexity	disallowedSelectors	'link' pseudo-class is not allowed.	end	3	7
+tests/rules/css/selector-complexity/unicode/cases.css:4:2	css/selector-complexity	disallowedSelectors	'LINK' pseudo-class is not allowed.	end	4	7
+tests/rules/css/selector-complexity/unicode/cases.css:5:2	css/selector-complexity	disallowedSelectors	'linK' pseudo-class is not allowed.	end	5	7
+tests/rules/css/selector-complexity/unicode/cases.css:6:2	css/selector-complexity	disallowedSelectors	'BEFORE' pseudo-element is not allowed.	end	6	10
+tests/rules/css/selector-complexity/unicode/cases.css:7:2	css/selector-complexity	disallowedSelectors	'É' pseudo-class is not allowed.	end	7	4
+tests/rules/css/selector-complexity/unicode/cases.css:8:3	css/selector-complexity	disallowedSelectors	'É' attribute is not allowed.	end	8	4
+tests/rules/css/selector-complexity/unicode/cases.css:10:2	css/selector-complexity	disallowedSelectors	'é' pseudo-element is not allowed.	end	10	5

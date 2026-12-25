@@ -176,22 +176,10 @@ fn (mut ctx StvContext) new_id() int {
 	return ctx.next_id
 }
 
-// stv_units_string converts UTF-16 units to a V string (a lone surrogate becomes U+FFFD).
+// stv_units_string is the string of UTF-16 units (a surrogate without its pair stays: main.v writes it
+// as Node does, as U+FFFD).
 fn stv_units_string(units []u16) string {
-	mut runes := []rune{cap: units.len}
-	mut i := 0
-	for i < units.len {
-		u := u32(units[i])
-		if u >= 0xd800 && u <= 0xdbff && i + 1 < units.len && units[i + 1] >= 0xdc00
-			&& units[i + 1] <= 0xdfff {
-			runes << rune(0x10000 + ((u - 0xd800) << 10) + (u32(units[i + 1]) - 0xdc00))
-			i += 2
-			continue
-		}
-		runes << if u >= 0xd800 && u <= 0xdfff { rune(0xfffd) } else { rune(u) }
-		i++
-	}
-	return runes.string()
+	return jsregexp.string_of_units(units)
 }
 
 // stv_key_string is a property key as a V string that keeps every UTF-16 unit: a surrogate
@@ -199,65 +187,12 @@ fn stv_units_string(units []u16) string {
 // allow), so two keys are the same string only if they are the same units. Such a string is
 // only compared and read back with stv_key_units.
 fn stv_key_string(units []u16) string {
-	if units.all(it < 0x80) {
-		return units.map(u8(it)).bytestr()
-	}
-	mut out := []u8{cap: units.len * 3}
-	mut i := 0
-	for i < units.len {
-		mut code := u32(units[i])
-		i++
-		if code >= 0xd800 && code <= 0xdbff && i < units.len && units[i] >= 0xdc00
-			&& units[i] <= 0xdfff {
-			code = 0x10000 + ((code - 0xd800) << 10) + (u32(units[i]) - 0xdc00)
-			i++
-		}
-		if code < 0x80 {
-			out << u8(code)
-		} else if code < 0x800 {
-			out << u8(0xc0 | (code >> 6))
-			out << u8(0x80 | (code & 0x3f))
-		} else if code < 0x10000 {
-			out << u8(0xe0 | (code >> 12))
-			out << u8(0x80 | ((code >> 6) & 0x3f))
-			out << u8(0x80 | (code & 0x3f))
-		} else {
-			out << u8(0xf0 | (code >> 18))
-			out << u8(0x80 | ((code >> 12) & 0x3f))
-			out << u8(0x80 | ((code >> 6) & 0x3f))
-			out << u8(0x80 | (code & 0x3f))
-		}
-	}
-	return out.bytestr()
+	return jsregexp.string_of_units(units)
 }
 
 // stv_key_units gives back the UTF-16 units of a key of stv_key_string (or of any V string).
 fn stv_key_units(key string) []u16 {
-	mut out := []u16{cap: key.len}
-	mut i := 0
-	for i < key.len {
-		b := u32(key[i])
-		mut code := b
-		mut size := 1
-		if b >= 0xf0 {
-			code = b & 0x07
-			size = 4
-		} else if b >= 0xe0 {
-			code = b & 0x0f
-			size = 3
-		} else if b >= 0xc0 {
-			code = b & 0x1f
-			size = 2
-		}
-		for j in 1 .. size {
-			if i + j < key.len {
-				code = (code << 6) | (u32(key[i + j]) & 0x3f)
-			}
-		}
-		i += size
-		jsregexp.append_utf16(mut out, code)
-	}
-	return out
+	return jsregexp.units_of_string(key)
 }
 
 // get_static_value ports getStaticValue(node, initialScope) on the ESTree view of `n`.
@@ -3081,7 +3016,7 @@ fn stv_regexp_construct(args []JsAny, is_new bool, mut ctx StvContext) ?JsAny {
 // stv_parse_int ports parseInt(string, radix).
 fn stv_parse_int(input []u16, radix_value JsAny) ?f64 {
 	mut s := stv_units_string(input)
-	s = s.trim_left(' \t\n\r\v\f                 　﻿')
+	s = js_trim_start(s)
 	mut negative := false
 	if s.starts_with('-') || s.starts_with('+') {
 		negative = s[0] == `-`

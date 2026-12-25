@@ -439,7 +439,7 @@ fn (mut p VselParser) pseudo() !int {
 				return error("!Cannot parse An+B micro syntax (:nth-xxx() argument): ''.")
 			}
 			p.skip_args(args_start)!
-			argument := js_trim(p.src[args_start..p.pos - 1].to_lower())
+			argument := js_trim(jsregexp.lower_case(p.src[args_start..p.pos - 1]))
 			a, b := vsel_parse_nth(argument) or {
 				return error("!Cannot parse An+B micro syntax (:nth-xxx() argument): '${argument}'.")
 			}
@@ -525,7 +525,7 @@ fn (mut p VselParser) has_list() !int {
 
 // vsel_parse_nth ports nth-check's parse: (a, b) of An+B.
 fn vsel_parse_nth(text string) ?(int, int) {
-	formula := text.trim(' \t\n\r\f').to_lower()
+	formula := jsregexp.lower_case(js_trim(text))
 	if formula == 'even' {
 		return 2, 0
 	}

@@ -1,7 +1,10 @@
 module rules
 
 import estree
+import jsregexp
+import packed
 import regexpp
+import sync
 import time
 
 // Port of the `unicorn/prefer-string-replace-all` rule of eslint-plugin-unicorn 81.0.2 (it has no
@@ -15,6 +18,9 @@ const upsra_messages = {
 	'pattern':    'This pattern can be replaced with {{replacement}}.'
 	'split-join': 'Prefer `String#replaceAll()` over `String#split().join()`.'
 }
+
+const upsra_escape_k = [u16(`\\`), `k`]
+const upsra_escape_b = [u16(`\\`), `B`]
 
 // UpsraType is the `type` of a regjsparser node (`group` split by its `behavior`).
 enum UpsraType {
@@ -91,43 +97,110 @@ fn upsra_octal_digits(raw []u16) int {
 	return raw.len - 1
 }
 
-// upsra_is_name_unit: a unit of a group name for regjsparser (approximated for non-ASCII units).
-fn upsra_is_name_unit(u u16, first bool) bool {
-	return (u >= `a` && u <= `z`) || (u >= `A` && u <= `Z`) || u in [u16(`$`), `_`] || u >= 0x80
-		|| (!first && u >= `0` && u <= `9`)
+// UpsraIdentifiers are the characters outside ASCII of an identifier for regjsparser.
+struct UpsraIdentifiers {
+mut:
+	table packed.Identifiers
 }
 
-// reference_end is the index after the elements that regjsparser reads as the reference
-// `\k<name>` without named groups, starting at the `\k` character at `i`; none where it fails.
-fn (p &UpsraParser) reference_end(elements []int, i int) ?int {
-	mut j := i + 1
-	if j >= elements.len || p.ast.nodes[elements[j]].kind != .character
-		|| p.ast.raw16(elements[j]) != [u16(`<`)] {
+const upsra_identifiers_data = &UpsraIdentifiers{}
+const upsra_identifiers_once = sync.new_once()
+
+// upsra_is_identifier ports isIdentifierStart (`first`) and isIdentifierPart of regjsparser.
+fn upsra_is_identifier(cp u32, first bool) bool {
+	if cp < 0x80 {
+		return packed.is_ascii_identifier(cp, first)
+	}
+	mut once := upsra_identifiers_once
+	once.do(fn () {
+		unsafe {
+			mut identifiers := upsra_identifiers_data
+			identifiers.table = packed.identifiers(regjsparser_id_start, regjsparser_id_part)
+		}
+	})
+	return upsra_identifiers_data.table.has(cp, first)
+}
+
+// upsra_hex_end is the end of the hexadecimal digits from `at`, up to `limit` of them.
+fn upsra_hex_end(source []u16, at int, limit int) int {
+	mut end := at
+	for end < source.len && end - at < limit && jsregexp.regexp_hex_value(source[end]) >= 0 {
+		end++
+	}
+	return end
+}
+
+// upsra_unit_escape is the UTF-16 unit of the `\uXXXX` at `at`.
+fn upsra_unit_escape(source []u16, at int) ?u32 {
+	if at + 6 > source.len || source[at] != `\\` || source[at + 1] != `u`
+		|| upsra_hex_end(source, at + 2, 4) != at + 6 {
 		return none
 	}
-	j++
-	mut name_length := 0
-	for j < elements.len {
-		mut n := p.ast.nodes[elements[j]]
-		if n.kind == .quantifier && p.ast.nodes[n.element].kind == .character
-			&& p.ast.raw16(n.element) == [u16(`>`)] && name_length > 0 {
-			// `\k<a>+`: the quantifier is of the whole reference.
-			return j
-		}
-		if n.kind != .character {
-			return none
-		}
-		raw := p.ast.raw16(elements[j])
-		if raw == [u16(`>`)] {
-			return if name_length > 0 { j + 1 } else { none }
-		}
-		if raw.len != 1 || !upsra_is_name_unit(raw[0], name_length == 0) {
-			return none
-		}
-		name_length++
-		j++
+	mut value := u32(0)
+	for unit in source[at + 2..at + 6] {
+		value = value * 16 + u32(jsregexp.regexp_hex_value(unit))
 	}
-	return none
+	return value
+}
+
+// upsra_identifier_atom ports parseIdentifierAtom at `at`: its code point and its end; none for an
+// escape that is not one of Unicode.
+fn upsra_identifier_atom(source []u16, at int) ?(u32, int) {
+	unit := u32(source[at])
+	if unit == `\\` {
+		if lead := upsra_unit_escape(source, at) {
+			if lead >= 0xd800 && lead <= 0xdbff {
+				if trail := upsra_unit_escape(source, at + 6) {
+					if trail >= 0xdc00 && trail <= 0xdfff {
+						return (lead - 0xd800) * 0x400 + trail - 0xdc00 + 0x10000, at + 12
+					}
+				}
+			}
+			return lead, at + 6
+		}
+		if at + 2 >= source.len || source[at + 1] != `u` || source[at + 2] != `{` {
+			return none
+		}
+		end := upsra_hex_end(source, at + 3, source.len)
+		if end == at + 3 || end >= source.len || source[end] != `}` {
+			return none
+		}
+		mut value := u32(0)
+		for digit in source[at + 3..end] {
+			value = value * 16 + u32(jsregexp.regexp_hex_value(digit))
+			if value > 0x10ffff {
+				return none
+			}
+		}
+		return value, end + 1
+	}
+	if unit >= 0xd800 && unit <= 0xdbff && at + 1 < source.len && source[at + 1] >= 0xdc00
+		&& source[at + 1] <= 0xdfff {
+		return (unit - 0xd800) * 0x400 + u32(source[at + 1]) - 0xdc00 + 0x10000, at + 2
+	}
+	return unit, at + 1
+}
+
+// reference_end ports parseNamedReference for the `\k` that starts at `start`, in a pattern without
+// named groups: where the reference ends; none where regjsparser fails, which it also does for a
+// name with something that is not of an identifier before the `>`.
+fn (p &UpsraParser) reference_end(start int) ?int {
+	source := p.ast.source
+	mut at := start + 3
+	if at > source.len || source[at - 1] != `<` || !source[at..].contains(u16(`>`)) {
+		return none
+	}
+	for first := true; at < source.len; first = false {
+		cp, end := upsra_identifier_atom(source, at)?
+		if !upsra_is_identifier(cp, first) {
+			if first || source[at] == `\\` {
+				return none
+			}
+			break
+		}
+		at = end
+	}
+	return if at < source.len && source[at] == `>` { at + 1 } else { none }
 }
 
 // value_kind classifies a regexpp Character as regjsparser does its value.
@@ -171,24 +244,32 @@ fn (mut p UpsraParser) elements(elements []int, in_class bool) ?[]int {
 	for i < elements.len {
 		element := elements[i]
 		n := p.ast.nodes[element]
+		mut last := element // the element, or the character after the hyphen of a range
+		if !p.unicode && n.kind == .character_class_range {
+			// `\B` and `\k` in a range: regjsparser fails with the first one.
+			min := p.ast.raw16(n.min_char)
+			if min == upsra_escape_k || min == upsra_escape_b
+				|| p.ast.raw16(n.max_char) == upsra_escape_b {
+				return none
+			}
+			last = n.max_char
+		}
+		if !p.unicode && p.ast.nodes[last].kind == .character && p.ast.raw16(last) == upsra_escape_k {
+			if last != element {
+				// Not a range: the character, the hyphen and the reference.
+				out << p.add(UpsraNode{ typ: .other })
+				out << p.add(UpsraNode{ typ: .other })
+			}
+			i = p.reference(elements, i + 1, p.ast.nodes[last].start, mut out)?
+			continue
+		}
 		if n.kind != .character {
 			out << p.node(element)?
 			i++
 			continue
 		}
 		mut raw := p.ast.raw16(element).clone()
-		if !p.unicode && raw == [u16(`\\`), `k`] {
-			if in_class {
-				return none
-			}
-			end := p.reference_end(elements, i)?
-			out << p.add(UpsraNode{
-				typ: .reference
-			})
-			i = end
-			continue
-		}
-		if in_class && raw == [u16(`\\`), `B`] {
+		if in_class && raw == upsra_escape_b {
 			return none
 		}
 		mut code_point := n.value
@@ -216,6 +297,44 @@ fn (mut p UpsraParser) elements(elements []int, in_class bool) ?[]int {
 		})
 	}
 	return out
+}
+
+// reference adds the reference of the `\k` that starts at `start`, and what of the elements from `next`
+// on it takes part of; the result is the index of the first element after them.
+fn (mut p UpsraParser) reference(elements []int, next int, start int, mut out []int) ?int {
+	end := p.reference_end(start)?
+	reference := p.add(UpsraNode{ typ: .reference })
+	mut i := next
+	for i < elements.len && p.ast.nodes[elements[i]].end <= end {
+		i++
+	}
+	if i >= elements.len || p.ast.nodes[elements[i]].start >= end {
+		out << reference
+		return i
+	}
+	n := p.ast.nodes[elements[i]]
+	if n.kind == .quantifier {
+		// `\k<a>+`: the quantifier is of the whole reference.
+		out << p.add(UpsraNode{
+			typ:  .quantifier
+			min:  n.min
+			max:  n.max
+			body: [reference]
+		})
+		return i + 1
+	}
+	// `[\k<a>-z]` is not a range: the reference, the hyphen and the character after it.
+	out << reference
+	out << p.add(UpsraNode{ typ: .other })
+	last := p.ast.raw16(n.max_char)
+	if last == upsra_escape_b {
+		return none
+	}
+	if last == upsra_escape_k {
+		return p.reference(elements, i + 1, p.ast.nodes[n.max_char].start, mut out)
+	}
+	out << p.add(UpsraNode{ typ: .other })
+	return i + 1
 }
 
 // alternatives converts the alternatives of a pattern or a group: the body of regjsparser's

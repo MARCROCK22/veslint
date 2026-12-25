@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `prefer-logical-properties` rule of @eslint/css 2.0.1.
 
 const css_plp_messages = {
@@ -104,7 +106,7 @@ fn (mut f CssFile) prefer_logical_properties() {
 			continue
 		}
 		if node.kind == .dimension {
-			unit := node.extra.to_lower()
+			unit := jsregexp.lower_case(node.extra)
 			replacement := css_plp_units[unit] or { continue }
 			if unit !in allowed_units {
 				f.at(i, '01Dimension')
@@ -120,7 +122,7 @@ fn (mut f CssFile) prefer_logical_properties() {
 			continue
 		}
 		f.at(i, '01Declaration')
-		property := node.name.to_lower()
+		property := jsregexp.lower_case(node.name)
 		if replacement := css_plp_properties[property] {
 			if property !in allowed_properties {
 				f.report_node(node, css_plp_problem('Property', 'property', node.name, replacement, Fix{
@@ -137,7 +139,7 @@ fn (mut f CssFile) prefer_logical_properties() {
 		if value.kind != .identifier {
 			continue
 		}
-		if replacement := css_plp_values['${property} ${value.name.to_lower()}'] {
+		if replacement := css_plp_values['${property} ${jsregexp.lower_case(value.name)}'] {
 			f.report_node(value, css_plp_problem('Value', 'value', value.name, replacement, Fix{
 				start: value.start
 				end:   value.end

@@ -3575,20 +3575,9 @@ fn wu_cases() map[string]json2.Any {
 	return (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
 }
 
-// wu_test_mentions_domain tells whether a URL may hold a domain that needs UTS #46, which
-// rules/whatwg_url.v does not port: a non-ASCII character (maybe percent-encoded) or `xn--`.
-fn wu_test_mentions_domain(text string) bool {
-	lower := text.to_lower()
-	return text.bytes().any(it >= 0x80) || lower.contains('xn--') || lower.contains('%8')
-		|| lower.contains('%9') || lower.contains('%a') || lower.contains('%b')
-		|| lower.contains('%c') || lower.contains('%d') || lower.contains('%e')
-		|| lower.contains('%f')
-}
-
 fn test_hrefs_match_node() {
 	data := wu_cases()
 	mut checked := 0
-	mut unsupported := 0
 	mut failures := []string{}
 	for item in (data['hrefs'] or { panic('no hrefs') }).as_array() {
 		values := item.as_array()
@@ -3598,23 +3587,9 @@ fn test_hrefs_match_node() {
 		want := if values[2] is json2.Null { '' } else { values[2].str() }
 		mut got := ''
 		if has_base {
-			got = wu_resolve(input, base) or {
-				if err.msg() == wu_unsupported {
-					assert wu_test_mentions_domain(input) || wu_test_mentions_domain(base), '${input} ${base}'
-					unsupported++
-					continue
-				}
-				''
-			}
+			got = wu_resolve(input, base) or { '' }
 		} else {
-			parsed := wu_parse(input, false, WuUrl{}) or {
-				if err.msg() == wu_unsupported {
-					assert wu_test_mentions_domain(input), input
-					unsupported++
-					continue
-				}
-				WuUrl{}
-			}
+			parsed := wu_parse(input, false, WuUrl{}) or { WuUrl{} }
 			got = if parsed.scheme == '' { '' } else { wu_href(parsed) }
 		}
 		checked++
@@ -3624,33 +3599,22 @@ fn test_hrefs_match_node() {
 	}
 	assert failures == []
 	assert checked > 15000
-	assert unsupported < 500
 }
 
 fn test_safety_matches_node() {
 	data := wu_cases()
 	mut failures := []string{}
-	mut unknown := 0
 	for item in (data['safe'] or { panic('no safe') }).as_array() {
 		values := item.as_array()
 		url := values[0].str()
 		base := values[1].str()
 		want := values[2].bool()
-		got := wu_is_safe_to_add_dot_slash(url, base) or {
-			// The rule takes such a URL as unsafe.
-			assert wu_test_mentions_domain(url) || wu_test_mentions_domain(base), url
-			unknown++
-			if want {
-				failures << '${json2.encode(url)} against ${base}: unknown, Node true'
-			}
-			continue
-		}
+		got := wu_is_safe_to_add_dot_slash(url, base)
 		if got != want {
 			failures << '${json2.encode(url)} against ${base}: ${got}, Node ${want}'
 		}
 	}
 	assert failures == []
-	assert unknown < 50
 }
 
 // A lone surrogate (WTF-8 in veslint's strings) is U+FFFD, as for Node's USVString.
@@ -3660,6 +3624,103 @@ fn test_lone_surrogate_is_replaced() {
 	// A pair of surrogates written as two WTF-8 sequences is not produced by veslint (it joins
 	// them), but each half alone is replaced.
 	assert wu_resolve('a\xed\xa0\xbd', 'file:///a/b.html')! == 'file:///a/a%EF%BF%BD'
+}
+
+// ---- idna_test.v ----
+
+// The cases come from tools/gen_idna_cases.mjs: domains with the host of Node's
+// `new URL('http://' + domain + '/').hostname` (null when it throws).
+
+fn idna_cases() map[string]json2.Any {
+	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'idna_cases.json')) or { panic(err) }
+	return (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
+}
+
+fn test_idna_domains() {
+	mut failures := []string{}
+	mut valid := 0
+	cases := (idna_cases()['cases'] or { panic('no cases') }).as_array()
+	for item in cases {
+		values := item.as_array()
+		domain := values[0].str()
+		want := if values[1] is json2.Null { 'none' } else { values[1].str() }
+		got := wu_parse_host(domain, false) or { 'none' }
+		if got != want {
+			failures << '${json2.encode(domain)} (${domain.runes().map('${u32(it):04X}').join(' ')}): ${got}, Node ${want}'
+		}
+		if want != 'none' {
+			valid++
+		}
+	}
+	for failure in failures[..if failures.len < 60 { failures.len } else { 60 }] {
+		eprintln(failure)
+	}
+	assert failures.len == 0
+	assert cases.len > 10000 && valid > 2000
+}
+
+fn test_idna_long_domains() {
+	for item in (idna_cases()['long'] or { panic('no long') }).as_array() {
+		values := item.as_array()
+		domain := values[0].str() + 'a'.repeat(values[1].int() - 1)
+		want := if values[2] is json2.Null { -1 } else { values[2].int() }
+		got := wu_parse_host(domain, false) or { '' }
+		assert (if got == '' { -1 } else { got.len }) == want, '${values}'
+	}
+}
+
+// idna_contexts are the domains of a code point, those of the generator.
+fn idna_contexts(cp u32) []string {
+	c := rune(cp).str()
+	points := [cp]
+	mixed := [u32(`a`), cp, 0x5d0]
+	return [c, 'a${c}b', '${c}\u05d0', '\u05d0${c}', '\u05d0${c}1', '\u0660${c}\u0627',
+		'${c}\u0301.${c}', '\u0628${c}\u200c${c}\u0628', '${c}\u200d',
+		'é.xn--' + (idna_punycode_encode(points) or { '' }),
+		'é.xn--' + (idna_punycode_encode(mixed) or { '' })]
+}
+
+fn idna_is_plain(cp u32) bool {
+	for range in [[u32(0x3400), 0x4dbf], [u32(0x4e00), 0x9fff], [u32(0xa000), 0xa48c],
+		[u32(0xac00), 0xd7a3], [u32(0x12000), 0x123ff], [u32(0x13000), 0x143ff],
+		[u32(0x17000), 0x18cff], [u32(0x20000), 0x334ff]] {
+		if cp > range[0] + 3 && cp < range[1] - 3 {
+			return true
+		}
+	}
+	return false
+}
+
+// Every code point the tables know, in the contexts above.
+fn test_idna_digests() {
+	mut failures := []string{}
+	rows := (idna_cases()['digests'] or { panic('no digests') }).as_array()
+	assert rows.len > 200
+	for row in rows {
+		values := row.as_array()
+		start := u32(values[0].int())
+		end := u32(values[1].int())
+		mut digests := []u32{len: values.len - 2, init: u32(0x811c9dc5)}
+		for cp in start .. end {
+			if cp >= 0xd800 && cp <= 0xdfff {
+				continue
+			}
+			plain := idna_is_plain(cp)
+			for i, domain in if plain { [rune(cp).str()] } else { idna_contexts(cp) } {
+				host := wu_parse_host(domain, false) or { '!' }
+				for b in host {
+					digests[i] = (digests[i] ^ u32(b)) * u32(0x01000193)
+				}
+				digests[i] = (digests[i] ^ u32(0x100)) * u32(0x01000193)
+			}
+		}
+		for i, digest in digests {
+			if '${digest:08x}' != values[i + 2].str() {
+				failures << 'U+${start:04X}..U+${end:04X} in the context ${i}'
+			}
+		}
+	}
+	assert failures == []
 }
 
 // order_sensitive_schemas lists the rules whose schema ajv may take for another one's: the same

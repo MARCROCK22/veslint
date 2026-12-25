@@ -1,5 +1,9 @@
 module svelte
 
+import jsregexp
+import packed
+import sync
+
 // A port of the Svelte 5.63.0 compiler's template parser (src/compiler/phases/1-parse: index.js,
 // state/{fragment,element,tag,text}.js, read/{expression,context,options,script,style}.js) as
 // svelte-eslint-parser calls it: `parse(template, {modern: true})`, not loose. JavaScript is
@@ -320,11 +324,11 @@ fn (mut p CParser) read_identifier() !(string, int, int) {
 	start := p.index
 	mut end := start
 	cp, n := code_point_at(p.src, p.index)
-	if n > 0 && is_id_start(cp) {
+	if n > 0 && is_acorn_identifier(cp, true) {
 		end += n
 		for end < p.src.len {
 			c2, n2 := code_point_at(p.src, end)
-			if !is_id_part(c2) {
+			if !is_acorn_identifier(c2, false) {
 				break
 			}
 			end += n2
@@ -340,29 +344,29 @@ fn (mut p CParser) read_identifier() !(string, int, int) {
 	return '', start, end
 }
 
-// is_id_start / is_id_part approximate acorn's isIdentifierStart/isIdentifierChar: ASCII
-// exactly, other code points as letters unless whitespace or punctuation (the corpus has none
-// of the differences).
-fn is_id_start(cp u32) bool {
-	if cp < 0x80 {
-		c := u8(cp)
-		return c.is_letter() || c == `$` || c == `_`
-	}
-	return !is_js_space(cp) && !is_unicode_punct(cp)
+// AcornIdentifiers are the characters outside ASCII of an identifier for acorn.
+struct AcornIdentifiers {
+mut:
+	table packed.Identifiers
 }
 
-fn is_id_part(cp u32) bool {
-	if cp < 0x80 {
-		c := u8(cp)
-		return c.is_letter() || c.is_digit() || c == `$` || c == `_`
-	}
-	return cp == 0x200c || cp == 0x200d || (!is_js_space(cp) && !is_unicode_punct(cp))
-}
+const acorn_identifiers_data = &AcornIdentifiers{}
+const acorn_identifiers_once = sync.new_once()
 
-fn is_unicode_punct(cp u32) bool {
-	return (cp >= 0x2010 && cp <= 0x2027) || (cp >= 0x2030 && cp <= 0x205e)
-		|| (cp >= 0x3000 && cp <= 0x3003) || cp == 0xa7 || cp == 0xab || cp == 0xbb
-		|| cp == 0xbf || cp == 0xd7 || cp == 0xf7
+// is_acorn_identifier ports isIdentifierStart (`first`) and isIdentifierChar of acorn, astral characters
+// included.
+fn is_acorn_identifier(cp u32, first bool) bool {
+	if cp < 0x80 {
+		return packed.is_ascii_identifier(cp, first)
+	}
+	mut once := acorn_identifiers_once
+	once.do(fn () {
+		unsafe {
+			mut identifiers := acorn_identifiers_data
+			identifiers.table = packed.identifiers(acorn_id_start, acorn_id_part)
+		}
+	})
+	return acorn_identifiers_data.table.has(cp, first)
 }
 
 fn (p &CParser) current() int {
@@ -963,7 +967,7 @@ const void_element_names = ['area', 'base', 'br', 'col', 'command', 'embed', 'hr
 	'keygen', 'link', 'meta', 'param', 'source', 'track', 'wbr']
 
 fn is_void(name string) bool {
-	return name in void_element_names || name.to_lower() == '!doctype'
+	return name in void_element_names || jsregexp.lower_case(name) == '!doctype'
 }
 
 // closing_tag_omitted is html-tree-validation.js closing_tag_omitted.
@@ -1063,54 +1067,19 @@ fn is_valid_element_name(name string) bool {
 // is_valid_component_name is regex_valid_component_name: an upper-case letter then identifier
 // characters and dots, or identifier segments joined by dots (at least two).
 fn is_valid_component_name(name string) bool {
-	if name.len == 0 {
-		return false
-	}
-	cp, n := code_point_at(name, 0)
-	if is_upper_letter(cp) {
-		mut i := n
-		for i < name.len {
-			c, l := code_point_at(name, i)
-			if !(c == `.` || c == `$` || is_id_part(c)) {
+	if !name.is_pure_ascii() {
+		regex :=
+			jsregexp.js_regex_new(r'^(?:\p{Lu}[$\u200c\u200d\p{ID_Continue}.]*|\p{ID_Start}[$\u200c\u200d\p{ID_Continue}]*(?:\.[$\u200c\u200d\p{ID_Continue}]+)+)$', 'u') or {
 				return false
 			}
-			i += l
-		}
-		return true
+		return regex.test(jsregexp.units_of_string(name)) or { false }
 	}
-	if !is_id_start(cp) || cp == `$` {
+	if name == '' || !name[0].is_letter()
+		|| !name.bytes().all(it.is_alnum() || it in [`_`, `$`, `.`]) {
 		return false
 	}
-	parts := name.split('.')
-	if parts.len < 2 {
-		return false
-	}
-	for k, part in parts {
-		if part == '' {
-			return false
-		}
-		mut i := 0
-		for i < part.len {
-			c, l := code_point_at(part, i)
-			if !(c == `$` || is_id_part(c)) {
-				return false
-			}
-			if k == 0 && i == 0 && !is_id_start(c) {
-				return false
-			}
-			i += l
-		}
-	}
-	return true
-}
-
-fn is_upper_letter(cp u32) bool {
-	if cp < 0x80 {
-		return cp >= `A` && cp <= `Z`
-	}
-	r := rune(cp)
-	s := r.str()
-	return s.to_lower() != s && s.to_upper() == s
+	return name[0].is_capital() || (name.contains('.') && !name.contains('..')
+		&& !name.ends_with('.'))
 }
 
 fn (p &CParser) parent_is_head() bool {

@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The matcher of css-tree (lib/lexer/match.js): it walks the graph of a definition over the tokens of
 // a value and goes back on a mismatch, with the same order, the same quirks and the same limit of
 // steps.
@@ -207,7 +209,8 @@ fn equals_lowered(text string, reference string) bool {
 // without_hack is a text without what follows the first `\0` or `\9`.
 fn without_hack(text string) string {
 	for i := 0; i + 1 < text.len; i++ {
-		if text[i] == `\\` && text[i + 1] in [`0`, `9`] && !text[i..].contains_any('\n\r') {
+		if text[i] == `\\` && text[i + 1] in [`0`, `9`] && !text[i..].contains_any('\n\r')
+			&& !text[i..].contains('\u2028') && !text[i..].contains('\u2029') {
 			return text[..i]
 		}
 	}
@@ -310,7 +313,7 @@ fn (mut m Matcher) match_tokens(tokens []Token, start int) !MatchEnd {
 			.enum_ {
 				state = graph_mismatch
 				if m.index < m.tokens.len {
-					name := without_hack(m.tokens[m.index].value.to_lower())
+					name := without_hack(jsregexp.lower_case(m.tokens[m.index].value))
 					state = node.names[name] or { graph_mismatch }
 				}
 			}

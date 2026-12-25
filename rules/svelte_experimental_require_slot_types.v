@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `svelte/experimental-require-slot-types` rule of eslint-plugin-svelte 3.24.1: a
 // TypeScript component (outside runes mode) with a <slot> must declare the $$Slots interface or
 // type, reported at line 1, column 1.
@@ -19,7 +21,7 @@ fn (mut c Checker) lint_svelte_experimental_require_slot_types(root C.vt_node, a
 	for i in c.sv_snodes() {
 		n := doc.nodes[i]
 		if n.typ == .script_element {
-			lang := (c.sv_lang_value(i) or { '' }).to_lower()
+			lang := jsregexp.lower_case(c.sv_lang_value(i) or { '' })
 			is_ts = lang == 'ts' || lang == 'typescript'
 		}
 		if n.typ == .element && !n.name_ref.es && n.name_ref.idx >= 0

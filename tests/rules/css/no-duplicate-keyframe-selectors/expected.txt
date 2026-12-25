@@ -12,3 +12,8 @@ tests/rules/css/no-duplicate-keyframe-selectors/cases.css:13:22	css/no-duplicate
 tests/rules/css/no-duplicate-keyframe-selectors/cases.css:14:37	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '50%' found within keyframe block.
 tests/rules/css/no-duplicate-keyframe-selectors/cases.css:15:40	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'entry 0%' found within keyframe block.
 tests/rules/css/no-duplicate-keyframe-selectors/cases.css:17:50	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '10%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/unicode/cases.css:3:34	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'FROM' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/unicode/cases.css:3:54	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '0%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/unicode/cases.css:3:69	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector '0%' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/unicode/cases.css:5:40	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'TO' found within keyframe block.
+tests/rules/css/no-duplicate-keyframe-selectors/unicode/cases.css:6:34	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'FRÖM' found within keyframe block.

@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import svelte
+
 // The analysis walk (2-analyze/index.js `visitors`): the universal visitor (svelte-ignore
 // comments, the scope of a node) around each node's visitor, and the visitors of JavaScript
 // nodes (2-analyze/visitors/*.js). Template visitors are in visit_template.v.
@@ -328,7 +330,7 @@ fn (mut z Analyzer) validate_block_not_empty(node int) {
 		return
 	}
 	nodes := z.t.list(node, .nodes)
-	if nodes.len == 1 && z.t.typ(nodes[0]) == 'Text' && z.t.text(nodes[0], .raw).trim_space() == '' {
+	if nodes.len == 1 && z.t.typ(nodes[0]) == 'Text' && svelte.js_trim(z.t.text(nodes[0], .raw)) == '' {
 		z.warn(nodes[0], w_block_empty())
 	}
 }

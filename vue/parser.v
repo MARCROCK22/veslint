@@ -1,5 +1,7 @@
 module vue
 
+import jsregexp
+
 // A port of vue-eslint-parser's intermediate tokenizer (src/html/intermediate-tokenizer.ts) and
 // tree builder (src/html/parser.ts) for a .vue file (isSFC: names are compared by `rawName`).
 
@@ -741,7 +743,7 @@ fn (mut p SfcParser) start_tag(token IToken) {
 fn (mut p SfcParser) end_tag(token IToken) {
 	mut i := p.element_stack.len - 1
 	for i >= 0 {
-		if js_to_lower(p.doc.nodes[p.element_stack[i]].name) == token.name {
+		if jsregexp.lower_case(p.doc.nodes[p.element_stack[i]].name) == token.name {
 			break
 		}
 		i--
@@ -787,9 +789,4 @@ fn (mut p SfcParser) mustache_token(token IToken) {
 		node: container
 		tok:  token
 	}
-}
-
-// js_to_lower is String.prototype.toLowerCase for the names of elements.
-fn js_to_lower(s string) string {
-	return s.to_lower()
 }

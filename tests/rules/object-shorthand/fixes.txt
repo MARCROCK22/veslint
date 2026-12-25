@@ -34,3 +34,16 @@ tests/rules/object-shorthand/never/cases.ts:19:14	object-shorthand	expectedMetho
 tests/rules/object-shorthand/never/cases.ts:20:33	object-shorthand	expectedMethodLongform	Expected longform method syntax.	fix	609	627	[super.toString()]: function	end	20	56
 tests/rules/object-shorthand/never/cases.ts:21:14	object-shorthand	expectedMethodLongform	Expected longform method syntax.	fix	654	655	m: function	end	21	63
 tests/rules/object-shorthand/never/cases.ts:22:14	object-shorthand	expectedMethodLongform	Expected longform method syntax.	fix	720	721	m: function	end	22	55
+tests/rules/object-shorthand/unicode-constructors/cases.ts:4:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	145	162	é () {}	end	4	20
+tests/rules/object-shorthand/unicode-constructors/cases.ts:6:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	188	206	$é () {}	end	6	21
+tests/rules/object-shorthand/unicode-constructors/cases.ts:7:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	210	227	ǅ () {}	end	7	20
+tests/rules/object-shorthand/unicode-constructors/cases.ts:9:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	252	269	_ () {}	end	9	20
+tests/rules/object-shorthand/unicode-constructors/cases.ts:10:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	273	297	'\\ud83d' () {}	end	10	27
+tests/rules/object-shorthand/unicode-constructors/cases.ts:11:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	301	318	ß () {}	end	11	20
+tests/rules/object-shorthand/unicode/cases.ts:4:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.	fix	166	170	é	end	4	24
+tests/rules/object-shorthand/unicode/cases.ts:6:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.	end	6	32
+tests/rules/object-shorthand/unicode/cases.ts:7:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.	end	7	37
+tests/rules/object-shorthand/unicode/cases.ts:8:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	313	330	x () {}	end	8	37
+tests/rules/object-shorthand/unicode/cases.ts:9:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	353	378	async *é () {}	end	9	45
+tests/rules/object-shorthand/unicode/cases.ts:10:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	401	418	É () {}	end	10	37
+tests/rules/object-shorthand/unicode/cases.ts:10:39	object-shorthand	expectedMethodShorthand	Expected method shorthand.	fix	420	437	Ǆ () {}	end	10	56

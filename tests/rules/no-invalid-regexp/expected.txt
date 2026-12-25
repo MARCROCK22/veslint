@@ -11,3 +11,9 @@ tests/rules/no-invalid-regexp/cases.ts:5:11	no-invalid-regexp	regexMessage	Dupli
 tests/rules/no-invalid-regexp/cases.ts:6:11	no-invalid-regexp	regexMessage	Invalid regular expression: /\\p{Foo}/u: Invalid property name.
 tests/rules/no-invalid-regexp/cases.ts:8:11	no-invalid-regexp	regexMessage	Invalid regular expression: /(?<a>)(?<a>)/: Duplicate capture group name.
 tests/rules/no-invalid-regexp/cases.ts:11:11	no-invalid-regexp	regexMessage	Invalid regular expression: /[/: Unterminated character class.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:3:18	no-invalid-regexp	regexMessage	Duplicate flags ('�') supplied to RegExp constructor.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:4:18	no-invalid-regexp	regexMessage	Invalid flags supplied to RegExp constructor '�'.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:5:18	no-invalid-regexp	regexMessage	Duplicate flags ('é') supplied to RegExp constructor.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:6:18	no-invalid-regexp	regexMessage	Invalid flags supplied to RegExp constructor '�'.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:7:18	no-invalid-regexp	regexMessage	Invalid flags supplied to RegExp constructor '�'.
+tests/rules/no-invalid-regexp/unicode-flags/cases.ts:8:18	no-invalid-regexp	regexMessage	Invalid flags supplied to RegExp constructor 'É'.

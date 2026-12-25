@@ -127,7 +127,7 @@ mut:
 // regexp_compile compiles `pattern` as `new RegExp(pattern, 'u')`. It fails for a pattern V8
 // rejects and for the constructs this matcher does not support.
 pub fn regexp_compile(pattern string) !RegexpProgram {
-	units := utf16_units(pattern)
+	units := units_of_string(pattern)
 	regexp_new(units, 'u') or { return error('invalid regular expression /${pattern}/u') }
 	src := regexp_chars(units, .unicode)
 	mut p := RxParser{
@@ -537,9 +537,9 @@ fn rx_simple_fold(c u32) u32 {
 			continue
 		}
 		for member in [regexp_case_folds[i], class] {
-			lower := u32(rune(member).to_lower())
-			if lower != member {
-				return lower
+			pair := unicode_case_entry(unicode_lower_simple, 2, member)
+			if pair >= 0 {
+				return unicode_lower_simple[pair + 1]
 			}
 		}
 	}
@@ -970,7 +970,7 @@ pub fn regexp_test(prog RegexpProgram, text string) !bool {
 pub fn regexp_search(prog RegexpProgram, text string) !(bool, int, int) {
 	mut m := RxMatcher{
 		prog:  prog
-		input: text.runes().map(u32(it))
+		input: utf16_code_points(units_of_string(text))
 	}
 	for start in 0 .. m.input.len + 1 {
 		mut slots := []int{len: prog.slots, init: -1}

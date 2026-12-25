@@ -18,7 +18,7 @@ fn test_sets_match_v8() {
 		matches := entry['matches'] or { panic('no matches') }.str()
 		regex := js_regex_new(pattern, flags) or { panic('/${pattern}/${flags}: ${err.msg()}') }
 		for i, text in texts {
-			got := regex.test(utf16_units(text)) or { panic('/${pattern}/${flags}: ${err.msg()}') }
+			got := regex.test(units_of_string(text)) or { panic('/${pattern}/${flags}: ${err.msg()}') }
 			if got != (matches[i] == `1`) {
 				wrong << '/${pattern}/${flags} on `${text}`: ${got}'
 			}

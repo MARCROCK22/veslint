@@ -27,8 +27,8 @@ fn case_units(value json2.Any) []u16 {
 
 fn test_one_unit_of_a_pair_is_not_converted() {
 	// U+10400 has a lower case, but not each half of it: `name[0].toLowerCase()`.
-	deseret := utf16_units('\U00010400')
-	assert js_to_lower(deseret) == utf16_units('\U00010428')
+	deseret := units_of_string('\U00010400')
+	assert js_to_lower(deseret) == units_of_string('\U00010428')
 	assert js_to_lower(deseret[..1]) == deseret[..1]
 	assert js_to_upper(deseret[1..]) == deseret[1..]
 }

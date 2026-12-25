@@ -14,3 +14,6 @@ tests/rules/react/no-typos/cases.tsx:14:2	react/no-typos	typoLifecycleMethod	Typ
 tests/rules/react/no-typos/cases.tsx:16:2	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: Render should be render
 tests/rules/react/no-typos/cases.tsx:19:3	react/no-typos	typoStaticClassProp	Typo in static class property declaration
 tests/rules/react/no-typos/cases.tsx:21:3	react/no-typos	typoStaticClassProp	Typo in static class property declaration
+tests/rules/react/no-typos/unicode/cases.tsx:5:10	react/no-typos	typoStaticClassProp	Typo in static class property declaration
+tests/rules/react/no-typos/unicode/cases.tsx:8:3	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: COMPONENTDIDMOUNT should be componentDidMount
+tests/rules/react/no-typos/unicode/cases.tsx:15:3	react/no-typos	typoStaticClassProp	Typo in static class property declaration

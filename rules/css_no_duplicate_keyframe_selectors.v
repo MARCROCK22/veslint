@@ -1,6 +1,7 @@
 module rules
 
 import css { Node }
+import jsregexp
 
 // Port of the `no-duplicate-keyframe-selectors` rule of @eslint/css 2.0.1.
 
@@ -15,7 +16,7 @@ fn (mut f CssFile) no_duplicate_keyframe_selectors() {
 	mut seen := map[string]bool{}
 	for i, step in f.steps {
 		node := step.node
-		if node.kind == .atrule && node.name.to_lower() in css_ndk_at_rules {
+		if node.kind == .atrule && node.name.to_lower_ascii() in css_ndk_at_rules {
 			inside = !step.leaves
 			if inside {
 				seen.clear()
@@ -57,7 +58,7 @@ fn css_ndk_parts(selector &Node) []string {
 
 // css_ndk_percentage is what tells a part of a selector from another: `from` is 0% and `to` 100%.
 fn css_ndk_percentage(part string) string {
-	lower := part.to_lower()
+	lower := jsregexp.lower_case(part)
 	return match lower {
 		'from' { '0%' }
 		'to' { '100%' }

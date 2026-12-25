@@ -1,0 +1,7 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a { font-sİze: 12px; }
+b { FONT-SIZE: 12PX; }
+c { font: 12px x; }
+d { FONT: 12px x; }
+e { font-size: 12PK; }
+f { font-size: 12é; }

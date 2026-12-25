@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import time
 import treesitter
 import tsgo { TypeResponse }
@@ -193,7 +194,11 @@ fn (mut c Checker) unufo_is_default(ctx &UnCtx, name string, value int, result S
 		return false
 	}
 	text := stv_units_string(result.value.units)
-	return if name == 'method' { text.to_upper() == default_value } else { text == default_value }
+	return if name == 'method' {
+		jsregexp.upper_case(text) == default_value
+	} else {
+		text == default_value
+	}
 }
 
 fn (mut c Checker) unufo_is_empty_headers(ctx &UnCtx, from int) bool {

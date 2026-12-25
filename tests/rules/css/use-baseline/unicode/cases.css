@@ -1,0 +1,15 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a { bacKdrop-filter: none; }
+b { backdrop-filter: none; }
+c { BACKDROP-FILTER: none; }
+d { accent-color: red; }
+e { ACCENT-COLOR: red; }
+f { dİsplay: grid; }
+g { clip-path: ſhape(from 0 0); }
+@supports (accent-color: red) { h { ACCENT-COLOR: red; } }
+@supports (ACCENT-COLOR: red) { i { accent-color: red; } }
+@vİew-transition { navigation: auto; }
+@view-transition { navigation: auto; }
+j:fİrst-child { top: 0; }
+k { width: strİctly; field-sİzing: content; }
+l { field-sizing: content; }

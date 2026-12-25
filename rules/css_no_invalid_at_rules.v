@@ -1,6 +1,7 @@
 module rules
 
 import css { Node }
+import jsregexp
 
 // Port of the `no-invalid-at-rules` rule of @eslint/css 2.0.1.
 
@@ -61,7 +62,7 @@ fn (mut f CssFile) no_invalid_at_rules() ! {
 }
 
 fn (mut f CssFile) nia_atrule(node &Node) ! {
-	name := node.name.to_lower()
+	name := jsregexp.lower_case(node.name)
 	if name == 'charset' {
 		f.nia_charset(node)
 		return
@@ -173,15 +174,15 @@ fn css_nia_is_charset(text string) bool {
 
 // css_nia_in_parent: the at-rule has to be in another one, and it is.
 fn css_nia_in_parent(node &Node) bool {
-	parent := css_nia_parents[node.name.to_lower()] or { return false }
-	return css_in(node, .atrule) && node.parent.parent.name.to_lower() == parent
+	parent := css_nia_parents[jsregexp.lower_case(node.name)] or { return false }
+	return css_in(node, .atrule) && jsregexp.lower_case(node.parent.parent.name) == parent
 }
 
 fn (mut f CssFile) nia_descriptor(node &Node, atrule &Node) ! {
 	if node.name.starts_with('--') {
 		return
 	}
-	name := atrule.name.to_lower()
+	name := jsregexp.lower_case(atrule.name)
 	if name in css_nia_nestable || (f.lexer.atrule(name) == none && css_nia_in_parent(atrule)) {
 		return
 	}

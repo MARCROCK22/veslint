@@ -1,6 +1,7 @@
 module react_compiler
 
 import json2
+import jsregexp
 
 // Port of Options.ts and of the schema of Environment.ts: the options of the compiler, with the values
 // the rules of eslint-plugin-react-hooks give it (RunReactCompiler.ts) as defaults. An option of a rule
@@ -169,7 +170,7 @@ pub fn parse_options(given []json2.Any) Options {
 }
 
 fn lowercase(v json2.Any) string {
-	return if v is string { v.to_lower() } else { '' }
+	return if v is string { jsregexp.lower_case(v) } else { '' }
 }
 
 fn truth(v json2.Any, default_value bool) bool {

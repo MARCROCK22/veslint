@@ -34,3 +34,16 @@ tests/rules/object-shorthand/never/cases.ts:19:14	object-shorthand	expectedMetho
 tests/rules/object-shorthand/never/cases.ts:20:33	object-shorthand	expectedMethodLongform	Expected longform method syntax.
 tests/rules/object-shorthand/never/cases.ts:21:14	object-shorthand	expectedMethodLongform	Expected longform method syntax.
 tests/rules/object-shorthand/never/cases.ts:22:14	object-shorthand	expectedMethodLongform	Expected longform method syntax.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:4:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:6:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:7:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:9:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:10:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode-constructors/cases.ts:11:3	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:4:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:6:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:7:20	object-shorthand	expectedPropertyShorthand	Expected property shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:8:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:9:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:10:20	object-shorthand	expectedMethodShorthand	Expected method shorthand.
+tests/rules/object-shorthand/unicode/cases.ts:10:39	object-shorthand	expectedMethodShorthand	Expected method shorthand.

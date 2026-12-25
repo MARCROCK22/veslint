@@ -694,7 +694,7 @@ fn eval_clz32(n u32) int {
 
 // eval_parse_int is parseInt(text, radix).
 fn eval_parse_int(text string, radix int) f64 {
-	mut s := text.trim_space()
+	mut s := svelte.js_trim(text)
 	negative := s.starts_with('-')
 	if negative || s.starts_with('+') {
 		s = s[1..]
@@ -736,7 +736,7 @@ fn eval_parse_int(text string, radix int) f64 {
 
 // eval_parse_float is parseFloat(text).
 fn eval_parse_float(text string) f64 {
-	s := text.trim_space()
+	s := svelte.js_trim(text)
 	mut i := 0
 	if i < s.len && s[i] in [`+`, `-`] {
 		i++

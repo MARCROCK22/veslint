@@ -4,6 +4,7 @@ import collation
 import json2
 import jsregexp
 import math
+import sync
 
 // The comparisons of eslint-plugin-perfectionist 5.14.0 (utils/compare/): the comparator of each
 // sort type (`alphabetical`, `natural`, `line-length`, `custom`, `subgroup-order`, `unsorted`),
@@ -89,7 +90,7 @@ fn pf_string_comparator(options map[string]json2.Any, by_value bool) PfComparato
 			}
 		}
 		'custom' {
-			alphabet := pf_alphabet_index(settings.alphabet)
+			alphabet := pf_alphabet(settings.alphabet)
 			return PfComparator{
 				cmp: fn [settings, by_value, alphabet] (a &PfSortingNode, b &PfSortingNode) int {
 					return pf_compare_by_custom_sort(pf_node_value(a, by_value), pf_node_value(b,
@@ -199,7 +200,7 @@ fn pf_subgroup_containing(node &PfSortingNode, groups []json2.Any) ?(int, []stri
 }
 
 // pf_format_string ports buildStringFormatter: lower case with ignoreCase, the special characters
-// removed or trimmed, and no white space.
+// removed or trimmed, and no white space (a lone surrogate stays: the string is WTF-8).
 fn pf_format_string(value string, ignore_case bool, special_characters string) string {
 	mut units := utf16_units(value)
 	if ignore_case {
@@ -215,8 +216,7 @@ fn pf_format_string(value string, ignore_case bool, special_characters string) s
 		}
 		else {}
 	}
-	units = pf_remove_js_spaces(units)
-	return stv_units_string(units)
+	return stv_key_string(pf_remove_js_spaces(units))
 }
 
 const pf_re_special_characters = jsregexp.js_regex_new('[^a-z\\u{C0}-\\u{24F}\\u{1E00}-\\u{1EFF}]+',
@@ -297,26 +297,57 @@ fn pf_compare_naturally(a string, b string, settings PfCompareSettings) int {
 	return pf_ordered_value(result, settings.order)
 }
 
-// pf_alphabet_index is the index of each character of a custom alphabet (`[...alphabet]`, by code
-// point; a character given twice has its last index).
-fn pf_alphabet_index(alphabet string) map[u32]int {
-	mut out := map[u32]int{}
-	for i, c in jsregexp.utf16_code_points(utf16_units(alphabet)) {
-		out[c] = i
+// PfAlphabet is a custom alphabet: the index of each UTF-16 unit that is a character of it by itself
+// (`[...alphabet]`, by code point; one given twice has its last index), max_int for the others. A
+// surrogate is one when it has no pair in the alphabet; a character of two units never is, since
+// the comparison reads `value[i]`.
+struct PfAlphabet {
+	index []int
+}
+
+// PfAlphabets keeps the alphabets of the run, as compareByCustomSort does.
+struct PfAlphabets {
+mut:
+	mutex     &sync.Mutex = sync.new_mutex()
+	alphabets map[string]&PfAlphabet
+}
+
+const pf_alphabets = &PfAlphabets{}
+
+fn pf_alphabet(alphabet string) &PfAlphabet {
+	unsafe {
+		mut cache := pf_alphabets
+		cache.mutex.lock()
+		defer {
+			cache.mutex.unlock()
+		}
+		if known := cache.alphabets[alphabet] {
+			return known
+		}
+		mut index := []int{len: 0x10000, init: max_int}
+		for i, c in jsregexp.utf16_code_points(utf16_units(alphabet)) {
+			if c < 0x10000 {
+				index[c] = i
+			}
+		}
+		out := &PfAlphabet{
+			index: index
+		}
+		cache.alphabets[alphabet] = out
+		return out
 	}
-	return out
 }
 
 // pf_compare_by_custom_sort ports compareByCustomSort: character by character (UTF-16 unit, as
 // `value[i]` reads them), by their index in the alphabet (after every one of them when it has
 // none), then by length.
-fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alphabet map[u32]int) int {
+fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alphabet &PfAlphabet) int {
 	a_value := utf16_units(pf_format_string(a, settings.ignore_case, settings.special_characters))
 	b_value := utf16_units(pf_format_string(b, settings.ignore_case, settings.special_characters))
 	min_length := math.min(a_value.len, b_value.len)
 	for i in 0 .. min_length {
-		index_of_a := pf_alphabet_unit_index(alphabet, a_value[i])
-		index_of_b := pf_alphabet_unit_index(alphabet, b_value[i])
+		index_of_a := alphabet.index[a_value[i]]
+		index_of_b := alphabet.index[b_value[i]]
 		if index_of_a != index_of_b {
 			return pf_ordered_value(pf_sign(index_of_a > index_of_b), settings.order)
 		}
@@ -325,15 +356,6 @@ fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alp
 		return 0
 	}
 	return pf_ordered_value(pf_sign(a_value.len > b_value.len), settings.order)
-}
-
-// pf_alphabet_unit_index: the index of a UTF-16 unit in the alphabet, or Infinity (max_int); a
-// surrogate is never a character of the alphabet.
-fn pf_alphabet_unit_index(alphabet map[u32]int, unit u16) int {
-	if unit >= 0xd800 && unit <= 0xdfff {
-		return max_int
-	}
-	return alphabet[u32(unit)] or { max_int }
 }
 
 // natural-orderby 5.0.0 (dist/index.js): `compare({ locale })(a, b)` for two strings.

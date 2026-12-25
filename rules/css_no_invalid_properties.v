@@ -1,6 +1,7 @@
 module rules
 
 import css { Node, Operand }
+import jsregexp
 
 // Port of the `no-invalid-properties` rule of @eslint/css 2.0.1: the value of each declaration of a
 // rule is matched against the definition of its property, with the custom properties the file
@@ -70,7 +71,7 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			}
 			parts := state.function_parts.pop()
 			mut text := ''
-			if node.name.to_lower() == 'var' {
+			if jsregexp.lower_case(node.name) == 'var' {
 				f.at(i, '01Function')
 				value, known := f.nip_var(node, mut state, variables, allow_unknown)
 				if !known {
@@ -264,7 +265,7 @@ fn css_var_fallbacks(value string) []string {
 		if fallback == '' {
 			break
 		}
-		if !fallback.to_lower().contains('var(') {
+		if !jsregexp.lower_case(fallback).contains('var(') {
 			list << fallback
 			break
 		}
@@ -278,7 +279,7 @@ fn css_var_fallbacks(value string) []string {
 fn css_var_function(text string) ?(string, string) {
 	close := text.last_index_u8(`)`)
 	for at := 0; at + 4 <= close; at++ {
-		if text[at + 3] != `(` || text[at..at + 3].to_lower() != 'var' {
+		if text[at + 3] != `(` || text[at..at + 3].to_lower_ascii() != 'var' {
 			continue
 		}
 		start := css_skip_spaces(text, at + 4)

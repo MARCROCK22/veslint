@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The types that are not definitions (`<length>`, `<ident>`…): css-tree's lib/lexer/generic*.js. Each
 // gives how many tokens it takes from the current one, 0 when it does not match.
 
@@ -96,7 +98,7 @@ fn is_math(generic Generic, name string) bool {
 	if name.len < 4 || name.len > 13 {
 		return false
 	}
-	lowered := name[..name.len - 1].to_lower()
+	lowered := name[..name.len - 1].to_lower_ascii()
 	if lowered in ['calc', '-moz-calc', '-webkit-calc', 'min', 'max', 'clamp', 'round', 'mod',
 		'rem', 'hypot', 'abs'] {
 		return true
@@ -154,8 +156,8 @@ fn (m &Matcher) generic(node &GraphNode, range &Def) int {
 			token.typ == .number && is_integer(value) && !out_of_range(range, value, value.len)
 		}
 		.custom_ident {
-			token.typ == .ident && value.to_lower() !in css_wide_keywords
-				&& !(value.len == 7 && value.to_lower() == 'default')
+			token.typ == .ident && jsregexp.lower_case(value) !in css_wide_keywords
+				&& !(value.len == 7 && jsregexp.lower_case(value) == 'default')
 		}
 		.dashed_ident {
 			token.typ == .ident && is_custom_property(value)
@@ -172,7 +174,7 @@ fn (m &Matcher) generic(node &GraphNode, range &Def) int {
 		}
 		.attr_unit {
 			(token.typ == .delim && value == '%')
-				|| (token.typ == .ident && m.lexer.is_unit(value.to_lower()))
+				|| (token.typ == .ident && m.lexer.is_unit(jsregexp.lower_case(value)))
 		}
 		.an_plus_b {
 			return m.an_plus_b()
@@ -211,7 +213,7 @@ fn (m &Matcher) dimension(value string, group string, range &Def) bool {
 		if slash != -1 && is_ie_hack(value, end + slash) {
 			unit = unit[..slash]
 		}
-		if unit.to_lower() !in m.lexer.units[group] {
+		if jsregexp.lower_case(unit) !in m.lexer.units[group] {
 			return false
 		}
 	}

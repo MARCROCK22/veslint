@@ -2,6 +2,7 @@ module rules
 
 import css { Node, Place }
 import json2
+import jsregexp
 import time
 
 // Port of the `use-baseline` rule of @eslint/css 2.0.1. What it knows of each feature is in
@@ -112,7 +113,7 @@ fn (mut f CssFile) use_baseline() {
 	for i, step in f.steps {
 		node := step.node
 		if step.leaves {
-			if node.kind == .atrule && node.name.to_lower() == 'supports' {
+			if node.kind == .atrule && node.name.to_lower_ascii() == 'supports' {
 				check.supports.pop()
 			}
 			continue
@@ -120,7 +121,7 @@ fn (mut f CssFile) use_baseline() {
 		match node.kind {
 			.atrule {
 				f.at(i, '01Atrule')
-				name := node.name.to_lower()
+				name := jsregexp.lower_case(node.name)
 				if check.is_missing(check.baseline.at_rules, name, check.at_rules)
 					&& !check.supports.any(name in it.at_rules) {
 					f.report_name(node, css_units(node.name) + 1, check.problem('notBaselineAtRule',
@@ -148,7 +149,7 @@ fn (mut f CssFile) use_baseline() {
 			}
 			.pseudo_class_selector, .pseudo_element_selector {
 				f.at(i, '01PseudoClassSelector,PseudoElementSelector')
-				name := node.name.to_lower()
+				name := jsregexp.lower_case(node.name)
 				if check.is_missing(check.baseline.selectors, name, check.selectors)
 					&& !check.supports.any(name in it.selectors) {
 					colons := if node.kind == .pseudo_class_selector { 1 } else { 2 }
@@ -181,7 +182,7 @@ fn css_ub_supported(status string, available json2.Any) bool {
 // css_ub_is_of: the node is of the kind and its parent, the at-rule with that name.
 fn css_ub_is_of(node &Node, kind css.Kind, at_rule string) bool {
 	return css_is(node, kind) && css_is(node.parent, .atrule)
-		&& node.parent.name.to_lower() == at_rule
+		&& node.parent.name.to_lower_ascii() == at_rule
 }
 
 // is_missing: the feature is known, not allowed by the options, and not available.
@@ -204,12 +205,12 @@ fn (c &CssUbCheck) problem(message_id string, key string, name string) Finding {
 fn css_ub_add_supports(mut supports CssUbSupports, node &Node) {
 	for i := 0; i < node.children.len; i++ {
 		child := node.children[i]
-		if child.kind == .identifier && child.name.to_lower() == 'not' {
+		if child.kind == .identifier && jsregexp.lower_case(child.name) == 'not' {
 			i++ // what follows is not supported
 			continue
 		}
 		if child.kind == .supports_declaration {
-			name := child.first.name.to_lower()
+			name := jsregexp.lower_case(child.first.name)
 			mut property := supports.properties[name] or { &CssUbProperty{} }
 			supports.properties[name] = property
 			if !css_is(child.first.first, .value) {
@@ -217,9 +218,9 @@ fn css_ub_add_supports(mut supports CssUbSupports, node &Node) {
 			}
 			for value in child.first.first.children {
 				match value.kind {
-					.identifier { property.identifiers[value.name.to_lower()] = true }
-					.dimension { property.units[value.extra.to_lower()] = true }
-					.function { property.functions[value.name.to_lower()] = true }
+					.identifier { property.identifiers[jsregexp.lower_case(value.name)] = true }
+					.dimension { property.units[jsregexp.lower_case(value.extra)] = true }
+					.function { property.functions[jsregexp.lower_case(value.name)] = true }
 					else {}
 				}
 			}
@@ -228,18 +229,18 @@ fn css_ub_add_supports(mut supports CssUbSupports, node &Node) {
 		if child.kind != .feature_function || child.first == unsafe { nil } {
 			continue
 		}
-		match child.name.to_lower() {
+		match jsregexp.lower_case(child.name) {
 			'selector' {
 				for selector in child.first.children {
 					if selector.kind == .nesting_selector {
 						supports.selectors['nesting'] = true
 					} else if selector.kind in [.pseudo_class_selector, .pseudo_element_selector] {
-						supports.selectors[selector.name.to_lower()] = true
+						supports.selectors[jsregexp.lower_case(selector.name)] = true
 					}
 				}
 			}
 			'at-rule' {
-				supports.at_rules[child.first.name.to_lower()] = true
+				supports.at_rules[jsregexp.lower_case(child.first.name)] = true
 			}
 			else {}
 		}
@@ -249,7 +250,7 @@ fn css_ub_add_supports(mut supports CssUbSupports, node &Node) {
 fn (mut f CssFile) ub_media_condition(node &Node, check &CssUbCheck) {
 	for child in node.children {
 		if child.kind != .feature || !check.is_missing(check.baseline.media_conditions,
-			child.name.to_lower(), check.media_conditions) {
+			jsregexp.lower_case(child.name), check.media_conditions) {
 			continue
 		}
 		place := f.locator.place(child.start)
@@ -258,7 +259,7 @@ fn (mut f CssFile) ub_media_condition(node &Node, check &CssUbCheck) {
 }
 
 fn (mut f CssFile) ub_declaration(node &Node, check &CssUbCheck) {
-	property := node.name.to_lower()
+	property := jsregexp.lower_case(node.name)
 	if property !in check.baseline.properties || property in check.properties {
 		return
 	}
@@ -279,20 +280,20 @@ fn (mut f CssFile) ub_declaration(node &Node, check &CssUbCheck) {
 	for child in node.first.children {
 		match child.kind {
 			.identifier {
-				name := child.name.to_lower()
+				name := jsregexp.lower_case(child.name)
 				if !tested.any(name in it.identifiers) {
 					f.ub_value(node, child, property, name, check)
 				}
 			}
 			.dimension {
-				unit := child.extra.to_lower()
+				unit := jsregexp.lower_case(child.extra)
 				if !tested.any(unit in it.units)
 					&& check.is_missing(check.baseline.units, unit, check.units) {
 					f.report_node(child, check.problem('notBaselineUnit', 'unit', child.extra))
 				}
 			}
 			.function {
-				name := child.name.to_lower()
+				name := jsregexp.lower_case(child.name)
 				if !tested.any(name in it.functions)
 					&& check.is_missing(check.baseline.functions, name, check.functions) {
 					f.report_node(child, check.problem('notBaselineFunction', 'function', child.name))

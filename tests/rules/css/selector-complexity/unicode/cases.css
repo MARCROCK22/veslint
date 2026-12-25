@@ -1,0 +1,10 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a:lİnk { top: 0; }
+a:link { top: 0; }
+a:LINK { top: 0; }
+a:linK { top: 0; }
+a::BEFORE { top: 0; }
+a:É { top: 0; }
+a[É] { top: 0; }
+a[é] { top: 0; }
+a::é { top: 0; }

@@ -14,7 +14,7 @@ pub:
 // flag), or when the matcher does not support the pattern. The flags `d`, `g` and `y` change
 // nothing here: what they do is up to the caller.
 pub fn js_regex_new(pattern string, flags string) !JsRegex {
-	units := utf16_units(pattern)
+	units := units_of_string(pattern)
 	regexp_new(units, flags) or { return error('Invalid regular expression: /${pattern}/${flags}') }
 	icase := flags.contains('i')
 	multiline := flags.contains('m')

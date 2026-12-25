@@ -1173,7 +1173,7 @@ fn (mut c Checker) mpa_check_get_last(m &MpaCtx, node int) ?Finding {
 	}
 	array := (t.list(node, .arguments) or { return none })[0]
 	data := {
-		'description': matched.trim_space()
+		'description': js_trim(matched)
 	}
 	if t.typ(array) == .identifier && (t.string_of(array, .name) or { '' }) == 'arguments' {
 		return Finding{

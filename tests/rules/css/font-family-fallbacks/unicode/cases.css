@@ -1,0 +1,14 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a { font-family: x, SERİF; }
+b { font-family: x, sans-serİf; }
+c { font-family: İnherit; }
+d { font-family: INHERIT; }
+e { font-family: x, SERIF; }
+f { font: 12px x, SERİF; }
+g { font: 12px x, SERIF; }
+h { font-family: Été; }
+i { FONT-FAMİLY: x; }
+j { font: ſerif; }
+k { font-family: --x, monospaceK; }
+l { --a: x; font-family: var(--a); }
+m { --É: x; font-family: var(--É); }

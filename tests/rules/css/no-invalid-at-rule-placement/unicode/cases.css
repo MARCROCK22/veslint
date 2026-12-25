@@ -1,0 +1,8 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a { top: 0; }
+@İmport url("a.css");
+@import url("b.css");
+@CHARſET "utf-8";
+@charset "utf-8";
+@nameſpace x url(y);
+@namespace x url(y);

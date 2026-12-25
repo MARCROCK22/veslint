@@ -193,7 +193,7 @@ fn js_trim_start_len(s string) int {
 }
 
 // js_trim is s.trim() (JavaScript whitespace).
-fn js_trim(s string) string {
+pub fn js_trim(s string) string {
 	start := js_trim_start_len(s)
 	end := js_trim_end_len(s)
 	if start >= end {

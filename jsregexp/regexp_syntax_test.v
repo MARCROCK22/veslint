@@ -308,7 +308,7 @@ const regexp_source_cases = [
 ]
 
 fn regexp_test_units(s string) []u16 {
-	return utf16_units(s)
+	return units_of_string(s)
 }
 
 fn regexp_test_encode(p RegexpPattern) string {

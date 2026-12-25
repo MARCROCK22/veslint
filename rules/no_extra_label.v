@@ -42,7 +42,7 @@ fn (mut c Checker) lint_no_extra_label(root C.vt_node, abs_path string, mut stat
 						data:       {
 							'name': name
 						}
-						has_fix:    between.trim_space() == ''
+						has_fix:    js_trim(between) == ''
 						fix:        fix_remove_range(keyword_end, node_end(label))
 					}
 				}
