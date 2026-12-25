@@ -764,6 +764,13 @@ fn (c &Checker) svelte_wrapper_es_statement(t &estree.EsTree, node int) bool {
 	return c.is_svelte() && c.svelte.doc.lint_to_file(t.nodes[node].start, false) < 0
 }
 
+// svelte_outer_statements: the statements of the node are for ESLint in a Svelte node (the <script>
+// element, a tag or a block of the template), which is no statement list for its rules: the Program of
+// the lint code, or a block of a wrapper.
+fn (c &Checker) svelte_outer_statements(t &estree.EsTree, parent int) bool {
+	return c.is_svelte() && (parent == t.root || c.svelte_wrapper_es_statement(t, parent))
+}
+
 // svelte_script_start is where the <script> of a .svelte file `offset` is in starts (0 without one).
 fn (c &Checker) svelte_script_start(offset int) int {
 	if c.is_svelte() {
