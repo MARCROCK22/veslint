@@ -596,6 +596,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_consistent_json_file_read { ucjfr_options(options)! }
 		else { return false }
 	}
 	return true

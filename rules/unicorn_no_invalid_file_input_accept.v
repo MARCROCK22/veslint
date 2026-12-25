@@ -173,7 +173,7 @@ fn unifia_mime_essence(value string) ?string {
 	subtype := value.all_after_first('/').all_before(';').trim_right('\r\n\t ')
 	for part in [typ, subtype] {
 		if part == ''
-			|| !part.bytes().all(it.is_alnum() || it in '!#$%&\'*+-.^_`|~'.bytes()) {
+			|| !part.bytes().all(it.is_alnum() || it in "!#$%&'*+-.^_`|~".bytes()) {
 			return none
 		}
 	}

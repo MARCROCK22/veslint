@@ -1,0 +1,20 @@
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:9:35	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	9	38
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:10:35	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	10	36
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:11:36	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	11	43
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:12:39	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	12	47
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:13:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	13	43
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:14:39	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	14	43
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:15:38	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	15	43
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:16:27	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	16	30
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:18:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`min` must not be greater than `max`.	end	18	48
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:19:33	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	19	36
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:20:42	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	20	43
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:21:46	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	21	47
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:22:48	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	22	51
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:23:45	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	23	46
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:24:45	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	24	46
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:25:47	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	25	48
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:26:50	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	26	51
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:27:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	27	38
+tests/rules/unicorn/no-conflicting-constraints/cases.tsx:28:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.	end	28	38
+tests/rules/unicorn/no-conflicting-constraints/vue/cases.vue:6:31	eslint	fatal	Parsing error: '>' expected.

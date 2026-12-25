@@ -643,13 +643,21 @@ fn (mut c Checker) unc_is_same_binding(root C.vt_node, t &estree.EsTree, left in
 }
 
 // unc_const_variable_declarator ports getConstVariableDeclarator: the declarator of the `const` the
-// identifier refers to, -1 for none (a destructured name too).
+// identifier refers to, also one without an initializer (`for (const a of b)`), -1 for none (a
+// destructured name too).
 fn (mut c Checker) unc_const_variable_declarator(root C.vt_node, t &estree.EsTree, node int) int {
 	def := c.unb_single_definition(root, c.unb_find_variable(root, t, node)) or { return -1 }
-	if !unb_is_simple_declarator(def) || def.parent_kind != 'const' {
+	if def.kind != .variable || def.parent_kind != 'const' {
 		return -1
 	}
-	return c.es_index_of(t, def.node) or { -1 }
+	name := c.es_index_of(t, def.name) or { return -1 }
+	declarator := t.nodes[name].parent
+	return if un_is_type(t, declarator, .variable_declarator)
+		&& (t.node(declarator, .id) or { -1 }) == name {
+		declarator
+	} else {
+		-1
+	}
 }
 
 // unc_function_or_class_of_definition ports getFunctionOrClassFromDefinition: the function or class of

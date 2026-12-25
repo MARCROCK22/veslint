@@ -1,0 +1,13 @@
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:44:14	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:157:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:160:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:162:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:163:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:172:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:173:11	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/cases.ts:179:3	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/svelte/cases.svelte:3:5	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/svelte/cases.svelte:15:3	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/svelte/cases.svelte:23:26	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/vue/cases.vue:3:3	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.
+tests/rules/unicorn/prefer-url-can-parse/vue/cases.vue:15:1	unicorn/prefer-url-can-parse	prefer-url-can-parse	Prefer `URL.canParse()` over constructing a `URL` in a try/catch for validation.

@@ -412,8 +412,13 @@ const UNICORN_DOM_TESTS = new Set([
   'better-dom-traversing',
   'no-invalid-boolean-attribute-value',
   'no-invalid-dom-token',
+  'no-invalid-url-protocol-comparison',
+  'no-transition-all',
+  'no-unnecessary-fetch-options',
+  'no-url-in-search-params',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
+  'prefer-url-href',
 ]);
 
 function normalize(run, raw, kind, index, prefix, source) {

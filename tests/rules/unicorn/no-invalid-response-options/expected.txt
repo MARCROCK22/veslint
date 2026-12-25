@@ -1,0 +1,77 @@
+tests/rules/unicorn/no-invalid-response-options/cases.ts:8:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:11:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:12:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:13:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:14:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:15:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:18:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:21:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:22:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:23:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:24:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:28:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:30:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:31:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:32:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:33:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:34:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:44:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:45:30	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:46:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:47:43	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:48:30	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:55:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:59:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:64:31	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:65:33	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:66:33	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:67:43	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:69:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:70:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:71:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:73:38	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:76:42	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:77:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:85:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:87:21	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:90:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:91:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 205 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:92:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 304 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:93:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:94:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:95:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:96:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:97:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:101:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:102:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:104:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:105:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:106:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:107:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:108:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:111:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:112:15	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:113:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:114:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:115:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:116:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:119:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:121:14	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:123:22	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:127:15	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:131:28	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:132:28	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:133:30	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 304 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:140:25	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:144:25	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:149:25	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:151:25	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:153:25	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:2:37	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:6:39	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:8:50	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:9:48	unicorn/no-invalid-response-options	invalid-redirect-status	`Response.redirect()` status must be 301, 302, 303, 307, or 308.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:9:83	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/svelte/cases.svelte:11:17	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 304 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/vue/cases.vue:2:35	unicorn/no-invalid-response-options	body-with-null-body-status	A response with status 204 cannot have a body.
+tests/rules/unicorn/no-invalid-response-options/vue/cases.vue:6:37	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
