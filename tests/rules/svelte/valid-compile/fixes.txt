@@ -41,10 +41,12 @@ tests/rules/svelte/valid-compile/js-errors/break-outside/cases.svelte:3:2	svelte
 tests/rules/svelte/valid-compile/js-errors/catch-redeclare/cases.svelte:3:25	svelte/valid-compile	error	Identifier 'b' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	25
 tests/rules/svelte/valid-compile/js-errors/catch-var/cases.svelte:3:29	svelte/valid-compile	error	Identifier 'b' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	29
 tests/rules/svelte/valid-compile/js-errors/class-function/cases.svelte:3:22	svelte/valid-compile	error	Identifier 'f' has already been declared\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	22
+tests/rules/svelte/valid-compile/js-errors/computed-comma/cases.svelte:3:10	svelte/valid-compile	error	Unexpected token\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	10
 tests/rules/svelte/valid-compile/js-errors/const-no-init/cases.svelte:3:9	svelte/valid-compile	error	Missing initializer in const declaration\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	9
 tests/rules/svelte/valid-compile/js-errors/const-pattern/cases.svelte:3:11	svelte/valid-compile	error	Complex binding patterns require an initialization value\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	11
 tests/rules/svelte/valid-compile/js-errors/constructor-getter/cases.svelte:3:16	svelte/valid-compile	error	Constructor can't have get/set modifier\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	16
 tests/rules/svelte/valid-compile/js-errors/constructor-string/cases.svelte:3:31	svelte/valid-compile	error	Duplicate constructor in the same class\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	30
+tests/rules/svelte/valid-compile/js-errors/constructor-type-parameters/cases.svelte:3:23	svelte/valid-compile	error	Type parameters cannot appear on a constructor declaration.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	23
 tests/rules/svelte/valid-compile/js-errors/continue-block-label/cases.svelte:3:16	svelte/valid-compile	error	Unsyntactic continue\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	16
 tests/rules/svelte/valid-compile/js-errors/continue-outside/cases.svelte:3:2	svelte/valid-compile	error	Unsyntactic continue\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	1
 tests/rules/svelte/valid-compile/js-errors/delete-as/cases.svelte:3:2	svelte/valid-compile	error	Deleting local variable in strict mode\nhttps://svelte.dev/e/js_parse_error(js_parse_error)	end	3	1

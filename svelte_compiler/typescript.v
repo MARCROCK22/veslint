@@ -5,8 +5,8 @@ import acorn { Key }
 // remove_typescript_nodes.js: the TypeScript of a component taken out of the tree, and the errors of
 // the features the compiler does not take.
 
-const type_keys = [Key.type_annotation, .type_parameters, .type_arguments,
-	.super_type_parameters, .return_type, .accessibility, .readonly, .definite, .override]
+const type_keys = [Key.type_annotation, .type_parameters, .type_arguments, .super_type_parameters,
+	.return_type, .accessibility, .readonly, .definite, .override]
 
 fn (mut b Builder) ts_fail(feature string, node int) {
 	if b.ts_err == none {

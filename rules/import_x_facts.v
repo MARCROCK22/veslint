@@ -35,6 +35,7 @@ fn (p &SyntaxProblem) finding() Finding {
 		column_from_zero: true
 		fixed_line:       p.line
 		fixed_column:     p.column + 1
+		no_end:           p.line == 0
 	}
 }
 

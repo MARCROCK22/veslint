@@ -128,7 +128,11 @@ fn compile_parse_into(mut ast CAst, template string, whole bool) ! {
 	p.read_fragments() or {
 		if !ts && err is CompileError && err.code in ['js_parse_error', 'expected_token'] {
 			// `lang="ts"` is only suggested when the component parses with it.
-			first := compile_error(err.code, err.message, err.pos)
+			first := IError(CompileError{
+				code:    err.code
+				message: err.message
+				pos:     err.pos
+			})
 			mut with_ts := new_cparser(template, true, whole, true)
 			with_ts.parse() or { return first }
 			if with_ts.typescript && !with_ts.type_cast {
