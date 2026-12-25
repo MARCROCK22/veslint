@@ -152,6 +152,11 @@ type VeslintConverter struct {
 	stack []frame
 	sc    *scanner.Scanner
 	lines []uint32
+	// limit is where the statement of the file that is being written ends: no token of it is after
+	// that. What follows an identifier `await` at the top level is parsed again without the errors of
+	// the text before it (reparseTopLevelAwait), so a statement may lack its last tokens
+	// (`function f() await x;` is a function without a body and an await expression).
+	limit int
 }
 
 func NewVeslintConverter(l *VeslintLanguage) *VeslintConverter {
@@ -400,7 +405,8 @@ func (c *VeslintConverter) leaf(symbol, field uint16, flags uint8, start, end in
 	c.top().cursor = end
 }
 
-// peek scans the next token after the cursor (comments and whitespace skipped).
+// peek scans the next token after the cursor (comments and whitespace skipped): the end of the file at
+// the end of the statement of the file that is being written.
 func (c *VeslintConverter) peek() (kind ast.Kind, start, end int) {
 	kind, start, end, _ = c.peekComments()
 	return
@@ -418,13 +424,20 @@ func (c *VeslintConverter) peekComments() (kind ast.Kind, start, end int, commen
 			comments = true
 			continue
 		}
-		return kind, c.sc.TokenStart(), c.sc.TokenEnd(), comments
+		if start = c.sc.TokenStart(); start >= c.limit {
+			return ast.KindEndOfFile, c.limit, c.limit, comments
+		}
+		return kind, start, c.sc.TokenEnd(), comments
 	}
 }
 
-// tok writes the next token as an anonymous row with `field`, and returns its kind.
+// tok writes the next token as an anonymous row with `field`, and returns its kind. It writes nothing
+// when the statement lacks the token (limit).
 func (c *VeslintConverter) tok(field uint16) ast.Kind {
 	kind, start, end, comments := c.peekComments()
+	if kind == ast.KindEndOfFile {
+		return kind
+	}
 	symbol := c.l.tokens[kind]
 	if symbol == 0 {
 		symbol = c.l.unknown
@@ -466,6 +479,19 @@ func (c *VeslintConverter) tokNode(n *ast.Node, field uint16) {
 func (c *VeslintConverter) openNext(symbol, field uint16) {
 	_, start, _ := c.peek()
 	c.open(symbol, field, start)
+}
+
+// openBody starts the `{ … }` of a declaration, or writes it whole and returns false when the
+// declaration lacks it: typescript-estree has every body start one character before its members.
+func (c *VeslintConverter) openBody(symbol, field uint16, members *ast.NodeList) bool {
+	kind, start, _ := c.peek()
+	if kind == ast.KindEndOfFile {
+		c.leaf(symbol, field, VeslintNamed, members.Pos()-1, members.Pos())
+		return false
+	}
+	c.open(symbol, field, start)
+	c.tok(0)
+	return true
 }
 
 // closeAfter writes the tokens up to the next one of `kind`, that one included, and ends the
@@ -753,8 +779,12 @@ func (c *VeslintConverter) closeHere() {
 	c.close(end)
 }
 
-// start is where a node's first token starts (its Pos is where its leading trivia start).
+// start is where a node's first token starts (its Pos is where its leading trivia start), and the Pos
+// of a node without text, one the statement lacks, as TypeScript's getTokenPosOfNode.
 func (c *VeslintConverter) start(n *ast.Node) int {
+	if n.Pos() == n.End() {
+		return n.Pos()
+	}
 	return scanner.SkipTrivia(c.text, n.Pos())
 }
 
@@ -817,6 +847,7 @@ func (c *VeslintConverter) program(file *ast.SourceFile) {
 		c.leaf(c.named(sHashBangLine), 0, VeslintNamed, 0, len(shebang))
 	}
 	for _, s := range file.Statements.Nodes {
+		c.limit = s.End()
 		c.statement(s, 0)
 	}
 	c.close(len(c.text))

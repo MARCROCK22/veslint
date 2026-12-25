@@ -381,6 +381,10 @@ fn jsx_unescape(text string) string {
 			if item in xhtml_entities {
 				ok = true
 				cp = xhtml_entities[item]
+			} else if function := prototype_entity(item) {
+				b.write_string('function ${function}() { [native code] }')
+				i = semi + 1
+				continue
 			} else {
 				// A name the table does not have stays as written.
 				b.write_string(text[i..semi + 1])
@@ -398,6 +402,23 @@ fn jsx_unescape(text string) string {
 		}
 	}
 	return b.str()
+}
+
+// prototype_entity is the name of the function typescript-estree's table of entities, an object, gives
+// for the name of a method of Object.prototype: `&toString;` is its text.
+fn prototype_entity(name string) ?string {
+	return match name {
+		'constructor' {
+			'Object'
+		}
+		'hasOwnProperty', 'isPrototypeOf', 'propertyIsEnumerable', 'toLocaleString', 'toString',
+		'valueOf' {
+			name
+		}
+		else {
+			none
+		}
+	}
 }
 
 // NumberLiteral is the value of a numeric literal: a double, or the decimal digits of a BigInt.

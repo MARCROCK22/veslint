@@ -20,9 +20,11 @@ const vname = s => { const n = snake(s); return keyword.has(n) ? n + '_' : n; };
 // back to for a type it does not know (eslint-visitor-keys' getKeys: the node's own keys, of which
 // only these hold nodes).
 const extraTypes = {
+	TSImportKeyword: [],
 	TSJSDocAllType: [],
 	TSJSDocNonNullableType: ['typeAnnotation'],
 	TSJSDocNullableType: ['typeAnnotation'],
+	TSJSDocUnknownType: [],
 };
 const types = [...Object.keys(AST_NODE_TYPES), ...Object.keys(extraTypes)];
 const keysOf = t => visitorKeys[t] ?? extraTypes[t] ?? [];

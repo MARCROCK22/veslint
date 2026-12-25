@@ -89,9 +89,9 @@ if (-not (Test-Path build/libtree-sitter-typescript.a) -or -not (Test-Path $buil
 # TypeScript's API session, linked into veslint.exe (tsgo/inproc.c.v), as tsgo/inproc/build.sh builds
 # it on Linux: the Go module `tsc` of the commit of the npm package veslint uses (fetched without
 # its tests when there is no checkout), compiled with Go 1.27 and this gcc as a C archive, with
-# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go patched)
-# and internal/api/session.go replaced by a copy with session.patch applied. Rebuilt when one of
-# tsgo/inproc's sources is newer than the archive.
+# tsgo/inproc/main.go as a module of its own, the other files of tsgo/inproc added to the packages of
+# the module by an overlay, and the files of the four patches of tsgo/inproc replaced by
+# copies with them applied. Rebuilt when one of tsgo/inproc's sources is newer than the archive.
 $tsCommit = '715a8bf8d11b6ffac48be74167ea8caefa09e7a7'
 $checkout = 'build/upstream/typescript-go'
 if (-not (Test-Path "$checkout/tsc")) {
@@ -108,7 +108,7 @@ if ((git -C $module rev-parse HEAD) -ne $tsCommit) {
 }
 $inproc = (Resolve-Path tsgo/inproc).Path.Replace('\', '/')
 $archive = 'tsgo/inproc/out/libveslint_tsgo.a'
-$sources = 'main.go', 'api_inprocess.go', 'api_fastjson.go', 'api_rules.go', 'convert.go', 'convert_kinds.go', 'convert_checks.go', 'session.patch', 'parser.patch', 'build.sh' | ForEach-Object { Get-Item "tsgo/inproc/$_" }
+$sources = Get-Item tsgo/inproc/*.go, tsgo/inproc/*.patch, tsgo/inproc/build.sh
 if (-not (Test-Path $archive) -or
 	($sources | Where-Object { $_.LastWriteTime -gt (Get-Item $archive).LastWriteTime })) {
 	$mod = 'tsgo/inproc/out/mod'
@@ -116,20 +116,22 @@ if (-not (Test-Path $archive) -or
 	Copy-Item tsgo/inproc/main.go, "$module/go.sum" $mod
 	Write-Text "$mod/go.mod" ("module github.com/microsoft/TypeScript/tsc/veslint_tsgo`n`ngo 1.27`n`n" +
 		"require github.com/microsoft/TypeScript/tsc v0.0.0`n`nreplace github.com/microsoft/TypeScript/tsc => $module`n")
-	# git applies the patch as `patch` would, outside any repository (GIT_CEILING_DIRECTORIES).
+	# git applies the patches (build.sh says what each one is for) as `patch` would, outside any
+	# repository (GIT_CEILING_DIRECTORIES).
 	$out = (Resolve-Path tsgo/inproc/out).Path.Replace('\', '/')
-	Copy-Item -Force "$module/internal/api/session.go" "$out/session.go"
-	Set-ItemProperty "$out/session.go" -Name IsReadOnly -Value $false
-	# parser.patch: TypeScript 6's reading of `as` before an operator (build.sh says why).
-	Copy-Item -Force "$module/internal/parser/parser.go" "$out/parser.go"
-	Set-ItemProperty "$out/parser.go" -Name IsReadOnly -Value $false
+	foreach ($file in 'api/session.go', 'scanner/scanner.go', 'parser/parser.go', 'checker/checker.go', 'checker/nodebuilderimpl.go',
+		'checker/nodecopy.go', 'checker/printer.go') {
+		$copy = "$out/$(Split-Path -Leaf $file)"
+		Copy-Item -Force "$module/internal/$file" $copy
+		Set-ItemProperty $copy -Name IsReadOnly -Value $false
+	}
 	Push-Location $out
 	try {
 		$env:GIT_CEILING_DIRECTORIES = $out
-		git apply "$inproc/session.patch"
-		if ($LASTEXITCODE -ne 0) { throw 'tsgo/inproc/session.patch does not apply' }
-		git apply "$inproc/parser.patch"
-		if ($LASTEXITCODE -ne 0) { throw 'tsgo/inproc/parser.patch does not apply' }
+		foreach ($patch in 'session.patch', 'scanner.patch', 'parser.patch', 'checker.patch') {
+			git apply "$inproc/$patch"
+			if ($LASTEXITCODE -ne 0) { throw "tsgo/inproc/$patch does not apply" }
+		}
 	} finally {
 		Remove-Item Env:GIT_CEILING_DIRECTORIES
 		Pop-Location
@@ -138,6 +140,14 @@ if (-not (Test-Path $archive) -or
 		("{`"Replace`": {`"$module/internal/api/veslint_inprocess.go`": `"$inproc/api_inprocess.go`", " +
 		"`"$module/internal/api/veslint_fastjson.go`": `"$inproc/api_fastjson.go`", " +
 		"`"$module/internal/api/veslint_rules.go`": `"$inproc/api_rules.go`", " +
+		"`"$module/internal/checker/veslint_types.go`": `"$inproc/checker_types.go`", " +
+		"`"$module/internal/checker/checker.go`": `"$out/checker.go`", " +
+		"`"$module/internal/checker/nodebuilderimpl.go`": `"$out/nodebuilderimpl.go`", " +
+		"`"$module/internal/checker/nodecopy.go`": `"$out/nodecopy.go`", " +
+		"`"$module/internal/checker/printer.go`": `"$out/printer.go`", " +
+		"`"$module/internal/compiler/veslint_packages.go`": `"$inproc/program_packages.go`", " +
+		"`"$module/internal/scanner/scanner.go`": `"$out/scanner.go`", " +
+		"`"$module/internal/scanner/veslint_jsx.go`": `"$inproc/scanner_jsx.go`", " +
 		"`"$module/internal/parser/veslint_convert.go`": `"$inproc/convert.go`", " +
 		"`"$module/internal/parser/veslint_convert_kinds.go`": `"$inproc/convert_kinds.go`", " +
 		"`"$module/internal/parser/veslint_convert_checks.go`": `"$inproc/convert_checks.go`", " +

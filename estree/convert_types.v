@@ -120,16 +120,20 @@ fn (mut c Converter) typ(n C.vt_node) int {
 			return i
 		}
 		'non_null_type' {
-			// `T!` (TypeScript's JSDocNonNullableType).
-			return c.jsdoc_type(n, .ts_js_doc_non_nullable_type, true)
+			// `T!` and `!T` (TypeScript's JSDocNonNullableType).
+			return c.jsdoc_type(n, .ts_js_doc_non_nullable_type)
 		}
 		'flow_maybe_type' {
-			// `?T` (TypeScript's JSDocNullableType, not postfix).
-			return c.jsdoc_type(n, .ts_js_doc_nullable_type, false)
+			// `?T` and `T?` (TypeScript's JSDocNullableType).
+			return c.jsdoc_type(n, .ts_js_doc_nullable_type)
 		}
 		'existential_type' {
-			// `*` (TypeScript's JSDocAllType).
-			return c.jsdoc_type(n, .ts_js_doc_all_type, false)
+			// `*` and `?` (TypeScript's JSDocAllType and JSDocUnknownType).
+			return c.jsdoc_type(n, if c.src[c.start(n)] == `?` {
+				NodeType.ts_js_doc_unknown_type
+			} else {
+				NodeType.ts_js_doc_all_type
+			})
 		}
 		'tuple_type' {
 			i := c.mkn(.ts_tuple_type, n)
@@ -204,7 +208,14 @@ fn (mut c Converter) typ(n C.vt_node) int {
 		}
 		'index_type_query', 'readonly_type' {
 			i := c.mkn(.ts_type_operator, n)
-			c.pstr(i, .operator, if kind == 'readonly_type' { 'readonly' } else { 'keyof' })
+			// `unique T` with another type than `symbol` is an index_type_query too.
+			c.pstr(i, .operator, if kind == 'readonly_type' {
+				'readonly'
+			} else if c.src[c.start(n)] == `u` {
+				'unique'
+			} else {
+				'keyof'
+			})
 			if t := c.first_named_kid(n) {
 				c.pnode(i, .type_annotation, c.typ(t.n))
 			}
@@ -243,22 +254,23 @@ fn (mut c Converter) typ(n C.vt_node) int {
 	}
 }
 
-// jsdoc_type converts a JSDoc type TypeScript parses in a type (`T!`, `?T`, `*`) and the checker
+// jsdoc_type converts a JSDoc type TypeScript parses in a type (`T!`, `?T`, `*`, `?`…) and the checker
 // reports: typescript-estree has no converter for them and copies the TypeScript node (deeplyCopy).
 // Its `type` (`T`) becomes a TSTypeAnnotation that, as every one convertTypeAnnotation makes,
 // starts one character before the full start of the type (the end of the token before it); `id`
 // is the node id the checker has not given, and `postfix` the field of JSDocNonNullableType and
 // JSDocNullableType. The node starts where getTokenPosOfNode puts a JSDoc node: after the white
 // space that follows the token before it, at a comment if one comes first.
-fn (mut c Converter) jsdoc_type(n C.vt_node, typ NodeType, postfix bool) int {
+fn (mut c Converter) jsdoc_type(n C.vt_node, typ NodeType) int {
+	has_type := typ !in [.ts_js_doc_all_type, .ts_js_doc_unknown_type]
 	mut inner := Kid{
 		n: n
 	}
-	if typ != .ts_js_doc_all_type {
+	if has_type {
 		inner = c.first_named_kid(n) or { return -1 }
 	}
 	i := c.mk(typ, n, c.skip_white_space(c.prev_token_end(n), c.start(n)), c.end(n))
-	if typ != .ts_js_doc_all_type {
+	if has_type {
 		ann := c.mk(.ts_type_annotation, inner.n, c.prev_token_end(inner.n) - 1, c.end(inner.n))
 		c.pnode(ann, .type_annotation, c.typ(inner.n))
 		c.pnode(i, .type_annotation, ann)
@@ -268,8 +280,8 @@ fn (mut c Converter) jsdoc_type(n C.vt_node, typ NodeType, postfix bool) int {
 		kind: .number
 		num:  0
 	}
-	if typ != .ts_js_doc_all_type {
-		c.pbool(i, .postfix, postfix)
+	if has_type {
+		c.pbool(i, .postfix, c.start(inner.n) == c.start(n))
 	}
 	return i
 }
@@ -651,10 +663,20 @@ fn (mut c Converter) import_type(n C.vt_node, whole C.vt_node, type_args ?C.vt_n
 		c.pnull(i, .options)
 	}
 	c.pnode(i, .qualifier, qualifier)
-	// typescript-estree's source is the string literal of the argument; `import(A)` (a name, which
-	// TypeScript reads as a type reference) has none.
-	if args.len > 0 && args[0].kind == 'string' {
-		c.pnode(i, .source, c.literal(args[0].n))
+	// typescript-estree's source is the literal of the argument, a string or another one TypeScript's
+	// checker reports; `import(A)` (a name, which TypeScript reads as a type reference) has none.
+	if args.len > 0 {
+		mut argument := args[0]
+		for argument.kind in ['parenthesized_type', 'literal_type'] {
+			// `import(('x'))`
+			argument = c.first_named_kid(argument.n) or { break }
+		}
+		if argument.kind in ['string', 'template_string', 'number', 'true', 'false', 'unary_expression'] {
+			c.pnode(i, .source, c.expr(argument.n))
+		} else if argument.kind == 'template_literal_type'
+			&& !c.kids(argument.n).any(it.kind == 'template_type') {
+			c.pnode(i, .source, c.template(argument.n, false))
+		}
 	}
 	if ta := type_args {
 		c.pnode(i, .type_arguments, c.type_arguments(ta))

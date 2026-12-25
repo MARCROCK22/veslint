@@ -82,7 +82,7 @@ fn (mut c Converter) function_decl(s C.vt_node, ctx Ctx) int {
 	if b := body {
 		c.pnode(i, .body, c.block(b.n, true))
 	}
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.pbool(i, .expression, false)
 	c.pbool(i, .generator, has_tok(kids, '*'))
 	if name := field_of(kids, 'name') {
@@ -126,7 +126,7 @@ fn (mut c Converter) interface_decl(s C.vt_node, ctx Ctx) int {
 		c.plist(body, .body, c.type_members(b.n))
 		c.pnode(i, .body, body)
 	}
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	mut heritage := []int{}
 	for k in kids {
 		if k.kind == 'extends_type_clause' {
@@ -148,7 +148,7 @@ fn (mut c Converter) interface_decl(s C.vt_node, ctx Ctx) int {
 fn (mut c Converter) type_alias(s C.vt_node, ctx Ctx) int {
 	kids := c.kids(s)
 	i := c.mk(.ts_type_alias_declaration, s, ctx.start_or(c.start(s)), c.end(s))
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.pnode(i, .id, c.ident(field_of(kids, 'name') or { return i }.n))
 	value := field_of(kids, 'value') or { return i }
 	if value.kind == 'type_identifier' && c.text(value.n) == 'intrinsic' {
@@ -187,7 +187,7 @@ fn (mut c Converter) enum_decl(s C.vt_node, ctx Ctx) int {
 		c.pnode(i, .body, body)
 	}
 	c.pbool(i, .const_, has_tok(kids, 'const'))
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.pnode(i, .id, c.ident(field_of(kids, 'name') or { return i }.n))
 	return i
 }
@@ -203,7 +203,7 @@ fn (mut c Converter) module_decl(s C.vt_node, ctx Ctx) int {
 		c.plist(mb, .body, c.body(c.named(b.n).map(it.n), true))
 		c.pnode(i, .body, mb)
 	}
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.pbool(i, .global_, false)
 	if name.kind == 'string' {
 		c.pnode(i, .id, c.literal(name.n))
@@ -419,12 +419,7 @@ fn (mut c Converter) export_decorators(class int, decorators []Kid) {
 fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 	kids := c.kids(s)
 	export_tok := tok_of(kids, 'export') or { return }
-	// `declare export …` (TypeScript's rows only): the `declare` is a modifier of the export.
-	export_start := if d := tok_of(kids, 'declare') {
-		if c.start(d.n) < c.start(export_tok.n) { c.start(d.n) } else { c.start(export_tok.n) }
-	} else {
-		c.start(export_tok.n)
-	}
+	export_start := c.start(export_tok.n)
 	is_default := has_tok(kids, 'default')
 	decorators := fields_of(kids, 'decorator')
 	if d := field_of(kids, 'declaration') {
@@ -482,16 +477,18 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 				}
 				return
 			}
-			i := c.mk(.export_default_declaration, s, export_start, c.end(s))
+			i := c.mk(.export_default_declaration, s, c.start(s), c.end(s))
 			c.pnode(i, .declaration, c.expr(v.n))
 			c.pstr(i, .export_kind, 'value')
 			out << i
 			return
 		}
 	}
+	// The exports below start at their first modifier (TypeScript's rows only): `declare export * from
+	// 'x'`.
 	if has_tok(kids, '=') {
 		// export = x;
-		i := c.mk(.ts_export_assignment, s, export_start, c.end(s))
+		i := c.mk(.ts_export_assignment, s, c.start(s), c.end(s))
 		if e := first_named(kids.filter(it.field == '')) {
 			c.pnode(i, .expression, c.expr(e.n))
 		}
@@ -500,7 +497,7 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 	}
 	if has_tok(kids, 'namespace') && has_tok(kids, 'as') {
 		// export as namespace X;
-		i := c.mk(.ts_namespace_export_declaration, s, export_start, c.end(s))
+		i := c.mk(.ts_namespace_export_declaration, s, c.start(s), c.end(s))
 		if id := first_named(kids) {
 			c.pnode(i, .id, c.ident(id.n))
 		}
@@ -509,7 +506,7 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 	}
 	export_kind := if has_tok(kids, 'type') { 'type' } else { 'value' }
 	if has_tok(kids, '*') || kids.any(it.kind == 'namespace_export') {
-		i := c.mk(.export_all_declaration, s, export_start, c.end(s))
+		i := c.mk(.export_all_declaration, s, c.start(s), c.end(s))
 		c.plist(i, .attributes, c.import_attributes(kids))
 		mut exported := -1
 		for k in kids {
@@ -527,7 +524,7 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 		out << i
 		return
 	}
-	i := c.mk(.export_named_declaration, s, export_start, c.end(s))
+	i := c.mk(.export_named_declaration, s, c.start(s), c.end(s))
 	c.plist(i, .attributes, c.import_attributes(kids))
 	c.pnull(i, .declaration)
 	c.pstr(i, .export_kind, export_kind)

@@ -8,3 +8,11 @@ up/082061ef1280cdc5.ts	tree-sitter goes on after `as const` when the next line s
 up/78a794d35f7f0b2d.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
 up/8edfa7f47ef4db81.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
 up/b9d7119a11920f82.ts	tree-sitter reads `[key in Object]: string` in an interface as an index signature; TypeScript as a property with a computed name (a test case of perfectionist/sort-interfaces)
+tests/rules/unicorn/no-double-comparison/cases.ts	tree-sitter goes on after `a++` when the next line starts with `(`; TypeScript ends the statement there
+tests/rules/unicorn/no-unnecessary-boolean-comparison/cases.ts	tree-sitter goes on after `a++` when the next line starts with `(`; TypeScript ends the statement there
+up/6258d7ee240de363.ts	tree-sitter goes on after `a++` when the next line starts with `(`; TypeScript ends the statement there (a test case of an upstream rule)
+tests/rules/unicorn/no-this-outside-of-class/cases.ts	tree-sitter reads this `this` as an Identifier; TypeScript as a ThisExpression
+tests/rules/unicorn/no-undeclared-class-members/cases.ts	tree-sitter reads this `this` as an Identifier; TypeScript as a ThisExpression
+tests/rules/unicorn/prefer-promise-static-methods/cases.ts	tree-sitter reads `new new C()()` as a call of `new new C()`; TypeScript as `new (new C())()`
+up/de4e7c4c241d0d80.ts	tree-sitter reads `new new C()()` as a call of `new new C()`; TypeScript as `new (new C())()` (a test case of an upstream rule)
+tests/estree/cases/import-types.ts	tree-sitter reads the argument of these import types as part of a call; TypeScript as the type in it
