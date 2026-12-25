@@ -1,17 +1,17 @@
-tests/rules/css/no-important/cases.css:2:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	55	66		end	2	26	warning
-tests/rules/css/no-important/cases.css:3:15	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	84	94		end	3	25	warning
-tests/rules/css/no-important/cases.css:4:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	111	123		end	4	27	warning
-tests/rules/css/no-important/cases.css:5:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	141	161		end	5	35	warning
-tests/rules/css/no-important/cases.css:6:33	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	196	207		end	6	43	warning
-tests/rules/css/no-important/cases.css:8:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	260	271		end	8	26	warning
-tests/rules/css/no-important/cases.css:11:2	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	319	331		end	11	12	warning
-tests/rules/css/no-important/cases.css:13:42	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	377	388		end	13	52	warning
-tests/rules/css/no-important/cases.css:13:70	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	405	416		end	13	80	warning
-tests/rules/css/no-important/cases.css:14:18	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	440	451		end	14	28	warning
-tests/rules/css/no-important/cases.css:14:41	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	463	474		end	14	51	warning
-tests/rules/css/no-important/cases.css:14:62	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	484	495		end	14	72	warning
-tests/rules/css/no-important/cases.css:15:23	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	520	531		end	15	33	warning
-tests/rules/css/no-important/cases.css:16:31	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	584	595		end	16	41	warning
-tests/rules/css/no-important/cases.css:17:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	631	642		end	17	44	warning
-tests/rules/css/no-important/cases.css:18:39	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	685	696		end	18	49	warning
-tests/rules/css/no-important/cases.css:18:69	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	715	726		end	18	79	warning
+tests/rules/css/no-important/cases.css:2:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	55	66		end	2	26
+tests/rules/css/no-important/cases.css:3:15	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	84	94		end	3	25
+tests/rules/css/no-important/cases.css:4:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	111	123		end	4	27
+tests/rules/css/no-important/cases.css:5:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	141	161		end	5	35
+tests/rules/css/no-important/cases.css:6:33	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	196	207		end	6	43
+tests/rules/css/no-important/cases.css:8:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	260	271		end	8	26
+tests/rules/css/no-important/cases.css:11:2	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	319	331		end	11	12
+tests/rules/css/no-important/cases.css:13:42	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	377	388		end	13	52
+tests/rules/css/no-important/cases.css:13:70	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	405	416		end	13	80
+tests/rules/css/no-important/cases.css:14:18	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	440	451		end	14	28
+tests/rules/css/no-important/cases.css:14:41	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	463	474		end	14	51
+tests/rules/css/no-important/cases.css:14:62	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	484	495		end	14	72
+tests/rules/css/no-important/cases.css:15:23	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	520	531		end	15	33
+tests/rules/css/no-important/cases.css:16:31	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	584	595		end	16	41
+tests/rules/css/no-important/cases.css:17:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	631	642		end	17	44
+tests/rules/css/no-important/cases.css:18:39	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	685	696		end	18	49
+tests/rules/css/no-important/cases.css:18:69	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	715	726		end	18	79

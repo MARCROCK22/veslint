@@ -20,4 +20,4 @@ a { color: "!important"; background: url(!important.png); }
 /* eslint-disable-next-line css/no-important -- wanted here */
 a { color: red !important; }
 a { color: red !important; } /* eslint-disable-line css/no-important */
-/* eslint css/no-important: "warn" */
+/* eslint css/no-important: "error" */
