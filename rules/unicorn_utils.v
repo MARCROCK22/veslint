@@ -209,14 +209,15 @@ fn (c &Checker) un_remove_parentheses(t &estree.EsTree, tokens &SourceTokens, no
 	return c.un_parentheses(t, tokens, node).map(fix_remove_range(it.start, it.end))
 }
 
-// un_problematic_token: a keyword in lower case, `of` or `await`, which code right next to it
-// would join (isProblematicToken of fix-space-around-keywords.js).
+// un_problematic_token: a keyword in lower case, `of`, `await`, `as` or `satisfies`, which code
+// right next to it would join (isProblematicToken of fix-space-around-keywords.js of
+// eslint-plugin-unicorn 81.0.2).
 fn (c &Checker) un_problematic_token(token SourceToken) bool {
 	text := c.token_text(token)
 	if token.kind == .keyword {
 		return text.bytes().all(it >= `a` && it <= `z`)
 	}
-	return token.kind == .identifier && text in ['of', 'await']
+	return token.kind == .identifier && text in ['of', 'await', 'as', 'satisfies']
 }
 
 // un_fix_space_around_keyword ports fixSpaceAroundKeyword: a space between the node (with its
@@ -525,7 +526,14 @@ fn (c &Checker) un_replace_node_and_spaces_before(t &estree.EsTree, tokens &Sour
 fn (c &Checker) un_replace_range_and_spaces_before(start int, end int, replacement string) Fix {
 	before := c.src[..start].runes()
 	mut i := before.len
+	mut at := start
 	for i > 0 && is_js_space(before[i - 1]) {
+		// The white space a character reference of a Vue template stands for is none in the file.
+		width := before[i - 1].length_in_bytes()
+		if c.vue_wrap_source(at - width, at).starts_with('&') {
+			break
+		}
+		at -= width
 		i--
 	}
 	spaces := before[i..]
@@ -1379,8 +1387,8 @@ fn un_is_control_flow_test(t &estree.EsTree, node int) bool {
 		.do_while_statement, .for_statement] && t.node(parent, .test) or { -1 } == node {
 		return true
 	}
-	// `{#if test}` (the test of a SvelteIfBlock is its `expression`).
-	if t.foreign[parent] or { '' } == 'SvelteIfBlock' {
+	// `{#if test}` (the test of a SvelteIfBlock is its `expression`), `v-if="test"`.
+	if t.foreign[parent] or { '' } in ['SvelteIfBlock', vue_wrap_boolean_value] {
 		return true
 	}
 	if un_is_logical(t, parent) {

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/no-instanceof-builtins` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/no-instanceof-builtins` rule of eslint-plugin-unicorn 81.0.2, with its
 // fixes and suggestions.
 
 const unib_messages = {
@@ -14,12 +14,12 @@ const unib_messages = {
 
 const unib_primitive_wrappers = ['String', 'Number', 'Boolean', 'BigInt', 'Symbol']
 
-const unib_strict_constructors = ['Error', 'EvalError', 'RangeError', 'ReferenceError',
-	'SyntaxError', 'TypeError', 'URIError', 'AggregateError', 'SuppressedError', 'Map', 'Set',
-	'WeakMap', 'WeakRef', 'WeakSet', 'ArrayBuffer', 'Int8Array', 'Uint8Array', 'Uint8ClampedArray',
-	'Int16Array', 'Uint16Array', 'Int32Array', 'Uint32Array', 'Float16Array', 'Float32Array',
-	'Float64Array', 'BigInt64Array', 'BigUint64Array', 'Object', 'RegExp', 'Promise', 'Proxy',
-	'DataView', 'Date', 'SharedArrayBuffer', 'FinalizationRegistry']
+const unib_strict_constructors = ['Error', 'EvalError', 'RangeError', 'ReferenceError', 'SyntaxError',
+	'TypeError', 'URIError', 'AggregateError', 'SuppressedError', 'Map', 'Set', 'WeakMap', 'WeakRef',
+	'WeakSet', 'ArrayBuffer', 'Int8Array', 'Uint8Array', 'Uint8ClampedArray', 'Int16Array',
+	'Uint16Array', 'Int32Array', 'Uint32Array', 'Float16Array', 'Float32Array', 'Float64Array',
+	'BigInt64Array', 'BigUint64Array', 'Object', 'RegExp', 'Promise', 'Proxy', 'DataView', 'Date',
+	'SharedArrayBuffer', 'FinalizationRegistry']
 
 struct UnibOptions {
 	use_error_is_error bool
@@ -39,7 +39,11 @@ fn unib_options(options []json2.Any) !UnibOptions {
 		'include', 'exclude'])!
 	strategy := (o.values['strategy'] or { json2.Any('loose') }).str()
 	include := unib_strings(o.values['include'] or { json2.Any([]json2.Any{}) })
-	mut forbidden := if strategy == 'strict' { unib_strict_constructors.clone() } else { []string{} }
+	mut forbidden := if strategy == 'strict' {
+		unib_strict_constructors.clone()
+	} else {
+		[]string{}
+	}
 	forbidden << include
 	return UnibOptions{
 		use_error_is_error: o.bool_value('useErrorIsError')!
@@ -51,11 +55,11 @@ fn unib_options(options []json2.Any) !UnibOptions {
 fn (mut c Checker) lint_unicorn_no_instanceof_builtins(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	opts := unib_options(c.rule_options(unicorn_no_instanceof_builtins))!
-	mut findings := []Finding{}
+	mut findings := c.vue_wrap_template(unicorn_no_instanceof_builtins, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	for node in 0 .. t.nodes.len {
-		if t.typ(node) != .binary_expression {
+		if t.typ(node) != .binary_expression || !t.visits(node) {
 			continue
 		}
 		stats.checked++
@@ -179,12 +183,18 @@ fn (c &Checker) unib_function_call(t &estree.EsTree, tokens &SourceTokens, node 
 }
 
 // unib_type_of ports replaceWithTypeOfExpression: `a instanceof String` becomes
-// `typeof a === 'string'`, in parentheses where the comparison binds more loosely.
+// `typeof a === 'string'`, in parentheses where the comparison binds more loosely; none where the fix
+// aborts.
 fn (c &Checker) unib_type_of(t &estree.EsTree, tokens &SourceTokens, node int, constructor_name string) ?[]Fix {
 	left := t.node(node, .left)?
 	right := t.node(node, .right)?
 	keyword := c.unib_instanceof_token(t, tokens, left)?
 	needs_parens := c.unb_should_add_parens_to_comparison(t, tokens, node, '===')
+	if needs_parens && c.unb_is_in_vue_template_statement(t, node) {
+		return none
+	}
+	// In an expression of a Vue template, the quote its attribute does not have.
+	quote := if c.vue_wrap_text.container !in [u8(0), `"`] { '"' } else { "'" }
 	mut fixes := c.unb_fix_space_around_keyword(t, tokens, node)
 	left_start, left_end := c.un_parenthesized_range(t, tokens, left)
 	mut prefix := if needs_parens { '(' } else { '' }
@@ -200,7 +210,7 @@ fn (c &Checker) unib_type_of(t &estree.EsTree, tokens &SourceTokens, node int, c
 	}
 	fixes << fix_replace_range(keyword.start, keyword.end, '===')
 	right_start, right_end := c.un_parenthesized_range(t, tokens, right)
-	fixes << fix_replace_range(right_start, right_end, "'" + constructor_name.to_lower() + "'" + if needs_parens {
+	fixes << fix_replace_range(right_start, right_end, quote + constructor_name.to_lower() + quote + if needs_parens {
 		')'
 	} else {
 		''

@@ -525,6 +525,27 @@ fn rx_fold(c u32) u32 {
 	return c
 }
 
+// rx_simple_fold is the simple case folding of a code point (`scf` of the specification): the lower
+// case of its case class, but the upper case for Cherokee.
+fn rx_simple_fold(c u32) u32 {
+	class := rx_fold(c)
+	if class >= 0x13A0 && class <= 0x13FF {
+		return class
+	}
+	for i := 0; i < regexp_case_folds.len; i += 2 {
+		if regexp_case_folds[i + 1] != class {
+			continue
+		}
+		for member in [regexp_case_folds[i], class] {
+			lower := u32(rune(member).to_lower())
+			if lower != member {
+				return lower
+			}
+		}
+	}
+	return c
+}
+
 // rx_case_closure adds to a set the code points that are equal to one of its members ignoring
 // case.
 fn rx_case_closure(ranges []u32) []u32 {
@@ -576,7 +597,8 @@ fn (mut p RxParser) atom_escape() !RxNode {
 	p.pos++
 	is_set, ranges := p.class_escape(c)!
 	if is_set {
-		return set_node(ranges, false, p.icase)
+		// In the `v` mode `class_escape` has already added the case classes.
+		return set_node(ranges, false, p.icase && !p.sets)
 	}
 	if c >= `1` && c <= `9` {
 		p.pos--

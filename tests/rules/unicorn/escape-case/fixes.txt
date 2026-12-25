@@ -6,6 +6,11 @@ tests/rules/unicorn/escape-case/cases.ts:13:12	unicorn/escape-case	escape-upperc
 tests/rules/unicorn/escape-case/cases.ts:15:12	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	517	526	/\\xA9\\cA/	end	15	21
 tests/rules/unicorn/escape-case/cases.ts:26:12	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	872	883	\\xA9\r\n\\xA9 	end	27	8
 tests/rules/unicorn/escape-case/cases.ts:27:9	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	887	894	 \\uD834	end	27	18
+tests/rules/unicorn/escape-case/cases.ts:30:20	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	1024	1037	/[\\u{AAAA}]/v	end	30	33
+tests/rules/unicorn/escape-case/cases.ts:30:48	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	1052	1075	/[\\q{\\xA9|\\u{1F600}}]/v	end	30	71
+tests/rules/unicorn/escape-case/cases.ts:30:73	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	1077	1098	/[[\\xA9]--[\\uD83D]]/v	end	30	94
+tests/rules/unicorn/escape-case/jsx/cases.tsx:4:36	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	280	286	'\\xA9'	end	4	42
+tests/rules/unicorn/escape-case/jsx/cases.tsx:5:40	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	332	341	\\u{1D306}	end	5	51
 tests/rules/unicorn/escape-case/lowercase/cases.ts:7:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.	fix	327	333	'\\xa9'	end	7	18
 tests/rules/unicorn/escape-case/lowercase/cases.ts:9:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.	fix	367	375	'\\ud834'	end	9	20
 tests/rules/unicorn/escape-case/lowercase/cases.ts:11:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.	fix	412	423	'\\u{1d306}'	end	11	23

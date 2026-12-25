@@ -17,3 +17,14 @@ class Foo {
     return '';
   }
 }
+
+// 81.0.2: only the `toFixed` of a number, by its type.
+declare const library81: { Decimal: new (value: number) => { toFixed(places?: number): string } };
+const decimal81 = new library81.Decimal(1), alias81 = decimal81;
+alias81.toFixed();
+const own81 = { toFixed(style = 'currency') { return style; } };
+own81.toFixed();
+const boxed81 = new Number(1);
+boxed81.toFixed();
+const number81 = 14.25;
+number81.toFixed();

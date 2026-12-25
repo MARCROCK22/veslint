@@ -26,3 +26,25 @@ let mutable = 'get';
 fetch(url, { method: mutable, body: 'a' });
 mutable = 'post';
 export {};
+
+// 81.0.2: the last value of a key wins; a spread or a computed key may change them; the method of a
+// `Request` is the one of its options, and a string or a `URL` has none.
+function fetch81(url: string, body: string, options: RequestInit, key: string, request: Request, host: string) {
+	fetch(url, { body });
+	new Request(url, { ['body']: body });
+	fetch(url, { body: undefined, body: 'foo=bar' });
+	fetch(url, { body: 'x', ...{ body: null }, method: 'GET' });
+	new Request(url, { body: 'x', ...options, method: 'HEAD' });
+	fetch(url, { body: 'x', method: 'GET', [key]: null });
+	fetch(url, { ...options, body: 'x', method: 'GET' });
+	fetch(new Request(url, { method: 'POST' }), { body: 'x' });
+	fetch(new Request(url, { method: 'POST' }), { method: 'GET', body: 'x' });
+	fetch(request, { body: 'x' });
+	fetch(`https://${host}/`, { body: 'x' });
+	new Request(new URL(url), { body: 'x' });
+	const post = new Request('https://example.com', { method: 'POST', body: 'x' });
+	fetch(post, { method: 'GET' });
+	fetch(post, { method: 'POST', body: null });
+	new Request(new Request(post), { body: 'x' });
+	return post;
+}

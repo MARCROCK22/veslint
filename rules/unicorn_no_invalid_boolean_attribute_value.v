@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import time
 import tsgo { TypeResponse }
 

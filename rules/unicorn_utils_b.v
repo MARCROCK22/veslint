@@ -47,7 +47,7 @@ fn (c &Checker) unb_is_disable_or_enable_directive(comment SourceToken) bool {
 		return false
 	}
 	// A multi-line `eslint-disable-line` is a problem, not a directive.
-	if label == 'eslint-disable-line' && c.src[comment.start..comment.end].contains_any('\n\r  ') {
+	if label == 'eslint-disable-line' && es_has_line_break(c.src[comment.start..comment.end]) {
 		return false
 	}
 	return true
@@ -6627,7 +6627,8 @@ fn unb_should_add_parens_to_await_argument(t &estree.EsTree, node int) bool {
 }
 
 // unb_sibling ports getSiblingNode (utils/get-sibling-node.js): the node `offset` places away in
-// the first list of its parent that holds it, -1 for none.
+// the first list of its parent that holds it, -1 for none. In a .svelte file each <script> is a parent
+// of its own, and a statement that wraps the template's code is beside none.
 fn unb_sibling(t &estree.EsTree, node int, offset int) int {
 	parent := t.nodes[node].parent
 	if parent < 0 {
@@ -6638,10 +6639,21 @@ fn unb_sibling(t &estree.EsTree, node int, offset int) int {
 		index := list.index(node)
 		if index >= 0 {
 			next := index + offset
-			return if next >= 0 && next < list.len { list[next] } else { -1 }
+			return if next >= 0 && next < list.len && t.in_one_list(node, list[next]) {
+				list[next]
+			} else {
+				-1
+			}
 		}
 	}
 	return -1
+}
+
+// unb_is_in_program: the parent of the node is the Program (`node.parent.type === 'Program'`). In a
+// .svelte file it is never so: a statement of a <script> is in a SvelteScriptElement.
+fn unb_is_in_program(t &estree.EsTree, node int) bool {
+	parent := t.nodes[node].parent
+	return parent >= 0 && t.typ(parent) == .program && t.statement_owners.len == 0
 }
 
 // unb_last_trailing_comment_on_same_line ports getLastTrailingCommentOnSameLine (utils/
@@ -6662,7 +6674,7 @@ fn (c &Checker) unb_last_trailing_comment_on_same_line(t &estree.EsTree, tokens 
 // unb_is_const_enum_reference ports isConstEnumReference (utils/is-const-enum-reference.js): with
 // type information, the node references a `const enum` (through an alias).
 fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
-	if !c.scope_setup.type_information {
+	if !c.scope_setup.type_information || c.vue_wrap_text.snippet != unsafe { nil } {
 		return false
 	}
 	ts := t.ts_node(node) or { return false }
@@ -6690,15 +6702,21 @@ fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut c
 struct UnbMinimalOptions {
 	check_varying_base           bool
 	check_computed_member_access bool
+	check_nested_ternaries       bool // only of prefer-ternary
 }
 
 // unb_minimal_options reads the options object of minimalTernaryOptionsSchema (its defaults are
 // false).
 fn unb_minimal_options(rule string, options []json2.Any) !UnbMinimalOptions {
-	o := option_object(rule, options, ['checkVaryingBase', 'checkComputedMemberAccess'])!
+	mut names_ := ['checkVaryingBase', 'checkComputedMemberAccess']
+	if rule == unicorn_prefer_ternary {
+		names_ << 'checkNestedTernaries'
+	}
+	o := option_object(rule, options, names_)!
 	return UnbMinimalOptions{
 		check_varying_base:           o.bool_value('checkVaryingBase')!
 		check_computed_member_access: o.bool_value('checkComputedMemberAccess')!
+		check_nested_ternaries:       o.bool_value('checkNestedTernaries')!
 	}
 }
 

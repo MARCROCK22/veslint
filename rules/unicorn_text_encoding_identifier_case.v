@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/text-encoding-identifier-case` rule of eslint-plugin-unicorn 79.0.0, with
+// Port of the `unicorn/text-encoding-identifier-case` rule of eslint-plugin-unicorn 81.0.2, with
 // its fix and its suggestion.
 
 const uteic_messages = {
@@ -20,7 +20,9 @@ fn uteic_options(options []json2.Any) !bool {
 // uteic_replacement ports getReplacement.
 fn uteic_replacement(encoding string, with_dash bool) ?string {
 	return match encoding.to_lower() {
-		'utf-8', 'utf8' { if with_dash { 'utf-8' } else { 'utf8' } }
+		'utf-8', 'utf8' {
+			if with_dash { 'utf-8' } else { 'utf8' }
+		}
 		'ascii' { 'ascii' }
 		else { none }
 	}
@@ -53,7 +55,7 @@ fn uteic_enforce_dash(t &estree.EsTree, node int) bool {
 	return uteic_jsx_attribute(t, node, 'meta', ['charset'])
 		|| uteic_jsx_attribute(t, node, 'form', ['acceptcharset', 'accept-charset'])
 		|| (un_is_new(t, parent, names: ['TextDecoder'])
-		&& uteic_first_argument(t, parent) == node)
+			&& uteic_first_argument(t, parent) == node)
 }
 
 fn uteic_first_argument(t &estree.EsTree, node int) int {
@@ -79,9 +81,73 @@ fn (c &Checker) uteic_value(t &estree.EsTree, node int) ?string {
 	return none
 }
 
+// uteic_fs_sources are the modules whose `readFile` takes an encoding.
+const uteic_fs_sources = ['fs', 'node:fs', 'fs/promises', 'node:fs/promises']
+
+// uteic_fs_receiver ports getFsModuleReceiver: `fs` of `fs.promises`.
+fn uteic_fs_receiver(t &estree.EsTree, from int) int {
+	node := un_unwrap_ts_expression(t, from)
+	if un_is_member(t, node, properties: ['promises'], optional: false) {
+		return un_unwrap_ts_expression(t, t.node(node, .object) or { return node })
+	}
+	return node
+}
+
+// uteic_is_fs_require ports isFsRequire: `require('fs')` with the global `require`.
+fn (mut c Checker) uteic_is_fs_require(root C.vt_node, t &estree.EsTree, node int) bool {
+	return unc_is_require_of(t, node, uteic_fs_sources)
+		&& c.unb_is_global_identifier(root, t, t.node(node, .callee) or { -1 })
+}
+
+// uteic_is_fs_import ports isFsImport: the definition is a runtime import of the module or of its
+// `promises`.
+fn (mut c Checker) uteic_is_fs_import(t &estree.EsTree, def ScopeDefinition) bool {
+	if def.kind != .import_binding {
+		return false
+	}
+	name := c.es_index_of(t, def.name) or { return false }
+	node := t.nodes[name].parent
+	if node < 0 || unc_is_type_import_specifier(t, node) {
+		return false
+	}
+	if t.typ(node) == .ts_import_equals_declaration {
+		reference := t.node(node, .module_reference) or { return false }
+		if t.typ(reference) != .ts_external_module_reference {
+			return false
+		}
+		source := t.node(reference, .expression) or { return false }
+		return t.string_of(source, .value) or { return false } in uteic_fs_sources
+	}
+	if !unc_is_import_of(t, t.nodes[node].parent, uteic_fs_sources) {
+		return false
+	}
+	return t.typ(node) != .import_specifier
+		|| upsp_is_identifier_named(t, t.node(node, .imported) or { -1 }, 'promises')
+}
+
+// uteic_is_fs_module ports isFsModule: the object of `readFile` is the module `fs`.
+fn (mut c Checker) uteic_is_fs_module(root C.vt_node, t &estree.EsTree, node int) bool {
+	receiver := uteic_fs_receiver(t, node)
+	if t.typ(receiver) != .identifier {
+		return c.uteic_is_fs_require(root, t, receiver)
+	}
+	v := c.unb_find_variable(root, t, receiver)
+	tree := c.scope_tree(root)
+	if v < 0 || tree.variables[v].defs.len == 0 {
+		return upsp_is_identifier_named(t, receiver, 'fs')
+	}
+	for def in tree.variables[v].defs {
+		if c.uteic_is_fs_import(t, def) {
+			return true
+		}
+	}
+	init := c.un_const_initializer(root, t, receiver) or { return false }
+	return c.uteic_is_fs_require(root, t, uteic_fs_receiver(t, init))
+}
+
 // uteic_fs_read_file ports isFsReadFileEncoding: the second argument of `readFile` or
-// `readFileSync`.
-fn uteic_fs_read_file(t &estree.EsTree, node int) bool {
+// `readFileSync` of the module `fs`.
+fn (mut c Checker) uteic_fs_read_file(root C.vt_node, t &estree.EsTree, node int) bool {
 	call := t.nodes[node].parent
 	if !un_is_method_call(t, call,
 		methods:         ['readFile', 'readFileSync']
@@ -91,13 +157,47 @@ fn uteic_fs_read_file(t &estree.EsTree, node int) bool {
 		return false
 	}
 	args := t.list(call, .arguments) or { return false }
-	return args.len > 1 && args[1] == node && t.typ(args[0]) != .spread_element
+	if args.len < 2 || args[1] != node || t.typ(args[0]) == .spread_element {
+		return false
+	}
+	callee := t.node(call, .callee) or { return false }
+	return c.uteic_is_fs_module(root, t, t.node(callee, .object) or { return false })
+}
+
+// uteic_is_module_specifier_call ports isModuleSpecifierCall: `require(…)`, `module.require(…)`,
+// `require.resolve(…)`, `require.resolve.paths(…)` or `import.meta.resolve(…)`.
+fn (mut c Checker) uteic_is_module_specifier_call(t &estree.EsTree, call int) bool {
+	callee := un_unwrap_chain_and_ts_expression(t, t.node(call, .callee) or { return false })
+	if t.typ(callee) != .member_expression {
+		return upsp_is_identifier_named(t, callee, 'require')
+			&& (t.list(call, .arguments) or { []int{} }).len == 1
+	}
+	object := un_unwrap_chain_and_ts_expression(t, t.node(callee, .object) or { return false })
+	return match c.unc_static_property_name(t, callee) or { '' } {
+		'require' {
+			upsp_is_identifier_named(t, object, 'module')
+		}
+		'resolve' {
+			upsp_is_identifier_named(t, object, 'require')
+				|| un_node_matches_name_or_path(t, object, 'import.meta')
+		}
+		'paths' {
+			t.typ(object) == .member_expression
+				&& upsp_is_identifier_named(t, un_unwrap_chain_and_ts_expression(t, t.node(object, .object) or {
+					return false
+				}), 'require') && (c.unc_static_property_name(t, object) or { '' }) == 'resolve'
+		}
+		else {
+			false
+		}
+	}
 }
 
 // uteic_is_module_specifier ports isModuleSpecifier: a module specifier is a package name, never a
 // character encoding.
-fn uteic_is_module_specifier(t &estree.EsTree, node int) bool {
-	parent := t.nodes[node].parent
+fn (mut c Checker) uteic_is_module_specifier(t &estree.EsTree, node int) bool {
+	specifier := un_outermost_ts_expression(t, node)
+	parent := t.nodes[specifier].parent
 	if parent < 0 {
 		return false
 	}
@@ -112,12 +212,15 @@ fn uteic_is_module_specifier(t &estree.EsTree, node int) bool {
 		.ts_module_declaration {
 			estree.Key.id
 		}
+		.call_expression {
+			return uteic_first_argument(t, parent) == specifier
+				&& c.uteic_is_module_specifier_call(t, parent)
+		}
 		else {
-			// `require('…')`
-			return un_is_call(t, parent, names: ['require'], arguments_length: 1, optional: false)
+			return false
 		}
 	}
-	return (t.node(parent, key) or { -1 }) == node
+	return (t.node(parent, key) or { -1 }) == specifier
 }
 
 fn (mut c Checker) lint_unicorn_text_encoding_identifier_case(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -131,7 +234,7 @@ fn (mut c Checker) lint_unicorn_text_encoding_identifier_case(root C.vt_node, ab
 		}
 		stats.checked++
 		value := c.uteic_value(t, node) or { continue }
-		if value == '' || uteic_is_module_specifier(t, node) {
+		if value == '' || c.uteic_is_module_specifier(t, node) {
 			continue
 		}
 		with_dash := with_dash_option || uteic_enforce_dash(t, node)
@@ -144,7 +247,7 @@ fn (mut c Checker) lint_unicorn_text_encoding_identifier_case(root C.vt_node, ab
 			'value':       value
 			'replacement': replacement
 		}
-		if uteic_fs_read_file(t, node) {
+		if c.uteic_fs_read_file(root, t, node) {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, node)
 				message_id: 'text-encoding-identifier/error'

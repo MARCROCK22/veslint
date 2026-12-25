@@ -155,3 +155,35 @@ export function readRest(...rest: number[]) {
 	return rest ?? [];
 }
 export const readLater = (value?: string, fallback = 'x') => value ?? fallback;
+
+// 81.0.2: every way to give a parameter or a destructured variable its default.
+export function guarded(value?: string) { if (value === undefined) { value = 'x'; } return value; }
+export function guardedByType(value?: string) { if (typeof value === 'undefined') value = 'x'; return value; }
+export function guardedNull(value?: string | null) { if (value == null) { value = 'x'; } return value; }
+export function guardedElse(value?: string) { if (value === undefined) { value = 'x'; } else { use(value); } return value; }
+export function conditional(value?: string) { value = value === undefined ? 'x' : value; return value; }
+export function conditionalCopy(value?: string) { const text = value === undefined ? 'x' : value; return text; }
+export function negated(value?: number) { value = value !== undefined ? value : 1; return value; }
+export function returned(value?: number) { return value ?? 1; }
+export function returnedOr(value?: number) { return value || 1; }
+export function returnedObject(value?: { a: number }) { return value || { a: 1 }; }
+export function repeated(value?: number) { use(value ?? 1); return value ?? 1; }
+export function differentDefaults(value?: number) { use(value ?? 1); return value ?? 2; }
+export function numeric(value?: number) { value ??= Number.POSITIVE_INFINITY; return value; }
+export function destructured({ name, count }: { name?: string; count?: number }) {
+	const text = name ?? 'x';
+	count ??= 1;
+	return [text, count];
+}
+export function local() {
+	const { name, count } = options;
+	return [name ?? 'x', count ?? 1, options.flag];
+}
+export function nullable(value: string | null) { return value ?? 'x'; }
+export function nullableOptional(value?: string | null) { value ??= 'x'; return value; }
+export function anyValue(value: any) { value ??= 'x'; return value; }
+export function commented(value?: string) { value /* keep */ ??= 'x'; return value; }
+export function before(value?: string) { use(value); value ??= 'x'; return value; }
+export function nested(value?: string) { return () => value ?? 'x'; }
+export const arrow = (value?: string) => value ?? 'x';
+export const arrowAny = (value: any) => value || {};

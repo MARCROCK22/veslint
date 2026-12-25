@@ -76,3 +76,12 @@ export class ChainError extends Error {
     Error.captureStackTrace?.(this, ChainError);
   }
 }
+
+// 81.0.2: a computed key of an inner class is evaluated in the constructor, with its `this`.
+export class Outer81 extends Error {
+	constructor() {
+		super();
+		class Inner81 { [String(Error.captureStackTrace(this, new.target))]() {} }
+		new Inner81();
+	}
+}

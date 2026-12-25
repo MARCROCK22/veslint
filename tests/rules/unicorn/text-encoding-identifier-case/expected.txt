@@ -8,6 +8,15 @@ tests/rules/unicorn/text-encoding-identifier-case/cases.ts:12:22	unicorn/text-en
 tests/rules/unicorn/text-encoding-identifier-case/cases.ts:13:22	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
 tests/rules/unicorn/text-encoding-identifier-case/cases.ts:14:28	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `UTF8`.
 tests/rules/unicorn/text-encoding-identifier-case/cases.ts:15:28	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:9:31	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:10:36	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:11:25	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:12:16	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:13:33	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:14:20	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:15:25	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:16:34	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
+tests/rules/unicorn/text-encoding-identifier-case/file-system/cases.ts:18:69	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf8` over `UTF-8`.
 tests/rules/unicorn/text-encoding-identifier-case/jsx/cases.tsx:2:32	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.
 tests/rules/unicorn/text-encoding-identifier-case/jsx/cases.tsx:3:32	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `UTF-8`.
 tests/rules/unicorn/text-encoding-identifier-case/jsx/cases.tsx:4:38	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.

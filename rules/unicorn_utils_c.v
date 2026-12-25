@@ -216,7 +216,7 @@ fn unc_is_in_directive_statement_list(t &estree.EsTree, node int) bool {
 		return false
 	}
 	body := t.nodes[parent].parent
-	return un_is_type(t, body, .program) || (un_is_type(t, body, .block_statement)
+	return unb_is_in_program(t, parent) || (un_is_type(t, body, .block_statement)
 		&& unb_is_function(t, t.nodes[body].parent))
 }
 
@@ -254,6 +254,36 @@ fn unc_is_require_of(t &estree.EsTree, node int, modules []string) bool {
 	}
 	arguments := t.list(node, .arguments) or { return false }
 	return un_static_string_value(t, arguments[0]) or { return false } in modules
+}
+
+// unc_methods_with_type_predicates and unc_array_predicate_methods port the sets of
+// shared/array-predicate-methods.js.
+const unc_methods_with_type_predicates = ['every', 'filter', 'find', 'findLast']
+const unc_array_predicate_methods = ['every', 'filter', 'find', 'findLast', 'findIndex', 'findLastIndex',
+	'some']
+
+// unc_array_predicate_method ports getArrayPredicateMethod: the method (`filter`…) a function is
+// the callback of, none for another place.
+fn unc_array_predicate_method(t &estree.EsTree, callback int) ?string {
+	if callback < 0 {
+		return none
+	}
+	call := t.nodes[callback].parent
+	if !un_is_method_call(t, call) {
+		return none
+	}
+	arguments := t.list(call, .arguments)?
+	if arguments.len == 0 || arguments[0] != callback {
+		return none
+	}
+	callee := t.node(call, .callee)?
+	property := t.node(callee, .property)?
+	method := if !(t.flag(callee, .computed) or { false }) && t.typ(property) == .identifier {
+		t.string_of(property, .name)?
+	} else {
+		un_static_string_value(t, property)?
+	}
+	return if method in unc_array_predicate_methods { method } else { none }
 }
 
 // unc_is_strong_precedence_node ports isStrongPrecedenceNode: the node needs no parentheses in the
@@ -576,6 +606,142 @@ fn unc_module_relative_url_argument(t &estree.EsTree, node int) int {
 	return if un_node_matches_name_or_path(t, base, 'import.meta.url') { arguments[0] } else { -1 }
 }
 
+// ---- literal values
+
+// unc_is_literal_property_key ports isLiteralPropertyKey: a literal but a regular expression, a static
+// string or a signed number.
+fn unc_is_literal_property_key(t &estree.EsTree, node int) bool {
+	if node < 0 {
+		return false
+	}
+	if t.typ(node) == .literal {
+		return !un_is_regex_literal(t, node)
+	}
+	return un_static_string_value(t, node) != none || unc_is_signed_numeric_literal(t, node)
+}
+
+// unc_is_signed_numeric_literal ports isSignedNumericLiteral: `-1`, `-1n` or `+1`.
+fn unc_is_signed_numeric_literal(t &estree.EsTree, node int) bool {
+	if !un_is_type(t, node, .unary_expression) {
+		return false
+	}
+	argument := t.node(node, .argument) or { return false }
+	if t.typ(argument) != .literal {
+		return false
+	}
+	is_number := t.get(argument, .value) is f64
+	return match t.string_of(node, .operator) or { '' } {
+		'-' { is_number || t.string_of(argument, .bigint) != none }
+		'+' { is_number }
+		else { false }
+	}
+}
+
+// unc_is_property_with_static_key ports isPropertyWithStaticKey.
+fn unc_is_property_with_static_key(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .property) && (!(t.flag(node, .computed) or { false })
+		|| unc_is_literal_property_key(t, t.node(node, .key) or { -1 }))
+}
+
+// unc_is_literal_value ports isLiteralValue: a literal, or an array or object made of literals.
+fn unc_is_literal_value(t &estree.EsTree, node int) bool {
+	if node < 0 {
+		return false
+	}
+	return match t.typ(node) {
+		.array_expression {
+			(t.list(node, .elements) or { []int{} }).all(it < 0 || unc_is_literal_value(t, it))
+		}
+		.object_expression {
+			(t.list(node, .properties) or { []int{} }).all(unc_is_property_with_static_key(t, it)
+				&& (t.string_of(it, .kind) or { '' }) == 'init'
+				&& unc_is_literal_value(t, t.node(it, .value) or { -1 }))
+		}
+		.ts_as_expression, .ts_type_assertion {
+			unb_is_const_assertion(t, node)
+				&& unc_is_literal_value(t, t.node(node, .expression) or { -1 })
+		}
+		else {
+			un_is_regex_literal(t, node) || unc_is_literal_property_key(t, node)
+		}
+	}
+}
+
+// unc_is_comparable_static_value ports isComparableStaticValue (utils/get-duplicate-array-elements.js):
+// neither an object nor a function.
+fn unc_is_comparable_static_value(value JsAny) bool {
+	return value.kind in [.undefined_, .hole_, .null_, .boolean_, .number_, .string_, .bigint_,
+		.symbol_]
+}
+
+// ---- files
+
+// unc_is_declaration_file ports isTypeScriptDeclarationFile, asset declarations such as
+// `styles.d.css.ts` included.
+fn unc_is_declaration_file(path string) bool {
+	return path.ends_with('.d.mts') || path.ends_with('.d.cts')
+		|| (path.ends_with('.ts') && path.replace('\\', '/').all_after_last('/').contains('.d.'))
+}
+
+// ---- names
+
+// unc_static_property_name ports getStaticPropertyName(node, context) of utils/member-expression.js: the
+// name of a MemberExpression, Property, PropertyDefinition or MethodDefinition, resolved without a
+// scope; none for an unknown or private name, or a computed key with side effects.
+fn (mut c Checker) unc_static_property_name(t &estree.EsTree, node int) ?string {
+	is_member := t.typ(node) == .member_expression
+	key := t.node(node, if is_member { estree.Key.property } else { estree.Key.key })?
+	computed := t.flag(node, .computed) or { false }
+	if computed && unb_has_possible_side_effect(t, key) {
+		return none
+	}
+	if !is_member {
+		return c.un_property_name(t, node)
+	}
+	if computed {
+		return c.un_string_if_constant(t, key)
+	}
+	return if t.typ(key) == .private_identifier { none } else { t.string_of(key, .name) }
+}
+
+// unc_static_property_name_in ports getStaticPropertyName(node, context, scope): the constants and the
+// built-ins of the scope of the node count too.
+fn (mut c Checker) unc_static_property_name_in(t &estree.EsTree, node int) ?string {
+	key := t.node(node, if t.typ(node) == .member_expression {
+		estree.Key.property
+	} else {
+		estree.Key.key
+	})?
+	if (t.flag(node, .computed) or { false }) && unb_has_possible_side_effect(t, key) {
+		return none
+	}
+	return c.un_property_name_in(t, node)
+}
+
+// ---- directives
+
+// UncDisableDirective is a directive of ESLint that disables rules: `disable`, `disable-line` or
+// `disable-next-line`.
+struct UncDisableDirective {
+	kind    string
+	comment SourceToken
+}
+
+// unc_disable_directives ports getEslintDisableDirectives.
+fn (c &Checker) unc_disable_directives(tokens &SourceTokens) []UncDisableDirective {
+	mut out := []UncDisableDirective{}
+	for comment in tokens.comments {
+		if !c.unb_is_disable_or_enable_directive(comment) {
+			continue
+		}
+		label, _, _ := parse_directive(c.unb_comment_value(comment)) or { continue }
+		if label != 'eslint-enable' {
+			out << UncDisableDirective{label['eslint-'.len..], comment}
+		}
+	}
+	return out
+}
+
 // ---- scopes
 
 // unc_is_type_import_specifier ports isTypeImportSpecifier: `import type` or `import {type A}`;
@@ -584,6 +750,46 @@ fn unc_is_type_import_specifier(t &estree.EsTree, specifier int) bool {
 	parent := t.nodes[specifier].parent
 	return (t.string_of(specifier, .import_kind) or { '' }) == 'type'
 		|| (parent >= 0 && (t.string_of(parent, .import_kind) or { '' }) == 'type')
+}
+
+// unc_module_request_phase ports getModuleRequestPhase: `defer` of `import defer * as a from 'a'`.
+fn unc_module_request_phase(t &estree.EsTree, node int) string {
+	return t.string_of(node, .phase) or { 'evaluation' }
+}
+
+// unc_is_same_module_request ports isSameModuleRequest: two declarations ask for the same module,
+// in the same phase and with the same attributes.
+fn unc_is_same_module_request(t &estree.EsTree, first int, second int) bool {
+	first_source := t.node(first, .source) or { return false }
+	second_source := t.node(second, .source) or { return false }
+	if t.string_of(first_source, .value) or { '' } != t.string_of(second_source, .value) or { '' }
+		|| unc_module_request_phase(t, first) != unc_module_request_phase(t, second) {
+		return false
+	}
+	first_attributes := unc_module_request_attributes(t, first)
+	second_attributes := unc_module_request_attributes(t, second)
+	return first_attributes.len == second_attributes.len
+		&& first_attributes.all(it in second_attributes)
+}
+
+// unc_module_request_attributes are the `[name, value]` of the import attributes of a declaration.
+fn unc_module_request_attributes(t &estree.EsTree, node int) [][]string {
+	mut out := [][]string{}
+	for attribute in t.list(node, .attributes) or { []int{} } {
+		key := t.node(attribute, .key) or { continue }
+		value := t.node(attribute, .value) or { continue }
+		out << [
+			t.string_of(key, if t.typ(key) == .identifier {
+				estree.Key.name
+			} else {
+				estree.Key.value
+			}) or {
+				''
+			},
+			t.string_of(value, .value) or { '' },
+		]
+	}
+	return out
 }
 
 // unc_is_type_only_definition ports isTypeOnlyDefinition: a type, an interface or a type-only import.
@@ -1316,7 +1522,7 @@ fn (c &Checker) unc_statement_separator(t &estree.EsTree, tokens &SourceTokens, 
 // unc_could_expose_directive ports couldExposeDirective.
 fn (c &Checker) unc_could_expose_directive(t &estree.EsTree, tokens &SourceTokens, first int, last int) bool {
 	parent := t.nodes[last].parent
-	if !un_is_type(t, parent, .program) && !(un_is_type(t, parent, .block_statement)
+	if !unb_is_in_program(t, last) && !(un_is_type(t, parent, .block_statement)
 		&& unb_is_function(t, t.nodes[parent].parent)) {
 		return false
 	}
@@ -1329,7 +1535,7 @@ fn (c &Checker) unc_could_expose_directive(t &estree.EsTree, tokens &SourceToken
 	if last_index < 0 || first_index < 0 {
 		return false
 	}
-	if t.typ(parent) == .program && body[first_index..last_index + 1].all(unc_is_erased_statement(t, it)) {
+	if unb_is_in_program(t, last) && body[first_index..last_index + 1].all(unc_is_erased_statement(t, it)) {
 		return false
 	}
 	for statement in body[last_index + 1..] {

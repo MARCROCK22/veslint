@@ -213,6 +213,7 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 		tree.foreign[parent] = doc.nodes[target].typ.type_name()
 	}
 	c.svelte_extend_last_statement(mut tree)
+	tree.statement_owners = c.svelte_statement_owners(tree)
 	c.file_es = tree
 	c.file_es_state = .built
 }

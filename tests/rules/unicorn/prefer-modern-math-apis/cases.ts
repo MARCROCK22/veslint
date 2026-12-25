@@ -44,3 +44,13 @@ const m13 = Math.log(/* keep */ xx) * Math.LOG2E;
 const m14 = Math.log(xx) /* lost */ * Math.LOG2E;
 const m15 = Math.sqrt(xx /* lost */ ** 2);
 const m16 = Math.sqrt((xx as number) ** 2 + (yy!) ** 2);
+
+// 81.0.2: sums in parentheses, a space after a keyword, private names.
+function math81(other: number, x: number) {
+	Math.sqrt((1 ** 2 + 2 ** 2) + (3 ** 2 + other));
+	void Math.sqrt((1 ** 2 + 2 ** 2) + (3 ** 2 + 4 ** 2));
+	if (x) {} else(Math.LOG2E) * Math.log(1);
+	Math.LN2 / Math.log(x);
+	Math.log(x) * Math.LN2;
+	return(Math.log(1)) / Math.LN2;
+}
