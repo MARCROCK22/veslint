@@ -8,9 +8,9 @@
 
 # veslint
 
-veslint lints TypeScript with ESLint's rules, without ESLint. It parses the code and gets its types with the native TypeScript 7 compiler linked into veslint itself, and needs no JavaScript runtime to lint.
+veslint lints TypeScript and CSS with ESLint's rules, without ESLint. It parses the code and gets its types with the native TypeScript 7 compiler linked into veslint itself, and needs no JavaScript runtime to lint.
 
-- **Same results as ESLint.** The rules of ESLint, typescript-eslint, eslint-plugin-unicorn, @stylistic/eslint-plugin, eslint-plugin-perfectionist, @eslint-community/eslint-plugin-eslint-comments, eslint-plugin-promise, eslint-plugin-regexp, eslint-plugin-import-x, eslint-plugin-react, eslint-plugin-react-hooks, eslint-plugin-jsx-a11y and @slipher/eslint-plugin are ported to V. They report the same problems, with the same messages, positions, fixes and suggestions.
+- **Same results as ESLint.** The rules of ESLint, typescript-eslint, eslint-plugin-unicorn, @stylistic/eslint-plugin, eslint-plugin-perfectionist, @eslint-community/eslint-plugin-eslint-comments, eslint-plugin-promise, eslint-plugin-regexp, eslint-plugin-import-x, eslint-plugin-react, eslint-plugin-react-hooks, eslint-plugin-jsx-a11y, @eslint/css and @slipher/eslint-plugin are ported to V. They report the same problems, with the same messages, positions, fixes and suggestions.
 - **Your ESLint configuration.** veslint reads `eslint.config.*`, the directive comments (`// eslint-disable-next-line`, `/* eslint rule: … */`, `/* global */`) and rule options. A rule it does not have yet is skipped with a warning.
 - **Fast.** 7 to 18 times faster than ESLint on whole projects with the same results, and faster than ESLint and oxlint at re-linting a file with type-aware rules as you type (see [Speed](#speed)).
 - **An editor extension** for VS Code shows the problems as you type, with quick fixes.
@@ -150,10 +150,11 @@ veslint <file.ts | directory>... [--config <file>] [--rule <rule> [--no-config-l
 
 | Option | What it does |
 |---|---|
-| `<directory>` | Lints the `.ts`, `.mts`, `.cts`, `.tsx`, `.vue` and `.svelte` files under it, as `eslint .` does: `node_modules`, `.git` and what the configuration ignores are left out. |
+| `<directory>` | Lints the `.ts`, `.mts`, `.cts`, `.tsx`, `.vue` and `.svelte` files under it, and the `.css` files when the configuration lints them, as `eslint .` does: `node_modules`, `.git` and what the configuration ignores are left out. |
 | `<file.ts>` | Lints that file. JavaScript files are not linted: veslint only reads TypeScript. |
 | `<file.vue>` | Lints the TypeScript script of a Vue file (`<script lang="ts">` and `<script setup lang="ts">`) and, with the `vue/*` rules, its template, as ESLint does with vue-eslint-parser and typescript-eslint's parser: the rules see the script with the positions of the file, and the types are those typescript-eslint gives with `extraFileExtensions: ['.vue']`. JSX is read as typescript-estree reads it there: only with `parserOptions.ecmaFeatures.jsx`, whatever the `lang` (`lang="tsx"` alone is TypeScript without JSX), and in the template's expressions but not in the script when the parser has a program (`project`, `projectService`). A script TypeScript cannot parse is ESLint's fatal `Parsing error`, at the place vue-eslint-parser gives. A Vue file whose script is JavaScript is skipped with a warning. |
 | `<file.svelte>` | Lints the TypeScript script of a Svelte file (`<script lang="ts">`, `<script module lang="ts">`) and the `.svelte.ts` modules, as ESLint does with svelte-eslint-parser and typescript-eslint's parser: runes, stores (`$store`), `$:` statements, props and generics as svelte-eslint-parser models them, and the types typescript-eslint gives with `extraFileExtensions: ['.svelte']`. JSX is read as svelte-eslint-parser and typescript-estree read it: only with `parserOptions.ecmaFeatures.jsx`, whatever the `lang` (`lang="tsx"` is TypeScript), in the script and the template's expressions, and the parse of its virtual code is TypeScript when the parser has a program (`project`, `projectService`); the template's expressions are the Svelte compiler's, which never takes JSX. A Svelte file whose script is JavaScript is not linted (with a warning). With the `svelte/*` rules (all 86 of eslint-plugin-svelte's), its template and `<style>` too. `svelte.config.js` is read as svelte-eslint-parser reads it, statically (without running it: its `compilerOptions.runes` and `kit.files` when they are literals, `const`s or object literals), unless `parserOptions.svelteConfig` is given; the parse and the rules follow its `runes` after `parserOptions.svelteFeatures.runes` and `<svelte:options runes>`, as svelte-eslint-parser does. A `runes` function in the `parserOptions.svelteConfig` of an `eslint.config.*` is called for each Svelte file with its path, as svelte-eslint-parser and eslint-plugin-svelte call it (the resolved configuration keeps what it gave for each file); in `svelte.config.js` it is not, as svelte-eslint-parser does not run that file. |
+| `<file.css>` | Lints a stylesheet with the `css/*` rules, as ESLint does with the language of @eslint/css: with an `eslint.config.*` that gives the file `language: "css/css"` (whatever name the plugin has there), with a JSON that turns on `css/*` rules, or with `--rule css/<rule>`. `languageOptions.tolerant` and `customSyntax` (as data) work, and so do the comments `/* eslint css/x: … */` and `/* eslint-disable … */`. A syntax error is ESLint's fatal `Parsing error`. |
 | `--config <file>` | The configuration (see below). Without it and without `--rule`, a directory is linted with the closest `eslint.config.*`. |
 | `--rule <rule>` | Lints with one rule, named as in ESLint: `no-var`, `@typescript-eslint/await-thenable`. Its options, and the files it lints, are the ones the closest `eslint.config.*` gives it (on with its default options when the configuration has it off); without a configuration, its default options. Directive comments for other rules are left alone: they are never reported as unused, and `--fix` keeps them. |
 | `--no-config-lookup` | With `--rule`: the rule's default options, without looking for an `eslint.config.*`. |
@@ -214,7 +215,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **1,131 rules**, each with all its options, fixes and suggestions:
+veslint has **1,146 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -325,6 +326,13 @@ Its 38 wrappers of rules of ESLint core and ESLint Stylistic, which run veslint'
 </details>
 
 <details>
+<summary><b>@eslint/css 2.0.1</b> (<code>.css</code> files): 15 rules</summary>
+
+`css/font-family-fallbacks`, `css/no-duplicate-imports`, `css/no-duplicate-keyframe-selectors`, `css/no-empty-blocks`, `css/no-important`, `css/no-invalid-at-rule-placement`, `css/no-invalid-at-rules`, `css/no-invalid-named-grid-areas`, `css/no-invalid-properties`, `css/no-unmatchable-selectors`, `css/prefer-logical-properties`, `css/relative-font-units`, `css/selector-complexity`, `css/use-baseline`, `css/use-layers`
+
+</details>
+
+<details>
 <summary><b>@slipher/eslint-plugin 1.1.0</b> (Seyfert bots): 15 rules</summary>
 
 `seyfert/autocomplete-respond`, `seyfert/config-default-export`, `seyfert/context-menu-declare`, `seyfert/declare-description`, `seyfert/decorator-on-command`, `seyfert/decorator-target`, `seyfert/group-exists`, `seyfert/i18n-resolve-with-get`, `seyfert/no-deep-imports`, `seyfert/no-hanging-middleware`, `seyfert/no-method-destructure`, `seyfert/options-use-builders`, `seyfert/prefer-typed-group`, `seyfert/require-declare`, `seyfert/required-options-order`
@@ -342,15 +350,16 @@ What each version added is in the [changelog](CHANGELOG.md).
 
 ### How it is checked
 
-Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 3,435 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 1,693 of the React Compiler (each with three sets of options), 6,052 of eslint-plugin-react (the ones in Flow are left out), 14,977 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
+Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 3,435 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 1,693 of the React Compiler (each with three sets of options), 6,052 of eslint-plugin-react (the ones in Flow are left out), 14,977 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). So does every rule of @eslint/css on its 1,167 cases (7 more, whose `customSyntax` has functions, are left out). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler), and those of CSS on 24,730 stylesheets.
 
 ## VS Code extension
 
-The extension shows the problems of the TypeScript files you open and type, underlined where ESLint would underline them. It offers their fixes and suggestions as quick fixes, adds a comment that disables a rule for a line, and has a fix-all action. A veslint server per workspace folder keeps the project loaded, so the text you type is linted in about 0.1 s. Its commands, settings and limits are in [its README](editors/vscode/README.md).
+The extension shows the problems of the TypeScript and CSS files you open and type, underlined where ESLint would underline them. It offers their fixes and suggestions as quick fixes, adds a comment that disables a rule for a line, and has a fix-all action. A veslint server per workspace folder keeps the project loaded, so the text you type is linted in about 0.1 s. Its commands, settings and limits are in [its README](editors/vscode/README.md).
 
 ## Limits
 
-- **TypeScript only.** JavaScript files are not linted, even in a project with `allowJs`, nor the JavaScript scripts of Vue and Svelte files.
+- **TypeScript and CSS only.** JavaScript files are not linted, even in a project with `allowJs`, nor the JavaScript scripts of Vue and Svelte files. Files that ESLint lints in other languages (JSON, Markdown, HTML) are not linted either, with a warning for each language.
+- **CSS files:** only `.css`, not `.scss`, `.less` or `.pcss`. With a `customSyntax` that has functions of a parser (tailwind-csstree), they are not linted, with a warning.
 - **Vue files:** all 256 rules of eslint-plugin-vue. `<!-- eslint-disable -->` comments in a template work when `vue/comment-directive` is on, as with eslint-plugin-vue's processor. Two scripts that are not modules (no `import` or `export`) see each other's globals in veslint, where typescript-eslint has the other `.vue` files of the program as the text of the file.
 - **Linux and macOS (arm64 and x64) and Windows x64.** Other platforms need a build from source, which is not tested there.
 - **An `eslint.config.*` needs `bun`** to be read; the resolved configuration (`--print-config`) does not. A cached resolution is reused while the files and modules the configuration read and the environment variables it read stay the same: a configuration that depends on something else (the date, a file it lists but does not read, a new `tsconfig.json` a glob of `parserOptions.project` matches) needs `VESLINT_CONFIG_CACHE=0`.
