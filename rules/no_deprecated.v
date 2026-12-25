@@ -63,7 +63,6 @@ const ndep_kind_void_expression = u32(223)
 const ndep_kind_prefix_unary_expression = u32(225)
 const ndep_kind_arrow_function = u32(220)
 const ndep_kind_binary_expression = u32(227)
-const ndep_kind_meta_property = u32(237)
 const ndep_kind_variable_statement = u32(244)
 const ndep_kind_expression_statement = u32(245)
 const ndep_kind_return_statement = u32(254)
@@ -261,7 +260,7 @@ fn (mut c Checker) lint_no_deprecated(root C.vt_node, abs_path string, mut stats
 				key:   node_key(chk.node)
 				first: chk.node
 				end:   node_end(chk.node)
-				kind:  ndep_kind_meta_property
+				kind:  syntax_kind_meta_property
 			}
 		} else {
 			// A type reference that is only its name has the range of that name. The reference is
