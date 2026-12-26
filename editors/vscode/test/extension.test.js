@@ -306,7 +306,6 @@ test('a CSS file: its problems, the comment that disables one, and its text whil
 
 test('a stylesheet that is not .css is linted where the configuration says it is CSS, and only the status says it elsewhere', { skip: !built }, async t => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-stylesheets-'));
-  t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
   fs.writeFileSync(path.join(folder, 'a.scss'), 'a { color: red !important; }\n');
   fs.writeFileSync(path.join(folder, 'css.json'), JSON.stringify({ language: 'css/css', rules: { 'css/no-important': 'error' } }));
   fs.writeFileSync(path.join(folder, 'typescript.json'), JSON.stringify({ rules: { 'no-debugger': 'error' } }));
@@ -321,8 +320,10 @@ test('a stylesheet that is not .css is linted where the configuration says it is
     return { codes: (state.diagnostics.get(document.uri.toString()) ?? []).map(diagnostic => diagnostic.code.value), messages: state.messages, status: state.status };
   };
   const covered = await lint('css.json');
-  assert.deepEqual(covered.codes, ['css/no-important']);
   const other = await lint('typescript.json');
+  // After the hooks of loadExtension, which stop the servers: Windows does not remove the folder one runs in.
+  t.after(() => fs.promises.rm(folder, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }));
+  assert.deepEqual(covered.codes, ['css/no-important']);
   assert.deepEqual(other.codes, []);
   assert.deepEqual(other.messages, []);
   assert.equal(other.status.text, '$(circle-slash) veslint');
