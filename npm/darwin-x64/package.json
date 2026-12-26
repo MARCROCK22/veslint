@@ -1,6 +1,6 @@
 {
   "name": "@marcrock22/veslint-darwin-x64",
-  "version": "0.54.0",
+  "version": "0.55.0",
   "description": "The veslint binary for macOS x64 (Intel). Install @marcrock22/veslint, which runs it.",
   "files": [
     "veslint"

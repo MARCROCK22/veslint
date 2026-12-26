@@ -1,0 +1,18 @@
+file: crlf.svelte:3:23	svelte/valid-compile	error	Unused CSS selector ".other"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	3	24
+file: crlf.svelte:3:23	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	3	24
+file: css.svelte:4:2	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	4	9
+file: error.svelte:7:23	svelte/valid-compile	error	Expected token ;\nhttps://svelte.dev/e/expected_token(expected_token)	end	8	1
+file: nothing-ignored.svelte:3:20	svelte/no-unused-svelte-ignore	unused	svelte-ignore comment is used, but not warned	end	3	39
+file: unused.svelte:6:1	svelte/valid-compile	error	`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)	end	6	20
+file: unused.svelte:8:23	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	9	1
+none: crlf.svelte:3:23	svelte/valid-compile	error	Unused CSS selector ".other"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	3	24
+none: crlf.svelte:3:23	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	3	24
+none: css.svelte:4:2	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	4	9
+none: error.svelte:7:23	svelte/valid-compile	error	Expected token ;\nhttps://svelte.dev/e/expected_token(expected_token)	end	8	1
+none: nothing-ignored.svelte:3:20	svelte/no-unused-svelte-ignore	unused	svelte-ignore comment is used, but not warned	end	3	39
+none: unused.svelte:6:1	svelte/valid-compile	error	`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)	end	6	20
+none: unused.svelte:8:23	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	9	1
+off: css.svelte:4:2	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	4	9
+off: unused.svelte:6:1	svelte/valid-compile	error	`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)	end	6	20
+plugins: css.svelte:4:2	svelte/valid-compile	error	Unused CSS selector ".unused"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)	end	4	9
+plugins: unused.svelte:6:1	svelte/valid-compile	error	`<img>` element should have an alt attribute\nhttps://svelte.dev/e/a11y_missing_attribute(a11y_missing_attribute)	end	6	20

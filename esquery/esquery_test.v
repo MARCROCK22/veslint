@@ -1,6 +1,8 @@
 module esquery
 
 import estree
+import json2
+import os
 import treesitter
 
 fn tree_of(src string) estree.EsTree {
@@ -59,4 +61,26 @@ fn test_eslint_order() {
 	ident := calls.filter(t.typ(it.node) == .identifier)
 	assert ident.map(it.selector) == [1, 0, 2, 3]
 	assert ident.last().exit
+}
+
+// The cases come from tools/gen_selector_error_cases.mjs: the place and the message of the error of
+// esquery for selectors it does not parse.
+fn test_errors_are_the_ones_of_esquery() {
+	path := os.join_path(@VMODROOT, 'tests', 'selector_error_cases.json')
+	cases := json2.decode[json2.Any](os.read_file(path)!)!.as_array()
+	assert cases.len >= 400
+	mut wrong := []string{}
+	for item in cases {
+		values := item.as_array()
+		selector := values[0].str()
+		expected := '${values[1].int()}: ${values[2].str()}'
+		mut given := 'parsed'
+		parse(selector) or {
+			given = if err is SelectorError { '${err.offset}: ${err.msg()}' } else { err.msg() }
+		}
+		if given != expected {
+			wrong << '${selector}\n  gives ${given}\n  esquery ${expected}'
+		}
+	}
+	assert wrong.len == 0, wrong#[..20].join('\n')
 }

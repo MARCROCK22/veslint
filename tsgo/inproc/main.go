@@ -33,6 +33,8 @@ static uint16_t veslint_tsgo_call_field(veslint_tsgo_field_fn f, const void *lan
 import "C"
 
 import (
+	"context"
+	"fmt"
 	"os"
 	"runtime"
 	"runtime/debug"
@@ -45,7 +47,9 @@ import (
 
 	"github.com/microsoft/TypeScript/tsc/internal/api"
 	"github.com/microsoft/TypeScript/tsc/internal/ast"
+	"github.com/microsoft/TypeScript/tsc/internal/core"
 	"github.com/microsoft/TypeScript/tsc/internal/parser"
+	"github.com/microsoft/TypeScript/tsc/internal/transpile"
 )
 
 var (
@@ -459,6 +463,41 @@ func diagnosticsText(text string, diagnostics []parser.VeslintDiagnostic) string
 		b.WriteString(d.Message)
 	}
 	return b.String()
+}
+
+// veslint_tsgo_transpile is ts.transpileModule of the text of a module (without a BOM) as
+// eslint-plugin-svelte calls it for a <script>: ES modules whose imports stay (verbatimModuleSyntax),
+// for the ECMAScript version `target` (TypeScript's ScriptTarget). It hands back the length of the
+// JavaScript in decimal, a line break, the JavaScript, and the source map (JSON); or 0 and what
+// failed.
+//
+//export veslint_tsgo_transpile
+func veslint_tsgo_transpile(target C.int, text *C.char, textLen C.size_t, out **C.char, outLen *C.size_t) (result C.int) {
+	defer func() {
+		if r := recover(); r != nil {
+			cBytes([]byte(fmt.Sprint(r)), out, outLen)
+			result = 0
+		}
+	}()
+	output := transpile.TranspileModule(context.Background(), goString(text, textLen), transpile.Options{
+		CompilerOptions: &core.CompilerOptions{
+			Target:               core.ScriptTarget(target),
+			Module:               core.ModuleKindESNext,
+			VerbatimModuleSyntax: core.TSTrue,
+			SourceMap:            core.TSTrue,
+		},
+	})
+	if output == nil {
+		cBytes([]byte("no output"), out, outLen)
+		return 0
+	}
+	answer := make([]byte, 0, len(output.OutputText)+len(output.SourceMapText)+16)
+	answer = strconv.AppendInt(answer, int64(len(output.OutputText)), 10)
+	answer = append(answer, '\n')
+	answer = append(answer, output.OutputText...)
+	answer = append(answer, output.SourceMapText...)
+	cBytes(answer, out, outLen)
+	return 1
 }
 
 // veslint_tsgo_free frees what the other functions handed back.

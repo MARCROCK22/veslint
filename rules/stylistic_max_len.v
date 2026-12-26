@@ -72,6 +72,9 @@ struct SmxlCtx {
 	options SmxlOptions
 	src     string
 	lines   []SlayLine
+	// shifted: the lines of a .vue file are not those the locations of its comments count
+	// (VueView.shifted).
+	shifted bool
 }
 
 fn (mut c Checker) lint_stylistic_max_len(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -88,6 +91,7 @@ fn (mut c Checker) lint_stylistic_max_len(root C.vt_node, abs_path string, mut s
 		options: o
 		src:     src
 		lines:   slay_lines(src)
+		shifted: c.vue.shifted
 	}
 	comments := if o.comments > 0 || o.ignore_trailing { x.comments() } else { []SmxlComment{} }
 	mut index := 0
@@ -111,11 +115,11 @@ fn (mut c Checker) lint_stylistic_max_len(root C.vt_node, abs_path string, mut s
 					continue
 				}
 				is_comment = true
-			} else if o.ignore_trailing && x.is_trailing(end, number, comments[index]) {
-				end = x.strip(line, comments[index])
+			} else if o.ignore_trailing && x.is_trailing(line, end, number, comments[index]) {
+				end = x.strip(line, end, comments[index])
 				// Several trailing comments on the line.
-				for k := index - 1; k >= 0 && x.is_trailing(end, number, comments[k]); k-- {
-					end = x.strip(line, comments[k])
+				for k := index - 1; k >= 0 && x.is_trailing(line, end, number, comments[k]); k-- {
+					end = x.strip(line, end, comments[k])
 				}
 			}
 		}
@@ -177,27 +181,53 @@ fn (x &SmxlCtx) comments() []SmxlComment {
 	return out
 }
 
+// starts_at is where `comment.loc.start.column` is in the text of a line cut at `end`.
+fn (x &SmxlCtx) starts_at(line SlayLine, end int, comment SmxlComment) int {
+	if !x.shifted {
+		return comment.start
+	}
+	_, column := x.t.line_column(comment.start)
+	mut left := column
+	mut at := line.start
+	for at < end && left > 0 {
+		size := utf8_char_len(x.src[at])
+		left -= if size == 4 { 2 } else { 1 }
+		at += size
+	}
+	return at
+}
+
+// ends_at tells whether `comment.loc.end.column` is the length of a line cut at `end`.
+fn (x &SmxlCtx) ends_at(line SlayLine, end int, comment SmxlComment) bool {
+	if !x.shifted {
+		return comment.end == end
+	}
+	_, column := x.t.line_column(comment.end)
+	return column == utf16_length_of(x.src[line.start..end])
+}
+
 // is_trailing ports isTrailingComment for the line cut at `end`.
-fn (x &SmxlCtx) is_trailing(end int, number int, comment SmxlComment) bool {
+fn (x &SmxlCtx) is_trailing(line SlayLine, end int, number int, comment SmxlComment) bool {
 	return slay_line(x.t, comment.start) == number
-		&& (slay_line(x.t, comment.end) > number || comment.end == end)
+		&& (slay_line(x.t, comment.end) > number || x.ends_at(line, end, comment))
 }
 
 // is_full_line ports isFullLineComment.
 fn (x &SmxlCtx) is_full_line(line SlayLine, number int, comment SmxlComment) bool {
 	start_line := slay_line(x.t, comment.start)
 	if start_line > number || (start_line == number
-		&& !slay_is_white_spaces(x.src[line.start..comment.start])) {
+		&& !slay_is_white_spaces(x.src[line.start..x.starts_at(line, line.end, comment)])) {
 		return false
 	}
-	return slay_line(x.t, comment.end) > number || comment.end == line.end
+	end_line := slay_line(x.t, comment.end)
+	return end_line > number || (end_line == number && x.ends_at(line, line.end, comment))
 }
 
 // strip ports stripTrailingComment: where the line ends without the comment and the white space
 // before it.
-fn (x &SmxlCtx) strip(line SlayLine, comment SmxlComment) int {
-	return line.start + vu4_trim_end_offset(x.src[line.start..comment.start],
-		comment.start - line.start)
+fn (x &SmxlCtx) strip(line SlayLine, end int, comment SmxlComment) int {
+	at := x.starts_at(line, end, comment)
+	return line.start + vu4_trim_end_offset(x.src[line.start..at], at - line.start)
 }
 
 // smxl_has_url is `/[a-zA-Z0-9+.-]:\/\/[^?#]/u`.

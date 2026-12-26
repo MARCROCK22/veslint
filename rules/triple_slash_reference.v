@@ -49,11 +49,25 @@ fn (mut c Checker) lint_triple_slash_reference(root C.vt_node, abs_path string, 
 		return findings
 	}
 	tokens := c.source_tokens(root)
-	// The Program starts at its first token: the line comments before it.
-	program_start := if tokens.tokens.len > 0 { tokens.tokens[0].start } else { c.src.len }
+	// The comments before the first token of the Program, or all of them without one. The first token of a
+	// .vue file with a script is its start tag, which is not in the Program.
+	program_start, program_end := if c.is_vue() {
+		c.vue.doc.script.program_start, c.vue.doc.script.program_end
+	} else {
+		0, c.src.len
+	}
+	mut first := 0
+	for first < tokens.tokens.len && tokens.tokens[first].start < program_start {
+		first++
+	}
+	comments := if first < tokens.tokens.len && tokens.tokens[first].end <= program_end {
+		tokens.comments_before(tokens.tokens[first].start)
+	} else {
+		tokens.comments
+	}
 	mut references := []TsrReference{}
 	mut checked := 0
-	for comment in tokens.comments_before(program_start) {
+	for comment in comments {
 		if comment.kind != .line_comment {
 			continue
 		}

@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `svelte/experimental-require-strict-events` rule of eslint-plugin-svelte 3.24.1: a
 // TypeScript component needs the strictEvents attribute on its (last) <script> or a $$Events
 // interface or type. Its condition is Svelte 3/4: with the Svelte 5 eslint-plugin-svelte is
@@ -21,7 +23,7 @@ fn (mut c Checker) lint_svelte_experimental_require_strict_events(root C.vt_node
 	mut has_attribute := false
 	mut script := -1
 	for i in c.sv_snodes_of(.script_element) {
-		lang := (c.sv_lang_value(i) or { '' }).to_lower()
+		lang := jsregexp.lower_case(c.sv_lang_value(i) or { '' })
 		is_ts = lang == 'ts' || lang == 'typescript'
 		has_attribute = c.sv_find_attribute(i, 'strictEvents') >= 0
 		script = i

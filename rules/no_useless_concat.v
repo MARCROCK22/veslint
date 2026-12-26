@@ -32,7 +32,7 @@ fn (mut c Checker) lint_no_useless_concat(root C.vt_node, abs_path string, mut s
 			|| node_kind(right) !in ['string', 'template_string'] {
 			continue
 		}
-		if es_has_line_break(c.src[c.es_end(left)..node_start(right)]) {
+		if c.parser_breaks_line(c.src[c.es_end(left)..node_start(right)]) {
 			continue
 		}
 		mut operator := tokens.after(c.es_end(left), false) or { continue }

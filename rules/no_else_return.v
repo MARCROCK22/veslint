@@ -163,7 +163,7 @@ fn (mut c Checker) ner_fix(root C.vt_node, if_node C.vt_node, else_node C.vt_nod
 	if c.src[last_of_else.start..last_of_else.end] != ';' {
 		if next := tokens.after(end_token.end, false) {
 			next_text := c.src[next.start..next.end]
-			same_line := !es_has_line_break(c.src[last_of_else.start..next.start])
+			same_line := !c.parser_breaks_line(c.src[last_of_else.start..next.start])
 			if ner_starts_unsafe(next_text) || (same_line && next_text != '}') {
 				return false, Fix{}
 			}

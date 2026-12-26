@@ -145,7 +145,7 @@ fn (mut c Checker) pssew_single_element(member C.vt_node, binary C.vt_node, call
 	// Don't fix if it can change the behavior: the right side must be one character (isCharacter).
 	mut fixes := []Fix{}
 	character := c.get_static_value(node_field(binary, 'right') or { return })
-	if character.found && character.value.kind == .string_ && character.value.units.len == 1 {
+	if character.found && character.value.kind == .string_ && js_string_length(character.value) == 1 {
 		fixes = c.pssew_fix_with_right(binary, is_starts, is_optional_element(member))
 	}
 	out << PssewCandidate{
@@ -403,7 +403,7 @@ fn (mut c Checker) pssew_is_length(n C.vt_node, expected C.vt_node) bool {
 	length := c.get_static_value(node)
 	text := c.get_static_value(expected)
 	return length.found && text.found && length.value.kind == .number_
-		&& text.value.kind == .string_ && length.value.number == text.value.units.len
+		&& text.value.kind == .string_ && length.value.number == js_string_length(text.value)
 }
 
 // pssew_is_length_ahead_of_end ports isLengthAheadOfEnd: `-substring.length` or
@@ -468,7 +468,7 @@ fn (mut c Checker) pssew_parse_regexp(n C.vt_node) ?PssewRegexp {
 	if !value.found || value.value.kind != .regexp_ {
 		return none
 	}
-	re := value.value.regexp
+	re := js_regexp(value.value)
 	source := re.source
 	starts := source.len > 0 && source[0] == `^`
 	ends := pssew_ends_with_assertion(source)

@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `unicorn/prefer-scoped-selector` rule of eslint-plugin-unicorn 81.0.2 (it has no
@@ -76,7 +77,7 @@ fn updss_split_selector_list(selector string) [][]rune {
 	mut depth := 0
 	mut quote := rune(0)
 	mut current := []rune{}
-	text := selector.runes()
+	text := jsregexp.runes_of_string(selector)
 	mut i := -1
 	for {
 		i++

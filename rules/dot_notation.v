@@ -52,7 +52,7 @@ fn dotn_options(options []json2.Any, core bool) !DotnOptions {
 		}
 		if (pattern as string) != '' {
 			allow_pattern = jsregexp.regexp_compile(pattern as string) or {
-				return error('option `allowPattern` of `${rule}`: ${err.msg()}')
+				return err
 			}
 			has_pattern = true
 		}

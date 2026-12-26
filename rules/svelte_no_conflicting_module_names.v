@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import os
 
 // Port of the `svelte/no-conflicting-module-names` rule of eslint-plugin-svelte 3.24.1: a component
@@ -22,9 +23,9 @@ fn svncmn_real_basename(path string) string {
 	if wanted in entries {
 		return wanted
 	}
-	lower := wanted.to_lower()
+	lower := jsregexp.lower_case(wanted)
 	for entry in entries {
-		if entry.to_lower() == lower {
+		if jsregexp.lower_case(entry) == lower {
 			return entry
 		}
 	}

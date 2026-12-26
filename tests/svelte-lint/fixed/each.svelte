@@ -1,10 +1,10 @@
 <script lang="ts">
 	const { items, pairs }: {"items": {"id": number;
 name: string }[];
-pairs: [string, number][] } = $props();
-	const total = items.length;
-	let chosen = $state<number[]>([]);
-	let last = $state(0);
+pairs: [string, number][] } = $props(),
+	    total = items.length;
+	let chosen = $state<number[]>([]),
+	    last = $state(0);
 	const unit = "px";
 </script>
 

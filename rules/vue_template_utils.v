@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import vue
 
 // Parts of eslint-plugin-vue 10.14.0's lib/utils (index.ts) for the ESTree nodes of template
@@ -68,10 +69,10 @@ fn vue_split_whitespace(text string) []string {
 	mut out := []string{}
 	mut piece := []rune{}
 	mut in_space := false
-	for r in text.runes() {
+	for r in jsregexp.runes_of_string(text) {
 		if is_js_space(r) {
 			if !in_space {
-				out << piece.string()
+				out << jsregexp.string_of_runes(piece)
 				piece = []rune{}
 				in_space = true
 			}
@@ -80,7 +81,7 @@ fn vue_split_whitespace(text string) []string {
 		in_space = false
 		piece << r
 	}
-	out << piece.string()
+	out << jsregexp.string_of_runes(piece)
 	return out
 }
 

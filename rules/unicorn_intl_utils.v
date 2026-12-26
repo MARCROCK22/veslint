@@ -9,9 +9,7 @@ import tsgo { TypeResponse }
 // the rules). The default is `undefined`.
 struct UnintlPrimitive {
 	unknown bool
-	value   JsAny = JsAny{
-		kind: .undefined_
-	}
+	value   JsAny
 }
 
 const unintl_unknown = UnintlPrimitive{

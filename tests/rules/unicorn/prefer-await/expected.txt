@@ -95,6 +95,9 @@ tests/rules/unicorn/prefer-await/svelte/cases.svelte:43:10	unicorn/prefer-await	
 tests/rules/unicorn/prefer-await/svelte/cases.svelte:44:17	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
 tests/rules/unicorn/prefer-await/svelte/cases.svelte:47:11	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.finally()`.
 tests/rules/unicorn/prefer-await/svelte/cases.svelte:48:10	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
+tests/rules/unicorn/prefer-await/vue-lines/cases.vue:5:10	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
+tests/rules/unicorn/prefer-await/vue-lines/cases.vue:7:14	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
+tests/rules/unicorn/prefer-await/vue-lines/cases.vue:8:12	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
 tests/rules/unicorn/prefer-await/vue/cases.vue:14:14	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
 tests/rules/unicorn/prefer-await/vue/cases.vue:15:14	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.then()`.
 tests/rules/unicorn/prefer-await/vue/cases.vue:19:14	unicorn/prefer-await	prefer-await	Prefer `await` over promise chaining with `.catch()`.

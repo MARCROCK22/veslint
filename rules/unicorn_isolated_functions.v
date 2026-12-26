@@ -59,7 +59,7 @@ fn uisf_options(options []json2.Any) !UisfOptions {
 	selectors := o.string_list('selectors')!
 	for selector in selectors {
 		// An empty or blank selector does not reach ESLint's own selector check.
-		if selector.trim_space() == '' {
+		if js_trim(selector) == '' {
 			return error('option `selectors` of `${unicorn_isolated_functions}` must not have an empty selector')
 		}
 	}

@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import regexpp
 import time
 import treesitter { children, named_children, node_field, node_kind, node_start, position_of }
@@ -79,12 +80,12 @@ fn (mut c Checker) lint_prefer_regex_literals(root C.vt_node, abs_path string, m
 					}
 				}
 				mut merged := []rune{}
-				for r in (literal_flags + arg_flags).runes() {
+				for r in jsregexp.runes_of_string(literal_flags + arg_flags) {
 					if r !in merged {
 						merged << r
 					}
 				}
-				merged_flags := merged.string()
+				merged_flags := jsregexp.string_of_runes(merged)
 				if prl_sorted(merged_flags) != prl_sorted(arg_flags)
 					&& c.prl_can_fix_to(root, node, pattern, merged_flags, ecma_version) {
 					suggestions << Suggestion{
@@ -165,9 +166,9 @@ fn (mut c Checker) lint_prefer_regex_literals(root C.vt_node, abs_path string, m
 }
 
 fn prl_sorted(flags string) string {
-	mut runes := flags.runes()
+	mut runes := jsregexp.runes_of_string(flags)
 	runes.sort()
-	return runes.string()
+	return jsregexp.string_of_runes(runes)
 }
 
 // prl_escape writes the line terminators, tabs and `/` of the pattern as escapes (resolveEscapes

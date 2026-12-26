@@ -105,7 +105,7 @@ fn (f &SjxFile) sjwm_wrap(node int) Fix {
 	}
 	// The element starts a line: the parenthesis goes to the end of the one before, and what is
 	// between them (comments) inside.
-	is_tab := t.src[rea_line_start(t, start)..start].starts_with('\t')
+	is_tab := rea_line_text(t, line).starts_with('\t')
 	character := if is_tab { '\t' } else { ' ' }
 	column := rea_column_of(t, start)
 	indent := character.repeat(column)

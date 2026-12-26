@@ -1,0 +1,23 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there, and U+212A is k. */
+a { wİdth: 5foo; }
+b { WIDTH: 5foo; }
+c { bacKground: 5foo; }
+d { dİsplay: none; }
+e { display: İnline; }
+f { display: INLINE; }
+g { display: blocK; }
+h { color: blacK; }
+i { color: var(--é); }
+j { --é: 1px; width: var(--É); }
+k { --É: 1px; width: var(--É); }
+l { width: 1pK; }
+m { width: calc(1px + 1Pİ); }
+n { color: red\9 ; }
+o { color: red\9 ; }
+p { color: red\9; }
+q { font-family: Été, serif; }
+r { transition: wİdth 1s; }
+s { width: ſtretch; }
+t { background: K; }
+u { width: LINİAR(1); }
+v { width: mİn(1px, 2px); }

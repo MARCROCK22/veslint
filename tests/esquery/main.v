@@ -145,7 +145,11 @@ fn run_until_error(t &estree.EsTree, selectors []esquery.EslintSelector, indexes
 			}
 			ok := esquery.matches(t, step.node, s.root, ancestry) or { return out }
 			if ok {
-				out << esquery.Match{step.node, indexes[k], step.leave}
+				out << esquery.Match{
+					node:     step.node
+					selector: indexes[k]
+					exit:     step.leave
+				}
 			}
 		}
 		if !step.leave {
@@ -192,7 +196,12 @@ fn main() {
 				continue
 			}
 			sel := esquery.parse(decode(line)) or {
-				out << '${i}\tparseerror\t-'
+				said := if err is esquery.SelectorError && err.offset >= 0 {
+					sha1.hexhash('${err.offset}${err.msg()}')
+				} else {
+					'-'
+				}
+				out << '${i}\tparseerror\t${said}'
 				continue
 			}
 			text := files.map(match_list(it, &sel)).join('')

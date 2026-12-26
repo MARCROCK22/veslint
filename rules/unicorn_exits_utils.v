@@ -176,11 +176,8 @@ fn (mut c Checker) unexits_static(mut x UnexitsContext, node int) ?StaticValue {
 	if node !in x.statics {
 		x.statics[node] = c.unb_static_value_for_control_flow(x.root, x.t, node) or { StaticValue{} }
 	}
-	value := x.statics[node]
-	if !value.found {
-		return none
-	}
-	return value
+	value := x.statics[node] or { return none }
+	return if value.found { value } else { none }
 }
 
 fn unexits_is_nullish(value StaticValue) bool {

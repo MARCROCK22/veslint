@@ -8,58 +8,83 @@ pub struct JsRegex {
 	prog RegexpProgram
 pub:
 	unicode bool
+	names   []JsRegexGroup // the named groups, in the order of the pattern
 }
 
-// js_regex_new ports `new RegExp(pattern, flags)`: an error when V8 throws (also for a repeated
-// flag), or when the matcher does not support the pattern. The flags `d`, `g` and `y` change
-// nothing here: what they do is up to the caller.
+// JsRegexGroup is a name with its capturing groups (several in different alternatives).
+pub struct JsRegexGroup {
+pub:
+	name    string
+	indexes []int
+}
+
+// js_regex_new ports `new RegExp(pattern, flags)`: V8's error when it throws (also for a repeated
+// flag). The flags `d`, `g` and `y` change nothing here: what they do is up to the caller.
 pub fn js_regex_new(pattern string, flags string) !JsRegex {
-	units := utf16_units(pattern)
-	regexp_new(units, flags) or { return error('Invalid regular expression: /${pattern}/${flags}') }
+	value := regexp_new(units_of_string(pattern), flags) or { return error(regexp_error(pattern, flags)) }
+	return js_regex_of(value)
+}
+
+// js_regex_of is the regular expression to search with of a RegExp.
+pub fn js_regex_of(value RegexpValue) !JsRegex {
+	flags := value.flags
 	icase := flags.contains('i')
 	multiline := flags.contains('m')
 	dot_all := flags.contains('s')
-	if flags.contains('u') || flags.contains('v') {
-		src := regexp_chars(units, .unicode)
+	unicode := flags.contains('u') || flags.contains('v')
+	src := if unicode {
+		regexp_chars(value.pattern, .unicode)
+	} else {
+		value.pattern.map(u32(it))
+	}
+	names := rx_group_names(src)
+	mut root := RxNode{}
+	mut groups := 0
+	if unicode {
 		mut p := RxParser{
 			src:              src
-			names:            rx_group_names(src)
+			names:            names
 			icase:            icase
 			multiline:        multiline
 			dot_all:          dot_all
 			last_group_icase: icase
 			sets:             flags.contains('v')
 		}
-		root := p.disjunction()!
-		return JsRegex{
-			unicode: true
-			prog:    rx_program(root, p.group)!
+		root = p.disjunction()!
+		groups = p.group
+	} else {
+		mut p := RxLegacyParser{
+			src:       src
+			names:     names
+			captures:  rx_count_captures(src)
+			icase:     icase
+			multiline: multiline
+			dot_all:   dot_all
 		}
+		root = p.disjunction()!
+		groups = p.group
 	}
-	src := units.map(u32(it))
-	mut p := RxLegacyParser{
-		src:       src
-		names:     rx_group_names(src)
-		captures:  rx_count_captures(src)
-		icase:     icase
-		multiline: multiline
-		dot_all:   dot_all
+	mut named := []JsRegexGroup{}
+	for name, indexes in names {
+		named << JsRegexGroup{name, indexes}
 	}
-	root := p.disjunction()!
 	return JsRegex{
-		unicode: false
-		prog:    rx_program(root, p.group)!
+		unicode: unicode
+		prog:    rx_program(root, groups)!
+		names:   named
 	}
+}
+
+// points is a text as the regular expression reads it (see exec_points).
+fn (r &JsRegex) points(units []u16) []u32 {
+	return if r.unicode { utf16_code_points(units) } else { units.map(u32(it)) }
 }
 
 // test ports `regexp.test(text)` on the UTF-16 units of the text (a lone surrogate is a unit of
 // its own, and a code point of its own in the `u` and `v` modes); an error when the search takes too long.
 pub fn (r &JsRegex) test(units []u16) !bool {
-	if r.unicode {
-		found, _, _, _ := regexp_exec(r.prog, utf16_code_points(units).map(rune(it)), 0)!
-		return found
-	}
-	return regexp_test_annex_b(r.prog, units)
+	found, _, _ := r.exec_points(r.points(units), 0)!
+	return found
 }
 
 // exec ports `regexp.exec(text)` from `from` (a `lastIndex`) for a regular expression without the
@@ -67,10 +92,7 @@ pub fn (r &JsRegex) test(units []u16) !bool {
 // group, group 0 unused, -1 when the group did not take part). The indexes are of the UTF-16 units
 // of the text, and of its code points in the `u` and `v` modes (`unicode`). An error when the search takes too long.
 pub fn (r &JsRegex) exec(units []u16, from int) !(bool, int, int, []int) {
-	if r.unicode {
-		return regexp_exec(r.prog, utf16_code_points(units).map(rune(it)), from)
-	}
-	return regexp_exec(r.prog, units.map(rune(it)), from)
+	return rx_exec(r.prog, r.points(units), from)
 }
 
 // rx_program compiles the tree of a parsed pattern with `groups` capturing groups.
@@ -78,13 +100,16 @@ fn rx_program(root RxNode, groups int) !RegexpProgram {
 	mut c := RxCompiler{
 		slots: 2 * (groups + 1)
 	}
+	rx_referenced(root, mut c.referenced)
 	c.emit(root, false)!
 	c.insts << RxInst{
 		op: .match_
 	}
 	return RegexpProgram{
-		insts:  c.insts
-		groups: groups
-		slots:  c.slots
+		insts:      c.insts
+		groups:     groups
+		slots:      c.slots
+		states:     c.states
+		referenced: c.referenced
 	}
 }

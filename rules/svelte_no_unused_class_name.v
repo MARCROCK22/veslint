@@ -11,17 +11,19 @@ import postcss
 
 const snucn_messages = map[string]string{}
 
-fn snucn_options(options []json2.Any) ![]SvrxMatcher {
+// snucn_options are the patterns of allowedClassNames up to the first that is none, with what it throws
+// when a class gets to it.
+fn snucn_options(options []json2.Any) !([]SvrxMatcher, string) {
 	o := option_object(svelte_no_unused_class_name, options, ['allowedClassNames'])!
 	mut out := []SvrxMatcher{}
 	for name in o.string_list('allowedClassNames')! {
-		out << svrx_to_regexp(name)!
+		out << svrx_to_regexp(name) or { return out, err.msg() }
 	}
-	return out
+	return out, ''
 }
 
 fn (mut c Checker) lint_svelte_no_unused_class_name(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
-	allowed := snucn_options(c.rule_options(svelte_no_unused_class_name))!
+	allowed, bad := snucn_options(c.rule_options(svelte_no_unused_class_name))!
 	if !c.is_svelte() {
 		return []
 	}
@@ -50,7 +52,20 @@ fn (mut c Checker) lint_svelte_no_unused_class_name(root C.vt_node, abs_path str
 	}
 	mut findings := []Finding{}
 	for k, class_name in class_names {
-		if allowed.any(it.test(class_name)) || class_name in in_style {
+		if allowed.any(it.test(class_name)) {
+			continue
+		}
+		if bad != '' {
+			// At `Program:exit`, of a Program that starts with the file.
+			c.visited = Visit{
+				end:  max_int
+				exit: true
+			}
+			return IError(NodeThrow{
+				message: bad
+			})
+		}
+		if class_name in in_style {
 			continue
 		}
 		tag := used[k][0]

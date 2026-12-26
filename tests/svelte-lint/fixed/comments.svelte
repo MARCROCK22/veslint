@@ -1,26 +1,26 @@
-<script lang="ts" module> export const shared = 2; // the module's</script>
+<script lang="ts" module> export const shared = 2; // The module's</script>
 <script lang="ts" generics="
-  T // an item
-  extends /* any */ string =
+  T // An item
+  extends /* Any */ string =
       string
 ">
-	// the component's
+	// The component's
 	let { items, value = $bindable("") }: {"items": T[];
-value?: string } = $props();
-	let clicks = $state(shared);
-	const last = 3; // the last</script>
+value?: string } = $props(),
+	    clicks = $state(shared),
+	    last = 3; // The last</script>
 
 <button
-	// a line comment
+	// A line comment
 	type="button"
 
 	/*
-	 * a block comment
+	 * A block comment
 	 */
 	onclick={(e) => {
 
 	    /*
-	     * e.detail is a number and so is this
+	     * E.detail is a number And so is this
 	     */
 	    clicks++;
 	    e.preventDefault();
@@ -33,7 +33,7 @@ value?: string } = $props();
 	 * get
 	 */
 	() => value,
-	// set
+	// Set
 	(v) => value = v
 } />
 {#each items as item}{item}{last}{/each}

@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `no-invalid-at-rule-placement` rule of @eslint/css 2.0.1.
 
 const css_narp_messages = {
@@ -26,7 +28,7 @@ fn (mut f CssFile) no_invalid_at_rule_placement() {
 			continue
 		}
 		f.at(i, '01Atrule')
-		match node.name.to_lower() {
+		match jsregexp.lower_case(node.name) {
 			'charset' {
 				place := f.locator.place(node.start)
 				if place.line != 1 || place.column != 1 {

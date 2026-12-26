@@ -1,6 +1,7 @@
 module rules
 
 import css { Node }
+import jsregexp
 
 // Port of the `font-family-fallbacks` rule of @eslint/css 2.0.1.
 
@@ -13,7 +14,7 @@ const css_fff_generic_fonts = ['serif', 'sans-serif', 'monospace', 'cursive', 'f
 	'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'fangsong']
 
 fn (mut f CssFile) font_family_fallbacks() {
-	wide_keywords := f.lexer.wide_keywords.map(it.to_lower())
+	wide_keywords := f.lexer.wide_keywords.map(jsregexp.lower_case(it))
 	// The text of each custom property; one with an empty text counts as not declared.
 	mut variables := map[string]string{}
 	for i, step in f.steps {
@@ -29,7 +30,7 @@ fn (mut f CssFile) font_family_fallbacks() {
 			|| node.children.len == 0 {
 			continue
 		}
-		message_id := match node.parent.name.to_lower() {
+		message_id := match node.parent.name.to_lower_ascii() {
 			'font-family' {
 				f.at(i, '14Rule > Block > Declaration[property=/^font-family$/i] > Value')
 				f.fff_family(node, variables, wide_keywords)
@@ -55,7 +56,7 @@ fn (f &CssFile) fff_family(node &Node, variables map[string]string, wide_keyword
 	if values.len == 1 {
 		if css_fff_is_var(last) {
 			value := variables[css_fff_variable(last)]
-			if value == '' || js_trim(value).to_lower() in wide_keywords {
+			if value == '' || jsregexp.lower_case(js_trim(value)) in wide_keywords {
 				return ''
 			}
 			fonts := css_fff_split(value)
@@ -64,7 +65,7 @@ fn (f &CssFile) fff_family(node &Node, variables map[string]string, wide_keyword
 			}
 			return if fonts.len == 1 { 'useFallbackFonts' } else { 'useGenericFont' }
 		}
-		if last.kind == .identifier && (js_trim(last.name).to_lower() in wide_keywords
+		if last.kind == .identifier && (jsregexp.lower_case(js_trim(last.name)) in wide_keywords
 			|| css_fff_is_generic(last.name)) {
 			return ''
 		}
@@ -117,7 +118,7 @@ fn (f &CssFile) fff_font(node &Node, variables map[string]string, wide_keywords 
 		return css_fff_shorthand(f.text(node), wide_keywords)
 	}
 	last_text := js_trim(f.text(last))
-	starts_with_var := last_text.to_lower().starts_with('var')
+	starts_with_var := jsregexp.lower_case(last_text).starts_with('var')
 	variable := if starts_with_var && css_fff_is_var(last) {
 		variables[css_fff_variable(last)]
 	} else {
@@ -147,7 +148,7 @@ fn (f &CssFile) fff_font(node &Node, variables map[string]string, wide_keywords 
 // css_fff_shorthand ports reportFontWithoutFallbacksInFontProperty ('' is a variable that is not
 // declared).
 fn css_fff_shorthand(value string, wide_keywords []string) string {
-	if value == '' || js_trim(value).to_lower() in wide_keywords {
+	if value == '' || jsregexp.lower_case(js_trim(value)) in wide_keywords {
 		return ''
 	}
 	fonts := css_fff_split(value)
@@ -166,11 +167,11 @@ fn css_fff_split(value string) []string {
 }
 
 fn css_fff_is_generic(name string) bool {
-	return name.to_lower() in css_fff_generic_fonts
+	return jsregexp.lower_case(name) in css_fff_generic_fonts
 }
 
 fn css_fff_is_var(node &Node) bool {
-	return node.kind == .function && node.name.to_lower() == 'var'
+	return node.kind == .function && jsregexp.lower_case(node.name) == 'var'
 }
 
 // css_fff_variable is the custom property a `var()` names.
@@ -202,7 +203,7 @@ fn css_fff_without_strings(text string) string {
 // css_fff_has_generic: the text has the name of a generic font as a whole word, with neither a
 // letter, a digit, `_` nor `-` beside it.
 fn css_fff_has_generic(text string) bool {
-	lower := text.to_lower()
+	lower := jsregexp.lower_case(text)
 	for font in css_fff_generic_fonts {
 		mut from := 0
 		for {

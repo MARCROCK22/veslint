@@ -1,6 +1,7 @@
 module rules
 
 import css { Node, Operand }
+import jsregexp
 
 // Port of the `no-invalid-properties` rule of @eslint/css 2.0.1: the value of each declaration of a
 // rule is matched against the definition of its property, with the custom properties the file
@@ -14,14 +15,32 @@ const css_nip_messages = {
 
 // CssNipDeclaration is what is known of a declaration while the traversal is inside it.
 struct CssNipDeclaration {
+	// plain: its value has no `var()`, so it is matched as it is and what follows is not needed.
+	plain bool
 mut:
 	value_parts    []string
 	function_parts [][]string
-	// segments are the nodes the parts of the rebuilt value come from.
-	segments    map[string]&Node
+	// segments are the parts of the rebuilt value with the nodes they come from; of two with the same
+	// text, the last one counts.
+	segments    []CssNipSegment
 	skipped     bool
 	substituted bool
 	resolved    map[string]string // the values of the variables seen so far
+}
+
+struct CssNipSegment {
+	text string
+	node &Node
+}
+
+// source_of is the node a part of the rebuilt value comes from.
+fn (d &CssNipDeclaration) source_of(text string) ?&Node {
+	for i := d.segments.len - 1; i >= 0; i-- {
+		if d.segments[i].text == text {
+			return d.segments[i].node
+		}
+	}
+	return none
 }
 
 // CssNipVariables are the custom properties declared so far.
@@ -37,6 +56,9 @@ fn (mut f CssFile) no_invalid_properties() ! {
 		src: f.src
 	}
 	mut declarations := []&CssNipDeclaration{}
+	plain := &CssNipDeclaration{
+		plain: true
+	}
 	mut depth := 0 // the blocks of rules around the node
 	for i, step in f.steps {
 		node := step.node
@@ -49,7 +71,7 @@ fn (mut f CssFile) no_invalid_properties() ! {
 				continue
 			}
 			if !step.leaves {
-				declarations << &CssNipDeclaration{}
+				declarations << if f.nip_has_var(i) { &CssNipDeclaration{} } else { plain }
 				continue
 			}
 			f.at(i, '03Rule > Block Declaration')
@@ -60,6 +82,9 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			continue
 		}
 		mut state := declarations[declarations.len - 1]
+		if state.plain {
+			continue
+		}
 		if node.kind == .function {
 			if !step.leaves {
 				state.function_parts << []string{}
@@ -70,7 +95,7 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			}
 			parts := state.function_parts.pop()
 			mut text := ''
-			if node.name.to_lower() == 'var' {
+			if jsregexp.lower_case(node.name) == 'var' {
 				f.at(i, '01Function')
 				value, known := f.nip_var(node, mut state, variables, allow_unknown)
 				if !known {
@@ -100,13 +125,25 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			if state.function_parts.len > 0 {
 				state.function_parts[state.function_parts.len - 1] << text
 			}
-			state.segments[text] = node
+			state.segments << CssNipSegment{text, node}
 		} else if css_is(node.parent, .value) && css_is(node.parent.parent, .declaration) {
 			text := js_trim(f.text(node))
 			state.value_parts << text
-			state.segments[text] = node
+			state.segments << CssNipSegment{text, node}
 		}
 	}
+}
+
+// nip_has_var: there is a `var()` in the declaration the traversal enters at a step.
+fn (f &CssFile) nip_has_var(step int) bool {
+	declaration := f.steps[step].node
+	for i := step + 1; !css.same_node(f.steps[i].node, declaration); i++ {
+		node := f.steps[i].node
+		if node.kind == .function && node.name.len == 3 && node.name.to_lower() == 'var' {
+			return true
+		}
+	}
+	return false
 }
 
 // nip_var ports processVarFunction: the value a `var()` stands for ('' when there is none to use),
@@ -114,10 +151,10 @@ fn (mut f CssFile) no_invalid_properties() ! {
 fn (mut f CssFile) nip_var(node &Node, mut state CssNipDeclaration, variables CssNipVariables, allow_unknown bool) (string, bool) {
 	name := node.children[0]
 	if name.name in variables.values {
-		mut seen := map[string]bool{}
+		mut seen := []string{}
 		value := variables.resolve(name.name, mut state.resolved, mut seen) or { '' }
 		if value != '' {
-			state.segments[value] = node
+			state.segments << CssNipSegment{value, node}
 			return value, true
 		}
 	}
@@ -126,12 +163,12 @@ fn (mut f CssFile) nip_var(node &Node, mut state CssNipDeclaration, variables Cs
 		if fallback.kind != .raw {
 			return '', true
 		}
-		mut seen := map[string]bool{}
+		mut seen := []string{}
 		value := variables.resolve_fallback(js_trim(fallback.value), mut state.resolved, mut seen) or {
 			''
 		}
 		if value != '' {
-			state.segments[value] = node
+			state.segments << CssNipSegment{value, node}
 			return value, true
 		}
 	}
@@ -189,7 +226,7 @@ fn (mut f CssFile) nip_check(node &Node, state &CssNipDeclaration, mut variables
 				}
 			}
 			if state.substituted {
-				f.report_node(state.segments[wrong] or { node.first }, problem)
+				f.report_node(state.source_of(wrong) or { node.first }, problem)
 			} else {
 				f.report(problem, node.first.start, result.start, result.end)
 			}
@@ -209,11 +246,11 @@ fn (mut f CssFile) nip_check(node &Node, state &CssNipDeclaration, mut variables
 
 // resolve ports resolveVariable: the value of a variable, following the ones it names and then their
 // fallbacks, the last one first.
-fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut seen map[string]bool) ?string {
+fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut seen []string) ?string {
 	mut fallbacks := []string{}
 	mut current := name
 	for current !in seen {
-		seen[current] = true
+		seen << current
 		if current in cache {
 			return cache[current]
 		}
@@ -237,7 +274,7 @@ fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut se
 }
 
 // resolve_fallback ports resolveFallback: the text itself, or the first value its `var()` have.
-fn (v &CssNipVariables) resolve_fallback(text string, mut cache map[string]string, mut seen map[string]bool) ?string {
+fn (v &CssNipVariables) resolve_fallback(text string, mut cache map[string]string, mut seen []string) ?string {
 	candidates := css_var_fallbacks(text)
 	if candidates.len == 0 {
 		return text
@@ -264,7 +301,7 @@ fn css_var_fallbacks(value string) []string {
 		if fallback == '' {
 			break
 		}
-		if !fallback.to_lower().contains('var(') {
+		if !jsregexp.lower_case(fallback).contains('var(') {
 			list << fallback
 			break
 		}
@@ -278,7 +315,7 @@ fn css_var_fallbacks(value string) []string {
 fn css_var_function(text string) ?(string, string) {
 	close := text.last_index_u8(`)`)
 	for at := 0; at + 4 <= close; at++ {
-		if text[at + 3] != `(` || text[at..at + 3].to_lower() != 'var' {
+		if text[at + 3] != `(` || text[at..at + 3].to_lower_ascii() != 'var' {
 			continue
 		}
 		start := css_skip_spaces(text, at + 4)

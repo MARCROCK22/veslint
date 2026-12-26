@@ -31,3 +31,16 @@ tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:16:14	unicor
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:19:3	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:25:15	unicorn/custom-error-definition	error	The `name` property should be set to `WrongError`.
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:30:2	unicorn/custom-error-definition	invalidOptionsParameter	Error constructors should use a non-rest parameter named `options`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:2:14	unicorn/custom-error-definition	error	Invalid class name, use `ÑandúError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:8:14	unicorn/custom-error-definition	error	Invalid class name, use `SSError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:14:8	unicorn/custom-error-definition	error	The `name` property should be set to `Érror`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:14:14	unicorn/custom-error-definition	error	Invalid class name, use `ÉrrorError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:15:8	unicorn/custom-error-definition	error	The `name` property should be set to `ŉError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:15:14	unicorn/custom-error-definition	error	Invalid class name, use `ʼNError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:16:8	unicorn/custom-error-definition	error	The `name` property should be set to `ǆErrör`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:16:14	unicorn/custom-error-definition	error	Invalid class name, use `ǄErrörError`.
+tests/rules/unicorn/custom-error-definition/unicode/cases.ts:17:8	unicorn/custom-error-definition	error	The `name` property should be set to `𝓐Error`.
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:6:5	unicorn/custom-error-definition	error	Pass the error message to `super()` instead of setting `this.message`.
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:7:17	unicorn/custom-error-definition	error	The `name` property should be set to `SomeError`.
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:10:14	unicorn/custom-error-definition	error	Invalid class name, use `FooError`.
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:11:17	unicorn/custom-error-definition	error	The `name` property should be set to `Foo`.

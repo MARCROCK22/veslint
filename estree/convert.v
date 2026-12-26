@@ -675,8 +675,18 @@ fn (mut c Converter) is_module(root C.vt_node, stmts []C.vt_node) bool {
 			'export_statement' {
 				// `export as namespace a` (a NamespaceExportDeclaration, the global name of a
 				// UMD module) is not one of them: the declaration file of a script may have it.
-				kids := c.kids(s)
+				// Neither is `export export as namespace a`, which is no parsing error.
+				mut kids := c.kids(s)
+				for kids.len > 1 && kids[0].is_tok('export') && kids[1].is_tok('export') {
+					kids.delete(0)
+				}
 				if !(kids.len > 1 && kids[1].is_tok('as')) {
+					return true
+				}
+			}
+			'ambient_declaration', 'function_declaration', 'generator_function_declaration',
+			'function_signature', 'class_declaration', 'abstract_class_declaration' {
+				if c.exports_late(s) {
 					return true
 				}
 			}
@@ -688,6 +698,21 @@ fn (mut c Converter) is_module(root C.vt_node, stmts []C.vt_node) bool {
 		return false
 	}
 	return treesitter.nodes_of_kind(root, c'meta_property').any(c.text(it).starts_with('import'))
+}
+
+// exports_late says whether a declaration has `export` after another modifier (`declare export const a: b`,
+// `async export function f() {}`), which only the checker reports.
+fn (mut c Converter) exports_late(declaration C.vt_node) bool {
+	kids := c.kids(declaration)
+	for kid in kids {
+		if kid.is_tok('export') {
+			return true
+		}
+		if kid.is_tok('function') || kid.is_tok('class') {
+			return false
+		}
+	}
+	return kids.len > 1 && kids[0].is_tok('declare') && c.exports_late(kids[1].n)
 }
 
 // body converts a list of statements; with `directives`, the leading string expression
@@ -1077,14 +1102,25 @@ fn (c Ctx) start_or(n int) int {
 	return if c.start >= 0 { c.start } else { n }
 }
 
+// declared tells whether a declaration has the modifier `declare`: the ambient_declaration around it,
+// or a token of its own after another modifier (TypeScript's rows only: `@a declare class {}`).
+fn (c Ctx) declared(kids []Kid) bool {
+	return c.declare || has_tok(kids, 'declare')
+}
+
 fn (mut c Converter) var_decl(s C.vt_node, ctx Ctx) int {
 	kids := c.kids(s)
 	kinds := fields_of(kids, 'kind')
 	kind := if kinds.len > 0 { kinds.map(it.kind).join(' ') } else { 'var' }
 	declarators := kids.filter(it.kind == 'variable_declarator')
 	mut end := c.end(s)
-	if ctx.for_init && declarators.len > 0 {
-		end = c.end(declarators.last().n)
+	if ctx.for_init {
+		// Without the `;`: `for (let ;;)` has no declarators.
+		for k in kids {
+			if !k.is_tok(';') {
+				end = c.end(k.n)
+			}
+		}
 	}
 	i := c.mk(.variable_declaration, s, ctx.start_or(c.start(s)), end)
 	mut list := []int{}
@@ -1092,7 +1128,7 @@ fn (mut c Converter) var_decl(s C.vt_node, ctx Ctx) int {
 		list << c.declarator(d.n)
 	}
 	c.plist(i, .declarations, list)
-	c.pbool(i, .declare_, ctx.declare)
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.pstr(i, .kind, kind)
 	return i
 }

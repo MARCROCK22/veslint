@@ -1,0 +1,2 @@
+Error while loading rule '@typescript-eslint/switch-exhaustiveness-check': Invalid regular expression: /a{2,1}/u: numbers out of order in {} quantifier
+Occurred while linting <root>/code.ts

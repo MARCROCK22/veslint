@@ -1,5 +1,7 @@
 module postcss
 
+import jsregexp
+
 // postcss-selector-parser 7.2.1's tokenizer and parser (`processor.astSync(selector)`), without
 // the options (not lossy, not safe) and without the spaces and raws of the nodes: the tree has
 // the nodes, their values and their `source` (lines and columns from 1, in UTF-16 units). An
@@ -524,7 +526,7 @@ fn (mut p SelParser) combinator() ! {
 	if p.is_named_combinator(p.position) {
 		a := p.tokens[p.position]
 		b := p.tokens[p.position + 2]
-		name := sel_unesc(p.content(p.tokens[p.position + 1])).to_lower()
+		name := jsregexp.lower_case(sel_unesc(p.content(p.tokens[p.position + 1])))
 		node = SelNode{
 			typ:          .combinator
 			value:        '/${name}/'

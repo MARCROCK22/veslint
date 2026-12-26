@@ -356,7 +356,7 @@ type PfNodeIgnoredForGroup = fn (group_options map[string]json2.Any, group_index
 
 // pf_sort_nodes_by_groups_with ports sortNodesByGroups with isNodeIgnored and
 // isNodeIgnoredForGroup (nil when not given).
-fn pf_sort_nodes_by_groups_with(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool, is_node_ignored PfNodeIgnored, is_node_ignored_for_group PfNodeIgnoredForGroup) []PfSortingNode {
+fn pf_sort_nodes_by_groups_with(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool, is_node_ignored PfNodeIgnored, is_node_ignored_for_group PfNodeIgnoredForGroup) ![]PfSortingNode {
 	groups := pf_opt_list(options, 'groups')
 	mut by_group := map[int][]PfSortingNode{}
 	mut ignored_indices := []int{}
@@ -383,7 +383,7 @@ fn pf_sort_nodes_by_groups_with(nodes []PfSortingNode, computer PfComparatorComp
 				}
 			}
 		}
-		sorted << pf_sort_nodes(nodes_to_push, computer, group_options, false, group_ignored)
+		sorted << pf_sort_nodes(nodes_to_push, computer, group_options, false, group_ignored)!
 	}
 	for index in ignored_indices {
 		sorted.insert(if index <= sorted.len { index } else { sorted.len }, nodes[index])

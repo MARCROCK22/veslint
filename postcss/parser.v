@@ -1,5 +1,7 @@
 module postcss
 
+import jsregexp
+
 // The parsers: postcss's lib/parser.js, postcss-safe-parser's SafeParser (`safe`: it never
 // throws a CssSyntaxError), eslint-plugin-svelte's TemplateSafeParser (`safe` with the template
 // tokenizer) and postcss-scss's ScssParser (`syntax: .scss`).
@@ -429,7 +431,7 @@ fn (mut p Parser) decl(tokens_in []Token, custom_property_in bool) ! {
 	p.precheck_missed_semicolon(mut tokens)!
 	for i := tokens.len - 1; i >= 0; i-- {
 		token := tokens[i]
-		lower := token.text.to_lower()
+		lower := jsregexp.lower_case(token.text)
 		if lower == '!important' {
 			p.nodes[node].important = true
 			mut s := string_from(mut tokens, i)

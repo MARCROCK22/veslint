@@ -1,0 +1,8 @@
+/* The names are put in lower case as JavaScript does: U+0130 is two characters there. */
+a { GRİD-template-areas: "a a" "b"; }
+b { GRID-template-areas: "a a" "b"; }
+c { grid-template-areas: "é é" "É é"; }
+d { grid-template-areas: "é é b" "é é b"; }
+e { grid-template-areas: "a a" "b b"; }
+f { grid-template-areas: " "; }
+g { grid: "漢 漢" "漢 b"; }

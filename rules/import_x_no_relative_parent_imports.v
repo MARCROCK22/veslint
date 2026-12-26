@@ -79,7 +79,7 @@ fn (mut c Checker) lint_import_x_no_relative_parent_imports(root C.vt_node, abs_
 		}
 		if levels > o.max_levels {
 			findings << c.ix_source_finding(t, source.source, 'noAllowed', {
-				'filename': importx.basename(abs_path)
+				'filename': importx.basename(c.unnames_file_path(abs_path))
 				'depPath':  source.value
 			})
 		}

@@ -72,6 +72,8 @@ new DOMParser().parseFromString('', 'text/html').querySelector('a b');
 (element.getRootNode() as Document).querySelector('a b');
 [].querySelector('a b');
 querySelector('a b');
+element.querySelector('\ud83d b');
+element.querySelector('\ud83d');
 
 declare function querySelector(selector: string): void;
 export {};

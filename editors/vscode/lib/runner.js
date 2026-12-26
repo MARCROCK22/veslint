@@ -7,15 +7,26 @@ const { parseOutput, parseStderr } = require('./parse');
 
 const configNames = ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'].map(extension => `eslint.config.${extension}`);
 const typescriptExtensions = ['.ts', '.mts', '.cts', '.tsx', '.vue', '.svelte'];
+const cssExtensions = ['.css', '.pcss', '.postcss', '.scss', '.less'];
 
 /** veslint reads TypeScript files, and Vue and Svelte files (it lints their TypeScript scripts). */
 function isTypeScriptPath(file) {
   return typescriptExtensions.includes(path.extname(file).toLowerCase());
 }
 
-/** It also reads CSS files, which TypeScript has nothing to say about. */
+/** It also reads stylesheets, which TypeScript has nothing to say about. */
 function isCssPath(file) {
-  return path.extname(file).toLowerCase() === '.css';
+  return cssExtensions.includes(path.extname(file).toLowerCase());
+}
+
+/** The stylesheets that are not .css: veslint lints them only where the configuration says they are CSS. */
+function isOtherStylesheet(file) {
+  return isCssPath(file) && path.extname(file).toLowerCase() !== '.css';
+}
+
+/** What veslint says of a file whose language is not one it reads. */
+function isUnreadLanguage(error) {
+  return error.includes('veslint only reads TypeScript');
 }
 
 /**
@@ -137,4 +148,4 @@ function splitResolved(resolved, configFile) {
   return byFile;
 }
 
-module.exports = { runVeslint, printConfig, splitResolved, spawnVeslint, findConfig, isTypeScriptPath, isCssPath, configNames };
+module.exports = { runVeslint, printConfig, splitResolved, spawnVeslint, findConfig, isTypeScriptPath, isCssPath, isOtherStylesheet, isUnreadLanguage, configNames };

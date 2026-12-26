@@ -404,9 +404,9 @@ fn (mut ctx PfContext) pfsc_sort_class(tree &ScopeTree, node int, matched_ast_se
 	mut sorted_excluding_disabled := []PfSortingNode{}
 	for part in groups_of_nodes {
 		sorted << pf_sort_nodes_by_groups_with(part, pf_default_comparator_computer, options,
-			false, is_node_ignored, unsafe { nil })
+			false, is_node_ignored, unsafe { nil })!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups_with(part, pf_default_comparator_computer,
-			options, true, is_node_ignored, unsafe { nil })
+			options, true, is_node_ignored, unsafe { nil })!
 	}
 	sorted = dependencies.pf_sort_nodes_by_dependencies(sorted, false)
 	sorted_excluding_disabled = dependencies.pf_sort_nodes_by_dependencies(sorted_excluding_disabled,

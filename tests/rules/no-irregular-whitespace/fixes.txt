@@ -9,10 +9,10 @@ tests/rules/no-irregular-whitespace/vue-lines/cases.vue:3:33	no-irregular-whites
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:7:83	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	7	84
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:8:24	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	8	25
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:8:29	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	8	30
-tests/rules/no-irregular-whitespace/vue-lines/cases.vue:12:1	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	12	2
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:10:3	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	11	1
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:11:22	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	11	23
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:11:23	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	12	1
+tests/rules/no-irregular-whitespace/vue-lines/cases.vue:12:1	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	12	2
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:13:21	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	13	22
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:15:21	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	15	22
 tests/rules/no-irregular-whitespace/vue-lines/cases.vue:15:28	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	15	29

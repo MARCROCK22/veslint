@@ -60,3 +60,16 @@ fn test_vue_casing() {
 		assert vue_capitalize(r.input) == r.capitalized, r.input
 	}
 }
+
+// `1px hello` is a tag of a pug template.
+fn test_no_bare_strings_in_template_ends_on_a_tag_that_starts_with_a_digit() {
+	opts := VnbsOptions{
+		attr_names: {
+			'1px':   ['title']
+			'MyTag': ['label']
+		}
+	}
+	mut cache := map[string][]string{}
+	assert vnbs_target_attrs('1px', &opts, mut cache) == ['title']
+	assert vnbs_target_attrs('my-tag', &opts, mut cache) == ['label']
+}

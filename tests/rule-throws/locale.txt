@@ -1,0 +1,3 @@
+Invalid language tag: en-us-
+Occurred while linting <root>/props.tsx:5
+Rule: "react/jsx-sort-props"

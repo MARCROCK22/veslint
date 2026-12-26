@@ -8,9 +8,9 @@ import sync
 // ESLint validates the options of a rule against the JSON schema of its meta with ajv 6.15.0
 // (lib/shared/ajv.js: verbose, without allErrors) and words the errors itself
 // (Config.validateRulesConfig). This ports what the validator ajv compiles does (lib/dot/*.jst) for
-// the keywords the schemas of the ported rules use and their closest relatives
-// (tools/rule_schema_support.mjs lists them, and the generator of rule_schemas.v rejects any
-// other): the same errors, in the same order.
+// the keywords ajv has, since a comment may give options to a rule veslint does not have
+// (absent_rules.v): the same errors, in the same order. The generator of rule_schemas.v rejects
+// the keywords no ported rule has used yet (tools/rule_schema_support.mjs).
 //
 // ajv stops at the first error, except inside `oneOf`, `anyOf`, `not` and `if` (a "composite rule"):
 // there the errors of every branch are kept, and they are dropped when the keyword passes.
@@ -45,9 +45,10 @@ const schema_rule_keywords = ['type', '\$comment', 'maximum', 'exclusiveMaximum'
 
 // The rules of each group of ajv's RULES that this validator implements, in ajv's order. A group
 // with a type only runs on data of that type.
-const schema_number_rules = ['maximum', 'minimum', 'exclusiveMaximum', 'exclusiveMinimum']
+const schema_number_rules = ['maximum', 'minimum', 'exclusiveMaximum', 'exclusiveMinimum', 'multipleOf',
+	'format']
 const schema_string_rules = ['maxLength', 'minLength', 'pattern', 'format']
-const schema_array_rules = ['maxItems', 'minItems', 'items', 'uniqueItems']
+const schema_array_rules = ['maxItems', 'minItems', 'items', 'contains', 'uniqueItems']
 const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies',
 	'propertyNames', 'properties', 'additionalProperties', 'patternProperties']
 const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf', 'if']
@@ -65,7 +66,8 @@ pub fn rule_options_problems(name string, options []json2.Any) string {
 
 // schema_fill_defaults ports ajv's useDefaults, which ESLint's validator has: a property missing
 // from an object gets the `default` of its schema in `properties` (after the others, in the order
-// of the schema), within `items` and `allOf` but not in `anyOf`, `oneOf`, `not` or `if`. ajv
+// of the schema), and so does an undefined item of a list whose `items` tell one by one what it has,
+// within `items` and `allOf` but not in `anyOf`, `oneOf`, `not` or `if`. ajv
 // validates (and its errors print) the filled value. The rules of ESLint core that
 // eslint-plugin-vue's wrapper rules take have such defaults, and some of eslint-plugin-svelte,
 // eslint-plugin-import-x, eslint-plugin-react and eslint-plugin-jsx-a11y (tools/gen_rule_schemas.mjs).
@@ -94,8 +96,8 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 			none
 		}
 	}
-	if out is map[string]json2.Any {
-		count := f64((out as map[string]json2.Any).len)
+	if out is map[string]json2.Any && js_class_of(out) in ['', 'Object'] {
+		count := f64(js_own_properties(out).len)
 		if max := limit('maxProperties') {
 			if count > max {
 				return out
@@ -110,7 +112,7 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 			if properties is map[string]json2.Any {
 				mut filled := (out as map[string]json2.Any).clone()
 				for key, sub in properties {
-					if key in filled || sub !is map[string]json2.Any {
+					if sub !is map[string]json2.Any || js_has(out, key) {
 						continue
 					}
 					if default_value := (sub as map[string]json2.Any)['default'] {
@@ -119,11 +121,15 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 				}
 				// The values have their own defaults only after `dependencies`.
 				for name, sub in schema_map(s, 'dependencies') {
-					if name in filled && schema_problem_lines(sub, json2.Any(filled)) != '' {
+					if js_has(json2.Any(filled), name)
+						&& schema_problem_lines(sub, json2.Any(filled)) != '' {
 						return json2.Any(filled)
 					}
 				}
 				for key, value in out {
+					if key == js_class || key == js_data || json_is_undefined(value) {
+						continue
+					}
 					if sub := properties[key] {
 						filled[key] = schema_fill_defaults(sub, value)
 					}
@@ -152,7 +158,12 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 				} else {
 					items
 				}
-				filled << schema_fill_defaults(sub, item)
+				given := if items is []json2.Any && json_is_undefined(item) && sub is map[string]json2.Any {
+					sub['default'] or { item }
+				} else {
+					item
+				}
+				filled << schema_fill_defaults(sub, given)
 			}
 			out = json2.Any(filled)
 		}
@@ -354,7 +365,7 @@ fn (mut v SchemaValidator) validate(schema json2.Any, data json2.Any, composite 
 		}
 	}
 	if schema_uses(s, schema_object_rules) {
-		if data is map[string]json2.Any {
+		if js_is_object(data) {
 			v.object_rules(s, data, composite)
 		} else if single == 'object' {
 			v.add('type', 'should be object', data)
@@ -463,7 +474,8 @@ fn schema_has_no_ref(schema json2.Any) bool {
 }
 
 // number_rules are maximum and minimum (lib/dot/_limit.jst, with the boolean exclusiveMaximum and
-// exclusiveMinimum of draft-04 next to them).
+// exclusiveMinimum of draft-04 next to them) and multipleOf (lib/dot/multipleOf.jst). The formats of
+// ajv are all for texts.
 fn (mut v SchemaValidator) number_rules(s map[string]json2.Any, data json2.Any) bool {
 	value := json_number(data)
 	// lib/dot/_limit.jst: `exclusiveMaximum` is draft-04's boolean (with `maximum`) or draft-06's
@@ -516,6 +528,16 @@ fn (mut v SchemaValidator) number_rules(s map[string]json2.Any, data json2.Any) 
 			return false
 		}
 	}
+	if divisor := schema_number(s, 'multipleOf') {
+		// `division !== parseInt(division)`: parseInt reads the text of the number, so it is never the
+		// same for one that is written with an exponent (or is not finite).
+		division := value / divisor
+		text := js_number_to_string(division)
+		if math.trunc(division) != division || text.contains_any('eIN') {
+			v.add('multipleOf', 'should be multiple of ${js_number_to_string(divisor)}', data)
+			return false
+		}
+	}
 	return true
 }
 
@@ -532,7 +554,7 @@ fn schema_true(s map[string]json2.Any, key string) bool {
 // code points, ucs2length), pattern (lib/dot/pattern.jst: `new RegExp(pattern)`, without flags) and
 // format (lib/dot/format.jst).
 fn (mut v SchemaValidator) string_rules(s map[string]json2.Any, data json2.Any) bool {
-	length := f64(data.str().runes().len)
+	length := f64(jsregexp.utf16_code_points(utf16_units(data.str())).len)
 	if limit := schema_number(s, 'maxLength') {
 		if length > limit {
 			v.add('maxLength', 'should NOT be longer than ${js_number_to_string(limit)} characters',
@@ -563,28 +585,14 @@ fn (mut v SchemaValidator) string_rules(s map[string]json2.Any, data json2.Any) 
 		}
 	}
 	format := schema_string(s, 'format')
-	if format == 'date' && !schema_is_date(data.str()) {
+	if format != '' && !schema_format_matches(format, data.str()) {
 		v.add('format', 'should match format "${format}"', data)
 		return false
 	}
 	return true
 }
 
-// schema_is_date is the format `date` of ajv (formats.fast of lib/compile/formats.js), the only one
-// that the schemas of the ported rules have: /^\d\d\d\d-[0-1]\d-[0-3]\d$/.
-fn schema_is_date(text string) bool {
-	if text.len != 10 || text[5] > `1` || text[8] > `3` {
-		return false
-	}
-	for i in 0 .. text.len {
-		if (i in [4, 7] && text[i] != `-`) || (i !in [4, 7] && !text[i].is_digit()) {
-			return false
-		}
-	}
-	return true
-}
-
-// array_rules are maxItems, minItems (lib/dot/_limitItems.jst), items and uniqueItems.
+// array_rules are maxItems, minItems (lib/dot/_limitItems.jst), items, contains and uniqueItems.
 fn (mut v SchemaValidator) array_rules(s map[string]json2.Any, data json2.Any, composite bool) bool {
 	items := data.as_array()
 	if limit := schema_number(s, 'maxItems') {
@@ -601,10 +609,39 @@ fn (mut v SchemaValidator) array_rules(s map[string]json2.Any, data json2.Any, c
 			return false
 		}
 	}
-	if !v.items_rule(s, data, composite) {
+	if !v.items_rule(s, data, composite) || !v.contains_rule(s, data, composite) {
 		return false
 	}
 	return v.unique_items_rule(s, data)
+}
+
+// contains_rule ports lib/dot/contains.jst: the items are looked at up to the first that fits, as a
+// composite rule.
+fn (mut v SchemaValidator) contains_rule(s map[string]json2.Any, data json2.Any, composite bool) bool {
+	schema := s['contains'] or { return true }
+	items := data.as_array()
+	start := v.problems.len
+	mut found := false
+	if schema_has_rules(schema) {
+		for item in items {
+			if v.validate(schema, item, true) {
+				found = true
+				break
+			}
+		}
+	} else {
+		found = items.len > 0
+	}
+	if !found {
+		if !composite {
+			// Only a composite rule keeps the problems of the items.
+			v.problems.trim(start)
+		}
+		v.add('contains', 'should contain a valid item', data)
+		return false
+	}
+	v.problems.trim(start)
+	return true
 }
 
 // items_rule ports lib/dot/items.jst: a list of schemas is for the items at those places, with
@@ -708,16 +745,18 @@ fn (mut v SchemaValidator) unique_items_rule(s map[string]json2.Any, data json2.
 // object_rules are maxProperties, minProperties (lib/dot/_limitProperties.jst), required,
 // dependencies, propertyNames and properties.
 fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, composite bool) bool {
-	object := data.as_map()
+	// The properties the object itself has are counted; the others are read, or gone through with
+	// for-in, with those of a prototype.
+	count := f64(js_own_properties(data).len)
 	if limit := schema_number(s, 'maxProperties') {
-		if f64(object.len) > limit {
+		if count > limit {
 			v.add('maxProperties', 'should NOT have more than ${js_number_to_string(limit)} properties',
 				data)
 			return false
 		}
 	}
 	if limit := schema_number(s, 'minProperties') {
-		if f64(object.len) < limit {
+		if count < limit {
 			v.add('minProperties', 'should NOT have fewer than ${js_number_to_string(limit)} properties',
 				data)
 			return false
@@ -735,15 +774,32 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 				}
 			}
 		}
-		if name !in object {
+		if !js_has(data, name) {
 			v.add('required', "should have required property '${ajv_property(name)}'",
 				data)
 			return false
 		}
 	}
-	// lib/dot/dependencies.jst, with schemas: what the object is when it has the property.
-	for name, sub in schema_map(s, 'dependencies') {
-		if name in object && schema_has_rules(sub) && !v.validate(sub, data, composite) {
+	// lib/dot/dependencies.jst: first the lists of properties that one of them needs, then the
+	// schemas of what the object is when it has the property.
+	dependencies := schema_map(s, 'dependencies')
+	for name in js_object_keys(dependencies) {
+		needed := dependencies[name] or { continue }
+		if needed is []json2.Any {
+			needs := needed.map(it.str())
+			if name != '__proto__' && js_has(data, name)
+				&& needs.any(!js_has(data, it)) {
+				listed := if needs.len == 1 { 'property' } else { 'properties' }
+				v.add('dependencies', 'should have ${listed} ${needs.join(', ')} when property ${name} is present',
+					data)
+				return false
+			}
+		}
+	}
+	for name in js_object_keys(dependencies) {
+		sub := dependencies[name] or { continue }
+		if js_has(data, name) && schema_has_rules(sub)
+			&& !v.validate(sub, data, composite) {
 			return false
 		}
 	}
@@ -751,7 +807,7 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 	// the first one that does not fit are followed by one of the object.
 	if names := s['propertyNames'] {
 		if schema_has_rules(names) {
-			for key in js_object_keys(object) {
+			for key in js_for_in(data) {
 				if !v.validate(names, json2.Any(key), true) {
 					v.add('propertyNames', "property name '${key}' is invalid", data)
 					return false
@@ -779,7 +835,7 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 	forbidden := additional is bool && !(additional as bool)
 	checked := additional is map[string]json2.Any && additional.as_map().len > 0
 	if forbidden || checked {
-		for key in js_object_keys(object) {
+		for key in js_for_in(data) {
 			if key in property_names || patterns.any(schema_pattern_matches(it, key)) {
 				continue
 			}
@@ -794,7 +850,7 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 				}
 				return false
 			}
-			if !v.validate(additional, object[key] or { json2.Any(json2.null) }, composite) {
+			if !v.validate(additional, js_property(data, key) or { js_undefined() }, composite) {
 				return false
 			}
 		}
@@ -804,7 +860,7 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 		if !schema_has_rules(sub) {
 			continue
 		}
-		value := object[name] or {
+		value := js_property(data, name) or {
 			if name in required {
 				v.add('required', "should have required property '${name}'", data)
 				return false
@@ -819,11 +875,11 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 		if !schema_has_rules(pattern.schema) {
 			continue
 		}
-		for key in js_object_keys(object) {
+		for key in js_for_in(data) {
 			if !schema_pattern_matches(pattern, key) {
 				continue
 			}
-			if !v.validate(pattern.schema, object[key] or { json2.Any(json2.null) }, composite) {
+			if !v.validate(pattern.schema, js_property(data, key) or { js_undefined() }, composite) {
 				return false
 			}
 		}
@@ -1014,8 +1070,10 @@ fn ajv_escape_quotes(name string) string {
 		'\t', '\\t'])
 }
 
-// JsonKind is what JavaScript's typeof and Array.isArray tell of a JSON value.
+// JsonKind is what JavaScript's typeof and Array.isArray tell of a JSON value, or of one of a comment
+// (js_option_values.v).
 enum JsonKind {
+	undefined
 	null
 	boolean
 	number
@@ -1030,7 +1088,9 @@ fn json_kind(value json2.Any) JsonKind {
 		bool { .boolean }
 		string { .string }
 		[]json2.Any { .array }
-		map[string]json2.Any { .object }
+		map[string]json2.Any {
+			if json_is_undefined(value) { .undefined } else { .object }
+		}
 		else { .number }
 	}
 }
@@ -1091,7 +1151,7 @@ fn json_deep_equal(a json2.Any, b json2.Any) bool {
 		return false
 	}
 	match kind {
-		.null {
+		.undefined, .null {
 			return true
 		}
 		.boolean {
@@ -1117,8 +1177,19 @@ fn json_deep_equal(a json2.Any, b json2.Any) bool {
 			return true
 		}
 		.object {
-			left := a.as_map()
-			right := b.as_map()
+			// Dates are compared by their time, regular expressions by their text and flags; the
+			// objects by the properties they have, whose values are read as always.
+			class := js_class_of(a)
+			if class != js_class_of(b) {
+				return false
+			}
+			if class in ['Date', 'RegExp'] {
+				return js_json_stringify(a.as_map()[js_data] or { json2.Any('') }) == js_json_stringify(b.as_map()[js_data] or {
+					json2.Any('')
+				})
+			}
+			left := js_own_properties(a)
+			right := js_own_properties(b)
 			if left.len != right.len {
 				return false
 			}
@@ -1165,9 +1236,13 @@ fn js_property_key(value json2.Any) string {
 	}
 }
 
-// js_json_stringify ports JSON.stringify(value) for a JSON value.
+// js_json_stringify ports JSON.stringify(value) for a JSON value, or for one of a comment
+// (js_option_values.v): undefined, which is no JSON, is that word.
 fn js_json_stringify(value json2.Any) string {
 	match json_kind(value) {
+		.undefined {
+			return 'undefined'
+		}
 		.null {
 			return 'null'
 		}
@@ -1187,14 +1262,24 @@ fn js_json_stringify(value json2.Any) string {
 			return js_json_quote(value.str())
 		}
 		.array {
-			return '[' + value.as_array().map(js_json_stringify(it)).join(',') + ']'
+			return '[' + value.as_array().map(if json_is_undefined(it) {
+				'null'
+			} else {
+				js_json_stringify(it)
+			}).join(',') +
+				']'
 		}
 		.object {
-			object := value.as_map()
+			if js_class_of(value) == 'Date' {
+				return js_json_quote((value.as_map()[js_data] or { json2.Any('') }).str())
+			}
+			object := js_own_properties(value)
 			mut parts := []string{cap: object.len}
 			for key in js_object_keys(object) {
-				parts << js_json_quote(key) + ':' +
-					js_json_stringify(object[key] or { json2.Any(json2.null) })
+				item := object[key] or { json2.Any(json2.null) }
+				if !json_is_undefined(item) {
+					parts << js_json_quote(key) + ':' + js_json_stringify(item)
+				}
 			}
 			return '{' + parts.join(',') + '}'
 		}

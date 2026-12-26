@@ -52,7 +52,7 @@ fn rjsu_is_script(url string) bool {
 		for k > 0 && i < url.len && url[i] in [`\r`, `\n`, `\t`] {
 			i++
 		}
-		if i >= url.len || url[i..i + 1].to_lower()[0] != letter {
+		if i >= url.len || url[i..i + 1].to_lower_ascii()[0] != letter {
 			return false
 		}
 		i++

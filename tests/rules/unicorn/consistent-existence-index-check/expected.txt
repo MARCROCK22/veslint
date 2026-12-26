@@ -22,3 +22,6 @@ tests/rules/unicorn/consistent-existence-index-check/cases.ts:48:4	unicorn/consi
 tests/rules/unicorn/consistent-existence-index-check/cases.ts:49:4	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `=== -1` over `< 0` to check non-existence.
 tests/rules/unicorn/consistent-existence-index-check/cases.ts:59:13	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `!== -1` over `>= 0` to check existence.
 tests/rules/unicorn/consistent-existence-index-check/cases.ts:61:14	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `=== -1` over `< 0` to check non-existence.
+tests/rules/unicorn/consistent-existence-index-check/vue-lines/cases.vue:6:11	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `=== -1` over `< 0` to check non-existence.
+tests/rules/unicorn/consistent-existence-index-check/vue-lines/cases.vue:8:3	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `!== -1` over `>= 0` to check existence.
+tests/rules/unicorn/consistent-existence-index-check/vue-lines/cases.vue:9:11	unicorn/consistent-existence-index-check	consistent-existence-index-check	Prefer `!== -1` over `> -1` to check existence.

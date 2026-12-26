@@ -10,7 +10,8 @@ fn sty_string_length(value string) int {
 		return value.len
 	}
 	mut classes := StyGraphemeClasses{}
-	return sty_grapheme_starts(value.runes(), mut classes).len
+	return sty_grapheme_starts(jsregexp.utf16_code_points(utf16_units(value)).map(rune(it)), mut
+		classes).len
 }
 
 // sty_grapheme_starts are the indexes of the code points that start a grapheme, as Intl.Segmenter

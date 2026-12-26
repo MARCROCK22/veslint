@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The graphs a definition is matched with: css-tree's lib/lexer/match-graph.js. The nodes are in one
 // list of the lexer and named by their index; the first three are the results.
 
@@ -39,6 +41,8 @@ mut:
 	terms     []int          // match_once
 	all       bool
 	generic   Generic
+	// type, property: the graph of the definition it names, -1 until a match gets to it.
+	target int = -1
 }
 
 fn (mut l Lexer) graph_node(node &GraphNode) int {
@@ -100,7 +104,11 @@ fn (mut l Lexer) group_graph(combinator Combinator, terms []int, one_matched boo
 					}
 					if names != -1 {
 						name := l.graph[terms[i]].name
-						key := (if is_function_type(name) { name[..name.len - 1] } else { name }).to_lower()
+						key := jsregexp.lower_case(if is_function_type(name) {
+							name[..name.len - 1]
+						} else {
+							name
+						})
 						if key !in l.graph[names].names {
 							l.graph[names].names[key] = terms[i]
 							continue
@@ -248,13 +256,13 @@ fn (mut l Lexer) build_graph(def &Def) !int {
 			return l.named_graph(.property, def.name, def)
 		}
 		.keyword {
-			return l.named_graph(.keyword, def.name.to_lower(), def)
+			return l.named_graph(.keyword, jsregexp.lower_case(def.name), def)
 		}
 		.at_keyword {
-			return l.named_graph(.at_keyword, '@' + def.name.to_lower(), def)
+			return l.named_graph(.at_keyword, '@' + jsregexp.lower_case(def.name), def)
 		}
 		.function {
-			return l.named_graph(.at_keyword, def.name.to_lower() + '(', def)
+			return l.named_graph(.at_keyword, jsregexp.lower_case(def.name) + '(', def)
 		}
 		.string_ {
 			text := def.name[1..def.name.len - 1]

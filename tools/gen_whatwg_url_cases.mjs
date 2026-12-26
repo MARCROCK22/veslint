@@ -20,21 +20,13 @@ const isSafeToAddDotSlashToUrl = (url, base) => {
   } catch {}
   return false;
 };
-// A lone surrogate does not survive JSON in V: such strings are left out (the V test checks one).
-const hasLoneSurrogate = text => !text.isWellFormed();
-
 const pairs = new Map();
 const addPair = (input, base) => {
-  if (hasLoneSurrogate(input) || (base !== null && hasLoneSurrogate(base))) {
-    return;
-  }
   pairs.set(JSON.stringify([input, base]), [input, base]);
 };
 const safety = new Map();
 const addSafety = (url, base) => {
-  if (!hasLoneSurrogate(url) && !hasLoneSurrogate(base)) {
-    safety.set(JSON.stringify([url, base]), [url, base]);
-  }
+  safety.set(JSON.stringify([url, base]), [url, base]);
 };
 
 const testBases = ['https://example.com/a/b/', 'https://example.com/a/b.html', 'file:///a/b.html'];
@@ -103,11 +95,12 @@ const pieces = ['./', '../', '.', '..', '/', '//', '\\', '?', '#', '%', '%2e', '
   'mailto:', '1a:', 'https://', 'http://', 'file://', 'file:///', 'foo://', '127.0.0.1', '0x7f.1',
   '1.2', '1.2.3.4.5', '256.1', '09', '0x', 'localhost', 'LOCALHOST', 'Example.COM', 'xn--a', 'xn-a',
   ':8080', ':80', ':443', ':0', ':65536', ':99999999999', ':x', '^', '`', '{', '}', '|', '"', '\'', '<',
-  '>', '=', ';', ',', '$', '&', '+', '!', '~', '*', '(', ')'];
+  '>', '=', ';', ',', '$', '&', '+', '!', '~', '*', '(', ')', 'http://münchen.de/', '//例え.テスト/x', '//é。com',
+  'http://ａ％2e.b/', '//xn--mnchen-3ya.de/', '//é.xn--a/', '\ud800', '\udc00'];
 const hostPieces = ['a', 'B', '0', '1', '9', '.', '0x', '0X', 'f', 'g', '%', '%41', '%2e', '%2E', '%00',
   '%c3%a9', '%ff', 'é', 'ｅ', '-', '_', '~', 'xn--', '[', ']', ':', '::', '1.2.3.4', ' ', '\t', '^', '|',
   '<', '\u007f', '\u0001', '#', '?', '@', '/', '\\', '*', '!', '$', '&', '\'', '(', ')', '+', ',', ';',
-  '=', '`', '{', '}', '"', 'localhost', '255', '256', '4294967295', '4294967296', '010', '08', '0xffffffff'];
+  '=', '`', '{', '}', '"', 'ü', 'א', '1.', '。', '\u0301', '\u200d', '\u00ad', '％', '４１', '／', '\ud83d', 'xn--mnchen-3ya', 'xn--99', 'localhost', '255', '256', '4294967295', '4294967296', '010', '08', '0xffffffff'];
 for (let n = 0; n < 6000; n++) {
   let url = '';
   const length = 1 + (next() % 7);

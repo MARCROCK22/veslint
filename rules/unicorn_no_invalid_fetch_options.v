@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `unicorn/no-invalid-fetch-options` rule of eslint-plugin-unicorn 81.0.2 (it has no
@@ -115,9 +116,7 @@ fn (mut c Checker) unifo_method_value(mut ctx UnCtx, options int) ?JsAny {
 		return none
 	}
 	if option.property < 0 {
-		return JsAny{
-			kind: .undefined_
-		}
+		return js_any_undefined()
 	}
 	result := c.un_static_value_for_control_flow(mut ctx, ctx.t.node(option.property, .value)?)?
 	return result.value
@@ -198,10 +197,7 @@ fn (mut c Checker) unifo_input_method(mut ctx UnCtx, chain UnifoInput) ?JsAny {
 	// An unknown input can be a Request with a different method.
 	if un_is_new(ctx.t, chain.initializer, names: ['URL']) || c.un_is_string(mut ctx, chain.input)
 		|| c.un_is_string(mut ctx, chain.initializer) {
-		return JsAny{
-			kind:  .string_
-			units: 'GET'.bytes().map(u16(it))
-		}
+		return js_any_text('GET')
 	}
 	return none
 }
@@ -228,7 +224,7 @@ fn (mut c Checker) unifo_problem(mut ctx UnCtx, call int) ?Finding {
 	if value.kind != .string_ {
 		return none
 	}
-	method := stv_units_string(value.units).to_upper()
+	method := jsregexp.upper_case(js_string_text(value))
 	if method !in ['GET', 'HEAD'] {
 		return none
 	}

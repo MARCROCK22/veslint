@@ -883,7 +883,7 @@ struct ReaGlob {
 }
 
 fn new_rea_glob(pattern string) !ReaGlob {
-	text := pattern.trim_space()
+	text := js_trim(pattern)
 	if pattern.starts_with('#') || text.starts_with('#') {
 		return ReaGlob{
 			comment: true

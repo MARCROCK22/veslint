@@ -219,7 +219,11 @@ fn untxsc_could_change_strict_mode(t &estree.EsTree, node int, value string) boo
 fn (mut c Checker) uncss_content_regexes(patterns []UntxscPattern) ![]jsregexp.JsRegex {
 	mut regexes := []jsregexp.JsRegex{}
 	for pattern in patterns {
-		regexes << c.cached_js_regex(pattern.match_, if pattern.case_sensitive { 'u' } else { 'iu' })!
+		regexes << c.cached_js_regex(pattern.match_, if pattern.case_sensitive {
+			'gu'
+		} else {
+			'giu'
+		})!
 	}
 	return regexes
 }

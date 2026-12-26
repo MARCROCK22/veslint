@@ -44,6 +44,7 @@ enum OteRethrow {
 
 // OteThrow is the argument of a `throw`, without parentheses.
 struct OteThrow {
+	node     C.vt_node // the ThrowStatement
 	argument C.vt_node
 	rethrow  OteRethrow
 	object   C.vt_node // rethrow == .if_thenable: the object of the `catch` or `then` call
@@ -61,6 +62,7 @@ fn (mut c Checker) lint_only_throw_error(root C.vt_node, abs_path string, mut st
 			rethrow, object = c.ote_rethrown(root, argument)
 		}
 		throws << OteThrow{
+			node:     node
 			argument: argument
 			rethrow:  rethrow
 			object:   object
@@ -93,6 +95,7 @@ fn (mut c Checker) lint_only_throw_error(root C.vt_node, abs_path string, mut st
 			}
 		}
 		thrown := c.node_type(t.argument) or { continue }
+		c.visiting(t.node)
 		if c.type_matches_some_specifier(thrown, o.allow)! {
 			continue
 		}

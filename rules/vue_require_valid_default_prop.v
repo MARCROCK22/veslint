@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `vue/require-valid-default-prop` rule of eslint-plugin-vue 10.14.0 (no options): a
@@ -300,7 +301,7 @@ fn (mut c Checker) vrvdp_report(t &estree.EsTree, node int, prop VrvdpProp, type
 		message_id: 'invalidType'
 		data:       {
 			'name':  name
-			'types': types.join(' or ').to_lower()
+			'types': jsregexp.lower_case(types.join(' or '))
 		}
 	}
 }

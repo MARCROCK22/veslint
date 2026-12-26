@@ -22,12 +22,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const NM = path.join(ROOT, 'build/upstream/svelte-deps/node_modules');
-const require = createRequire(path.join(NM, 'x.js'));
-const { compile, parse } = require('svelte/compiler');
+// The sources and not the bundle of `require`, which has another acorn inside: ESLint's plugin imports it.
+const { compile, parse } = await import(pathToFileURL(path.join(NM, 'svelte/src/compiler/index.js')));
 
 function walk(dir, out) {
   if (!fs.existsSync(dir)) return;
@@ -164,7 +164,6 @@ let sameNonEmpty = 0;
 let differ = 0;
 let expected = 0;
 let skipped = 0;
-let misses = 0;
 const diffs = [];
 const byCode = new Map();
 const unexpected = [];
@@ -175,7 +174,6 @@ for (const file of list) {
     skipped++;
     continue;
   }
-  if (v.misses) misses += v.misses;
   const o = oracle(file);
   let diff = null;
   if (v.fatal) diff = `V crash: ${v.fatal}`;
@@ -206,7 +204,7 @@ for (const file of list) {
   }
 }
 fs.writeFileSync(path.join(out, 'diff.txt'), diffs.join('\n') + '\n');
-console.log(`${same} identical (${sameNonEmpty} with warnings or an error), ${expected} known differences, ${differ} unexpected differences, ${skipped} rejected by svelte-eslint-parser (not compared)${misses ? `, ${misses} template expressions without an ESTree node` : ''}`);
+console.log(`${same} identical (${sameNonEmpty} with warnings or an error), ${expected} known differences, ${differ} unexpected differences, ${skipped} rejected by svelte-eslint-parser (not compared)`);
 if (byCode.size) console.log('first differing warning codes: ' + [...byCode].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', '));
 if (unexpected.length) console.log(`see ${path.join(out, 'diff.txt')}`);
 process.exit(differ ? 1 : 0);

@@ -211,7 +211,7 @@ fn (c &Checker) nme_module_name(block C.vt_node) string {
 	if node_kind(id) == 'string' {
 		return '"' + c.text(id)#[1..-1] + '"'
 	}
-	return c.text(id).split('.').map(it.trim_space()).join('.')
+	return c.text(id).split('.').map(js_trim(it)).join('.')
 }
 
 // nme_type_from_imported ports getTypeFromImported: the type of the first member of the enum an

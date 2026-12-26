@@ -2,7 +2,6 @@ module rules
 
 import json2
 import jsregexp
-import offsets
 import time
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
@@ -436,11 +435,21 @@ fn (mut c Checker) nith_has_jsdoc_this_tag(root C.vt_node, f C.vt_node) bool {
 // nith_has_this_tag ports /^[\s*]*@this/mu: a line that starts with `@this` after white space and
 // asterisks.
 fn nith_has_this_tag(value string) bool {
-	for line in value.split_any('\n\r  ') {
-		trimmed := line.trim_left(' \t\v\f* ﻿')
-		if trimmed.starts_with('@this') {
-			return true
+	mut from := 0
+	for {
+		at := value.index_after('@this', from) or { return false }
+		mut start := at
+		for {
+			r, len := uncomments_char_before(value, start)
+			if len == 0 || uncomments_is_line_ending(r) {
+				return true
+			}
+			if r != `*` && !is_js_space(r) {
+				break
+			}
+			start -= len
 		}
+		from = at + 1
 	}
 	return false
 }
@@ -490,7 +499,7 @@ fn (mut c Checker) nith_find_jsdoc(root C.vt_node, node C.vt_node) ?SourceToken 
 		|| c.src[before.start + 2] != `*` {
 		return none
 	}
-	lines := offsets.line_starts(c.src)
+	lines := c.parser_line_starts(c.src)
 	if lines.line_index(node_start(node)) - lines.line_index(before.end) <= 1 {
 		return before
 	}

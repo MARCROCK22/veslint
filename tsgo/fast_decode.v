@@ -446,8 +446,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 	mut is_tuple_type := false
 	mut alias_type_arguments := []int{}
 	mut readonly := false
-	mut check_type := 0
-	mut extends_type := 0
+	mut conditional_root_node := ''
 	mut texts := []string{}
 	mut value := json2.Any([]json2.Any{})
 	mut symbol := CompactSymbolReference{}
@@ -465,8 +464,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 				'isTupleType' { is_tuple_type = r.bool_value()! }
 				'aliasTypeArguments' { alias_type_arguments = r.ints()! }
 				'readonly' { readonly = r.bool_value()! }
-				'checkType' { check_type = r.int_value()! }
-				'extendsType' { extends_type = r.int_value()! }
+				'conditionalRootNode' { conditional_root_node = r.string()! }
 				'texts' { texts = r.strings()! }
 				'value' { value = r.any_value()! }
 				'symbol' { symbol = r.compact_reference()! }
@@ -489,8 +487,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 		is_tuple_type:          is_tuple_type
 		alias_type_arguments:   alias_type_arguments
 		readonly:               readonly
-		check_type:             check_type
-		extends_type:           extends_type
+		conditional_root_node:  conditional_root_node
 		texts:                  texts
 		value:                  value
 		symbol_reference:       symbol

@@ -9,7 +9,7 @@ fn jpto_check(mut c Checker, mut r JxaRule, node int) ! {
 		return
 	}
 	// getLastPropValue: an array has a lastIndexOf too, but not a substring.
-	if value.kind == .array_ && !value.elements.any(jau_is_string(it, ' ')) {
+	if value.kind == .array_ && !js_elements(value).any(jau_is_string(it, ' ')) {
 		return
 	}
 	text := jau_string(value) or { return jau_throws() }

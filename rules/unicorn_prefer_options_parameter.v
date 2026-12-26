@@ -125,9 +125,13 @@ fn (mut c Checker) upopp_is_options_parameter(root C.vt_node, t &estree.EsTree, 
 		}
 		if result := c.unb_static_value_if_no_side_effects(root, t, default_value) {
 			// A plain object, or one whose prototype is null.
-			if result.value.kind == .object_
-				&& (result.value.elements.len == 0 || result.value.elements[0].kind == .null_) {
-				return true
+			if stv_is_object(result.value) {
+				mut r := JsRealm{}
+				prototype := r.proto(js_ref(result.value))
+				if prototype.is_null()
+					|| js_same_ref(prototype, js_builtin_ref('Object.prototype')) {
+					return true
+				}
 			}
 		}
 	}

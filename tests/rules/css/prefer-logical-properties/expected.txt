@@ -66,3 +66,8 @@ tests/rules/css/prefer-logical-properties/cases.css:12:11	css/prefer-logical-pro
 tests/rules/css/prefer-logical-properties/cases.css:14:29	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inset-inline-start' instead of 'left'.
 tests/rules/css/prefer-logical-properties/cases.css:14:35	css/prefer-logical-properties	notLogicalUnit	Expected logical unit 'vb' instead of 'vh'.
 tests/rules/css/prefer-logical-properties/cases.css:14:46	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inset-inline-end' instead of 'right'.
+tests/rules/css/prefer-logical-properties/unicode/cases.css:3:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-inline-start' instead of 'MARGIN-LEFT'.
+tests/rules/css/prefer-logical-properties/unicode/cases.css:5:17	css/prefer-logical-properties	notLogicalValue	Expected logical value 'end' instead of 'RIGHT'.
+tests/rules/css/prefer-logical-properties/unicode/cases.css:6:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.
+tests/rules/css/prefer-logical-properties/unicode/cases.css:7:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.
+tests/rules/css/prefer-logical-properties/unicode/cases.css:7:12	css/prefer-logical-properties	notLogicalUnit	Expected logical unit 'vi' instead of 'VW'.

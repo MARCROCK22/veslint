@@ -30,7 +30,7 @@ jobs:
           - { platform: linux-arm64, runner: ubuntu-22.04-arm }
           - { platform: darwin-arm64, runner: macos-15 }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/toolchain
@@ -50,6 +50,7 @@ jobs:
         run: make test V=vendor/v/v
       - name: VS Code extension
         if: success() || failure()
+        timeout-minutes: 10
         working-directory: editors/vscode
         run: npm test
 
@@ -145,6 +146,7 @@ jobs:
         run: V=vendor/v/v.exe tests/run.sh
       - name: VS Code extension
         if: success() || failure()
+        timeout-minutes: 10
         working-directory: editors/vscode
         shell: bash
         run: npm test

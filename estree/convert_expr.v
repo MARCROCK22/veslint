@@ -27,6 +27,16 @@ fn (mut c Converter) expr(n C.vt_node) int {
 		'super' {
 			return c.mkn(.super, n)
 		}
+		'import' {
+			// `import < 'a'`, not a call: typescript-estree copies the node.
+			i := c.mkn(.ts_import_keyword, n)
+			c.t.nodes[i].props << Prop{
+				key:  .id
+				kind: .number
+				num:  0
+			}
+			return i
+		}
 		'number', 'string', 'true', 'false', 'null', 'regex' {
 			return c.literal(n)
 		}
@@ -84,7 +94,7 @@ fn (mut c Converter) expr(n C.vt_node) int {
 			return i
 		}
 		'class' {
-			return c.class(n, false, Ctx{})
+			return c.exported_class(n, c.class(n, false, Ctx{}))
 		}
 		'member_expression', 'subscript_expression', 'non_null_expression' {
 			i, _ := c.chain(n, kind, false)
@@ -437,9 +447,7 @@ fn (mut c Converter) elements(n C.vt_node, pattern bool) []int {
 		if !k.named {
 			continue
 		}
-		// `[this] = x`: typescript-estree keeps the ThisExpression of an assignment target (a
-		// parameter named `this` is an Identifier).
-		out << if pattern && k.kind != 'this' { c.pattern(k.n) } else { c.expr(k.n) }
+		out << if pattern { c.pattern(k.n) } else { c.expr(k.n) }
 		seen = true
 	}
 	return out
@@ -607,7 +615,9 @@ fn (mut c Converter) template_element(n C.vt_node, start int, end int, raw_start
 		key:  .value
 		kind: .template
 		b:    null
-		str:  if null { '' } else { cook(raw, true, !tagged) }
+		// An invalid escape is a syntax error but in a tagged template, and in a type without
+		// substitutions, whose text TypeScript does not scan again: there it stays as written.
+		str:  if null { '' } else { cook(raw, true, false) }
 		str2: raw
 	}
 	return i
@@ -621,7 +631,8 @@ fn (mut c Converter) pattern(n C.vt_node) int {
 			return c.ident(n)
 		}
 		'this' {
-			return c.ident_at(n, c.start(n), c.end(n), 'this')
+			// `this = x`, which only the checker reports.
+			return c.mkn(.this_expression, n)
 		}
 		'array_pattern' {
 			i := c.mkn(.array_pattern, n)

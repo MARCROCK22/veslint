@@ -1,5 +1,6 @@
 module svelte_compiler
 
+import jsregexp
 import svelte
 
 // Helpers of src/compiler/utils/ast.js, is-reference and src/utils.js.
@@ -273,7 +274,7 @@ fn (t &Tree) text_value(attr int) string {
 // src/utils.js.
 
 fn is_void(name string) bool {
-	return name in void_element_names || name.to_lower() == '!doctype'
+	return name in void_element_names || jsregexp.lower_case(name) == '!doctype'
 }
 
 fn is_svg(name string) bool {

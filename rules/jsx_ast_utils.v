@@ -3,6 +3,7 @@ module rules
 import estree
 import json2
 import jsregexp
+import math.big
 
 // Port of jsx-ast-utils 3.3.5, which the rules of eslint-plugin-react and eslint-plugin-jsx-a11y
 // read the attributes of an element with (prefix jau_), on the ESTree of typescript-eslint's
@@ -11,9 +12,6 @@ import jsregexp
 // semantics of static_value.v), which is not what the code would give when it runs: a name is the
 // text of the name, a call the text of the call. An error is an exception of the package: ESLint
 // stops at it, and a rule gives no findings for the file.
-//
-// Limit: the value of a function is a function with no source text, so a string made from it
-// (`(() => 1) + ''`) is not the one of Node.js (it is never empty in either).
 
 // JauAttribute is a JSXAttribute, as getProp gives it.
 struct JauAttribute {
@@ -173,7 +171,7 @@ fn (mut c Checker) jau_attribute_value(t &estree.EsTree, attribute JauAttribute,
 	if attribute.value < 0 {
 		return js_any_bool(true)
 	}
-	mut ctx := StvContext{}
+	mut ctx := &StvContext{}
 	typ := t.typ(attribute.value)
 	if typ == .literal {
 		return c.jau_literal(t, attribute.value, mut ctx)
@@ -197,9 +195,7 @@ fn (mut c Checker) jau_attribute_value(t &estree.EsTree, attribute JauAttribute,
 }
 
 fn jau_null() JsAny {
-	return JsAny{
-		kind: .null_
-	}
+	return js_any_null()
 }
 
 fn jau_throws() IError {
@@ -208,12 +204,12 @@ fn jau_throws() IError {
 
 // jau_is_string: the value is a string with that text.
 fn jau_is_string(v JsAny, text string) bool {
-	return v.kind == .string_ && stv_units_string(v.units) == text
+	return v.kind == .string_ && js_string_text(v) == text
 }
 
 // jau_string is the text of a value that is a string.
 fn jau_string(v JsAny) ?string {
-	return if v.kind == .string_ { stv_units_string(v.units) } else { none }
+	return if v.kind == .string_ { js_string_text(v) } else { none }
 }
 
 // jau_plus is `a + b`.
@@ -260,8 +256,10 @@ fn (mut c Checker) jau_children(t &estree.EsTree, children []int, mut ctx StvCon
 	for child in children {
 		values << c.jau_child_value(t, child, mut ctx)!
 	}
-	joined := stv_join(JsAny{ kind: .array_, elements: values }, []) or { return jau_throws() }
-	return stv_units_string(joined)
+	joined := ctx.realm.array_join(js_new_array(values), js_any_text(''), none) or {
+		return jau_throws()
+	}
+	return js_string_text(joined)
 }
 
 // jau_element is the text of an element: `<a />`, `<a>text</a>`.
@@ -294,10 +292,7 @@ fn (mut c Checker) jau_raw_literal(t &estree.EsTree, node int, mut ctx StvContex
 			js_any_bool(value)
 		}
 		estree.BigIntValue {
-			JsAny{
-				kind:   .bigint_
-				digits: value.digits
-			}
+			js_any_bigint(js_bigint(value.digits) or { return jau_null() })
 		}
 		estree.RegExpValue {
 			ts := t.ts_node(node) or { return jau_null() }
@@ -366,7 +361,7 @@ fn (mut c Checker) jau_extract(t &estree.EsTree, start int, mut ctx StvContext) 
 			return c.jau_template(t, node)
 		}
 		.arrow_function_expression, .function_expression {
-			return js_any_function('jsx-ast-utils ${ctx.new_id()}')
+			return jau_function()
 		}
 		.logical_expression {
 			left := c.jau_value(t, rh_child(t, node, .left), mut ctx)!
@@ -419,25 +414,19 @@ fn (mut c Checker) jau_extract(t &estree.EsTree, start int, mut ctx StvContext) 
 			return c.jau_object(t, node, mut ctx)
 		}
 		.new_expression {
-			return JsAny{
-				kind: .object_
-				id:   ctx.new_id()
-			}
+			return js_new_object()
 		}
 		.update_expression {
 			value := c.jau_value(t, rh_child(t, node, .argument), mut ctx)!
-			old := stv_to_numeric(value) or { return jau_throws() }
+			old := ctx.realm.to_numeric(value) or { return jau_throws() }
 			if t.flag(node, .prefix) or { false } {
 				one := if old.kind == .bigint_ {
-					JsAny{
-						kind:   .bigint_
-						digits: '1'
-					}
+					js_any_bigint(big.one_int)
 				} else {
 					js_any_number(1)
 				}
 				operator := if t.string_of(node, .operator) or { '' } == '++' { '+' } else { '-' }
-				return stv_numeric_operation(operator, old, one) or { return jau_throws() }
+				return ctx.realm.numeric(operator, old, one) or { return jau_throws() }
 			}
 			return old
 		}
@@ -471,11 +460,33 @@ fn (mut c Checker) jau_list(t &estree.EsTree, nodes []int, mut ctx StvContext) !
 	for node in nodes {
 		elements << if node < 0 { js_any_undefined() } else { c.jau_value(t, node, mut ctx)! }
 	}
-	return JsAny{
-		kind:     .array_
-		id:       ctx.new_id()
-		elements: elements
-	}
+	return js_new_array(elements)
+}
+
+// jau_function is the value of a function: the one that jsx-ast-utils' extractor of a
+// FunctionExpression returns, whatever the function of the code is.
+fn jau_function() JsAny {
+	object := js_new_object()
+	return js_object_of(&JsObject{
+		kind:  .function_
+		name:  'source function () {\n    return value;\n  }'
+		proto: js_builtin_ref('Function.prototype')
+		keys:  ['length', 'name', 'prototype']
+		slots: [
+			JsSlot{
+				value: js_any_number(0)
+				flags: js_configurable
+			},
+			JsSlot{
+				value: js_any_text('')
+				flags: js_configurable
+			},
+			JsSlot{
+				value: object
+				flags: js_writable
+			},
+		]
+	})
 }
 
 // jau_template is the text of a template: a name is `{name}`, another expression `{itsType}`.
@@ -515,10 +526,10 @@ fn (mut c Checker) jau_template(t &estree.EsTree, node int) !JsAny {
 
 fn (mut c Checker) jau_call(t &estree.EsTree, node int, mut ctx StvContext) !JsAny {
 	arguments := c.jau_list(t, t.list(node, .arguments) or { []int{} }, mut ctx)!
-	joined := stv_join(arguments, utf16_units(', ')) or { return jau_throws() }
+	joined := ctx.realm.array_join(arguments, js_any_text(', '), none) or { return jau_throws() }
 	callee := c.jau_value(t, rh_child(t, node, .callee), mut ctx)!
 	open := if t.flag(node, .optional) or { false } { '?.(' } else { '(' }
-	return jau_concat(js_any_text(''), callee, js_any_text(open), js_any_string(joined),
+	return jau_concat(js_any_text(''), callee, js_any_text(open), joined,
 		js_any_text(')'))
 }
 
@@ -534,28 +545,10 @@ fn (mut c Checker) jau_unary(t &estree.EsTree, node int, mut ctx StvContext) !Js
 	if operator == '!' {
 		return js_any_bool(!stv_to_boolean(value))
 	}
-	number := stv_to_numeric(value) or { return jau_throws() }
-	big_integer := number.kind == .bigint_
-	match operator {
-		'+' {
-			return if big_integer { jau_throws() } else { number }
-		}
-		'-' {
-			if big_integer {
-				return js_any_bigint((js_bigint(number.digits) or { return jau_throws() }).neg())
-			}
-			return js_any_number(-number.number)
-		}
-		else {
-			if big_integer {
-				minus_one := JsAny{
-					kind:   .bigint_
-					digits: '-1'
-				}
-				return stv_numeric_operation('^', number, minus_one) or { return jau_throws() }
-			}
-			return js_any_number(f64(~stv_to_int32(number.number)))
-		}
+	return match operator {
+		'+' { js_any_number(ctx.realm.to_number(value) or { return jau_throws() }) }
+		'-' { ctx.realm.negate(value) or { return jau_throws() } }
+		else { ctx.realm.complement(value) or { return jau_throws() } }
 	}
 }
 
@@ -571,47 +564,45 @@ fn (mut c Checker) jau_binary(t &estree.EsTree, node int, mut ctx StvContext) !J
 			if !stv_is_object(right) {
 				return js_any_bool(false)
 			}
-			key := stv_to_string(left) or { return js_any_bool(false) }
-			return js_any_bool(stv_has_property(right, stv_key_string(key)))
+			key := ctx.realm.to_key(left) or { return js_any_bool(false) }
+			return js_any_bool(ctx.realm.has(right, key))
 		}
 		'instanceof' {
 			if right.kind != .function_ {
 				return js_any_bool(false)
 			}
-			return js_any_bool((right.name == 'Object' && stv_is_object(left))
-				|| (right.name == 'Array' && left.kind == .array_))
+			return js_any_bool(ctx.realm.has_instance(right, left) or { return jau_throws() })
 		}
 		else {
-			return stv_binary_operation(operator, left, right) or { return jau_throws() }
+			return ctx.realm.binary(operator, left, right) or { return jau_throws() }
 		}
 	}
 }
 
+// jau_object is the extractor of an ObjectExpression, which makes each time a new object with
+// Object.assign: a `__proto__` is the prototype only when nothing comes after it.
 fn (mut c Checker) jau_object(t &estree.EsTree, node int, mut ctx StvContext) !JsAny {
-	mut keys := []string{}
-	mut values := []JsAny{}
+	mut object := js_new_object()
 	for property in t.list(node, .properties) or { []int{} } {
+		mut added := js_new_object()
 		if t.typ(property) == .spread_element {
 			argument := rh_child(t, property, .argument)
-			if rh_is(t, argument, .object_expression) {
-				spread := c.jau_object(t, argument, mut ctx)!
-				for i, key in spread.keys {
-					stv_set_key(mut keys, mut values, key, spread.values[i])
-				}
+			if !rh_is(t, argument, .object_expression) {
+				continue
 			}
-			continue
+			added = c.jau_object(t, argument, mut ctx)!
+		} else {
+			key := c.jau_value(t, rh_child(t, property, .key), mut ctx)!
+			value := c.jau_value(t, rh_child(t, property, .value), mut ctx)!
+			name := ctx.realm.to_key(key) or { return jau_throws() }
+			ctx.realm.create(added, name, value) or { return jau_throws() }
 		}
-		key := c.jau_value(t, rh_child(t, property, .key), mut ctx)!
-		value := c.jau_value(t, rh_child(t, property, .value), mut ctx)!
-		name := stv_to_string(key) or { return jau_throws() }
-		stv_set_key(mut keys, mut values, stv_key_string(name), value)
+		next := js_new_object()
+		ctx.realm.assign(next, object) or { return jau_throws() }
+		ctx.realm.assign(next, added) or { return jau_throws() }
+		object = next
 	}
-	return JsAny{
-		kind:   .object_
-		id:     ctx.new_id()
-		keys:   keys
-		values: values
-	}
+	return object
 }
 
 // jau_non_null is the extractor of `a!` and of a member of it: the text of the code.
@@ -678,10 +669,7 @@ fn (mut c Checker) jau_extract_literal(t &estree.EsTree, node int, mut ctx StvCo
 		}
 		.array_expression {
 			value := c.jau_extract(t, node, mut ctx)!
-			return JsAny{
-				...value
-				elements: value.elements.filter(it.kind != .null_)
-			}
+			return js_new_array(js_elements(value).filter(it.kind != .null_))
 		}
 		else {
 			return jau_null()

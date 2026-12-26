@@ -440,6 +440,10 @@ fn (c &Checker) sls_check_empty_wrap(ctx SlsCtx, left SourceToken, right SourceT
 
 // sls_line_indent ports getLineIndent: the spaces and tabs at the start of the line of a token.
 fn (c &Checker) sls_line_indent(t &estree.EsTree, token SourceToken) string {
+	if c.is_vue() {
+		line := c.parser_line_text(token.start)
+		return line[..line.len - line.trim_left(' \t').len]
+	}
 	line, _ := t.line_column(c.file_offset(token.start, false))
 	start := t.line_starts[line - 1]
 	mut end := start

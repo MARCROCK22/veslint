@@ -1,6 +1,7 @@
 module main
 
 import gcheap
+import jsregexp
 import json2
 import offsets
 import os
@@ -164,7 +165,7 @@ fn main() {
 		return
 	}
 	if opts.print_config {
-		println(opts.loaded.resolved)
+		println(opts.loaded.printed_configuration())
 		return
 	}
 	if opts.ignored.len > 0 {
@@ -183,7 +184,7 @@ fn main() {
 	}
 	problems := run(opts, timeout) or {
 		eprintln('veslint: ${err.msg()}')
-		exit(1)
+		exit(if err is rules.LintThrow { 2 } else { 1 })
 	}
 	if problems > 0 {
 		exit(1)
@@ -260,9 +261,6 @@ fn parse_args(args []string) !Options {
 				if arg.starts_with('-') {
 					return error('unknown option: ${arg}')
 				}
-				if !os.is_dir(arg) && !is_typescript_path(arg) && !rules.is_css_path(arg) {
-					return error('${arg}: ${only_typescript}')
-				}
 				targets << arg
 			}
 		}
@@ -279,12 +277,13 @@ fn parse_args(args []string) !Options {
 		return error('missing file to analyze')
 	}
 	// A directory brings its TypeScript files (directories.v); the ones ESLint's configuration does
-	// not lint are dropped below, without a word, as ESLint skips them. It also brings the files that
-	// a configuration may lint in another language, which are added only if one does (css_files.v).
+	// not lint are dropped below, without a word, as ESLint skips them. It also brings the names of the
+	// others, which are added only if a configuration lints them in another language (css_files.v).
 	mut dirs := []string{}
 	mut from_dir := map[string]string{} // the directory each file of a directory comes from (absolute path)
 	mut found_dirs := []FoundDirectory{}
-	mut css_dirs := map[string][]string{} // the .css files of each directory without TypeScript files
+	mut others := []OtherFiles{} // the files of the directories that are not TypeScript's
+	mut bare_dirs := []string{} // the directories that have nothing else
 	for target in targets {
 		if os.is_dir(target) {
 			dirs << target
@@ -292,6 +291,7 @@ fn parse_args(args []string) !Options {
 	}
 	// Each file is linted once, as in ESLint: one given by name is not one of a directory given too.
 	mut seen := map[string]bool{}
+	mut seen_dirs := map[string]bool{}
 	if dirs.len > 0 {
 		for target in targets {
 			if target !in dirs {
@@ -311,11 +311,10 @@ fn parse_args(args []string) !Options {
 		}
 		found := directory_files(target)
 		if found.files.len == 0 {
-			css := found.others.filter(rules.is_css_path(it.path)).map(it.abs)
-			if css.len == 0 {
+			if found.others.len == 0 {
 				return error(no_files_message(target))
 			}
-			css_dirs[target] = css
+			bare_dirs << target
 		}
 		start := opts.files.len
 		for file in found.files {
@@ -328,50 +327,56 @@ fn parse_args(args []string) !Options {
 			opts.files << file
 		}
 		// Something else can have brought them only when there is something else.
-		others := if targets.len > 1 { found.others.filter(it.abs !in seen) } else { found.others }
-		if targets.len > 1 {
-			for file in others {
-				seen[file.abs] = true
-			}
-		}
-		found_dirs << FoundDirectory{target, start, opts.files.len, others}
-	}
-	// A rule for .css files and for the others is also for the .css files of a directory that ESLint's
-	// closest configuration lints as CSS: they are added once it is read.
-	css_too := rule != '' && !opts.no_config_lookup && rules.uncss_is_rule(rule)
-		&& !rules.uncss_is_only_rule(rule)
-	if rule != '' {
-		if rules.uncss_is_only_rule(rule) {
-			mut css := map[string]bool{}
-			for found in found_dirs {
-				for file in found.others {
-					if rules.is_css_path(file.path) {
-						css[file.abs] = true
-					}
+		for group in found.others {
+			if targets.len > 1 {
+				dir := directory_prefix(group.dir)
+				if dir in seen_dirs {
+					continue
 				}
+				seen_dirs[dir] = true
 			}
-			opts.files = with_others(opts.files, found_dirs, css, mut from_dir)
-			css_dirs.clear()
-		} else if !css_too {
-			for dir, _ in css_dirs {
+			others << group
+		}
+		found_dirs << FoundDirectory{target, start, opts.files.len}
+	}
+	// --rule with the closest ESLint configuration: the rule alone, with what the configuration
+	// says of it (options, languageOptions, settings, the files it lints and which of them are CSS).
+	rule_config := if rule != '' && !opts.no_config_lookup {
+		find_flat_config(if dirs.len > 0 { dirs[0] } else { os.dir(os.abs_path(opts.files[0])) }) or {
+			''
+		}
+	} else {
+		''
+	}
+	// Without a configuration nothing says the language of the files: what they are is in their names.
+	by_name := config == '' && rule_config == '' && (rule != '' || dirs.len == 0)
+	for file in opts.files {
+		if is_typescript_path(file) || (rules.is_css_path(file) && (rule != '' || !by_name)) {
+			continue
+		}
+		if by_name {
+			return error('${file}: ${only_typescript}')
+		}
+		if !os.is_file(file) {
+			return error(no_files_message(file))
+		}
+	}
+	if rule != '' && rule_config == '' {
+		css := if rules.uncss_is_only_rule(rule) { css_files(others) } else { []FilePath{} }
+		opts.files = with_others(opts.files, found_dirs, css, mut from_dir)
+		for dir in bare_dirs {
+			if !css.any(it.root == dir) {
 				return error(no_files_message(dir))
 			}
 		}
-		opts.files = files_of_rule(rule, opts.files, from_dir, dirs)!
-	} else if config == '' && dirs.len == 0 {
-		// Type mode.
-		for file in opts.files {
-			if rules.is_css_path(file) {
-				return error('${file}: ${only_typescript}')
-			}
-		}
+		opts.files = files_of_rule(rule, opts.files, from_dir, dirs, opts.loaded)!
 	}
 	// With a directory and neither --rule nor --config, ESLint's configuration is the one the
 	// eslint command would use: ESLint finds the closest eslint.config.* of each file.
 	mut lookup := false
 	if dirs.len > 0 && rule == '' && config == '' {
 		config = find_flat_config(dirs[0]) or {
-			for dir, _ in css_dirs {
+			for dir in bare_dirs {
 				return error(no_files_message(dir))
 			}
 			return error('no ESLint configuration (${flat_config_names.join(', ')}) in ${dirs[0]} or a directory above it; give one with --config, or a rule with --rule')
@@ -390,37 +395,25 @@ fn parse_args(args []string) !Options {
 	if opts.no_config_lookup && rule == '' {
 		return error('--no-config-lookup is for --rule')
 	}
-	// --rule with the closest ESLint configuration: the rule alone, with what the configuration
-	// says of it (options, languageOptions, settings, the files it lints).
-	rule_config := if rule != '' && !opts.no_config_lookup {
-		find_flat_config(if dirs.len > 0 { dirs[0] } else { os.dir(os.abs_path(opts.files[0])) }) or {
-			''
-		}
-	} else {
-		''
-	}
 	if rule_config != '' {
-		mut others := []FilePath{}
-		if css_too {
-			for found in found_dirs {
-				others << found.others.filter(rules.is_css_path(it.path))
+		// The files of the directories that the configuration lints as CSS, for a rule that is for them.
+		css := if rules.uncss_is_rule(rule) { others } else { []OtherFiles{} }
+		loaded := load_config_with(rule_config, opts.files, css, true) or {
+			if err.msg().ends_with(only_typescript) {
+				return err
 			}
-		}
-		loaded := load_config_with(rule_config, opts.files, others, true) or {
 			return error('${err.msg()}\n(--rule takes the options of the rule from ${rule_config}; --no-config-lookup runs it with its default options)')
 		}
-		opts.loaded = only_rule_config(loaded, rule)
-		if others.len > 0 {
-			opts.files = with_others(opts.files, found_dirs, loaded.linted_others(others), mut
-				from_dir)
-			for dir, files in css_dirs {
-				if !files.any(it in loaded.file_config || it in loaded.unlinted) {
-					return error(no_files_message(dir))
-				}
+		opts.files = with_others(opts.files, found_dirs, loaded.others, mut from_dir)
+		for dir in bare_dirs {
+			if !loaded.has_others(dir) {
+				return error(no_files_message(dir))
 			}
 		}
+		opts.files = files_of_rule(rule, opts.files, from_dir, dirs, loaded)!
+		opts.loaded = only_rule_config(loaded, rule)
 		if from_dir.len > 0 {
-			drop_unlinted(mut opts, from_dir, dirs)!
+			drop_unlinted(mut opts, from_dir, dirs.filter(!loaded.has_unlinted(it)))!
 		}
 		for entry in opts.loaded.configs {
 			if entry.setup.rules.len > 0 {
@@ -429,9 +422,6 @@ fn parse_args(args []string) !Options {
 			}
 		}
 	} else if rule != '' {
-		for dir, _ in css_dirs {
-			return error(no_files_message(dir))
-		}
 		opts.rules = [RuleConfig{
 			name:    rule
 			error:   true
@@ -476,25 +466,17 @@ fn parse_args(args []string) !Options {
 		return error('--print-config needs --config with an ESLint configuration file')
 	}
 	if config != '' {
-		mut others := []FilePath{}
-		for found in found_dirs {
-			others << found.others
-		}
 		opts.loaded = load_config_with(config, opts.files, others, lookup)!
-		opts.files = with_others(opts.files, found_dirs, opts.loaded.linted_others(others), mut from_dir)
-		for dir, files in css_dirs {
-			if !files.any(it in opts.loaded.file_config || it in opts.loaded.unlinted) {
+		opts.files = with_others(opts.files, found_dirs, opts.loaded.others, mut from_dir)
+		for dir in bare_dirs {
+			if !opts.loaded.has_others(dir) {
 				return error(no_files_message(dir))
 			}
 		}
 		if from_dir.len > 0 && !opts.print_config {
 			// A directory with files that ESLint lints and veslint does not is not an ignored one.
-			told := if opts.loaded.unlinted.len > 0 {
-				found_dirs.filter(it.has_any(opts.loaded.unlinted)).map(it.dir)
-			} else {
-				[]string{}
-			}
-			drop_unlinted(mut opts, from_dir, dirs.filter(it !in told))!
+			loaded := opts.loaded
+			drop_unlinted(mut opts, from_dir, dirs.filter(!loaded.has_unlinted(it)))!
 		}
 		// The rules and the ignored ones of every configuration, for the mode and the warning.
 		for entry in opts.loaded.configs {
@@ -524,25 +506,29 @@ fn no_files_message(dir string) string {
 	return 'No files matching the pattern "${dir}" were found.'
 }
 
-// files_of_rule are the files of the run a rule of --rule is for: a rule of @eslint/css is for .css
+// files_of_rule are the files of the run a rule of --rule is for: a rule of @eslint/css is for CSS
 // files, some of other plugins are for every file (rules/css_shared.v), and any other is for the rest. The
-// others of a directory are left out; one given by name is an error.
-fn files_of_rule(rule string, files []string, from_dir map[string]string, dirs []string) ![]string {
+// others of a directory are left out; one given by name is an error. The files that the configuration
+// (`loaded`, empty without one) does not lint stay: there is something to say of them.
+fn files_of_rule(rule string, files []string, from_dir map[string]string, dirs []string, loaded LoadedConfig) ![]string {
 	css := rules.uncss_is_rule(rule)
 	other := !rules.uncss_is_only_rule(rule)
 	mut kept := []string{}
 	mut found := map[string]bool{}
 	for file in files {
-		dir := from_dir[os.abs_path(file)] or { '' }
-		wanted := if rules.is_css_path(file) { css } else { other && is_typescript_path(file) }
-		if wanted {
+		abs := os.abs_path(file)
+		dir := from_dir[abs] or { '' }
+		is_css := loaded.is_css(abs)
+		noted := abs in loaded.file_notes || abs in loaded.unlinted
+		wanted := if is_css { css } else { other && (noted || is_typescript_path(file)) }
+		if wanted || (noted && dir == '') {
 			kept << file
 			found[dir] = true
 		} else if dir == '' {
-			return error('${file}: ${rule} is not a rule for ${if css {
-				'TypeScript'
-			} else {
+			return error('${file}: ${rule} is not a rule for ${if is_css {
 				'CSS'
+			} else {
+				'TypeScript'
 			}} files')
 		}
 	}
@@ -756,7 +742,7 @@ struct RuleFile {
 	vue_options vue.Options
 	// A `.svelte.ts` module: tsgo reads its virtual code instead of the file (svelte/module.v).
 	module svelte.ModuleVirtual
-	// A .css file, without a tsconfig: it is linted without TypeScript (css_files.v).
+	// A CSS file, without a tsconfig: it is linted without TypeScript (css_files.v).
 	css bool
 }
 
@@ -806,7 +792,7 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		read_sw := time.new_stopwatch()
 		src, has_bom, not_utf8 := read_source(path)!
 		bench.read_ms += ms(read_sw.elapsed())
-		if rules.is_css_path(path) {
+		if opts.loaded.is_css(abs_path) {
 			files << RuleFile{
 				path:     path
 				abs_path: abs_path
@@ -826,14 +812,25 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 		vue_options := if is_vue { opts.loaded.vue_parse_options(abs_path) } else { vue.Options{} }
 		if is_vue {
-			code, linted := vue_parsers.twin_code(src, vue_options) or {
+			twin := vue_parsers.twin(path, src, vue_options) or {
 				return error('${path}: ${err.msg()}')
 			}
-			if !linted {
+			if !twin.linted {
 				eprintln(vue_javascript_warning(path))
 				continue
 			}
-			twin_code = code
+			if twin.warning != '' {
+				eprintln(twin.warning)
+			}
+			if twin.crash != '' {
+				files << RuleFile{
+					path:     path
+					abs_path: abs_path
+					fatal:    twin.crash
+				}
+				continue
+			}
+			twin_code = twin.code
 		} else if is_svelte {
 			code, linted := svelte_parsers.twin_code(src, svelte_options) or {
 				return error('${path}: ${err.msg()}')
@@ -860,14 +857,16 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		} else if project_override != '' {
 			project_override
 		} else {
-			find_tsconfig(abs_path) or {
+			file_tsconfig(abs_path, opts.loaded.config_entry(abs_path)) or {
 				if is_vue || is_svelte {
-					return err
+					find_tsconfig(abs_path)!
+				} else {
+					found, message := without_tsconfig(abs_path, opts.loaded, lint_configs) or {
+						return err
+					}
+					fatal = message
+					found
 				}
-				found, message := without_tsconfig(abs_path, opts.loaded, lint_configs,
-					opts.files.map(os.abs_path(it))) or { return err }
-				fatal = message
-				found
 			}
 		}
 		for t in named {
@@ -946,16 +945,18 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 	}
 	plan := &LintPlan{
-		loaded:         unsafe { &opts.loaded }
-		lint_configs:   lint_configs
-		fix:            opts.fix
-		fixes:          opts.fixes
-		timeout:        timeout
-		tsconfigs:      tsconfigs
-		forced_project: project_override != ''
-		served:         served
-		virtual:        virtual
-		lazy:           !opts.fix && !configs_need_types(lint_configs)
+		loaded:               unsafe { &opts.loaded }
+		lint_configs:         lint_configs
+		fix:                  opts.fix
+		fixes:                opts.fixes
+		timeout:              timeout
+		tsconfigs:            tsconfigs
+		forced_project:       project_override != ''
+		served:               served
+		virtual:              virtual
+		lazy:                 !opts.fix && !configs_need_types(lint_configs)
+		component_extensions: component_extensions(linted, opts.loaded)
+		virtual_fs:           opts.fix && component_extensions(linted, opts.loaded).len > 0
 	}
 	rules.set_linted_files(plan.module_facts, linted.map(it.abs_path), linted.map(lint_configs[opts.loaded.file_config[it.abs_path] or {
 		0
@@ -971,7 +972,9 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 	mut outcomes := map[int]FileOutcome{}
 	mut failed_at := files.len
 	mut failure := ''
+	mut thrown := false
 	mut fixed_files := 0
+	mut originals := []OriginalFile{}
 	mut stats := rules.Stats{}
 	for i, r in results {
 		for index, outcome in r.outcomes {
@@ -980,8 +983,10 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
 		bench.tsgo_requests += r.requests
 		bench.tsgo_ms += r.tsgo_ms
@@ -998,9 +1003,17 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
+	}
+	if thrown {
+		undo_fixes(originals)
+		return IError(rules.LintThrow{
+			text: failure
+		})
 	}
 	// The reports in the order of the files, up to the first that failed, as one worker gives them.
 	mut problems := 0
@@ -1177,14 +1190,15 @@ fn file_report(path string, src string, result rules.FileLint, fixes bool, doc &
 	}
 	mut out := strings.new_builder(findings.len * 200)
 	mut warnings := 0
+	mut messages := rules.Messages{}
 	for i, finding in findings {
 		d := display[i]
-		msg := tsv_field(rules.message(finding.rule, finding))
+		msg := tsv_field(messages.message(finding.rule, finding))
 		// The rule as ESLint's ruleId names it: `@typescript-eslint/await-thenable`.
 		col := if finding.column_from_zero { d.col - 1 } else { d.col }
 		out.write_string('${path}:${d.line}:${col}\t${finding.listed_rule()}\t${finding.message_id}\t${msg}')
 		if fixes {
-			out.write_string(fix_fields(src, finding))
+			out.write_string(fix_fields(src, finding, mut messages))
 			if finding.no_end {
 				// A `loc` of line 0 without an end (a selector error of vue/block-order).
 			} else if finding.stmt.row < 0 {
@@ -1460,7 +1474,7 @@ fn query_file(mut client tsgo.Client, snapshot int, project u64, w FileWork, per
 // fix_fields are the extra fields of a finding with --fixes: `<TAB>fix<TAB>start<TAB>end<TAB>text`
 // for its fix and `<TAB>suggestion<TAB>messageId<TAB>message<TAB>start<TAB>end<TAB>text` for each
 // suggestion, with the ranges in UTF-16 units like ESLint's.
-fn fix_fields(src string, finding rules.Finding) string {
+fn fix_fields(src string, finding rules.Finding, mut messages rules.Messages) string {
 	mut byte_offsets := []int{}
 	if finding.has_fix {
 		byte_offsets << [finding.fix.start, finding.fix.end]
@@ -1489,7 +1503,7 @@ fn fix_fields(src string, finding rules.Finding) string {
 		next = 2
 	}
 	for s in finding.suggestions {
-		desc := tsv_field(rules.suggestion_message(finding.rule, s))
+		desc := tsv_field(messages.suggestion(finding.rule, s))
 		out.write_string('\tsuggestion\t${s.message_id}\t${desc}\t${units[next]}\t${units[next + 1]}\t${tsv_field(s.fix.text)}')
 		next += 2
 	}
@@ -1504,28 +1518,11 @@ fn note_line(path string, note string) string {
 }
 
 // tsv_field escapes a field of an output line: the message may carry source text (`[a,⏎ b]` in
-// no-unsafe-member-access), and a newline or a tab would break the format.
+// no-unsafe-member-access), and a newline or a tab would break the format. A surrogate without its pair
+// (rules keep the half of a character of a regular expression) is U+FFFD, what Node writes for it.
 fn tsv_field(s string) string {
-	return replace_lone_surrogates(s).replace_each(['\\', '\\\\', '\n', '\\n', '\r', '\\r', '\t',
+	return jsregexp.well_formed(s).replace_each(['\\', '\\\\', '\n', '\\n', '\r', '\\r', '\t',
 		'\\t'])
-}
-
-// replace_lone_surrogates writes each surrogate without its pair (three bytes, as rules keep the half
-// of a character of a regular expression) as U+FFFD, which is what Node writes for it as UTF-8.
-fn replace_lone_surrogates(s string) string {
-	if s.index_u8(0xed) < 0 {
-		return s
-	}
-	mut out := []u8{cap: s.len}
-	for i := 0; i < s.len; i++ {
-		if s[i] == 0xed && i + 2 < s.len && s[i + 1] >= 0xa0 {
-			out << [u8(0xef), 0xbf, 0xbd]
-			i += 2
-			continue
-		}
-		out << s[i]
-	}
-	return out.bytestr()
 }
 
 // check_invariant checks that, at each position, tsgo resolved a symbol with the same name as the

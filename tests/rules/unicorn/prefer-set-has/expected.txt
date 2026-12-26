@@ -39,6 +39,7 @@ tests/rules/unicorn/prefer-set-has/minimum-items/cases.ts:28:7	unicorn/prefer-se
 tests/rules/unicorn/prefer-set-has/minimum-items/cases.ts:30:7	unicorn/prefer-set-has	error	`fromObject` should be a `Set`, and use `fromObject.has()` to check existence or non-existence.
 tests/rules/unicorn/prefer-set-has/minimum-items/cases.ts:32:7	unicorn/prefer-set-has	error	`fromQuoted` should be a `Set`, and use `fromQuoted.has()` to check existence or non-existence.
 tests/rules/unicorn/prefer-set-has/minimum-items/cases.ts:42:7	unicorn/prefer-set-has	error	`typed` should be a `Set`, and use `typed.has()` to check existence or non-existence.
+tests/rules/unicorn/prefer-set-has/minimum-items/cases.ts:48:7	unicorn/prefer-set-has	error	`fromThree` should be a `Set`, and use `fromThree.has()` to check existence or non-existence.
 tests/rules/unicorn/prefer-set-has/svelte/cases.svelte:2:9	unicorn/prefer-set-has	error	`shared` should be a `Set`, and use `shared.has()` to check existence or non-existence.
 tests/rules/unicorn/prefer-set-has/svelte/cases.svelte:7:9	unicorn/prefer-set-has	error	`own` should be a `Set`, and use `own.has()` to check existence or non-existence.
 tests/rules/unicorn/prefer-set-has/svelte/cases.svelte:9:9	unicorn/prefer-set-has	error	`inTemplate` should be a `Set`, and use `inTemplate.has()` to check existence or non-existence.

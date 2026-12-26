@@ -149,6 +149,16 @@ tests/rules/marcrock/prefer-at/check-all/cases.ts:459:11	marcrock/prefer-at	inde
 tests/rules/marcrock/prefer-at/check-all/cases.ts:462:31	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	7960	7963	.at(1)	end	462	32
 tests/rules/marcrock/prefer-at/check-all/cases.ts:463:30	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	7993	7996	.at(0)	end	463	31
 tests/rules/marcrock/prefer-at/check-all/cases.ts:464:40	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	8036	8039	.at(0)	end	464	41
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:34	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	8325	8328	.at(1)	end	483	35
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:43	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	8334	8337	.at(2)	end	483	44
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:59	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8344	8350	at	end	483	60
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:75	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8360	8366	at	end	483	76
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:91	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8376	8382	at	end	483	92
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:38	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	8424	8427	.at(3)	end	484	39
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:56	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8436	8442	at	end	484	57
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:74	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8454	8460	at	end	484	75
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:87	marcrock/prefer-at	index	Prefer `.at(…)` over index access.	fix	8473	8476	.at(1)	end	484	88
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:107	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.	suggestion	useAt	Use `.at(…)`.	8487	8493	at	end	484	108
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:1	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `_.last(…)` to get the last element.	fix	200	253	getLast(utils.lastOne(array as number[][][])).at(-1)	end	6	7
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:8	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `getLast(…)` to get the last element.	fix	207	252	utils.lastOne(array as number[][][]).at(-1)	end	6	15
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:16	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `utils.lastOne(…)` to get the last element.	fix	215	251	(array as number[][][]).at(-1)	end	6	29

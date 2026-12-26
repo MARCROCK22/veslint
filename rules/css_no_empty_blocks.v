@@ -1,5 +1,7 @@
 module rules
 
+import jsregexp
+
 // Port of the `no-empty-blocks` rule of @eslint/css 2.0.1.
 
 const css_neb_messages = {
@@ -24,7 +26,7 @@ fn (mut f CssFile) no_empty_blocks() {
 			}
 		}
 		// A `@layer` with a name becomes a statement, which keeps the comments before the block.
-		if parent.kind == .atrule && parent.name.to_lower() == 'layer'
+		if parent.kind == .atrule && jsregexp.lower_case(parent.name) == 'layer'
 			&& parent.first != unsafe { nil } {
 			mut start := parent.first.end
 			for comment in f.comments {

@@ -141,7 +141,11 @@ fn nrim_options(options []json2.Any) !NrimOptions {
 			if value is string {
 				source := if case_sensitive { value } else { '(?i:${value})' }
 				regex = jsregexp.regexp_compile(source) or {
-					return error('the regex of `${no_restricted_imports}` is not a valid regular expression')
+					return error(jsregexp.regexp_error(value, if case_sensitive {
+						'u'
+					} else {
+						'iu'
+					}))
 				}
 			}
 		}

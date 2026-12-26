@@ -9,3 +9,6 @@ tests/rules/regexp/sort-flags/cases.ts:10:32	regexp/sort-flags	sortFlags	The fla
 tests/rules/regexp/sort-flags/cases.ts:11:43	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
 tests/rules/regexp/sort-flags/cases.ts:12:34	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
 tests/rules/regexp/sort-flags/cases.ts:13:37	regexp/sort-flags	sortFlags	The flags 'zxgg' should be in the order 'ggxz'.
+tests/rules/regexp/sort-flags/cases.ts:22:36	regexp/sort-flags	sortFlags	The flags '�g' should be in the order 'g�'.
+tests/rules/regexp/sort-flags/cases.ts:23:36	regexp/sort-flags	sortFlags	The flags '��' should be in the order '��'.
+tests/rules/regexp/sort-flags/cases.ts:24:36	regexp/sort-flags	sortFlags	The flags '��' should be in the order '😀'.

@@ -15,6 +15,27 @@ struct SvcfgCase {
 
 const svcfg_cases = [
 	SvcfgCase{
+		code:   "export default {kit:{files:{__proto__:{routes:'p'}}}}"
+		routes: 'p'
+	},
+	SvcfgCase{
+		code: "const {a, ...files} = {a: 1, __proto__:{routes:'p'}}; export default {kit:{files}}"
+	},
+	SvcfgCase{
+		code: "export default {kit:{files:{[{__proto__: null}]: 1, routes: 'r'}}}"
+	},
+	SvcfgCase{
+		code:  'export default {compilerOptions: {runes: true}, [{__proto__: null}]: 1}'
+		runes: 1
+	},
+	SvcfgCase{
+		code: "export default {kit:{files:{[{toString: 1}]: 1, routes: 'r'}}}"
+	},
+	SvcfgCase{
+		code:   "export default {kit:{files:{[/a/ig]: 1, '/a/gi': 2, ...'ab', routes: 'r'}}}"
+		routes: 'r'
+	},
+	SvcfgCase{
 		code:  'export default {compilerOptions:{runes:true}}'
 		runes: 1
 	},

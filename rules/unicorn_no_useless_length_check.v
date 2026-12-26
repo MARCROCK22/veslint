@@ -320,7 +320,8 @@ fn (mut c Checker) unulc_for_of(mut ctx UnCtx, node int) ?Finding {
 	start_line, _ := t.line_column(t.nodes[loop].start)
 	end_line, _ := t.line_column(t.nodes[loop].end)
 	can_unindent := start_line == end_line
-		|| (c.un_starts_at_line_indent(t, node) && c.un_starts_at_line_indent(t, loop))
+		|| (c.un_starts_at_line_indent(t.nodes[node].start)
+			&& c.un_starts_at_line_indent(t.nodes[loop].start))
 	if can_unindent && !un_has_multiline_token(t, tokens, loop)
 		&& !un_would_remove_comments(tokens, t.nodes[node].start, t.nodes[node].end, [
 			un_range(t, loop),

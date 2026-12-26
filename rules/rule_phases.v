@@ -1113,7 +1113,7 @@ const rule_events = {
 	'unicorn/prefer-combined-guards':                                  'enter IfStatement'
 	'unicorn/prefer-continue':                                         'enter ForOfStatement'
 	'unicorn/prefer-date-now':                                         'enter CallExpression'
-	'unicorn/prefer-default-parameters':                               'enter AssignmentExpression'
+	'unicorn/prefer-default-parameters':                               'exit ArrowFunctionExpression'
 	'unicorn/prefer-direct-iteration':                                 'enter CallExpression'
 	'unicorn/prefer-dispose':                                          'enter TryStatement'
 	'unicorn/prefer-dom-node-append':                                  'enter CallExpression'
@@ -1554,17 +1554,17 @@ const event_node_types = [
 	'SwitchCase',
 	'ConditionalExpression',
 	'CallExpression',
-	'ImportExpression',
 	'VariableDeclarator',
-	'TSInterfaceBody',
+	'ImportExpression',
 	'ArrowFunctionExpression',
+	'TSInterfaceBody',
 	'ObjectPattern',
 	'JSXOpeningElement',
 	'TSTypeLiteral',
 	'JSXElement',
 	'SvelteStyleDirective',
-	'FunctionExpression',
 	'TSAsExpression',
+	'FunctionExpression',
 	'PropertyDefinition',
 	'VariableDeclaration',
 	'LogicalExpression',
@@ -1582,16 +1582,16 @@ const event_node_types = [
 	'TaggedTemplateExpression',
 	'AwaitExpression',
 	'TSMethodSignature',
-	'BinaryExpression',
 	'ChainExpression',
 	'JSXAttribute',
+	'BinaryExpression',
 	'AssignmentPattern',
-	'ReturnStatement',
 	'JSXSpreadAttribute',
+	'ReturnStatement',
 	'MetaProperty',
 	'SvelteDebugTag',
-	'ArrayExpression',
 	'TemplateLiteral',
+	'ArrayExpression',
 	'SpreadElement',
 	'JSXFragment',
 	'TSTypeAssertion',

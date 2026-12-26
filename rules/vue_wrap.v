@@ -555,7 +555,7 @@ fn (mut c Checker) vue_wrap_cached(snippet int, top C.vt_node) VueWrapCached {
 		return cached
 	}
 	s := &c.vue.doc.snippets[snippet]
-	es := estree.convert_with(top, s.code, s.tsx, estree.Options{
+	mut es := estree.convert_with(top, s.code, s.tsx, estree.Options{
 		module:       true
 		regexp_valid: fn (pattern string, flags string) bool {
 			return jsregexp.regexp_new(estree.utf16_units(pattern), flags) != none
@@ -563,6 +563,10 @@ fn (mut c Checker) vue_wrap_cached(snippet int, top C.vt_node) VueWrapCached {
 	}) or {
 		c.vue.wrap_cache[snippet] = VueWrapCached{}
 		return VueWrapCached{}
+	}
+	if c.vue.shifted {
+		es.text_lines = es.line_starts
+		es.line_starts, es.line_units = estree.line_feed_index(s.code)
 	}
 	tokens, code := vue_wrap_tokens(c.vue.doc, s, top)
 	cached := VueWrapCached{
@@ -585,9 +589,14 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 	} else if !c.vue_has_template() {
 		return []
 	}
+	mut out := []Finding{}
+	if rule == vue_space_in_parens {
+		out = c.vue_wrap_style_parens(sinp_options(c.rule_options(rule))!)!
+	}
+	in_styles := out.len
 	snippets := c.vue_wrap_snippets(w)
 	if snippets.len == 0 {
-		return []
+		return out
 	}
 	doc := c.vue.doc
 	mut options := c.rule_options(rule)
@@ -613,7 +622,6 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 	// The rules of eslint-plugin-unicorn that run on the template too (vue_wrap_template).
 	own := w.base == rule
 	containers := if own { c.vue_wrap_containers() } else { map[int]int{} }
-	mut out := []Finding{}
 	for ws in snippets {
 		s := &doc.snippets[ws.snippet]
 		if s.tree == unsafe { nil } || (w.per_root && ws.roots.len == 0) {
@@ -676,7 +684,9 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.file_code_paths_built = false
 		c.file_scopes = unsafe { nil }
 		c.file_unb = UnbFile{}
-		c.vue = VueView{}
+		c.vue = VueView{
+			line_feeds: saved.vue.line_feeds
+		}
 		c.vue_wrap_core = core
 		c.vue_wrap_roots = roots
 		c.vue_wrap_text = VueWrapText{
@@ -691,6 +701,7 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.options[w.base] = options
 		mut found := []Finding{}
 		mut failure := ''
+		mut threw := false
 		if w.per_root {
 			for r in ws.roots {
 				if r >= es.nodes.len || !es.nodes[r].has_ts {
@@ -700,12 +711,14 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 				c.file_scopes = unsafe { nil }
 				found << c.vue_wrap_base(w.base, es.nodes[r].ts, abs_path, mut stats) or {
 					failure = err.msg()
+					threw = err is NodeThrow
 					break
 				}
 			}
 		} else {
 			found = c.vue_wrap_base(w.base, top, abs_path, mut stats) or {
 				failure = err.msg()
+				threw = err is NodeThrow
 				[]Finding{}
 			}
 		}
@@ -729,6 +742,13 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 			moved << c.vue_wrap_move(c.trimmed_end(f.stmt), f, s)
 		}
 		c.vue_wrap_restore(w.base, saved)
+		if threw {
+			// The wrapper goes through the template at the end of the Program.
+			c.visiting_program(top)
+			return IError(NodeThrow{
+				message: failure
+			})
+		}
 		if failure != '' {
 			return error(failure)
 		}
@@ -736,6 +756,12 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		for found_moved in moved {
 			f := if core { vue_wrap_core_message(rule, found_moved) } else { found_moved }
 			if key_ranges.len > 0 && vue_wrap_in_dynamic_argument(f, key_ranges) {
+				continue
+			}
+			// The parentheses around a snippet are in the place of the ones of a v-bind() when nothing is
+			// between them and the expression.
+			if in_styles > 0 && out[..in_styles].any(it.message_id == f.message_id
+				&& it.stmt.start_byte == f.stmt.start_byte) {
 				continue
 			}
 			if quote != 0 && f.has_fix {
@@ -755,6 +781,54 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		}
 	}
 	return out
+}
+
+// vue_wrap_style_parens is what vue/space-in-parens reports at the parentheses of the v-bind() of a
+// <style>: they are tokens of the document, which the rule goes through, and of no expression.
+fn (c &Checker) vue_wrap_style_parens(options SinpOptions) ![]Finding {
+	doc := c.vue.doc
+	mut findings := []Finding{}
+	for style in doc.top_elements('style') {
+		for child in doc.nodes[style].children {
+			node := &doc.nodes[child]
+			if node.typ != .v_expression_container {
+				continue
+			}
+			// `v-bind` and `(`, and `)` at the end.
+			tokens := c.vue_tokens_in(node.start, node.end)
+			if tokens.len < 3 {
+				continue
+			}
+			opening, closing := tokens[1], tokens.last()
+			after := c.vue_token_after(opening.end, true, false) or { continue }
+			before := c.vue_token_before(closing.start, true, false) or { continue }
+			// openerMissingSpace and openerRejectsSpace
+			if opening.end == after.start {
+				if (options.empty || after.start != closing.start)
+					&& options.always != (after.value in options.openers) {
+					findings << c.with_fixes(c.vue_report(opening.start, opening.end, 'missingOpeningSpace',
+						{}), [Fix{opening.end, opening.end, ' '}])!
+				}
+			} else if after.typ != 'Line' && doc.loc(opening.end).line == doc.loc(after.start).line
+				&& options.always == (after.value in options.openers) {
+				findings << c.with_fixes(c.vue_report(opening.end, after.start, 'rejectedOpeningSpace',
+					{}), [Fix{opening.end, after.start, ''}])!
+			}
+			// closerMissingSpace and closerRejectsSpace
+			if before.end == closing.start {
+				if (options.empty || before.start != opening.start)
+					&& options.always != (before.value in options.closers) {
+					findings << c.with_fixes(c.vue_report(closing.start, closing.end, 'missingClosingSpace',
+						{}), [Fix{closing.start, closing.start, ' '}])!
+				}
+			} else if doc.loc(before.end).line == doc.loc(closing.start).line
+				&& options.always == (before.value in options.closers) {
+				findings << c.with_fixes(c.vue_report(before.end, closing.start, 'rejectedClosingSpace',
+					{}), [Fix{before.end, closing.start, ''}])!
+			}
+		}
+	}
+	return findings
 }
 
 // vue_wrap_template ports the template side of eslint-plugin-unicorn's checkVueTemplate(create)
@@ -907,9 +981,9 @@ fn vue_wrap_of(rule string) VueWrap {
 			}
 		}
 		vue_no_restricted_syntax {
+			// It has an implementation of its own (vue_selectors.v).
 			VueWrap{
-				base:           no_restricted_syntax
-				apply_document: true
+				base: no_restricted_syntax
 			}
 		}
 		vue_no_useless_concat {

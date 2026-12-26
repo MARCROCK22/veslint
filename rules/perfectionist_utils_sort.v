@@ -33,9 +33,9 @@ fn (mut ctx PfContext) pf_report_with_dependencies(partitions [][]PfSortingNode,
 	for partition in partitions {
 		nodes << partition
 		sorted << pf_sort_nodes_by_groups_with(partition, computer, options, false, is_node_ignored,
-			unsafe { nil })
+			unsafe { nil })!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups_with(partition, computer, options,
-			true, is_node_ignored, unsafe { nil })
+			true, is_node_ignored, unsafe { nil })!
 	}
 	sorted = dependencies.pf_sort_nodes_by_dependencies(sorted, false)
 	sorted_excluding_disabled = dependencies.pf_sort_nodes_by_dependencies(sorted_excluding_disabled,

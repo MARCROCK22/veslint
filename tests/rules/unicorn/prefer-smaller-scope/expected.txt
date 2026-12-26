@@ -59,6 +59,8 @@ tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:34:11	unicorn/prefe
 tests/rules/unicorn/prefer-smaller-scope/svelte/cases.svelte:43:11	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `a` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue-comments/cases.vue:2:27	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `Box` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue-comments/cases.vue:3:6	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `Local` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/vue-lines/cases.vue:6:9	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `value` into the block where it is used.
+tests/rules/unicorn/prefer-smaller-scope/vue-lines/cases.vue:9:7	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `other` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue-no-type-aliases/cases.vue:7:5	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `late` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue/cases.vue:2:6	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `InModule` into the block where it is used.
 tests/rules/unicorn/prefer-smaller-scope/vue/cases.vue:6:6	unicorn/prefer-smaller-scope	prefer-smaller-scope	Move `Local` into the block where it is used.

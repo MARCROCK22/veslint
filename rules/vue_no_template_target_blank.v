@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import time
 
 // Port of the `vue/no-template-target-blank` rule of eslint-plugin-vue 10.14.0 (options
@@ -77,7 +78,7 @@ fn (mut c Checker) lint_vue_no_template_target_blank(root C.vt_node, abs_path st
 					rel = a
 				}
 				if attr.value >= 0 {
-					tags := c.vue.doc.nodes[attr.value].text.to_lower().split(' ')
+					tags := jsregexp.lower_case(c.vue.doc.nodes[attr.value].text).split(' ')
 					if 'noopener' in tags && (opts.allow_referrer || 'noreferrer' in tags) {
 						secure = true
 					}

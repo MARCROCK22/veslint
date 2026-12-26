@@ -41,9 +41,7 @@ fn os_options(options []json2.Any) !OsOptions {
 	pattern := o.values['methodsIgnorePattern'] or { json2.Any('') }
 	mut program := ?jsregexp.RegexpProgram(none)
 	if pattern is string && pattern.str() != '' {
-		program = jsregexp.regexp_compile(pattern.str()) or {
-			return error('`methodsIgnorePattern` of `${object_shorthand}` is not a valid regular expression')
-		}
+		program = jsregexp.regexp_compile(pattern.str())!
 	}
 	return OsOptions{
 		apply:                        apply.str()
@@ -272,7 +270,7 @@ fn (mut c Checker) os_property(root C.vt_node, o OsOptions, property C.vt_node, 
 		for comment in comments {
 			text := c.src[comment.start..comment.end]
 			if comment.kind == .block_comment && text.len >= 4
-				&& text[2..text.len - 2].trim_left(' \t\n\r\v\f').starts_with('*')
+				&& js_trim_start(text[2..text.len - 2]).starts_with('*')
 				&& text.contains('@type') {
 				return
 			}

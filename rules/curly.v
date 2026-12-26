@@ -198,7 +198,7 @@ fn (mut c Checker) cu_collapsed_one_liner(root C.vt_node, body C.vt_node) bool {
 	tokens := c.source_tokens(root)
 	before := tokens.before(node_start(body), false) or { return false }
 	last := c.cu_last_excluding_semicolon(root, body) or { return false }
-	return !es_has_line_break(c.src[before.start..last.end])
+	return !c.parser_breaks_line(c.src[before.start..last.end])
 }
 
 // cu_one_liner ports isOneLiner: the statement starts and ends (a `;` aside) on the same line.
@@ -207,7 +207,7 @@ fn (mut c Checker) cu_one_liner(root C.vt_node, statement C.vt_node) bool {
 		return true
 	}
 	last := c.cu_last_excluding_semicolon(root, statement) or { return true }
-	return !es_has_line_break(c.src[node_start(statement)..last.end])
+	return !c.parser_breaks_line(c.src[node_start(statement)..last.end])
 }
 
 // cu_braces_necessary ports areBracesNecessary for a block with one statement: a lexical
@@ -290,7 +290,7 @@ fn (mut c Checker) cu_needs_semicolon(root C.vt_node, close SourceToken) bool {
 			return false
 		}
 	}
-	if !es_has_line_break(c.src[before.end..after.start]) {
+	if !c.parser_breaks_line(c.src[before.end..after.start]) {
 		return true
 	}
 	after_text := c.src[after.start..after.end]

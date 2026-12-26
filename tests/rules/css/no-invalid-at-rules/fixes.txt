@@ -21,3 +21,11 @@ tests/rules/css/no-invalid-at-rules/cases.css:35:10	css/no-invalid-at-rules	unkn
 tests/rules/css/no-invalid-at-rules/cases.css:35:16	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bar' found.	end	35	20
 tests/rules/css/no-invalid-at-rules/cases.css:36:33	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@nest' found.	end	36	38
 tests/rules/css/no-invalid-at-rules/cases.css:36:43	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'color' found for at-rule '@nest'.	end	36	48
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:2:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@İmport' found.	end	2	8
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:4:1	css/no-invalid-at-rules	missingPrelude	At-rule '@KEYFRAMES' should contain a prelude.	end	4	11
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@medİa' found.	end	5	7
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:6:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'İnherits' found for at-rule '@property'.	end	6	38
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:7:47	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'İnitial-value' found for at-rule '@property'.	end	7	60
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:8:20	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'sysıtem' found for at-rule '@counter-style'.	end	8	27
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:9:20	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'K' found for at-rule '@counter-style'.	end	9	21
+tests/rules/css/no-invalid-at-rules/unicode/cases.css:10:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'ſrc' found for at-rule '@font-face'.	end	10	33

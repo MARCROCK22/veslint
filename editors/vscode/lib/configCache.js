@@ -30,6 +30,12 @@ class ConfigCache {
     this.directory = directory;
     /** @type {Map<string, { config: string, modified: number, json: string }>} */
     this.entries = new Map();
+    /**
+     * The stylesheets that a configuration, as it was at that time, does not say are CSS: ESLint is not
+     * asked for them again.
+     * @type {Map<string, { config: string, modified: number }>}
+     */
+    this.refused = new Map();
     /** How many times ESLint was asked: for the tests and the log. */
     this.resolutions = 0;
   }
@@ -38,6 +44,15 @@ class ConfigCache {
   has(file, config) {
     const entry = this.entries.get(file);
     return !!entry && entry.config === config && entry.modified === modified(config) && fs.existsSync(entry.json);
+  }
+
+  refuse(file, config) {
+    this.refused.set(file, { config, modified: modified(config) });
+  }
+
+  refuses(file, config) {
+    const entry = this.refused.get(file);
+    return !!entry && entry.config === config && entry.modified === modified(config);
   }
 
   /**
@@ -78,6 +93,7 @@ class ConfigCache {
   clear() {
     for (const entry of this.entries.values()) fs.rmSync(entry.json, { force: true });
     this.entries.clear();
+    this.refused.clear();
   }
 }
 

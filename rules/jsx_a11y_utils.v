@@ -403,7 +403,7 @@ fn (mut c Checker) jxa_implicit_role(t &estree.EsTree, tag string, attributes []
 			src := c.jau_literal_prop_value(t, jau_get_prop(t, attributes, 'src'))!
 			if !jxa_is_nullish(src) {
 				if src.kind == .array_ {
-					return if src.elements.any(jau_is_string(it, '.svg')) { '' } else { 'img' }
+					return if js_elements(src).any(jau_is_string(it, '.svg')) { '' } else { 'img' }
 				}
 				if (jau_string(src) or { return jau_throws() }).contains('.svg') {
 					return ''
@@ -453,7 +453,7 @@ fn (mut c Checker) jxa_tab_index(t &estree.EsTree, attribute JauAttribute) !JsAn
 	literal := c.jau_literal_prop_value(t, attribute)!
 	match literal.kind {
 		.string_, .number_ {
-			if literal.kind == .string_ && literal.units.len == 0 {
+			if literal.kind == .string_ && js_string_length(literal) == 0 {
 				return js_any_undefined()
 			}
 			value := stv_to_number(literal) or { return jau_throws() }

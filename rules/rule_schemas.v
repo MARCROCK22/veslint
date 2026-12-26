@@ -1543,6 +1543,7 @@ const rule_option_schemas = {
 	'no-unused-vars':                                                  '{"type":"array","items":[{"oneOf":[{"enum":["all","local"]},{"type":"object","properties":{"vars":{"enum":["all","local"]},"varsIgnorePattern":{"type":"string"},"args":{"enum":["all","after-used","none"]},"ignoreRestSiblings":{"type":"boolean"},"argsIgnorePattern":{"type":"string"},"caughtErrors":{"enum":["all","none"]},"caughtErrorsIgnorePattern":{"type":"string"},"destructuredArrayIgnorePattern":{"type":"string"},"ignoreClassWithStaticInitBlock":{"type":"boolean"},"ignoreUsingDeclarations":{"type":"boolean"},"reportUsedIgnorePattern":{"type":"boolean"}},"additionalProperties":false}]}],"minItems":0,"maxItems":1}'
 	'unicorn/indent':                                                  '{"type":"array","items":[{"type":"object","additionalProperties":false,"properties":{"indent":{"oneOf":[{"enum":["tab"],"description":"Use tabs."},{"type":"integer","minimum":1,"description":"Number of spaces per indentation unit."}],"description":"Use tabs or the specified number of spaces per indentation unit."},"tabWidth":{"type":"integer","minimum":1,"description":"Tab stop width used when converting CSS indentation."}}}],"minItems":0,"maxItems":1}'
 	'unicorn/no-loss-of-precision':                                    '{"type":"array","minItems":0,"maxItems":0}'
+	'@eslint-community/eslint-comments/no-unused-disable':             '{"type":"array","minItems":0,"maxItems":0}'
 }
 
 // eslint_rule_default_options are the meta.defaultOptions of the rules of ESLint and of

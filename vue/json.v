@@ -112,7 +112,7 @@ pub fn (d &Document) parser_codes() []string {
 
 fn (d &Document) json_loc(mut b strings.Builder, start int, end int) {
 	ls := d.loc(start)
-	le := d.loc(end)
+	le := d.end_loc(start, end)
 	b.write_string('{"start":{"line":${ls.line},"column":${ls.column}},"end":{"line":${le.line},"column":${le.column}}}')
 }
 

@@ -250,7 +250,10 @@ fn (mut c Checker) lint_perfectionist_sort_imports(root C.vt_node, abs_path stri
 	}
 	if sorting_nodes.len > 0 {
 		tree := c.scope_tree(root)
-		ctx.pfsi_sort_import_nodes(tree, sorting_nodes, imports, options)!
+		ctx.pfsi_sort_import_nodes(tree, sorting_nodes, imports, options) or {
+			c.leaving_program(root)
+			return err
+		}
 	}
 	stats.checked++
 	stats.eval_ms += ms(sw.elapsed())
@@ -781,9 +784,9 @@ fn (mut ctx PfContext) pfsi_sort_import_nodes(tree &ScopeTree, nodes []PfSorting
 		mut sorted_excluding_disabled := []PfSortingNode{}
 		for part in run {
 			sorted << pf_sort_nodes_by_groups_with(part, computer, options, false, is_node_ignored,
-				is_node_ignored_for_group)
+				is_node_ignored_for_group)!
 			sorted_excluding_disabled << pf_sort_nodes_by_groups_with(part, computer, options,
-				true, is_node_ignored, is_node_ignored_for_group)
+				true, is_node_ignored, is_node_ignored_for_group)!
 		}
 		sorted = dependencies.pf_sort_nodes_by_dependencies(sorted, false)
 		sorted_excluding_disabled = dependencies.pf_sort_nodes_by_dependencies(sorted_excluding_disabled,
@@ -802,7 +805,7 @@ fn pfsi_comparator(options map[string]json2.Any, type_imports []int) PfComparato
 	if pf_opt_string(options, 'type') == 'type-import-first' {
 		order := pf_opt_string(options, 'order')
 		return PfComparator{
-			cmp: fn [type_imports, order] (a &PfSortingNode, b &PfSortingNode) int {
+			cmp: fn [type_imports, order] (a &PfSortingNode, b &PfSortingNode) !int {
 				a_type := a.node in type_imports
 				b_type := b.node in type_imports
 				if a_type == b_type {

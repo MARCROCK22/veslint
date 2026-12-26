@@ -27,9 +27,6 @@ type VeslintDiagnostic struct {
 	Message string
 }
 
-// exportTypeEquals is `export type =`, which TypeScript 6 reads as an export without its names.
-var exportTypeEquals = regexp.MustCompile(`^export\s+type\s*=`)
-
 // What TypeScript 6 takes for a `reference` directive (tripleSlashXMLCommentStartRegEx), and the
 // arguments that make it a valid one (getNamedArgRegEx), with the white space of JavaScript's `\s`.
 const pragmaSpace = `[\s\v\x{a0}\x{feff}\x{2028}\x{2029}\p{Zs}]`
@@ -48,12 +45,6 @@ var referenceArgument = regexp.MustCompile(`(?i)` + pragmaSpace + `(?:(?:types|l
 func syntaxErrors(file *ast.SourceFile) []VeslintDiagnostic {
 	var out []VeslintDiagnostic
 	for _, d := range file.Diagnostics() {
-		if d.Code() == 1128 {
-			if at := exportTypeEquals.FindStringIndex(file.Text()[d.Pos():]); at != nil {
-				out = append(out, VeslintDiagnostic{Code: 1005, Pos: d.Pos() + at[1] - 1, Message: "'{' expected."})
-				continue
-			}
-		}
 		if d.Code() == 1084 {
 			if comment := file.Text()[d.Pos():d.End()]; !referenceDirective.MatchString(comment) || referenceArgument.MatchString(comment) {
 				continue
@@ -395,6 +386,13 @@ func isImportDefer(node *ast.Node) bool {
 // check is checkSyntaxError without checkModifiers (modifiers).
 func (c *syntaxChecker) check(node *ast.Node, pattern bool) bool {
 	switch node.Kind {
+	case ast.KindFunctionType:
+		// `function(string): number`, TypeScript 6's JSDocFunctionType (parseJSDocFunctionType in
+		// parser.patch), whose start is where getTokenPosOfNode puts that of a JSDoc node.
+		if strings.HasPrefix(c.file.Text()[scanner.GetTokenPosOfNode(node, c.file, false):], "function") {
+			return c.throwAt(scanner.SkipTriviaEx(c.file.Text(), node.Pos(), &scanner.SkipTriviaOptions{StopAtComments: true}),
+				"JSDoc types can only be used inside documentation comments.")
+		}
 	case ast.KindSwitchStatement:
 		defaults := 0
 		for _, clause := range node.AsSwitchStatement().CaseBlock.AsCaseBlock().Clauses.Nodes {

@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start }
 import vue
 
@@ -206,13 +207,7 @@ fn (mut b ScopeBuilder) vue_script_setup_scope(setup VueScopeSetup) {
 // variable of the script.
 fn (mut b ScopeBuilder) vue_mark_component(variables map[string]int, mut marked map[string]bool, name string) bool {
 	camel := vue.camelized(name)
-	first := camel.runes()
-	pascal := if first.len > 0 {
-		first[0].str().to_upper() + camel[first[0].length_in_bytes()..]
-	} else {
-		camel
-	}
-	candidates := [name, camel, pascal]
+	candidates := [name, camel, jsregexp.upper_first(camel)]
 	for candidate in candidates {
 		if v := variables[candidate] {
 			if b.vue_is_vue_file_import(b.tree.variables[v]) {

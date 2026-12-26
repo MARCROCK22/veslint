@@ -3,3 +3,5 @@ tests/rules/regexp/no-non-standard-flag/cases.ts:3:36	regexp/no-non-standard-fla
 tests/rules/regexp/no-non-standard-flag/cases.ts:5:40	regexp/no-non-standard-flag	unexpected	Unexpected non-standard flag 'q'.
 tests/rules/regexp/no-non-standard-flag/cases.ts:6:16	regexp/no-non-standard-flag	unexpected	Unexpected non-standard flag 'z'.
 tests/rules/regexp/no-non-standard-flag/cases.ts:8:35	regexp/no-non-standard-flag	unexpected	Unexpected non-standard flag 'w'.
+tests/rules/regexp/no-non-standard-flag/cases.ts:15:36	regexp/no-non-standard-flag	unexpected	Unexpected non-standard flag '�'.
+tests/rules/regexp/no-non-standard-flag/cases.ts:16:36	regexp/no-non-standard-flag	unexpected	Unexpected non-standard flag '😀'.

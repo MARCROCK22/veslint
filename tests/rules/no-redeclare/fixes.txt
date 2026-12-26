@@ -125,6 +125,9 @@ tests/rules/no-redeclare/svelte/cases.svelte:10:58	no-redeclare	redeclared	'c' i
 tests/rules/no-redeclare/svelte/cases.svelte:14:33	no-redeclare	redeclared	'a' is already defined.	end	14	34
 tests/rules/no-redeclare/svelte/cases.svelte:14:47	no-redeclare	redeclared	'b' is already defined.	end	14	48
 tests/rules/no-redeclare/svelte/cases.svelte:16:58	no-redeclare	redeclared	'z' is already defined.	end	16	59
+tests/rules/no-redeclare/vue-lines/cases.vue:6:5	no-redeclare	redeclared	'a' is already defined.	end	6	6
+tests/rules/no-redeclare/vue-lines/cases.vue:6:27	no-redeclare	redeclared	'b' is already defined.	end	6	28
+tests/rules/no-redeclare/vue-lines/cases.vue:7:30	no-redeclare	redeclared	'Other' is already defined.	end	7	35
 tests/rules/no-redeclare/vue/cases.vue:2:16	no-redeclare	redeclared	'twice' is already defined.	end	2	21
 tests/rules/no-redeclare/vue/cases.vue:4:38	no-redeclare	redeclared	'a' is already defined.	end	4	39
 tests/rules/no-redeclare/vue/cases.vue:7:5	no-redeclare	redeclared	'twice' is already defined.	end	7	10

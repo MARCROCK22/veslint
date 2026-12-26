@@ -99,3 +99,7 @@ function tuples<const T extends unknown[] | []>(a: T, b: unknown[] | []): string
 export type { Tuple1, Tuple2, Tuple3, Tuple4, Tuple5, Tuple6, Tuple7, Tuple8, Tuple9, Tuple10, Tuple11, Tuple12, Tuple13 };
 export type { Tuple14, InConstraint, DefaultOnly, InInfer, InMappedKey };
 export { tuples };
+
+// Strings with half of a surrogate pair.
+export type Half1 = string | '\ud83d';
+export type Half2 = '\ude00\n"\\' | string | 'a\uD83D\uDE00\u0001';

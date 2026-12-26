@@ -1,5 +1,6 @@
 module main
 
+import jsregexp
 import offsets
 import os
 import rules
@@ -79,7 +80,7 @@ fn svelte_javascript_warning(path string) string {
 // parser object, svelte-eslint-parser parses `lang="TS"` and `lang="tsx"` as it parses
 // `lang="ts"`), or it has none.
 fn svelte_is_typescript(doc &svelte.Document) bool {
-	if doc.lang.to_lower() in ['ts', 'typescript', 'tsx'] {
+	if jsregexp.lower_case(doc.lang) in ['ts', 'typescript', 'tsx'] {
 		return true
 	}
 	if doc.nodes.len == 0 {
@@ -96,7 +97,7 @@ fn svelte_is_typescript(doc &svelte.Document) bool {
 
 // svelte_has_script_tag: the text has a `<script` start tag.
 fn svelte_has_script_tag(src string) bool {
-	lower := src.to_lower()
+	lower := src.to_lower_ascii()
 	mut from := 0
 	for {
 		i := lower.index_after('<script', from) or { return false }
@@ -116,7 +117,7 @@ fn (mut p SvelteParsers) twin_code(src string, options svelte.ParseOptions) !(st
 	defer {
 		doc.free()
 	}
-	return doc.virtual_code, svelte_is_typescript(doc)
+	return doc.program_code(), svelte_is_typescript(doc)
 }
 
 // svelte_report_positions are the line and column ESLint prints for the start (and, with `ends`,
@@ -296,6 +297,6 @@ fn prepare_svelte_file(mut svelte_parsers SvelteParsers, parser treesitter.Parse
 		offsets:   utf16
 		display:   display
 		svelte:    true
-		twin_code: doc.virtual_code
+		twin_code: doc.program_code()
 	}
 }

@@ -18,3 +18,8 @@ tests/rules/css/use-layers/options/cases.css:17:10	css/use-layers	missingLayer	E
 tests/rules/css/use-layers/options/cases.css:17:34	css/use-layers	layerNameMismatch	Expected layer name 'é' to match pattern '^[a-z]+$'.	end	17	35
 tests/rules/css/use-layers/options/cases.css:17:39	css/use-layers	layerNameMismatch	Expected layer name 'Bad' to match pattern '^[a-z]+$'.	end	17	42
 tests/rules/css/use-layers/options/cases.css:18:14	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	30
+tests/rules/css/use-layers/unicode/cases.css:2:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	2	22
+tests/rules/css/use-layers/unicode/cases.css:5:8	css/use-layers	layerNameMismatch	Expected layer name 'İ' to match pattern '^[a-zà-ÿ]+$'.	end	5	9
+tests/rules/css/use-layers/unicode/cases.css:6:1	css/use-layers	missingLayerName	Expected layer to have a name.	end	6	25
+tests/rules/css/use-layers/unicode/cases.css:7:10	css/use-layers	missingLayer	Expected rule to be within a layer.	end	7	23
+tests/rules/css/use-layers/unicode/cases.css:8:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	8	14

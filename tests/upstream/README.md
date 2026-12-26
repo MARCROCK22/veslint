@@ -112,7 +112,7 @@ of ESLint at v10.17.0 in `build/upstream/eslint`:
 git clone --depth 1 --branch v10.17.0 --filter=blob:none --sparse \
   https://github.com/eslint/eslint build/upstream/eslint
 cd build/upstream/eslint
-git sparse-checkout set tests/lib/rules tests/_utils tests/fixtures lib conf /package.json /LICENSE
+git sparse-checkout set tests/lib/rules tests/lib/linter tests/_utils tests/fixtures lib conf /package.json /LICENSE
 cd ../../..
 bun tools/gen_upstream_cases.mjs no-cond-assign   # a name without a plugin is a rule of ESLint core
 ```
@@ -188,11 +188,12 @@ bun tools/gen_upstream_cases.mjs marcrock/prefer-at
 ## @eslint-community/eslint-plugin-eslint-comments (the `@eslint-community/eslint-comments/*` rules)
 
 The 8 rules of batch EC1 carry the cases of `tests/lib/rules/<rule>.js` of
-eslint-community/eslint-plugin-eslint-comments v4.8.1 (`no-unused-disable`, deprecated, is not
-ported): 204 cases, and 15 more of the `css/css` language of @eslint/css skipped. Their directory is
-`tests/rules/@eslint-community/eslint-comments/<rule>`, and a case's id starts with the rule's name
-(`no-use/i3`). The tests run with mocha and ESLint's RuleTester, which the generator stubs as for
-ESLint core's (`run` records the cases); they load ESLint, semver and the plugin's own dependencies
+eslint-community/eslint-plugin-eslint-comments v4.8.1: 204 cases, and 15 more of the `css/css` language
+of @eslint/css skipped. `no-unused-disable` has none: its tests are for ESLint 9.0.0 and older, whose
+linter the plugin changes, and with ESLint 10 the rule says nothing; its `cases.ts` has their texts.
+Their directory is `tests/rules/@eslint-community/eslint-comments/<rule>`, and a case's id starts with
+the rule's name (`no-use/i3`). The tests run with mocha and ESLint's RuleTester, which the generator
+stubs as for ESLint core's (`run` records the cases); they load ESLint, semver and the plugin's own dependencies
 from `build/upstream/plugins-new` (ESLint 10.17.0: each test file leaves out by itself the cases of
 older versions of ESLint), and @eslint/css from `tools/upstream/eslint-css.mjs`. The cases are
 JavaScript, linted as TypeScript in the fixtures of typescript-eslint, like those of ESLint core.
@@ -658,8 +659,9 @@ tests import the rules from `src/`; `tools/gen_upstream_cases.mjs` gives them th
 which has the same rules bundled.
 
 `languageOptions` of a case (`tolerant`, `customSyntax`) goes to `upstream.json` as it is, and to
-veslint's configuration. Seven cases of no-invalid-at-rules are left out: their `customSyntax` is
-`tailwind3` or `tailwind4` of `tailwind-csstree`, whose parsers are JavaScript functions.
+veslint's configuration. Seven cases of no-invalid-at-rules have the `tailwind3` of `tailwind-csstree`,
+whose parsers are JavaScript functions: `tailwind` names it, for ESLint, and `customSyntax` is what
+veslint's resolver writes of it (`tailwindSyntax` in the generator).
 
 One pass of fixes is compared, as ESLint's RuleTester does, and unused disable directives are not
 reported.

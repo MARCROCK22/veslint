@@ -25,7 +25,7 @@ fn (mut c Checker) lint_regexp_prefer_regexp_exec(root C.vt_node, abs_path strin
 		args := t.list(node, .arguments) or { continue }
 		evaluated := c.rx_static_value(root, t, args[0])
 		if evaluated.found && evaluated.value.kind == .regexp_
-			&& evaluated.value.regexp.flags.contains('g') {
+			&& js_regexp(evaluated.value).flags.contains('g') {
 			continue
 		}
 		object := t.node(t.node(node, .callee) or { continue }, .object) or { continue }

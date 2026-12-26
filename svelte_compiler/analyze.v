@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import svelte
+
 // phases/2-analyze/index.js: analyze_component and the warnings it emits, and the parts of
 // compile() (index.js) before it. What only feeds code generation (expression metadata other
 // than its presence, blockers, binding groups…) is not ported.
@@ -11,8 +13,6 @@ module svelte_compiler
 pub struct Options {
 pub:
 	custom_element bool
-	// transpiled: the scripts were transpiled by TypeScript first (see Builder).
-	transpiled bool
 	// runes: the `runes` compiler option (-1 not given, 0 false, 1 true); async:
 	// experimental.async.
 	runes int = -1
@@ -768,7 +768,7 @@ fn (mut z Analyzer) options_ignores(options int) []string {
 		if z.t.typ(prev) == 'Comment' {
 			ignores << z.extract_svelte_ignore(z.t.nodes[prev].start + 4, z.t.text(prev, .data),
 				false)
-		} else if z.t.typ(prev) != 'Text' || z.t.text(prev, .data).trim_space() != '' {
+		} else if z.t.typ(prev) != 'Text' || svelte.js_trim(z.t.text(prev, .data)) != '' {
 			break
 		}
 		start = z.t.nodes[prev].start

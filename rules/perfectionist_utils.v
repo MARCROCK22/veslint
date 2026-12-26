@@ -1171,7 +1171,7 @@ fn (ctx &PfContext) pf_should_partition(options map[string]json2.Any, last_node 
 // use it, and is only compared by name with the others), so that the result depends on which nodes
 // are compared: up to 63 nodes they are the ones V8 compares, as it only counts the nodes already in
 // order and inserts the others one by one. With more, the runs are merged without V8's galloping.
-fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSortingNode {
+fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) ![]PfSortingNode {
 	if nodes.len < 2 || comparators.len == 0 {
 		return nodes.clone()
 	}
@@ -1186,11 +1186,11 @@ fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSorting
 	mut starts := []int{}
 	mut low := 0
 	for low < order.len {
-		mut end := pf_make_run(nodes, comparators, mut order, low)
+		mut end := pf_make_run(nodes, comparators, mut order, low)!
 		if end - low < minimum {
 			start := end
 			end = if low + minimum < order.len { low + minimum } else { order.len }
-			pf_insert_into_run(nodes, comparators, mut order, low, start, end)
+			pf_insert_into_run(nodes, comparators, mut order, low, start, end)!
 		}
 		starts << low
 		low = end
@@ -1208,7 +1208,7 @@ fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSorting
 			merged << i
 			for i < mid || j < end {
 				if j >= end || (i < mid
-					&& pf_compare_nodes(comparators, &nodes[order[j]], &nodes[order[i]]) >= 0) {
+					&& pf_compare_nodes(comparators, &nodes[order[j]], &nodes[order[i]])! >= 0) {
 					buffer[k] = order[i]
 					i++
 				} else {
@@ -1229,12 +1229,12 @@ fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSorting
 
 // pf_compare_nodes is the callback of sortNodes: the first comparator that tells the nodes apart
 // (unsortedComparator gives 0).
-fn pf_compare_nodes(comparators []PfComparator, a &PfSortingNode, b &PfSortingNode) int {
+fn pf_compare_nodes(comparators []PfComparator, a &PfSortingNode, b &PfSortingNode) !int {
 	for comparator in comparators {
 		if comparator.unsorted {
 			continue
 		}
-		result := comparator.cmp(a, b)
+		result := comparator.cmp(a, b)!
 		if result != 0 {
 			return result
 		}
@@ -1244,14 +1244,14 @@ fn pf_compare_nodes(comparators []PfComparator, a &PfSortingNode, b &PfSortingNo
 
 // pf_make_run is CountAndMakeRun: the end of the run at `low`, the nodes already in order or in the
 // strict opposite one, which it reverses.
-fn pf_make_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int) int {
+fn pf_make_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int) !int {
 	if low + 1 >= order.len {
 		return low + 1
 	}
-	is_descending := pf_compare_nodes(comparators, &nodes[order[low + 1]], &nodes[order[low]]) < 0
+	is_descending := pf_compare_nodes(comparators, &nodes[order[low + 1]], &nodes[order[low]])! < 0
 	mut end := low + 2
 	for end < order.len {
-		is_lower := pf_compare_nodes(comparators, &nodes[order[end]], &nodes[order[end - 1]]) < 0
+		is_lower := pf_compare_nodes(comparators, &nodes[order[end]], &nodes[order[end - 1]])! < 0
 		if is_lower != is_descending {
 			break
 		}
@@ -1270,14 +1270,14 @@ fn pf_make_run(nodes []PfSortingNode, comparators []PfComparator, mut order []in
 }
 
 // pf_insert_into_run is BinaryInsertionSort: the nodes from `start` inserted in the run at `low`.
-fn pf_insert_into_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int, start int, end int) {
+fn pf_insert_into_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int, start int, end int) ! {
 	for at := start; at < end; at++ {
 		pivot := order[at]
 		mut left := low
 		mut right := at
 		for left < right {
 			mid := left + (right - left) / 2
-			if pf_compare_nodes(comparators, &nodes[pivot], &nodes[order[mid]]) < 0 {
+			if pf_compare_nodes(comparators, &nodes[pivot], &nodes[order[mid]])! < 0 {
 				right = mid
 			} else {
 				left = mid + 1
@@ -1293,7 +1293,7 @@ fn pf_insert_into_run(nodes []PfSortingNode, comparators []PfComparator, mut ord
 // pf_sort_nodes ports sortNodes: the nodes sorted by the comparators of the options, the ignored
 // ones (eslint-disabled ones with `ignore_eslint_disabled`, and those of `ignored`) left where
 // they are.
-fn pf_sort_nodes(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool, ignored []int) []PfSortingNode {
+fn pf_sort_nodes(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool, ignored []int) ![]PfSortingNode {
 	mut non_ignored := []PfSortingNode{}
 	mut ignored_indices := []int{}
 	for index, node in nodes {
@@ -1303,7 +1303,7 @@ fn pf_sort_nodes(nodes []PfSortingNode, computer PfComparatorComputer, options m
 			non_ignored << node
 		}
 	}
-	mut sorted := pf_stable_sort(non_ignored, pf_compute_comparators(computer, options))
+	mut sorted := pf_stable_sort(non_ignored, pf_compute_comparators(computer, options))!
 	for index in ignored_indices {
 		sorted.insert(if index <= sorted.len { index } else { sorted.len }, nodes[index])
 	}
@@ -1312,7 +1312,7 @@ fn pf_sort_nodes(nodes []PfSortingNode, computer PfComparatorComputer, options m
 
 // pf_sort_nodes_by_groups ports sortNodesByGroups: the nodes by the index of their group, each
 // group sorted with its own options (pf_overridden_options_by_group_index).
-fn pf_sort_nodes_by_groups(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool) []PfSortingNode {
+fn pf_sort_nodes_by_groups(nodes []PfSortingNode, computer PfComparatorComputer, options map[string]json2.Any, ignore_eslint_disabled bool) ![]PfSortingNode {
 	groups := pf_opt_list(options, 'groups')
 	mut by_group := map[int][]PfSortingNode{}
 	mut ignored_indices := []int{}
@@ -1329,7 +1329,7 @@ fn pf_sort_nodes_by_groups(nodes []PfSortingNode, computer PfComparatorComputer,
 	mut sorted := []PfSortingNode{}
 	for group_index in indexes {
 		group_options := pf_overridden_options_by_group_index(options, group_index)
-		sorted << pf_sort_nodes(by_group[group_index], computer, group_options, false, [])
+		sorted << pf_sort_nodes(by_group[group_index], computer, group_options, false, [])!
 	}
 	for index in ignored_indices {
 		sorted.insert(if index <= sorted.len { index } else { sorted.len }, nodes[index])

@@ -1,6 +1,6 @@
-tests/rules/vue/block-tag-newline/extra-cr/cases.vue:5:7	vue/block-tag-newline	expectedClosingLinebreak	Expected 1 line break before '</template>', but 3 line breaks found.	fix	26	29	\n	end	1	30
-tests/rules/vue/block-tag-newline/extra-cr/cases.vue:1:49	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<style>', but 3 line breaks found.	fix	48	54	\n	end	12	1
 tests/rules/vue/block-tag-newline/extra-cr/cases.vue:1:11	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<template>', but 3 line breaks found.	fix	10	13	\n	end	4	1
+tests/rules/vue/block-tag-newline/extra-cr/cases.vue:1:49	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<style>', but 3 line breaks found.	fix	48	54	\n	end	12	1
+tests/rules/vue/block-tag-newline/extra-cr/cases.vue:5:7	vue/block-tag-newline	expectedClosingLinebreak	Expected 1 line break before '</template>', but 3 line breaks found.	fix	26	29	\n	end	1	30
 tests/rules/vue/block-tag-newline/extra-cr/cases.vue:13:4	vue/block-tag-newline	expectedClosingLinebreak	Expected 1 line break before '</style>', but 3 line breaks found.	fix	62	68	\n	end	8	1
 tests/rules/vue/block-tag-newline/extra-ls/cases.vue:1:11	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<template>', but 3 line breaks found.	fix	10	13	\n	end	4	1
 tests/rules/vue/block-tag-newline/extra-ls/cases.vue:5:7	vue/block-tag-newline	expectedClosingLinebreak	Expected 1 line break before '</template>', but 3 line breaks found.	fix	26	29	\n	end	4	1

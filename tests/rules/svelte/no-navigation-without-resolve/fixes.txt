@@ -8,3 +8,5 @@ tests/rules/svelte/no-navigation-without-resolve/kit/cases.svelte:28:12	svelte/n
 tests/rules/svelte/no-navigation-without-resolve/kit/cases.svelte:39:4	svelte/no-navigation-without-resolve	linkWithoutResolve	Unexpected href link without resolve().	end	39	17
 tests/rules/svelte/no-navigation-without-resolve/kit/cases.ts:3:6	svelte/no-navigation-without-resolve	gotoWithoutResolve	Unexpected goto() call without resolve().	end	3	10
 tests/rules/svelte/no-navigation-without-resolve/kit/options/cases.svelte:39:4	svelte/no-navigation-without-resolve	linkWithoutResolve	Unexpected href link without resolve().	end	39	17
+tests/rules/svelte/no-navigation-without-resolve/kit/rel/cases.svelte:8:4	svelte/no-navigation-without-resolve	linkWithoutResolve	Unexpected href link without resolve().	end	8	13
+tests/rules/svelte/no-navigation-without-resolve/kit/rel/cases.svelte:11:4	svelte/no-navigation-without-resolve	linkWithoutResolve	Unexpected href link without resolve().	end	11	13

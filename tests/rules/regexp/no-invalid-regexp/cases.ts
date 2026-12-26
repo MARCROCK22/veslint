@@ -20,3 +20,7 @@ export const c1 = new RegExp('(a)');
 export const c2 = new RegExp(unknown, 'gu');
 export const c3 = /valid/u;
 export const c4 = new RegExp(unknown);
+// Half of a surrogate pair is one character.
+export const d1 = new RegExp(unknown, '\ud83d');
+export const d2 = new RegExp(unknown, '\ud83d\ud83e');
+export const d3 = new RegExp(unknown, '\ud83dg\ud83d');

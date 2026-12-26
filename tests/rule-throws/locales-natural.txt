@@ -1,0 +1,3 @@
+Invalid language tag: de-
+Occurred while linting <root>/accents.ts:3
+Rule: "perfectionist/sort-objects"

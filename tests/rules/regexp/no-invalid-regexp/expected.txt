@@ -10,3 +10,4 @@ tests/rules/regexp/no-invalid-regexp/cases.ts:13:40	regexp/no-invalid-regexp	dup
 tests/rules/regexp/no-invalid-regexp/cases.ts:14:40	regexp/no-invalid-regexp	uvFlag	Regex 'u' and 'v' flags cannot be used together.
 tests/rules/regexp/no-invalid-regexp/cases.ts:15:40	regexp/no-invalid-regexp	duplicateFlag	Duplicate g flag.
 tests/rules/regexp/no-invalid-regexp/cases.ts:16:16	regexp/no-invalid-regexp	uvFlag	Regex 'u' and 'v' flags cannot be used together.
+tests/rules/regexp/no-invalid-regexp/cases.ts:26:40	regexp/no-invalid-regexp	duplicateFlag	Duplicate � flag.

@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import acorn { Key }
+
 // zimmerframe's walk visits every property of a node whose value is a node or an array of nodes,
 // in the order of the object's keys (the order acorn and the Svelte parser create them in).
 // child_keys gives that order per node type; children the child nodes in it.
@@ -100,117 +102,4 @@ pub fn (t &Tree) children(i int) []int {
 		}
 	}
 	return out
-}
-
-// ---------------------------------------------------------------------------------------------
-// Comments (acorn.js get_comment_handlers' add_comments): a comment before a node becomes one of
-// its leadingComments; one after it, on its line up to `,` or `)`, its trailingComments.
-
-fn (mut b Builder) attach_comments(root int, start int, end int, is_program bool) {
-	// The comments acorn has collected when the code is parsed: for a <script>, its own; for a
-	// template expression, also those up to the next token.
-	src := b.c.src
-	mut comments := []int{}
-	if is_program {
-		for k, cm in b.c.t.comments {
-			if cm.start >= start && cm.start < end {
-				comments << k
-			}
-		}
-	} else {
-		mut stop := end
-		for k, cm in b.c.t.comments {
-			if cm.start >= start && cm.start < stop {
-				comments << k
-				continue
-			}
-			if cm.start >= stop {
-				// Only white space between: acorn's lookahead reads it.
-				mut ws := true
-				for j in stop .. cm.start {
-					if src[j] !in [` `, `\t`, `\n`, `\r`] {
-						ws = false
-						break
-					}
-				}
-				if !ws {
-					break
-				}
-				comments << k
-				stop = cm.end
-			}
-		}
-	}
-	if comments.len == 0 {
-		return
-	}
-	mut path := []int{}
-	b.comment_walk(root, mut path, mut comments)
-	if comments.len > 0 && (b.c.t.comments[comments[0]].start >= b.c.t.nodes[root].end
-		|| is_program) {
-		b.c.t.nodes[root].trailing << comments
-		comments.clear()
-	}
-}
-
-fn (mut b Builder) comment_walk(n int, mut path []int, mut comments []int) {
-	if b.c.t.nodes[n].start == no_pos {
-		// b.empty and other made-up nodes: acorn never saw them.
-		return
-	}
-	// acorn's Program starts at 0: comments before the script go to its first statement.
-	for b.c.t.nodes[n].typ != 'Program' && comments.len > 0
-		&& b.c.t.comments[comments[0]].start < b.c.t.nodes[n].start {
-		b.c.t.nodes[n].leading << comments[0]
-		comments.delete(0)
-	}
-	path << n
-	for ch in b.c.t.children(n) {
-		b.comment_walk(ch, mut path, mut comments)
-	}
-	path.pop()
-	if comments.len == 0 {
-		return
-	}
-	parent := if path.len > 0 { path.last() } else { -1 }
-	node_end := b.c.t.nodes[n].end
-	if parent >= 0 && node_end == b.c.t.nodes[parent].end {
-		return
-	}
-	first := b.c.t.comments[comments[0]]
-	ptyp := b.c.t.typ(parent)
-	mut is_last := false
-	if ptyp in ['BlockStatement', 'Program'] {
-		body := b.c.t.list(parent, .body)
-		is_last = body.len > 0 && body.last() == n
-	} else if ptyp == 'ArrayExpression' {
-		els := b.c.t.list(parent, .elements)
-		is_last = els.len > 0 && els.last() == n
-	} else if ptyp == 'ObjectExpression' {
-		props := b.c.t.list(parent, .properties)
-		is_last = props.len > 0 && props.last() == n
-	}
-	if is_last {
-		for comments.len > 0 {
-			cm := b.c.t.comments[comments[0]]
-			if parent >= 0 && cm.start >= b.c.t.nodes[parent].end {
-				break
-			}
-			b.c.t.nodes[n].trailing << comments[0]
-			comments.delete(0)
-		}
-	} else if node_end <= first.start {
-		src := b.c.src
-		mut ok := true
-		for j in node_end .. first.start {
-			if src[j] !in [`,`, `)`, ` `, `\t`] {
-				ok = false
-				break
-			}
-		}
-		if ok {
-			b.c.t.nodes[n].trailing = [comments[0]]
-			comments.delete(0)
-		}
-	}
 }

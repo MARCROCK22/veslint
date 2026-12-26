@@ -36,6 +36,9 @@ pub struct Resolved {
 pub:
 	found bool
 	path  string
+	// undefined: it found the module and does not say where. The plugin asks no other resolver, and takes
+	// the module as one that was not found.
+	undefined bool
 }
 
 // TypeScriptResolver is the resolver of some options.

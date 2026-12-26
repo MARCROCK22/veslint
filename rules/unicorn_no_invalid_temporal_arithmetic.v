@@ -480,7 +480,7 @@ fn (mut c Checker) unitar_duration(file &UnitarFile, from int, mut visited map[i
 	}
 	value := c.unintl_primitive(file.root, t, node)
 	return if !value.unknown && value.value.kind == .string_ {
-		unitar_string_duration(stv_units_string(value.value.units))
+		unitar_string_duration(js_string_text(value.value))
 	} else {
 		[]UnitarInteger{}
 	}

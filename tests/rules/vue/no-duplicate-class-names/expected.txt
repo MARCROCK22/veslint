@@ -57,6 +57,7 @@ tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:5	vue/no-duplicate-c
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:5	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:31	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:36	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'b'.
+tests/rules/vue/no-duplicate-class-names/extra/cases.vue:18:18	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name '�'.
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:3:19	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:4:19	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:6:16	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'd'.

@@ -1,6 +1,223 @@
 --- a/parser.go
 +++ b/parser.go
-@@ -2187,11 +2187,13 @@
+@@ -109,7 +109,18 @@
+ 	return res
+ }
+ 
+-var viableKeywordSuggestions = scanner.GetViableKeywordSuggestions()
++// veslint: in the order of TypeScript 6's textToKeywordObj, where the first of the equally good
++// suggestions wins; 7.1.2 takes them from a map, in no order.
++var viableKeywordSuggestions = []string{
++	"abstract", "accessor", "any", "asserts", "assert", "bigint", "boolean", "break", "case", "catch", "class",
++	"continue", "const", "constructor", "debugger", "declare", "default", "defer", "delete", "else", "enum",
++	"export", "extends", "false", "finally", "for", "from", "function", "get", "implements", "import", "infer",
++	"instanceof", "interface", "intrinsic", "keyof", "let", "module", "namespace", "never", "new", "null",
++	"number", "object", "package", "private", "protected", "public", "override", "out", "readonly", "require",
++	"global", "return", "satisfies", "set", "static", "string", "super", "switch", "symbol", "this", "throw",
++	"true", "try", "type", "typeof", "undefined", "unique", "unknown", "using", "var", "void", "while", "with",
++	"yield", "async", "await",
++}
+ 
+ // missingListNodes is a sentinel backing array used to distinguish "missing" node lists
+ // (where the expected opening token was not found) from ordinary empty node lists.
+@@ -312,6 +323,10 @@
+ 	default:
+ 		p.contextFlags = ast.NodeFlagsNone
+ 	}
++	// veslint: a Svelte component without `lang` is JavaScript for svelte-eslint-parser (Document.program_code).
++	if strings.HasSuffix(sourceText, "\n//# veslint: javascript") {
++		p.contextFlags |= ast.NodeFlagsJavaScriptFile
++	}
+ 	p.scanner.SetText(p.sourceText)
+ 	p.scanner.SetOnError(p.scanError)
+ 	p.scanner.SetLanguageVariant(p.languageVariant)
+@@ -581,43 +596,61 @@
+ 	savedParseDiagnostics := p.diagnostics
+ 	p.diagnostics = []*ast.Diagnostic{}
+ 
+-	afterAwaitStatement := 0
+-	for i := 0; i < len(p.possibleAwaitSpans); i += 2 {
+-		nextAwaitStatement := p.possibleAwaitSpans[i]
+-		// append all non-await statements between afterAwaitStatement and nextAwaitStatement
+-		prevStatement := sourceFile.Statements.Nodes[afterAwaitStatement]
+-		nextStatement := sourceFile.Statements.Nodes[nextAwaitStatement]
+-		statements = append(statements, sourceFile.Statements.Nodes[afterAwaitStatement:nextAwaitStatement]...)
+-
+-		// append all diagnostics associated with the copied range
+-		diagnosticStart := core.FindIndex(savedParseDiagnostics, func(diagnostic *ast.Diagnostic) bool {
+-			return diagnostic.Pos() >= prevStatement.Pos()
+-		})
+-		var diagnosticEnd int
+-		if diagnosticStart >= 0 {
+-			diagnosticEnd = core.FindIndex(savedParseDiagnostics[diagnosticStart:], func(diagnostic *ast.Diagnostic) bool {
+-				return diagnostic.Pos() >= nextStatement.Pos()
+-			})
+-		} else {
+-			diagnosticEnd = -1
++	// veslint: from here to the new source file, TypeScript 6's reparseTopLevelAwait line by line. When
++	// a statement parsed again reaches into the ones after it, 7.1.2 leaves out those it covers; 6 looks
++	// for the next one without an `await` after the first of them, which may be in the text of the
++	// statement, and leaves it: `(await {a: 1})[0];` is that statement and `[0];`.
++	source := sourceFile.Statements.Nodes
++	containsAwait := func(i int) bool {
++		for k := 0; k < len(p.possibleAwaitSpans); k += 2 {
++			if i >= p.possibleAwaitSpans[k] && i < p.possibleAwaitSpans[k+1] {
++				return true
++			}
+ 		}
+-		if diagnosticStart >= 0 {
+-			var slice []*ast.Diagnostic
+-			if diagnosticEnd >= 0 {
+-				slice = savedParseDiagnostics[diagnosticStart : diagnosticStart+diagnosticEnd]
+-			} else {
+-				slice = savedParseDiagnostics[diagnosticStart:]
++		return false
++	}
++	findNext := func(start int, await bool) int {
++		for i := start; i < len(source); i++ {
++			if containsAwait(i) == await {
++				return i
+ 			}
+-			p.diagnostics = append(p.diagnostics, slice...)
+ 		}
++		return -1
++	}
++	// copyDiagnostics appends all diagnostics associated with the range from `from` to `to`, -1 for the end.
++	copyDiagnostics := func(from int, to int) {
++		diagnosticStart := core.FindIndex(savedParseDiagnostics, func(diagnostic *ast.Diagnostic) bool {
++			return diagnostic.Pos() >= source[from].Pos()
++		})
++		if diagnosticStart < 0 {
++			return
++		}
++		slice := savedParseDiagnostics[diagnosticStart:]
++		if to >= 0 {
++			if diagnosticEnd := core.FindIndex(slice, func(diagnostic *ast.Diagnostic) bool {
++				return diagnostic.Pos() >= source[to].Pos()
++			}); diagnosticEnd >= 0 {
++				slice = slice[:diagnosticEnd]
++			}
++		}
++		p.diagnostics = append(p.diagnostics, slice...)
++	}
++
++	pos := 0
++	start := findNext(0, true)
++	for start != -1 {
++		// append all statements between pos and start
++		prevStatement := pos
++		statements = append(statements, source[pos:start]...)
++		pos = findNext(start, false)
++		copyDiagnostics(prevStatement, start)
+ 
+ 		state := p.mark()
+ 		// reparse all statements between start and pos. We skip existing diagnostics for the same range and allow the parser to generate new ones.
+ 		p.contextFlags |= ast.NodeFlagsAwaitContext
+-		p.scanner.ResetPos(nextStatement.Pos())
++		p.scanner.ResetPos(source[start].Pos())
+ 		p.nextToken()
+ 
+-		afterAwaitStatement = p.possibleAwaitSpans[i+1]
+ 		for p.token != ast.KindEndOfFile {
+ 			startPos := p.scanner.TokenFullStart()
+ 			statement := p.parseStatement()
+@@ -625,20 +658,15 @@
+ 			if startPos == p.scanner.TokenFullStart() {
+ 				p.nextToken()
+ 			}
+-			if afterAwaitStatement < len(sourceFile.Statements.Nodes) {
+-				lastAwaitStatement := sourceFile.Statements.Nodes[afterAwaitStatement-1]
+-				if statement.End() == lastAwaitStatement.End() {
++			if pos >= 0 {
++				nonAwaitStatement := source[pos]
++				if statement.End() == nonAwaitStatement.Pos() {
+ 					// done reparsing this section
+ 					break
+ 				}
+-				if statement.End() > lastAwaitStatement.End() {
+-					// we ate into the next statement, so we must continue reparsing the next span
+-					i += 2
+-					if i < len(p.possibleAwaitSpans) {
+-						afterAwaitStatement = p.possibleAwaitSpans[i+1]
+-					} else {
+-						afterAwaitStatement = len(sourceFile.Statements.Nodes)
+-					}
++				if statement.End() > nonAwaitStatement.Pos() {
++					// we ate into the next statement, so we must reparse it.
++					pos = findNext(pos+1, false)
+ 				}
+ 			}
+ 		}
+@@ -646,20 +674,18 @@
+ 		// Keep diagnostics from the reparse
+ 		state.diagnosticsLen = len(p.diagnostics)
+ 		p.rewind(state)
++
++		// find the next statement containing an `await`
++		if pos < 0 {
++			break
++		}
++		start = findNext(pos, true)
+ 	}
+ 
+ 	// append all statements between pos and the end of the list
+-	if afterAwaitStatement < len(sourceFile.Statements.Nodes) {
+-		prevStatement := sourceFile.Statements.Nodes[afterAwaitStatement]
+-		statements = append(statements, sourceFile.Statements.Nodes[afterAwaitStatement:]...)
+-
+-		// append all diagnostics associated with the copied range
+-		diagnosticStart := core.FindIndex(savedParseDiagnostics, func(diagnostic *ast.Diagnostic) bool {
+-			return diagnostic.Pos() >= prevStatement.Pos()
+-		})
+-		if diagnosticStart >= 0 {
+-			p.diagnostics = append(p.diagnostics, savedParseDiagnostics[diagnosticStart:]...)
+-		}
++	if pos >= 0 {
++		statements = append(statements, source[pos:]...)
++		copyDiagnostics(pos, -1)
+ 	}
+ 
+ 	result := p.factory.NewSourceFile(sourceFile.ParseOptions(), p.sourceText, p.newNodeList(sourceFile.Statements.Loc, statements), sourceFile.EndOfFileToken)
+@@ -1186,6 +1212,7 @@
+ 	// not reusable in that context.
+ 	pos := p.nodePos()
+ 	jsdoc := p.jsdocScannerInfo()
++	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier
+ 	modifiers := p.parseModifiersEx( /*allowDecorators*/ true, false /*permitConstAsModifier*/, false /*stopOnStartOfClassStaticBlock*/)
+ 	isAmbient := modifiers != nil && core.Some(modifiers.Nodes, isDeclareModifier)
+ 	if isAmbient {
+@@ -1203,7 +1230,11 @@
+ 		p.contextFlags = saveContextFlags
+ 		return result
+ 	} else {
+-		return p.parseDeclarationWorker(pos, jsdoc, modifiers)
++		result := p.parseDeclarationWorker(pos, jsdoc, modifiers)
++		if result.Kind == ast.KindMissingDeclaration {
++			p.statementHasAwaitIdentifier = saveHasAwaitIdentifier // veslint: nor its decorators, for TypeScript 6
++		}
++		return result
+ 	}
+ }
+ 
+@@ -2153,7 +2184,7 @@
+ 		return
+ 	}
+ 	// The user alternatively might have misspelled or forgotten to add a space after a common keyword.
+-	suggestion := core.GetSpellingSuggestionForStrings(expressionText, slices.Values(viableKeywordSuggestions))
++	suggestion := core.GetSpellingSuggestion(expressionText, slices.Values(viableKeywordSuggestions), core.Identity, func(string, string) int { return 1 }) // veslint: the first
+ 	if suggestion == "" {
+ 		suggestion = getSpaceSuggestion(expressionText)
+ 	}
+@@ -2171,7 +2202,7 @@
+ 
+ func getSpaceSuggestion(expressionText string) string {
+ 	for _, keyword := range viableKeywordSuggestions {
+-		if len(expressionText) > len(keyword)+2 && strings.HasPrefix(expressionText, keyword) {
++		if strings.HasPrefix(expressionText, keyword) && int(core.UTF16Len(expressionText)) > len(keyword)+2 { // veslint: as JavaScript counts
+ 			return keyword + " " + expressionText[len(keyword):]
+ 		}
+ 	}
+@@ -2187,11 +2218,13 @@
  }
  
  func (p *Parser) parseInterfaceDeclaration(pos int, jsdoc jsdocScannerInfo, modifiers *ast.ModifierList) *ast.Node {
@@ -14,7 +231,7 @@
  	result := p.finishNode(p.factory.NewInterfaceDeclaration(modifiers, name, typeParameters, heritageClauses, members), pos)
  	p.withJSDoc(result, jsdoc)
  	p.checkJSSyntax(result)
-@@ -2199,6 +2201,7 @@
+@@ -2199,6 +2232,7 @@
  }
  
  func (p *Parser) parseTypeAliasDeclaration(pos int, jsdoc jsdocScannerInfo, modifiers *ast.ModifierList) *ast.Node {
@@ -22,7 +239,7 @@
  	p.parseExpected(ast.KindTypeKeyword)
  	if p.hasPrecedingLineBreak() {
  		p.parseErrorAtCurrentToken(diagnostics.Line_break_not_permitted_here)
-@@ -2213,6 +2216,7 @@
+@@ -2213,6 +2247,7 @@
  		typeNode = p.parseType()
  	}
  	p.parseSemicolon()
@@ -30,7 +247,48 @@
  	result := p.finishNode(p.factory.NewTypeAliasDeclaration(modifiers, name, typeParameters, typeNode), pos)
  	p.withJSDoc(result, jsdoc)
  	p.checkJSSyntax(result)
-@@ -2738,6 +2742,10 @@
+@@ -2358,7 +2393,7 @@
+ 		if p.isIdentifier() {
+ 			identifier = p.parseIdentifier()
+ 		}
+-	} else if identifier != nil && phaseModifierCandidate != ast.KindUnknown && p.shouldParseImportPhaseModifier() {
++	} else if identifier != nil && phaseModifierCandidate != ast.KindUnknown && p.shouldParseImportPhaseModifier(phaseModifierCandidate) {
+ 		phaseModifier = phaseModifierCandidate
+ 		identifier = nil
+ 		if p.isIdentifier() {
+@@ -2374,6 +2409,7 @@
+ 	p.statementHasAwaitIdentifier = saveHasAwaitIdentifier // import clause is always parsed in an Await context
+ 	moduleSpecifier := p.parseModuleSpecifier()
+ 	attributes := p.tryParseImportAttributes()
++	p.statementHasAwaitIdentifier = saveHasAwaitIdentifier // veslint: for TypeScript 6 the whole declaration is
+ 	p.parseSemicolon()
+ 	result := p.finishNode(p.factory.NewImportDeclaration(modifiers, importClause, moduleSpecifier, attributes), pos)
+ 	p.withJSDoc(result, jsdoc)
+@@ -2386,7 +2422,7 @@
+ 	return p.token == ast.KindFromKeyword || p.token == ast.KindEqualsToken
+ }
+ 
+-func (p *Parser) shouldParseImportPhaseModifier() bool {
++func (p *Parser) shouldParseImportPhaseModifier(candidate ast.Kind) bool {
+ 	switch p.token {
+ 	case ast.KindCommaToken, ast.KindEqualsToken:
+ 		return false
+@@ -2395,7 +2431,13 @@
+ 			return false
+ 		}
+ 	}
+-	return true
++	// veslint: only `import source name from …` is the import of 7.1: TypeScript 6 rejects any other text
++	// with `source` there as an `import source = …` without its `=`.
++	return candidate != ast.KindSourceKeyword || p.isIdentifier() && p.lookAhead((*Parser).nextTokenIsFromKeyword)
++}
++
++func (p *Parser) nextTokenIsFromKeyword() bool {
++	return p.nextToken() == ast.KindFromKeyword
+ }
+ 
+ func (p *Parser) currentImportPhaseModifier() ast.Kind {
+@@ -2738,6 +2780,10 @@
  // TYPES
  
  func (p *Parser) parseType() *ast.TypeNode {
@@ -41,7 +299,7 @@
  	saveContextFlags := p.contextFlags
  	p.setContextFlags(ast.NodeFlagsTypeExcludesFlags, false)
  	var typeNode *ast.TypeNode
-@@ -2759,6 +2767,7 @@
+@@ -2759,6 +2805,7 @@
  		}
  	}
  	p.contextFlags = saveContextFlags
@@ -49,7 +307,7 @@
  	return typeNode
  }
  
-@@ -2812,11 +2821,8 @@
+@@ -2812,11 +2859,8 @@
  }
  
  func (p *Parser) parseTypeOperatorOrHigher() *ast.TypeNode {
@@ -63,7 +321,110 @@
  	operator := p.token
  	switch operator {
  	case ast.KindKeyOfKeyword, ast.KindUniqueKeyword, ast.KindReadonlyKeyword:
-@@ -3371,7 +3377,10 @@
+@@ -2919,6 +2963,8 @@
+ 		fallthrough
+ 	case ast.KindQuestionToken:
+ 		return p.parseJSDocNullableType()
++	case ast.KindFunctionKeyword: // veslint
++		return p.parseJSDocFunctionType()
+ 	case ast.KindExclamationToken:
+ 		return p.parseJSDocNonNullableType()
+ 	case ast.KindNoSubstitutionTemplateLiteral, ast.KindStringLiteral, ast.KindNumericLiteral, ast.KindBigIntLiteral, ast.KindTrueKeyword,
+@@ -2992,14 +3038,61 @@
+ func (p *Parser) parseJSDocNonNullableType() *ast.TypeNode {
+ 	pos := p.nodePos()
+ 	p.nextToken()
+-	return p.finishNode(p.factory.NewJSDocNonNullableType(p.parseTypeOperatorOrHigher()), pos)
++	return p.finishNode(p.factory.NewJSDocNonNullableType(p.parseNonArrayType()), pos) // veslint: as TypeScript 6
+ }
+ 
+ func (p *Parser) parseJSDocNullableType() *ast.Node {
+ 	pos := p.nodePos()
+ 	// skip the ?
+ 	p.nextToken()
+-	return p.finishNode(p.factory.NewJSDocNullableType(p.parseTypeOperatorOrHigher()), pos)
++	// veslint: TypeScript 6's parser reads a whole type after the `?`, and a `?` alone is its unknown
++	// type, `any` as `*` is (parseJSDocUnknownOrNullableType): a JSDocAllType the converter tells by its text.
++	switch p.token {
++	case ast.KindCommaToken, ast.KindCloseBraceToken, ast.KindCloseParenToken, ast.KindGreaterThanToken, ast.KindEqualsToken, ast.KindBarToken:
++		return p.finishNode(p.factory.NewJSDocAllType(), pos)
++	}
++	return p.finishNode(p.factory.NewJSDocNullableType(p.parseType()), pos)
++}
++
++// veslint: TypeScript 6's parseJSDocFunctionType, `function(string): number` in a type, which 7 does
++// not have. It is a function type the converter tells by its text; a parameter has no name, or
++// `this` or `new`.
++func (p *Parser) parseJSDocFunctionType() *ast.Node {
++	pos := p.nodePos()
++	if !p.lookAhead((*Parser).nextTokenIsOpenParen) {
++		return p.finishNode(p.factory.NewTypeReferenceNode(p.parseIdentifierName(), nil /*typeArguments*/), pos)
++	}
++	p.nextToken()
++	var parameters *ast.NodeList
++	if p.parseExpected(ast.KindOpenParenToken) {
++		saveContextFlags := p.contextFlags
++		p.setContextFlags(ast.NodeFlagsYieldContext, false)
++		p.setContextFlags(ast.NodeFlagsAwaitContext, false)
++		parameters = p.parseDelimitedList(PCJSDocParameters, (*Parser).parseJSDocParameter)
++		p.contextFlags = saveContextFlags
++		p.parseExpected(ast.KindCloseParenToken)
++	} else {
++		parameters = p.createMissingList()
++	}
++	returnType := p.parseReturnType(ast.KindColonToken, false /*isType*/)
++	return p.finishNode(p.factory.NewFunctionTypeNode(nil /*typeParameters*/, parameters, returnType), pos)
++}
++
++// isJSDocFunctionType: a function type of parseJSDocFunctionType, which starts with `function`.
++func (p *Parser) isJSDocFunctionType(node *ast.Node) bool {
++	return strings.HasPrefix(p.sourceText[scanner.SkipTrivia(p.sourceText, node.Pos()):], "function")
++}
++
++func (p *Parser) parseJSDocParameter() *ast.Node {
++	pos := p.nodePos()
++	var name *ast.Node
++	if p.token == ast.KindThisKeyword || p.token == ast.KindNewKeyword {
++		name = p.parseIdentifierName()
++		p.parseExpected(ast.KindColonToken)
++	} else {
++		name = p.createMissingIdentifier()
++	}
++	return p.finishNode(p.factory.NewParameterDeclaration(nil /*modifiers*/, nil /*dotDotDotToken*/, name, nil /*questionToken*/, p.parseJSDocType(), nil /*initializer*/), pos)
+ }
+ 
+ func (p *Parser) parseJSDocType() *ast.TypeNode {
+@@ -3099,13 +3192,17 @@
+ 		p.parseErrorAt(p.nodePos(), p.nodePos(), diagnostics.Identifier_expected)
+ 		return p.createMissingIdentifier()
+ 	}
++	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier // veslint: before these too, see parseType
+ 	if allowIdentifierNames {
++		var name *ast.Node
+ 		if allowUnicodeEscapeSequenceInIdentifierName {
+-			return p.parseIdentifierName()
++			name = p.parseIdentifierName()
++		} else {
++			name = p.parseIdentifierNameErrorOnUnicodeEscapeSequence()
+ 		}
+-		return p.parseIdentifierNameErrorOnUnicodeEscapeSequence()
++		p.statementHasAwaitIdentifier = saveHasAwaitIdentifier
++		return name
+ 	}
+-	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier
+ 	id := p.parseIdentifier()
+ 	p.statementHasAwaitIdentifier = saveHasAwaitIdentifier
+ 	return id
+@@ -3262,7 +3359,7 @@
+ func (p *Parser) parseTypeQuery() *ast.Node {
+ 	pos := p.nodePos()
+ 	p.parseExpected(ast.KindTypeOfKeyword)
+-	entityName := p.parseEntityName(true /*allowReservedWords*/, true /*allowPrivateName*/, nil)
++	entityName := p.parseEntityName(true /*allowReservedWords*/, false /*allowPrivateName*/, nil) // veslint: `typeof this.#a` is of TypeScript 7
+ 	// Make sure we perform ASI to prevent parsing the next line's type arguments as part of an instantiation expression
+ 	var typeArguments *ast.NodeList
+ 	if !p.hasPrecedingLineBreak() {
+@@ -3371,7 +3468,10 @@
  
  func (p *Parser) parseTypeParameters() *ast.NodeList {
  	if p.token == ast.KindLessThanToken {
@@ -75,7 +436,7 @@
  	}
  	return nil
  }
-@@ -3598,7 +3607,9 @@
+@@ -3598,7 +3698,9 @@
  func (p *Parser) parsePropertyName() *ast.Node {
  	saveHasAwaitIdentifier := p.statementHasAwaitIdentifier
  	prop := p.parsePropertyNameWorker(true /*allowComputedPropertyNames*/)
@@ -86,7 +447,7 @@
  	return prop
  }
  
-@@ -4278,11 +4289,13 @@
+@@ -4278,11 +4380,13 @@
  	// and consumes anything.
  	pos := p.nodePos()
  	jsdoc := p.jsdocScannerInfo()
@@ -100,7 +461,48 @@
  		return p.parseSimpleArrowFunctionExpression(pos, expr, allowReturnTypeInArrowFunction, jsdoc, nil /*asyncModifier*/)
  	}
  	// Now see if we might be in cases '2' or '3'.
-@@ -4634,8 +4647,10 @@
+@@ -4525,7 +4629,7 @@
+ 	}
+ 	hasReturnColon := p.token == ast.KindColonToken
+ 	returnType := p.parseReturnType(ast.KindColonToken /*isType*/, false)
+-	if returnType != nil && !allowAmbiguity && typeHasArrowFunctionBlockingParseError(returnType) {
++	if returnType != nil && !allowAmbiguity && p.typeHasArrowFunctionBlockingParseError(returnType) {
+ 		return nil
+ 	}
+ 	// Parsing a signature isn't enough.
+@@ -4542,7 +4646,9 @@
+ 	for unwrappedType != nil && unwrappedType.Kind == ast.KindParenthesizedType {
+ 		unwrappedType = unwrappedType.Type() // Skip parens if need be
+ 	}
+-	if !allowAmbiguity && p.token != ast.KindEqualsGreaterThanToken && p.token != ast.KindOpenBraceToken {
++	// veslint: with the function type of JSDoc, as TypeScript 6 (parseJSDocFunctionType).
++	hasJSDocFunctionType := unwrappedType != nil && unwrappedType.Kind == ast.KindFunctionType && p.isJSDocFunctionType(unwrappedType)
++	if !allowAmbiguity && p.token != ast.KindEqualsGreaterThanToken && (hasJSDocFunctionType || p.token != ast.KindOpenBraceToken) {
+ 		// Returning undefined here will cause our caller to rewind to where we started from.
+ 		return nil
+ 	}
+@@ -4598,14 +4704,17 @@
+ }
+ 
+ // If true, we should abort parsing an error function.
+-func typeHasArrowFunctionBlockingParseError(node *ast.TypeNode) bool {
++func (p *Parser) typeHasArrowFunctionBlockingParseError(node *ast.TypeNode) bool {
+ 	switch node.Kind {
+ 	case ast.KindTypeReference:
+ 		return ast.NodeIsMissing(node.AsTypeReferenceNode().TypeName)
+ 	case ast.KindFunctionType, ast.KindConstructorType:
+-		return isMissingNodeList(node.FunctionLikeData().Parameters) || typeHasArrowFunctionBlockingParseError(node.Type())
++		if node.Kind == ast.KindFunctionType && p.isJSDocFunctionType(node) { // veslint
++			return false
++		}
++		return isMissingNodeList(node.FunctionLikeData().Parameters) || p.typeHasArrowFunctionBlockingParseError(node.Type())
+ 	case ast.KindParenthesizedType:
+-		return typeHasArrowFunctionBlockingParseError(node.Type())
++		return p.typeHasArrowFunctionBlockingParseError(node.Type())
+ 	}
+ 	return false
+ }
+@@ -4634,8 +4743,10 @@
  	saveContextFlags := p.contextFlags
  	p.setContextFlags(ast.NodeFlagsAwaitContext, isAsync)
  	p.setContextFlags(ast.NodeFlagsYieldContext, false)
@@ -111,7 +513,7 @@
  	return node
  }
  
-@@ -4738,7 +4753,6 @@
+@@ -4738,7 +4849,6 @@
  }
  
  func (p *Parser) parseBinaryExpressionRest(precedence ast.OperatorPrecedence, leftOperand *ast.Expression, pos int) *ast.Expression {
@@ -119,7 +521,7 @@
  	for {
  		// We either have a binary operator here, or we're finished.  We call
  		// reScanGreaterToken so that we merge token sequences like > and = into >=
-@@ -4768,9 +4782,8 @@
+@@ -4768,9 +4878,8 @@
  		if !shouldConsumeBinaryOperator(operator, newPrecedence, precedence) {
  			break
  		}
@@ -131,7 +533,7 @@
  		if operator == ast.KindInKeyword && p.inDisallowInContext() {
  			break
  		}
-@@ -4784,48 +4797,20 @@
+@@ -4784,48 +4893,20 @@
  				break
  			} else {
  				p.nextToken()
@@ -186,7 +588,16 @@
  		}
  	}
  	return leftOperand
-@@ -5177,13 +5162,7 @@
+@@ -5083,7 +5164,7 @@
+ }
+ 
+ func (p *Parser) scanJsxIdentifier() ast.Kind {
+-	p.token = p.scanner.ScanJsxIdentifier()
++	p.token = p.scanner.VeslintScanJsxIdentifier()
+ 	return p.token
+ }
+ 
+@@ -5177,13 +5258,8 @@
  }
  
  func (p *Parser) parseJsxIdentifierName() *ast.Node {
@@ -197,11 +608,12 @@
 -		p.nextToken()
 -		return p.createMissingIdentifier()
 -	}
-+	// veslint: 7.1.2 reports the private name of `<#a />`; TypeScript 6's parser takes it as an identifier.
++	// veslint: 7.1.2 reports the private name of `<#a />`; for TypeScript 6's scanner it is an identifier
++	// (VeslintScanJsxIdentifier).
  	return p.parseIdentifierNameErrorOnUnicodeEscapeSequence()
  }
  
-@@ -5424,6 +5403,8 @@
+@@ -5424,6 +5500,8 @@
  		startPos := p.nodePos()
  		typeArguments := p.tryParseTypeArgumentsInExpression()
  		if typeArguments != nil {
@@ -210,7 +622,7 @@
  			if p.isTemplateStartOfTaggedTemplate() {
  				// A template following `super<...>` parses as a tagged template whose tag is a recovered
  				// `super.` property access. End the property access at `super` with a missing identifier
-@@ -5435,7 +5416,6 @@
+@@ -5435,7 +5513,6 @@
  				access := p.finishNodeWithEnd(p.factory.NewPropertyAccessExpression(expression, nil /*questionDotToken*/, name, ast.NodeFlagsNone), pos, startPos)
  				return p.parseTaggedTemplateRest(pos, access, nil /*questionDotToken*/, typeArguments)
  			}
@@ -218,3 +630,37 @@
  			expression = p.finishNode(p.factory.NewExpressionWithTypeArguments(expression, typeArguments), pos)
  		}
  	}
+@@ -5860,6 +5937,8 @@
+ 	// Decorators, Modifiers, questionToken, and exclamationToken are not supported by property assignments and are reported in the grammar checker
+ 	if postfixToken == nil {
+ 		postfixToken = p.parseOptionalToken(ast.KindExclamationToken)
++	} else {
++		p.parseOptional(ast.KindExclamationToken) // veslint: `{ a?! }`, both for TypeScript 6
+ 	}
+ 	if asteriskToken != nil || p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken {
+ 		return p.parseMethodDeclaration(pos, jsdoc, modifiers, asteriskToken, name, postfixToken, nil /*diagnosticMessage*/)
+@@ -6337,14 +6416,17 @@
+ 			p.nextToken()
+ 			return p.token == ast.KindDeferKeyword || p.token == ast.KindSourceKeyword || p.token == ast.KindStringLiteral || p.token == ast.KindAsteriskToken || p.token == ast.KindOpenBraceToken || tokenIsIdentifierOrKeyword(p.token)
+ 		case ast.KindExportKeyword:
+-			p.nextToken()
+-			if p.token == ast.KindEqualsToken || p.token == ast.KindAsteriskToken || p.token == ast.KindOpenBraceToken ||
+-				p.token == ast.KindDefaultKeyword || p.token == ast.KindAsKeyword || p.token == ast.KindAtToken {
+-				return true
++			// veslint: what follows `export type` as TypeScript 6 has it, `default`, `=`, `as` and `@` too.
++			currentToken := p.nextToken()
++			if currentToken == ast.KindTypeKeyword {
++				p.lookAhead(func(p *Parser) bool {
++					currentToken = p.nextToken()
++					return false
++				})
+ 			}
+-			if p.token == ast.KindTypeKeyword {
+-				p.nextToken()
+-				return p.token == ast.KindAsteriskToken || p.token == ast.KindOpenBraceToken || p.isIdentifier() && !p.hasPrecedingLineBreak()
++			if currentToken == ast.KindEqualsToken || currentToken == ast.KindAsteriskToken || currentToken == ast.KindOpenBraceToken ||
++				currentToken == ast.KindDefaultKeyword || currentToken == ast.KindAsKeyword || currentToken == ast.KindAtToken {
++				return true
+ 			}
+ 			continue
+ 		case ast.KindStaticKeyword:

@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import time
 
 // Port of the `vue/html-self-closing` rule of eslint-plugin-vue 10.14.0 (options `html.normal`,
@@ -53,7 +54,7 @@ fn vhsc_options(options []json2.Any) !VhscOptions {
 // unknown element).
 fn (c &Checker) vhsc_element_type(element int, opts VhscOptions) (string, string, bool) {
 	el := &c.vue.doc.nodes[element]
-	if c.vue_is_custom_component(element, false) || el.raw_name.to_lower() in [
+	if c.vue_is_custom_component(element, false) || jsregexp.lower_case(el.raw_name) in [
 		'template',
 		'slot',
 		'component',

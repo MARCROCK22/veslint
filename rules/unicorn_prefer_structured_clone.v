@@ -90,7 +90,7 @@ fn (mut c Checker) lint_unicorn_prefer_structured_clone(root C.vt_node, abs_path
 				stmt:        c.es_tree_position(t, callee)
 				message_id:  'prefer-structured-clone/error'
 				data:        {
-					'description': '${function.trim_space()}(…)'
+					'description': '${js_trim(function)}(…)'
 				}
 				suggestions: if commented {
 					[]Suggestion{}

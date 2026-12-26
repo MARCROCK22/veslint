@@ -80,6 +80,10 @@ struct UnccwOptions {
 	discouraged_upper []string
 	// upper_starts are the bytes one of discouraged_upper starts with.
 	upper_starts [256]bool
+	// What the rule asks of the parts of a name of a style sheet: the discouraged names with their
+	// words apart (`call-back`, `call_back`), in order, and their replacements.
+	separated      map[string]string
+	separated_keys []string
 }
 
 fn unccw_options(options []json2.Any) !UnccwOptions {
@@ -109,6 +113,12 @@ fn unccw_options(options []json2.Any) !UnccwOptions {
 	for name in discouraged_upper {
 		upper_starts[name[0]] = true
 	}
+	mut separated := map[string]string{}
+	for separator in [u8(`-`), `_`] {
+		for name in discouraged {
+			separated[uncss_separated(name, separator)] = replacements[name]
+		}
+	}
 	return UnccwOptions{
 		check_properties:           o.bool_value('checkProperties')!
 		check_variables:            unnames_bool(o, 'checkVariables', true)!
@@ -120,7 +130,31 @@ fn unccw_options(options []json2.Any) !UnccwOptions {
 		discouraged:                discouraged
 		discouraged_upper:          discouraged_upper
 		upper_starts:               upper_starts
+		separated:                  separated
+		separated_keys:             separated.keys()
 	}
+}
+
+// UnccwCachedOptions are the options of the rule for the options it was written with.
+struct UnccwCachedOptions {
+	written []json2.Any
+	options &UnccwOptions
+}
+
+// unccw_cached_options is unccw_options, read once for each set of options: the files of a project
+// share them, and the lists take longer to make than most files to lint.
+fn (mut c Checker) unccw_cached_options(options []json2.Any) !&UnccwOptions {
+	for cached in c.unccw_options_cache {
+		if same_options(cached.written, options) {
+			return cached.options
+		}
+	}
+	read := unccw_options(options)!
+	c.unccw_options_cache << UnccwCachedOptions{
+		written: options
+		options: &read
+	}
+	return &read
 }
 
 // unccw_is_boundary ports the lookahead `(?=$|[\d_$]|\p{Uppercase_Letter})` at the offset of a name.
@@ -199,7 +233,7 @@ fn (mut c Checker) unccw_replacement(name string, o &UnccwOptions) ?string {
 fn (mut c Checker) lint_unicorn_consistent_compound_words(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
-	o := unccw_options(c.rule_options(unicorn_consistent_compound_words))!
+	o := c.unccw_cached_options(c.rule_options(unicorn_consistent_compound_words))!
 	t := c.es_tree(root, abs_path) or { return findings }
 	if o.check_properties {
 		for node in 0 .. t.nodes.len {
@@ -319,18 +353,11 @@ fn uncss_separated(name string, separator u8) string {
 // uncss_consistent_compound_words is the rule on a .css file.
 fn (mut f CssFile) uncss_consistent_compound_words() ! {
 	mut c := f.checker
-	o := unccw_options(f.options)!
+	o := c.unccw_cached_options(f.options)!
 	if !o.check_variables || o.discouraged.len == 0 {
 		return
 	}
 	// getNonJavaScriptNameReplacer: the names with their words apart, and then each part of the name.
-	mut separated := map[string]string{}
-	for separator in [u8(`-`), `_`] {
-		for discouraged in o.discouraged {
-			separated[uncss_separated(discouraged, separator)] = o.replacements[discouraged]
-		}
-	}
-	keys := separated.keys()
 	segment_options := UnccwOptions{
 		...o
 		allow_list: map[string]json2.Any{}
@@ -345,7 +372,7 @@ fn (mut f CssFile) uncss_consistent_compound_words() ! {
 			mut found := ''
 			if at == 0 || name.name[at - 1] in [`-`, `_`] {
 				rest := name.name[at..]
-				for key in keys {
+				for key in o.separated_keys {
 					if rest.starts_with(key) && (rest.len == key.len || rest[key.len] in [
 						`-`,
 						`_`,
@@ -356,7 +383,7 @@ fn (mut f CssFile) uncss_consistent_compound_words() ! {
 				}
 			}
 			if found != '' {
-				whole += separated[found]
+				whole += o.separated[found]
 				at += found.len
 			} else {
 				whole += name.name[at..at + 1]

@@ -39,8 +39,8 @@ fn ucedf_class_name(name string) string {
 	if name == '' {
 		return 'Error'
 	}
-	upper := name[..1].to_upper() + name[1..]
-	if upper.to_lower().ends_with('error') {
+	upper := un_upper_first(name)
+	if upper.to_lower_ascii().ends_with('error') {
 		return upper[..upper.len - 5] + 'Error'
 	}
 	return upper + 'Error'

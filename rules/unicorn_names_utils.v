@@ -112,6 +112,12 @@ fn unnames_is_identifier_name(name string) bool {
 
 // ---- options
 
+// same_options tells whether two lists of options are the same: the files with one configuration have
+// the same list, and those of another configuration may have an equal one.
+fn same_options(a []json2.Any, b []json2.Any) bool {
+	return a.len == b.len && (a.data == b.data || a == b)
+}
+
 // unnames_text reads a text option, `missing` without it.
 fn unnames_text(o OptionObject, key string, missing string) !string {
 	value := o.values[key] or { return missing }

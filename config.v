@@ -16,6 +16,9 @@ struct RuleConfig {
 	name    string
 	error   bool
 	options []json2.Any
+	// throws is what ESLint stops the run with at the first file that has the rule on, when the rule
+	// cannot use its options (rules.option_throw).
+	throws string
 }
 
 // RuleSetup holds the rules veslint takes from the configuration, and the active rules it does
@@ -94,7 +97,19 @@ fn rule_setup(section map[string]json2.Any, path string) !RuleSetup {
 			}
 			continue
 		}
-		effective := check_options(name, options[key], path)!
+		effective := rules.effective_options(name, options[key]) or {
+			throws := rules.option_throw(name, err.msg())
+			if throws == '' {
+				return error('${path}: ${err.msg()}')
+			}
+			off_problems[name] = err.msg()
+			active << RuleConfig{
+				name:   name
+				error:  severities[key] == 2
+				throws: throws
+			}
+			continue
+		}
 		base_options[name] = effective
 		active << RuleConfig{
 			name:    name
@@ -137,10 +152,4 @@ fn rule_severity(key string, value json2.Any, path string) !(int, []json2.Any) {
 		return error('${path}: Configuration for rule "${key}" is invalid. Expected severity of "off", 0, "warn", 1, "error", or 2.\n\nYou passed \'${given}\'.\n\nSee https://eslint.org/docs/latest/use/configure/rules#use-configuration-files for configuring rules.\n')
 	}
 	return severity, options
-}
-
-// check_options merges the options of a rule with its defaults and checks them; the error names
-// the configuration file.
-fn check_options(name string, options []json2.Any, path string) ![]json2.Any {
-	return rules.effective_options(name, options) or { return error('${path}: ${err.msg()}') }
 }

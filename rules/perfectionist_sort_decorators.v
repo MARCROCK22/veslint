@@ -64,7 +64,10 @@ fn (mut c Checker) lint_perfectionist_sort_decorators(root C.vt_node, abs_path s
 				if decorators.len == 0 || decorators[0] != node {
 					continue
 				}
-				ctx.pfde_sort(decorators, options, group_matcher)!
+				ctx.pfde_sort(decorators, options, group_matcher) or {
+					c.visiting(t.nodes[node].ts)
+					return err
+				}
 			}
 			.property_definition, .accessor_property, .method_definition, .class_declaration {
 				option := match t.typ(node) {
@@ -74,7 +77,11 @@ fn (mut c Checker) lint_perfectionist_sort_decorators(root C.vt_node, abs_path s
 					else { 'sortOnClasses' }
 				}
 				if pf_opt_truthy(options, option) {
-					ctx.pfde_sort(t.list(node, .decorators) or { continue }, options, group_matcher)!
+					decorators := t.list(node, .decorators) or { continue }
+					ctx.pfde_sort(decorators, options, group_matcher) or {
+						c.visiting(t.nodes[node].ts)
+						return err
+					}
 				}
 			}
 			else {}
@@ -106,9 +113,9 @@ fn (mut ctx PfContext) pfde_sort(decorators []int, options map[string]json2.Any,
 	mut sorted_excluding_disabled := []PfSortingNode{}
 	for partition in partitions {
 		sorted << pf_sort_nodes_by_groups(partition, pf_default_comparator_computer, options,
-			false)
+			false)!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups(partition, pf_default_comparator_computer,
-			options, true)
+			options, true)!
 	}
 	ctx.pf_report_all_errors_full(pf_flat(partitions), sorted, sorted_excluding_disabled,
 		options, pfde_message_ids, PfReportExtras{

@@ -1,7 +1,7 @@
-// languageOptions.customSyntax: data, a function that gives it, and what veslint does not take, the
-// parsers of tailwind-csstree, which are functions.
+// languageOptions.customSyntax: data, a function that gives it, the two of tailwind-csstree, with parsers of
+// its own, and what veslint does not take, any other parser.
 import css from '../../../build/upstream/css-deps/node_modules/@eslint/css/dist/index.js';
-import { tailwind4 } from '../../../build/upstream/css-deps/node_modules/tailwind-csstree/dist/index.js';
+import { tailwind3, tailwind4 } from '../../../build/upstream/css-deps/node_modules/tailwind-csstree/dist/index.js';
 
 const rules = { 'css/no-invalid-properties': 'error', 'css/no-invalid-at-rules': 'error', 'css/no-empty-blocks': 'error' };
 
@@ -20,5 +20,9 @@ export default [
     },
   },
   { files: ['function.css'], languageOptions: { customSyntax: defaults => ({ ...defaults, properties: { ...defaults.properties, 'my-size': '<length>' } }) } },
-  { files: ['tailwind.css', 'more/tailwind.css'], languageOptions: { customSyntax: tailwind4 } },
+  { files: ['tailwind.css'], languageOptions: { tolerant: true, customSyntax: tailwind4 } },
+  { files: ['more/strict.css'], languageOptions: { customSyntax: tailwind4 } },
+  { files: ['tailwind3.css'], languageOptions: { tolerant: true, customSyntax: tailwind3 } },
+  { files: ['more/tailwind.css'], languageOptions: { customSyntax: defaults => tailwind4({ ...defaults, properties: { ...defaults.properties, 'my-size': '<length>' } }) } },
+  { files: ['more/parser.css'], languageOptions: { customSyntax: { scope: { Value: { theme() { return this.createSingleNodeList(this.Raw(null, false)); } } } } } },
 ];

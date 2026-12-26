@@ -127,11 +127,7 @@ fn mpa_is_decimal_integer_node(t &estree.EsTree, node int) bool {
 
 // mpa_utf16_length is the `length` of a string value (WTF-8, a lone surrogate is one unit).
 fn mpa_utf16_length(s string) f64 {
-	mut n := 0
-	for r in s.runes() {
-		n += if r > 0xffff { 2 } else { 1 }
-	}
-	return f64(n)
+	return f64(utf16_units(s).len)
 }
 
 // --- utils/is-same-reference.js (the fork's) ----------------------------------------------------
@@ -981,7 +977,7 @@ fn (mut c Checker) mpa_is_first_split_element_present(m &MpaCtx, object int) boo
 	}
 	args := t.list(object, .arguments) or { return false }
 	separator := c.un_static_value(t, args[0])
-	if !separator.found || separator.value.kind != .string_ || separator.value.units.len == 0 {
+	if !separator.found || separator.value.kind != .string_ || js_string_length(separator.value) == 0 {
 		return false
 	}
 	callee := t.node(object, .callee) or { return false }
@@ -1173,7 +1169,7 @@ fn (mut c Checker) mpa_check_get_last(m &MpaCtx, node int) ?Finding {
 	}
 	array := (t.list(node, .arguments) or { return none })[0]
 	data := {
-		'description': matched.trim_space()
+		'description': js_trim(matched)
 	}
 	if t.typ(array) == .identifier && (t.string_of(array, .name) or { '' }) == 'arguments' {
 		return Finding{

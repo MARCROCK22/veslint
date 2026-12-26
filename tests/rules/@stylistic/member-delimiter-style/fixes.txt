@@ -155,3 +155,10 @@ tests/rules/@stylistic/member-delimiter-style/overrides/cases.ts:43:37	@stylisti
 tests/rules/@stylistic/member-delimiter-style/overrides/cases.ts:43:40	@stylistic/member-delimiter-style	expectedComma	Expected a comma.	fix	715	716	,	end	43	40
 tests/rules/@stylistic/member-delimiter-style/overrides/cases.ts:43:50	@stylistic/member-delimiter-style	expectedComma	Expected a comma.	fix	726	726	,	end	43	50
 tests/rules/@stylistic/member-delimiter-style/overrides/cases.ts:46:10	@stylistic/member-delimiter-style	unexpectedComma	Unexpected separator (,).	fix	759	760		end	46	10
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:4:13	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	60	61	;	end	4	13
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:5:12	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	73	73	;	end	5	12
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:5:26	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	86	87	;	end	5	26
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:7:25	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	113	114	;	end	7	25
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:9:16	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	153	153	;	end	9	16
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:10:18	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	170	171	;	end	10	18
+tests/rules/@stylistic/member-delimiter-style/vue-lines/cases.vue:10:27	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	180	180	;	end	10	27

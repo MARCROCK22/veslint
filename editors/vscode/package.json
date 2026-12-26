@@ -2,7 +2,7 @@
   "name": "veslint",
   "displayName": "veslint",
   "description": "ESLint, typescript-eslint and plugin rules from veslint, a TypeScript linter written in V that talks to the TypeScript 7 compiler: problems, fixes and suggestions as you type.",
-  "version": "0.54.0",
+  "version": "0.55.0",
   "publisher": "MARCROCK22",
   "icon": "images/icon.png",
   "galleryBanner": {
@@ -38,7 +38,11 @@
     "onLanguage:typescriptreact",
     "onLanguage:vue",
     "onLanguage:svelte",
-    "onLanguage:css"
+    "onLanguage:css",
+    "onLanguage:postcss",
+    "onLanguage:tailwindcss",
+    "onLanguage:scss",
+    "onLanguage:less"
   ],
   "contributes": {
     "commands": [
@@ -80,7 +84,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Lint TypeScript, Vue, Svelte and CSS files with veslint."
+          "description": "Lint TypeScript, Vue, Svelte and CSS files, and the .pcss, .postcss, .scss and .less files that the configuration lints as CSS, with veslint."
         },
         "veslint.path": {
           "type": "string",

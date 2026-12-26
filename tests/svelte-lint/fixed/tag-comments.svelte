@@ -6,14 +6,14 @@
 
 <button
 	// TODO: a label
-	// tight
+	// Tight
 	/*
-	 * tight
+	 * Tight
 	 */
 	/* global tagged */
 	// @ts-ignore
 	/*
-	 * a  : comment's
+	 * A  : comment's
 	 */
 
 	onclick={() => {
@@ -21,13 +21,13 @@
 	    alert(name);
 
 	}}
-
+	/* eslint-disable no-console */
 	onfocus={() => {
 
 	    console.log("a\u{A0}b");
 
 	}}
-
+	/* eslint-enable no-console */
 	onblur={() => {
 
 	    console.log(tagged);
@@ -42,4 +42,4 @@
 >{isOpen
     ? "shown"
     : "hidden"}</button>
-<p>{/* tight too*/ name}{name /* FIXME */}</p>
+<p>{/* Tight too*/ name}{name /* FIXME */}</p>

@@ -257,3 +257,14 @@ fn test_utf16_offsets_inside_a_surrogate_pair() {
 	// A character of 3 bytes is one unit: inside it, the offset is the one after it.
 	assert utf16_offsets('é€', [2, 3, 4]) == [1, 2, 2]
 }
+
+fn test_ends_lines_otherwise() {
+	for text in ['', 'a', 'a\nb', 'a\r\nb\r\n', '\u2027', '\u00a8\u0080\u00a8', 'é\n\n'] {
+		assert !ends_lines_otherwise(text), text.bytes().hex()
+		assert line_starts(text).all() == line_feed_starts(text).all()
+	}
+	for text in ['\r', 'a\rb', 'a\r\r\n', 'a\n\u2028', '\u2029\n', 'a\r'] {
+		assert ends_lines_otherwise(text), text.bytes().hex()
+		assert line_starts(text).all().len > line_feed_starts(text).all().len
+	}
+}

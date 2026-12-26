@@ -10,7 +10,7 @@
 // kept until a configuration file changes (lib/configCache.js).
 const vscode = require('vscode');
 const path = require('node:path');
-const { runVeslint, findConfig, isTypeScriptPath, isCssPath } = require('./lib/runner');
+const { runVeslint, findConfig, isTypeScriptPath, isCssPath, isOtherStylesheet, isUnreadLanguage } = require('./lib/runner');
 const { ConfigCache } = require('./lib/configCache');
 const { VeslintServer, ServerError } = require('./lib/server');
 const { isFileNote, parseOutput, parseStderr, ruleDocumentation, disableNextLineRules } = require('./lib/parse');
@@ -21,7 +21,8 @@ const selector = [
   { language: 'typescriptreact', scheme: 'file' },
   { language: 'vue', scheme: 'file' },
   { language: 'svelte', scheme: 'file' },
-  { language: 'css', scheme: 'file' },
+  // By their names: the language of a stylesheet depends on the extensions of the editor.
+  { scheme: 'file', pattern: '**/*.{css,pcss,postcss,scss,less}' },
 ];
 const fixAllKind = vscode.CodeActionKind.SourceFixAll.append('veslint');
 // `veslint.severity`: `auto` (null) shows each problem with its level, the others force one.
@@ -192,7 +193,7 @@ function toDiagnostic(document, problem, severity) {
   return diagnostic;
 }
 
-/** Whether a file is one veslint lints here: TypeScript or CSS, on disk, and not turned off. */
+/** Whether a file is one veslint may lint here: TypeScript or a stylesheet, on disk, and not turned off. */
 function lintable(document) {
   const file = document.uri.fsPath;
   return document.uri.scheme === 'file' && (isTypeScriptPath(file) || isCssPath(file)) && settings(document.uri).enable;
@@ -361,12 +362,26 @@ async function lintNow(document, controller) {
       tellOnce('binary', `veslint: cannot run \`${options.binary}\` (${error.code ?? error.message}). Set "veslint.path" to the veslint binary.`, 'Open Settings');
     }
   };
+  // A stylesheet that the configuration does not say is CSS: only the status says it.
+  const unread = errors => isOtherStylesheet(file) && errors.length > 0 && errors.every(isUnreadLanguage);
+  const notCss = () => {
+    cache.refuse(file, config);
+    diagnostics.delete(document.uri);
+    linted.delete(key);
+    setStatus('circle-slash', `${path.basename(file)} is not CSS in ${path.basename(config)}`);
+  };
+  if (cache.refuses(file, config)) {
+    if (running.get(key) === controller) running.delete(key);
+    notCss();
+    return;
+  }
   let resolution;
   try {
     // The open files of this folder that have no resolved configuration yet get it now too:
-    // ESLint starts once for all of them.
-    const others = vscode.workspace.textDocuments
-      .filter(other => other !== document && lintable(other) && folderOf(other.uri) === folder)
+    // ESLint starts once for all of them. A stylesheet that is not .css goes alone: where the
+    // configuration does not say it is CSS, veslint may refuse the files of that call.
+    const others = (isOtherStylesheet(file) ? [] : vscode.workspace.textDocuments)
+      .filter(other => other !== document && lintable(other) && !isOtherStylesheet(other.uri.fsPath) && folderOf(other.uri) === folder)
       .map(other => other.uri.fsPath)
       .filter(other => !cache.has(other, config));
     resolution = await cache.configsFor({ binary, cwd: folder, config, files: [file, ...others], timeout: options.timeout, signal: controller.signal });
@@ -376,6 +391,11 @@ async function lintNow(document, controller) {
   }
   if (resolution.resolved > 0) {
     output.appendLine(`resolved the configuration of ${resolution.resolved} files in ${((Date.now() - started) / 1000).toFixed(2)} s (${path.basename(config)})`);
+  }
+  if (unread(resolution.errors)) {
+    if (running.get(key) === controller) running.delete(key);
+    notCss();
+    return;
   }
   for (const error of resolution.errors) output.appendLine(`  configuration: ${error}`);
   if (controller.signal.aborted) {
@@ -417,6 +437,10 @@ async function lintNow(document, controller) {
     }
     if (running.get(key) === controller) running.delete(key);
     if (result.cancelled) return;
+    if (unread(result.errors)) {
+      notCss();
+      return;
+    }
     const seconds = ((Date.now() - started) / 1000).toFixed(2);
     const problemCount = result.problems.filter(problem => !isFileNote(problem)).length;
     output.appendLine(`${path.relative(folder, file)}: ${problemCount} problems in ${seconds} s (${path.basename(config)})`);

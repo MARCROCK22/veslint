@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import time
 import treesitter { node_field, node_kind, node_parent, position_of }
 
@@ -27,7 +28,7 @@ fn (mut c Checker) lint_no_script_url(root C.vt_node, abs_path string, mut stats
 			}
 		}
 		value := c.es_static_string_value(node) or { continue }
-		if value.to_lower().starts_with('javascript:') {
+		if jsregexp.lower_case(value).starts_with('javascript:') {
 			findings << Finding{
 				stmt:       position_of(node)
 				message_id: 'unexpectedScriptURL'

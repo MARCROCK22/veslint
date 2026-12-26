@@ -27,6 +27,7 @@ tests/rules/unicorn/prefer-scoped-selector/cases.ts:36:9	unicorn/prefer-scoped-s
 tests/rules/unicorn/prefer-scoped-selector/cases.ts:37:9	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
 tests/rules/unicorn/prefer-scoped-selector/cases.ts:38:9	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
 tests/rules/unicorn/prefer-scoped-selector/cases.ts:39:9	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
+tests/rules/unicorn/prefer-scoped-selector/cases.ts:75:9	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
 tests/rules/unicorn/prefer-scoped-selector/svelte/cases.svelte:2:31	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
 tests/rules/unicorn/prefer-scoped-selector/svelte/cases.svelte:7:25	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.
 tests/rules/unicorn/prefer-scoped-selector/svelte/cases.svelte:8:11	unicorn/prefer-scoped-selector	prefer-scoped-selector/error	Use `:scope` in element selector queries.

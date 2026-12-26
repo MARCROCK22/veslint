@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import time
 
 // Port of the `unicorn/prefer-query-selector` rule of eslint-plugin-unicorn 81.0.2, with its option
@@ -118,16 +119,16 @@ fn (c &Checker) updqs_is_non_literal(t &estree.EsTree, node int) bool {
 fn updqs_words(value string) []string {
 	mut out := []string{}
 	mut word := []rune{}
-	for ch in value.runes() {
+	for ch in jsregexp.runes_of_string(value) {
 		if !is_js_space(ch) {
 			word << ch
 		} else if word.len > 0 {
-			out << word.string()
+			out << jsregexp.string_of_runes(word)
 			word = []rune{}
 		}
 	}
 	if word.len > 0 {
-		out << word.string()
+		out << jsregexp.string_of_runes(word)
 	}
 	return out
 }

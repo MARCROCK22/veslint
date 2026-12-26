@@ -107,7 +107,11 @@ struct SnepCtx {
 	tokens  &SourceTokens
 	options SnepOptions
 	regex   ?jsregexp.JsRegex
+	// bad is what allowParensAfterCommentPattern throws, if it is no regular expression, the first time
+	// a parenthesis gets to it.
+	bad string
 mut:
+	threw            bool
 	tokens_to_ignore map[int]bool // by the start of the token
 	buffers          []SnepBuffer // reportsBuffer, the innermost last
 	findings         []Finding
@@ -125,8 +129,13 @@ fn (mut c Checker) lint_stylistic_no_extra_parens(root C.vt_node, abs_path strin
 	options := snep_options(c.rule_options(stylistic_no_extra_parens))!
 	t := c.es_tree(root, abs_path) or { return []Finding{} }
 	mut regex := ?jsregexp.JsRegex(none)
+	mut bad := ''
 	if options.allow_parens_after_comment != '' {
-		regex = jsregexp.js_regex_new(options.allow_parens_after_comment, 'u') or { none }
+		if read := jsregexp.js_regex_new(options.allow_parens_after_comment, 'u') {
+			regex = read
+		} else {
+			bad = err.msg()
+		}
 	}
 	mut x := SnepCtx{
 		c:       c
@@ -134,6 +143,7 @@ fn (mut c Checker) lint_stylistic_no_extra_parens(root C.vt_node, abs_path strin
 		tokens:  c.un_tokens(t)
 		options: options
 		regex:   regex
+		bad:     bad
 	}
 	mut ignored := map[int]bool{}
 	if options.ignored_nodes.len > 0 {
@@ -162,6 +172,21 @@ fn (mut c Checker) lint_stylistic_no_extra_parens(root C.vt_node, abs_path strin
 			x.init_exit(event.node)
 		} else if x.listen(event.node) {
 			stats.checked++
+		}
+		if x.threw {
+			if options.ignored_nodes.len > 0 {
+				// The listeners wait for the end of the Program.
+				c.visiting_program(root)
+			} else {
+				c.visited = Visit{
+					start: t.nodes[event.node].start
+					end:   t.nodes[event.node].end
+					exit:  event.init_exit
+				}
+			}
+			return IError(NodeThrow{
+				message: bad
+			})
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
@@ -636,9 +661,11 @@ fn snep_jsdoc_type(text string) bool {
 }
 
 // is_allowed_by_comment_directive ports isAllowedByCommentDirective.
-fn (x &SnepCtx) is_allowed_by_comment_directive(left SourceToken) bool {
+fn (mut x SnepCtx) is_allowed_by_comment_directive(left SourceToken) bool {
 	comments := x.tokens.comments_before(left.start)
 	if comments.len == 0 {
+		// The rule of ESLint core reads the pattern before it looks for a comment.
+		x.threw = x.threw || (x.bad != '' && x.c.vue_wrap_core)
 		return false
 	}
 	last := comments.last()
@@ -646,6 +673,7 @@ fn (x &SnepCtx) is_allowed_by_comment_directive(left SourceToken) bool {
 	if last.kind == .block_comment && value.starts_with('*') && snep_jsdoc_type(value) {
 		return true
 	}
+	x.threw = x.threw || x.bad != ''
 	if regex := x.regex {
 		if regex.test(utf16_units(value)) or { false } {
 			return true

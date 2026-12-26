@@ -27,7 +27,7 @@ eslint_lines() {
 	fi
 	python3 "$ROOT/tests/eslint_lines.py" fixes < "$TMP/eslint.json" | LC_ALL=C sort -s -t: -k1,1
 }
-for project in issue languages nested directives errors options json shared other; do
+for project in issue languages nested directives errors options json shared other extensions; do
 	(cd "$project" && eslint_lines .) > "$TMP/lines"
 	mv "$TMP/lines" "$project/expected.txt"
 	echo "$project: $(wc -l < "$project/expected.txt") lines"
@@ -40,9 +40,9 @@ done < names.args
 echo "names: $(wc -l < names.txt) lines"
 for project in fix fix-shared; do
 	mkdir -p "$project/fixed" "$TMP/$project"
-	cp "$project"/*.css "$TMP/$project/"
+	cp "$project"/*.*css "$TMP/$project/"
 	(cd "$TMP/$project" && eslint_lines --config "$DIR/$project/eslint.config.mjs" --fix .) > "$project/fixed/expected.txt"
-	cp "$TMP/$project"/*.css "$project/fixed/"
+	cp "$TMP/$project"/*.*css "$project/fixed/"
 	echo "$project: $(wc -l < "$project/fixed/expected.txt") lines"
 done
 exit $failed

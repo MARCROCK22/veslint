@@ -23,8 +23,39 @@ fn vue_lower_bound(tokens []vue.Token, offset int) int {
 	return lo
 }
 
+// pug_query asks the token store of a pug template (VueView.pug_tokens), whose tokens may overlap: what a
+// query gives depends then on the index of the store. `start` and `end` are its limits, -1 for none, and `count`
+// how many tokens it takes, -1 for all.
+fn (c &Checker) pug_query(forward bool, start int, end int, comments bool, filter VindFilter, count int) []vue.Token {
+	store := c.vue.pug_tokens
+	doc := c.vue.doc
+	from := if start < 0 { -1 } else { doc.utf16(start) }
+	to := if end < 0 { -1 } else { doc.utf16(end) }
+	return store.cursor(forward, from, to, comments, filter, 0, count).map(vue_store_token(&store.all[it]))
+}
+
+fn vue_store_token(t &VindTok) vue.Token {
+	return vue.Token{
+		typ:   t.typ
+		start: t.start
+		end:   t.end
+		value: t.value
+	}
+}
+
+fn vue_first_of(tokens []vue.Token) ?vue.Token {
+	return if tokens.len > 0 { tokens[0] } else { none }
+}
+
+fn vue_whitespace_filter(skip_whitespace bool) VindFilter {
+	return if skip_whitespace { VindFilter.not_ws } else { VindFilter.none_ }
+}
+
 // vue_tokens_in is getTokens(node): the tokens inside [start, end).
 fn (c &Checker) vue_tokens_in(start int, end int) []vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return c.pug_query(true, start, end, false, .none_, -1)
+	}
 	tokens := c.vue.doc.tokens
 	mut out := []vue.Token{}
 	for i := vue_lower_bound(tokens, start); i < tokens.len && tokens[i].start < end; i++ {
@@ -37,6 +68,9 @@ fn (c &Checker) vue_tokens_in(start int, end int) []vue.Token {
 
 // vue_tokens_with_comments_in is getTokens(node, {includeComments: true}).
 fn (c &Checker) vue_tokens_with_comments_in(start int, end int) []vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return c.pug_query(true, start, end, true, .none_, -1)
+	}
 	mut out := c.vue_tokens_in(start, end)
 	comments := c.vue.doc.comments
 	for i := vue_lower_bound(comments, start); i < comments.len && comments[i].start < end; i++ {
@@ -50,6 +84,9 @@ fn (c &Checker) vue_tokens_with_comments_in(start int, end int) []vue.Token {
 
 // vue_first_token_in is getFirstToken(node).
 fn (c &Checker) vue_first_token_in(start int, end int) ?vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return vue_first_of(c.pug_query(true, start, end, false, .none_, 1))
+	}
 	tokens := c.vue.doc.tokens
 	i := vue_lower_bound(tokens, start)
 	if i < tokens.len && tokens[i].end <= end {
@@ -60,6 +97,9 @@ fn (c &Checker) vue_first_token_in(start int, end int) ?vue.Token {
 
 // vue_last_token_in is getLastToken(node).
 fn (c &Checker) vue_last_token_in(start int, end int) ?vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return vue_first_of(c.pug_query(false, start, end, false, .none_, 1))
+	}
 	tokens := c.vue.doc.tokens
 	mut i := vue_lower_bound(tokens, end) - 1
 	for i >= 0 && tokens[i].end > end {
@@ -75,6 +115,10 @@ fn (c &Checker) vue_last_token_in(start int, end int) ?vue.Token {
 // at or before `offset` (comments too with `include_comments`; with `skip_whitespace`, the filter
 // that takes out HTMLWhitespace tokens).
 fn (c &Checker) vue_token_before(offset int, include_comments bool, skip_whitespace bool) ?vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return vue_first_of(c.pug_query(false, -1, offset, include_comments,
+			vue_whitespace_filter(skip_whitespace), 1))
+	}
 	mut best := ?vue.Token(none)
 	tokens := c.vue.doc.tokens
 	for i := vue_lower_bound(tokens, offset) - 1; i >= 0; i-- {
@@ -107,6 +151,10 @@ fn (c &Checker) vue_token_before(offset int, include_comments bool, skip_whitesp
 // at or after `offset` (comments too with `include_comments`; with `skip_whitespace`, the filter
 // that takes out HTMLWhitespace tokens).
 fn (c &Checker) vue_token_after(offset int, include_comments bool, skip_whitespace bool) ?vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		return vue_first_of(c.pug_query(true, offset, -1, include_comments,
+			vue_whitespace_filter(skip_whitespace), 1))
+	}
 	mut best := ?vue.Token(none)
 	tokens := c.vue.doc.tokens
 	for i := vue_lower_bound(tokens, offset); i < tokens.len; i++ {
@@ -140,6 +188,16 @@ fn vue_is_js_comment(t vue.Token) bool {
 // vue_token_after_where is getTokenAfter(node, filter): the first token that starts at or after
 // `offset` and passes the filter.
 fn (c &Checker) vue_token_after_where(offset int, filter fn (vue.Token) bool) ?vue.Token {
+	if c.vue.pug_tokens != unsafe { nil } {
+		store := c.vue.pug_tokens
+		for k in store.first_index(c.vue.doc.utf16(offset)) .. store.code.len {
+			token := vue_store_token(&store.all[store.code[k]])
+			if filter(token) {
+				return token
+			}
+		}
+		return none
+	}
 	tokens := c.vue.doc.tokens
 	for i := vue_lower_bound(tokens, offset); i < tokens.len; i++ {
 		if filter(tokens[i]) {

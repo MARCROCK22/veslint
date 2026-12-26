@@ -25,6 +25,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { tailwindSyntax } from '../tests/css-lint/tailwind.mjs';
 import { check, fixPasses } from '../tests/rules/upstream_expect.mjs';
 
 const ROOT = path.resolve(import.meta.dir, '..');
@@ -693,9 +694,8 @@ function normalize(run, raw, kind, index, prefix, source) {
   return out;
 }
 
-// A case of @eslint/css: a file.css with its options and languageOptions. What JSON cannot say, a
-// `customSyntax` with functions (nodes and at-rules with a parser of their own, as those of
-// tailwind-csstree), veslint cannot either.
+// A case of @eslint/css: a file.css with its options and languageOptions. `tailwind` names the function of
+// tailwind-csstree that is its `customSyntax`, for ESLint.
 const hasFunctions = value => typeof value === 'function' || (typeof value === 'object' && value !== null && Object.values(value).some(hasFunctions));
 function normalizeCss(run, raw, kind, index, prefix) {
   const test = typeof raw === 'string' ? { code: raw } : raw;
@@ -712,14 +712,18 @@ function normalizeCss(run, raw, kind, index, prefix) {
   out.file = 'file.css';
   out.tsconfig = null;
   const { customSyntax, ...languageOptions } = test.languageOptions ?? {};
-  const functions = hasFunctions(customSyntax);
-  if (customSyntax && !functions) languageOptions.customSyntax = customSyntax;
+  const tailwind = typeof customSyntax === 'function' && ['tailwind3', 'tailwind4'].includes(customSyntax.name);
+  if (tailwind) {
+    out.tailwind = customSyntax.name;
+    const definitions = createRequire(path.join(CSS_DEPS, 'x.js'))('@eslint/css-tree/definition-syntax-data');
+    languageOptions.customSyntax = tailwindSyntax(customSyntax, definitions.default ?? definitions);
+  } else if (hasFunctions(customSyntax)) throw new Error(`${id}: a customSyntax with functions is not handled`);
+  else if (customSyntax) languageOptions.customSyntax = customSyntax;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
   if (kind === 'invalid') {
     out.errors = test.errors;
     if ('output' in test && test.output !== undefined) out.output = test.output;
   }
-  if (functions) out.skip = 'customSyntax with functions, the parsers of tailwind-csstree';
   assertPlain(out, id);
   return out;
 }

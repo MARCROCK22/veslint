@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import regexpp
 import time
 
@@ -17,7 +18,7 @@ fn rxgsl_is_multiple_graphemes(ast &regexpp.Ast, alternative int) bool {
 	if elements.len <= 1 {
 		return false
 	}
-	text := elements.map(rune(ast.nodes[it].value)).string()
+	text := jsregexp.string_of_runes(elements.map(rune(ast.nodes[it].value)))
 	return sty_string_length(text) > 1
 }
 
@@ -42,8 +43,8 @@ fn (mut c Checker) lint_regexp_grapheme_string_literal(root C.vt_node, abs_path 
 				it)).map(rx_raw(ast, it))
 			findings << c.rx_report(t, &re, rx_node_range(ast, event.node), 'onlySingleCharacters',
 				{
-				'alternatives': '(?:${raws.join('|')}|[...])'
-			})
+					'alternatives': '(?:${raws.join('|')}|[...])'
+				})
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())

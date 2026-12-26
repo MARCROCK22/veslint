@@ -68,7 +68,7 @@ fn (mut c Checker) uncs_has_format_substitution(mut ctx UnCtx, from int) bool {
 			// An interpolation can itself supply part of a format specifier.
 			return t.typ(node) == .template_literal
 		}
-		stv_units_string(result.value.units)
+		js_string_text(result.value)
 	}
 	// `/%[%Ocdfijos]/g`
 	mut i := 0
@@ -88,6 +88,7 @@ fn (c &Checker) uncs_problem(index int, method string, position string) Finding 
 	return Finding{
 		stmt:       c.position_range(index, index + 1)
 		message_id: 'no-console-spaces'
+		text_loc:   true
 		data:       {
 			'method':   method
 			'position': position

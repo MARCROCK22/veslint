@@ -1,5 +1,7 @@
 module css
 
+import jsregexp
+
 // The parsers of each node: lib/syntax/node, scope, atrule, pseudo and function of css-tree.
 
 // Grammar is a recognizer of sequences: what a node can be, and what a space between two does.
@@ -315,6 +317,9 @@ fn (mut p Parser) function(grammar Grammar) !&Node {
 			children << p.operator()
 			children << p.raw(.exclamation_or_semicolon, false)
 		}
+	} else if grammar == .value && p.tailwind.has(.theme) && name.len == 5
+		&& cmp_str(name, 0, 5, 'theme') {
+		children = p.tailwind_theme()!
 	} else {
 		children = p.read_sequence(grammar)!
 	}
@@ -723,7 +728,7 @@ fn (mut p Parser) pseudo_selector(element bool) !&Node {
 		node.name = p.consume_function_name()!
 		node.has_children = true
 		if p.lookup_non_ws_type(0) != .right_paren {
-			node.children = p.pseudo_arguments(node.name.to_lower())!
+			node.children = p.pseudo_arguments(jsregexp.lower_case(node.name))!
 		}
 		p.eat(.right_paren)!
 	} else {
@@ -842,7 +847,7 @@ fn (mut p Parser) media_query() !&Node {
 	p.skip_sc()
 	if p.typ == .ident && p.lookup_type_non_sc(1) != .left_paren {
 		ident := p.consume(.ident)!
-		lowered := ident.to_lower()
+		lowered := jsregexp.lower_case(ident)
 		if lowered == 'not' || lowered == 'only' {
 			p.skip_sc()
 			node.name = lowered
@@ -1155,13 +1160,16 @@ fn (mut p Parser) ratio() !&Node {
 fn (mut p Parser) feature_function(kind string) !Maybe {
 	start := p.start
 	name := p.consume_function_name()!
-	lowered := name.to_lower()
+	lowered := jsregexp.lower_case(name)
 	known := match kind {
 		'supports' {
 			lowered in ['selector', 'font-tech', 'font-format', 'at-rule', 'named-feature', 'env']
 		}
 		'container' {
 			lowered == 'style'
+		}
+		'media' {
+			lowered == 'screen' && p.tailwind.has(.screen)
 		}
 		else {
 			false
@@ -1352,7 +1360,7 @@ fn (mut p Parser) import_prelude() ![]&Node {
 fn (mut p Parser) container_prelude() ![]&Node {
 	mut children := []&Node{}
 	if p.typ == .ident {
-		name := slice(p.source, p.start, p.end).to_lower()
+		name := jsregexp.lower_case(slice(p.source, p.start, p.end))
 		if name !in ['none', 'and', 'not', 'or'] {
 			children << p.identifier()!
 		}
@@ -1363,15 +1371,19 @@ fn (mut p Parser) container_prelude() ![]&Node {
 
 fn (mut p Parser) atrule_prelude(name string) !&Node {
 	p.skip_sc()
-	children := match name {
-		'container' { p.container_prelude()! }
-		'import' { p.import_prelude()! }
-		'layer' { [p.layer_list()!] }
-		'media' { [p.media_query_list()!] }
-		'nest', 'page' { [p.selector_list()!] }
-		'scope' { [p.scope()!] }
-		'supports' { [p.condition('supports')!] }
-		else { p.read_sequence(.atrule_prelude)! }
+	children := if p.has_tailwind_prelude(name) {
+		p.tailwind_prelude(name)!
+	} else {
+		match name {
+			'container' { p.container_prelude()! }
+			'import' { p.import_prelude()! }
+			'layer' { [p.layer_list()!] }
+			'media' { [p.media_query_list()!] }
+			'nest', 'page' { [p.selector_list()!] }
+			'scope' { [p.scope()!] }
+			'supports' { [p.condition('supports')!] }
+			else { p.read_sequence(.atrule_prelude)! }
+		}
 	}
 	p.skip_sc()
 	if !p.eof && p.typ != .left_curly && p.typ != .semicolon {
@@ -1397,7 +1409,7 @@ fn (mut p Parser) atrule(is_declaration bool, nested_rules bool) !&Node {
 	start := p.start
 	p.eat(.at_keyword)!
 	name := p.to_cursor(start + 1)
-	lowered := name.to_lower()
+	lowered := jsregexp.lower_case(name)
 	mut node := &Node{
 		kind:  .atrule
 		start: start
@@ -1425,7 +1437,11 @@ fn (mut p Parser) atrule(is_declaration bool, nested_rules bool) !&Node {
 				p.block(is_declaration, nested_rules)!
 			}
 			else {
-				p.block(is_declaration || p.has_declarations(), nested_rules)!
+				if p.has_tailwind_block(lowered) {
+					p.tailwind_block(lowered)!
+				} else {
+					p.block(is_declaration || p.has_declarations(), nested_rules)!
+				}
 			}
 		}
 	}
@@ -1556,6 +1572,10 @@ fn (mut p Parser) read_property() !string {
 	} else {
 		p.eat(.ident)!
 	}
+	if p.tailwind.has(.declaration) && p.is_delim(`*`) && p.to_cursor(start).starts_with('--')
+		&& p.lookup_type_non_sc(1) == .colon {
+		p.next() // `--color-*`
+	}
 	return p.to_cursor(start)
 }
 
@@ -1591,7 +1611,7 @@ fn (mut p Parser) declaration() !&Node {
 		p.skip_sc()
 		important := cmp_str(p.source, p.start, p.end, 'important')
 		text := p.consume(.ident)!
-		if important {
+		if important && (text == 'important' || !p.tailwind.has(.declaration)) {
 			node.important = true
 		} else {
 			node.extra = text

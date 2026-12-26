@@ -337,15 +337,14 @@ fn (c &Checker) upcfl_fixes(t &estree.EsTree, tokens &SourceTokens, a UpcflAssig
 		fixes << fix_insert_at(t.nodes[last_member].end, ';')
 	}
 	closing_brace := t.nodes[a.class_body].end - 1
-	line_start := un_line_start(c.src, closing_brace)
-	is_on_own_line := js_trim(c.src[line_start..closing_brace]) == ''
+	is_on_own_line := c.un_starts_at_line_indent(closing_brace)
 	linebreak := c.unb_linebreak()
 	field := '${indent}${c.un_text(t, t.node(a.left, .property)?)} = ${value};${linebreak}'
 	if is_on_own_line {
-		fixes << fix_insert_at(line_start, field)
+		fixes << fix_insert_at(c.parser_line_start(closing_brace), field)
 	} else {
 		class_indent := c.un_line_indent(t.nodes[t.nodes[a.class_body].parent].start)
-		fixes << fix_insert_at(closing_brace, '${linebreak}${field}${class_indent}')
+		fixes << fix_insert_at(c.parser_index(closing_brace), '${linebreak}${field}${class_indent}')
 	}
 	return fixes
 }

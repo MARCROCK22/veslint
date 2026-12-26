@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import json2
 import regexpp
 import time
@@ -207,7 +208,7 @@ fn (c &Checker) nue_regexp(node C.vt_node, allowed []string, mut findings []Find
 			continue
 		}
 		escaped := stv_units_string(raw[1..])
-		if escaped != rune(n.value).str() || escaped in allowed {
+		if escaped != jsregexp.string_of_point(u32(n.value)) || escaped in allowed {
 			continue
 		}
 		allowed_escapes := if classes.len > 0 {
@@ -230,10 +231,10 @@ fn (c &Checker) nue_regexp(node C.vt_node, allowed []string, mut findings []Find
 				}
 			} else {
 				if nue_class_set_reserved_double_punctuator.contains(escaped) {
-					if n.end < pattern.len && rune(pattern[n.end]).str() == escaped {
+					if n.end < pattern.len && jsregexp.string_of_point(pattern[n.end]) == escaped {
 						continue
 					}
-					if n.start > 0 && rune(pattern[n.start - 1]).str() == escaped {
+					if n.start > 0 && jsregexp.string_of_point(pattern[n.start - 1]) == escaped {
 						if escaped != '^' {
 							continue
 						}

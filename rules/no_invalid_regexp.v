@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import regexpp
 import time
 import treesitter { named_children, node_field, node_kind, position_of }
@@ -17,8 +18,7 @@ const nir_valid_flags = 'dgimsuvy'
 fn nir_options(options []json2.Any) ![]string {
 	o := option_object(no_invalid_regexp, options, ['allowConstructorFlags'])!
 	mut allowed := []string{}
-	for flag in o.string_list('allowConstructorFlags')!.join('').runes() {
-		text := flag.str()
+	for text in jsregexp.characters(o.string_list('allowConstructorFlags')!.join('')) {
 		if !nir_valid_flags.contains(text) && text !in allowed {
 			allowed << text
 		}
@@ -61,13 +61,11 @@ fn (mut c Checker) lint_no_invalid_regexp(root C.vt_node, abs_path string, mut s
 		}
 		mut message := ''
 		if f := flags {
-			mut to_check := f
-			if f != '' {
-				for flag in all_flags {
-					to_check = to_check.replace_once(flag, '')
-				}
+			mut to_check := utf16_units(f)
+			for flag in all_flags {
+				to_check = nir_without(to_check, utf16_units(flag))
 			}
-			message = nir_flags_message(f, to_check, all_flags)
+			message = nir_flags_message(f, jsregexp.string_of_units(to_check), all_flags)
 		}
 		if message != '' {
 			findings << nir_report(node, message)
@@ -94,6 +92,18 @@ fn (mut c Checker) lint_no_invalid_regexp(root C.vt_node, abs_path string, mut s
 	return findings
 }
 
+// nir_without is `text.replace(flag, '')`: an allowed surrogate takes its half of a pair.
+fn nir_without(text []u16, flag []u16) []u16 {
+	for i in 0 .. text.len - flag.len + 1 {
+		if text[i..i + flag.len] == flag {
+			mut out := text[..i].clone()
+			out << text[i + flag.len..]
+			return out
+		}
+	}
+	return text
+}
+
 fn nir_report(node C.vt_node, message string) Finding {
 	return Finding{
 		stmt:       position_of(node)
@@ -118,9 +128,9 @@ fn nir_pattern_message(pattern []u16, flags regexpp.PatternFlags) string {
 // nir_flags_message ports validateRegExpFlags.
 fn nir_flags_message(flags string, to_check string, all_flags []string) string {
 	mut duplicates := []string{}
-	for flag in to_check.runes() {
-		if flag.str() in all_flags {
-			duplicates << flag.str()
+	for flag in jsregexp.characters(to_check) {
+		if flag in all_flags {
+			duplicates << flag
 		}
 	}
 	if flags.contains('u') && flags.contains('v') {

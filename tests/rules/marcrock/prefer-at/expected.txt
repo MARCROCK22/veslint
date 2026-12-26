@@ -149,6 +149,16 @@ tests/rules/marcrock/prefer-at/check-all/cases.ts:459:11	marcrock/prefer-at	inde
 tests/rules/marcrock/prefer-at/check-all/cases.ts:462:31	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
 tests/rules/marcrock/prefer-at/check-all/cases.ts:463:30	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
 tests/rules/marcrock/prefer-at/check-all/cases.ts:464:40	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:34	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:43	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:59	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:75	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:483:91	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:38	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:56	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:74	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:87	marcrock/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/marcrock/prefer-at/check-all/cases.ts:484:107	marcrock/prefer-at	stringCharAt	Prefer `String#at(…)` over `String#charAt(…)`.
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:1	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `_.last(…)` to get the last element.
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:8	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `getLast(…)` to get the last element.
 tests/rules/marcrock/prefer-at/get-last/cases.ts:6:16	marcrock/prefer-at	getLastFunction	Prefer `.at(-1)` over `utils.lastOne(…)` to get the last element.

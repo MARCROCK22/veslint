@@ -33,8 +33,10 @@ fn text_tokens(text string) []Token {
 	return tokens
 }
 
-fn node_tokens(node &Node) []Token {
-	mut g := Generator{}
+// node_tokens is the tokens of a node, which are good until the next call.
+fn (mut g Generator) node_tokens(node &Node) []Token {
+	g.tokens.clear()
+	g.previous = 0
 	g.node(node)
 	return g.tokens
 }
@@ -255,7 +257,12 @@ fn (mut g Generator) node(n &Node) {
 			}
 		}
 		.declaration {
-			g.token(n, .ident, n.name, false)
+			if n.name.starts_with('--') && n.name.ends_with('*') {
+				g.token(n, .ident, n.name[..n.name.len - 1], false)
+				g.token(n, .delim, '*', false)
+			} else {
+				g.token(n, .ident, n.name, false)
+			}
 			g.token(n, .colon, ':', false)
 			g.node(n.first)
 			if n.important || n.extra != '' {
@@ -407,6 +414,16 @@ fn (mut g Generator) node(n &Node) {
 		}
 		.white_space {
 			g.token(n, .white_space, n.value, false)
+		}
+		.tailwind_theme_key {
+			g.tailwind_theme_key(n)
+		}
+		.tailwind_utility_class {
+			if n.second != unsafe { nil } {
+				g.token(n, .ident, n.second.name, false)
+				g.token(n, .colon, ':', false)
+			}
+			g.token(n, .ident, n.first.name, false)
 		}
 	}
 }

@@ -52,6 +52,14 @@ fn unfnc_options(options []json2.Any) !UnfncOptions {
 	mut known := unfnc_option_names.clone()
 	known << ['case', 'cases']
 	o := option_object(unicorn_filename_case, options, known)!
+	// validatePatternOption
+	for name in ['ignore', 'directoryRoots'] {
+		for item in (o.values[name] or { continue }).as_array() {
+			if !unc_is_pattern(item) {
+				return error(unc_pattern_error(name))
+			}
+		}
+	}
 	if 'case' in o.values && 'cases' in o.values {
 		return error('`${unicorn_filename_case}` has the option `case` or the option `cases`, not both')
 	}

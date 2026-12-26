@@ -131,7 +131,11 @@ struct CssReport {
 // lint_file lints the text of a file (without its BOM); `path` is its absolute path.
 pub fn (mut l CssLinter) lint_file(config LintConfig, src string, path string, mut stats Stats) !FileLint {
 	sw := time.new_stopwatch()
-	parsed := css.parse_style_sheet(src, config.css.tolerant)
+	parsed := css.parse_tailwind_style_sheet(src, config.css.tolerant, if syntax := config.css.custom_syntax {
+		syntax.tailwind
+	} else {
+		css.Tailwind.zero()
+	})
 	locator := &css.Locator{
 		...css.new_locator(src)
 	}
@@ -165,6 +169,9 @@ pub fn (mut l CssLinter) lint_file(config LintConfig, src string, path string, m
 	}
 	stats.parse_ms += ms(sw.elapsed())
 	inline := file.inline_config(config)
+	if thrown := loading_throw(inline.rules, config, inline.added, path) {
+		return IError(thrown)
+	}
 	mut severities := map[string]int{}
 	for setting in inline.rules {
 		if !uncss_is_rule(setting.name) {

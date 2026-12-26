@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `unicorn/no-canvas-to-image` rule of eslint-plugin-unicorn 81.0.2 (it has no options).
@@ -92,14 +93,14 @@ fn (mut c Checker) unevcti_source(root C.vt_node, t &estree.EsTree, from int) in
 
 fn unevcti_is_canvas_like(t &estree.EsTree, node int) bool {
 	if t.typ(node) == .identifier {
-		return (t.string_of(node, .name) or { '' }).to_lower().contains('canvas')
+		return jsregexp.lower_case(t.string_of(node, .name) or { '' }).contains('canvas')
 	}
 	if t.typ(node) != .member_expression || (t.flag(node, .computed) or { false }) {
 		return false
 	}
 	property := t.node(node, .property) or { return false }
 	return t.typ(property) == .identifier
-		&& (t.string_of(property, .name) or { '' }).to_lower().contains('canvas')
+		&& jsregexp.lower_case(t.string_of(property, .name) or { '' }).contains('canvas')
 }
 
 // unevcti_is_load_image ports isLoadImageFromCanvasLikeDataUrlCall: `loadImage(canvas.toDataURL())`.

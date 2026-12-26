@@ -66,6 +66,20 @@ tests/rules/@typescript-eslint/no-unsafe-assignment/jsx/cases.tsx:17:26	@typescr
 tests/rules/@typescript-eslint/no-unsafe-assignment/jsx/cases.tsx:18:24	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-assignment/jsx/cases.tsx:18:44	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-assignment/jsx/cases.tsx:19:25	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:6:14	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:6:31	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:6:53	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:12:5	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:18:25	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an error typed value in an array.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:33:3	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:48:15	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:48:60	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:48:90	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:48:95	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:48:102	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:49:19	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:49:43	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `any[]` to a variable of type `number[]`.
+tests/rules/@typescript-eslint/no-unsafe-assignment/missing/cases.ts:49:60	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an error typed value in an array.
 tests/rules/@typescript-eslint/no-unsafe-assignment/no-semicolons/cases.ts:4:29	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.
 tests/rules/@typescript-eslint/no-unsafe-assignment/no-semicolons/cases.ts:5:7	@typescript-eslint/no-unsafe-assignment	unsafeArrayPattern	Unsafe array destructuring of an `any` array value.
 tests/rules/@typescript-eslint/no-unsafe-assignment/no-semicolons/cases.ts:7:3	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.

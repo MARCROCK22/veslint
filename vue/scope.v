@@ -1,6 +1,7 @@
 module vue
 
 import estree { EsTree, Key }
+import jsregexp
 
 // The references and variables vue-eslint-parser takes from the scope manager typescript-eslint's
 // parser gives for a template snippet (src/script/scope-analyzer.ts): a port of
@@ -684,7 +685,7 @@ fn (mut a Analyzer) visit_jsx_element(n int) {
 	name := a.child(n, .name)
 	if a.typ(name) == .jsx_identifier {
 		s := a.es.string_of(name, .name) or { '' }
-		if s.len > 0 && (s[..1].to_upper() == s[..1] || s == 'this') {
+		if jsregexp.starts_with_upper_case(s) || s == 'this' {
 			a.visit(name)
 		}
 	} else {

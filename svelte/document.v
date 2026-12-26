@@ -292,7 +292,7 @@ pub fn parse_svelte_options(src string, parsers &Parsers, options ParseOptions) 
 			if err is CompileError {
 				doc.error = ParseError{
 					message: err.message
-					index:   err.pos
+					index:   if err.pos < 0 { -1 } else { err.pos }
 					code:    err.code
 				}
 				return doc

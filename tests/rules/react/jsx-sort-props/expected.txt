@@ -20,6 +20,19 @@ tests/rules/react/jsx-sort-props/first/cases.tsx:11:5	react/jsx-sort-props	listS
 tests/rules/react/jsx-sort-props/last/cases.tsx:2:23	react/jsx-sort-props	listShorthandLast	Shorthand props must be listed after all other props
 tests/rules/react/jsx-sort-props/last/cases.tsx:2:51	react/jsx-sort-props	listReservedPropsFirst	Reserved props must be listed before all other props
 tests/rules/react/jsx-sort-props/last/cases.tsx:6:5	react/jsx-sort-props	listMultilineFirst	Multiline props must be listed before all other props
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:28	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:30	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:32	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:34	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-cs/cases.tsx:2:37	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:27	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:29	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:31	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:33	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:2:35	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
+tests/rules/react/jsx-sort-props/locale-sv/cases.tsx:4:31	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
 tests/rules/react/jsx-sort-props/locale/cases.tsx:3:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically
 tests/rules/react/jsx-sort-props/reserved/cases.tsx:2:23	react/jsx-sort-props	noUnreservedProps	A customized reserved first list must only contain a subset of React reserved props. Remove: id,class
 tests/rules/react/jsx-sort-props/reserved/cases.tsx:2:25	react/jsx-sort-props	noUnreservedProps	A customized reserved first list must only contain a subset of React reserved props. Remove: id,class

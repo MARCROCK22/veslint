@@ -33,7 +33,10 @@ fn (mut c Checker) lint_perfectionist_sort_exports(root C.vt_node, abs_path stri
 	sw := time.new_stopwatch()
 	t := c.es_tree(root, abs_path) or { return []Finding{} }
 	mut ctx := c.pf_context(t, perfectionist_sort_exports)
-	ctx.pfsx_sort_exports()!
+	ctx.pfsx_sort_exports() or {
+		c.leaving_program(root)
+		return err
+	}
 	stats.checked++
 	stats.eval_ms += ms(sw.elapsed())
 	return ctx.findings
@@ -98,9 +101,9 @@ fn (mut ctx PfContext) pfsx_sort_exports() ! {
 	mut nodes := []PfSortingNode{}
 	for part in formatted_members {
 		sorted << pf_sort_nodes_by_groups(part, pf_default_comparator_computer, options,
-			false)
+			false)!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups(part, pf_default_comparator_computer,
-			options, true)
+			options, true)!
 		nodes << part
 	}
 	ctx.pf_report_all_errors(nodes, sorted, sorted_excluding_disabled, options, pfsx_message_ids)!

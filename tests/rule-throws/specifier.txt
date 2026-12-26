@@ -1,0 +1,3 @@
+Invalid regular expression in a type or value specifier: /(/
+Occurred while linting <root>/code.ts:5
+Rule: "@typescript-eslint/no-floating-promises"

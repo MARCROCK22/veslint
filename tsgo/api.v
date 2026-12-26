@@ -53,6 +53,7 @@ pub:
 	jsx_fragment_factory                    ?string @[json: 'jsxFragmentFactory']
 	emit_decorator_metadata                 ?bool   @[json: 'emitDecoratorMetadata']
 	experimental_decorators                 ?bool   @[json: 'experimentalDecorators']
+	module_detection                        ?int    @[json: 'moduleDetection']
 }
 
 // Values of TypeScript's ScriptTarget.
@@ -346,10 +347,8 @@ pub:
 	alias_type_arguments []int @[json: 'aliasTypeArguments']
 	// In a tuple target, whether it is readonly.
 	readonly bool
-	// In a conditional type, the ids of its check and extends types: like `target`, only to compare
-	// them (part_of_type gives the types).
-	check_type   int @[json: 'checkType']
-	extends_type int @[json: 'extendsType']
+	// In a conditional type, the handle of the conditional type node of its root (`root.node`).
+	conditional_root_node string @[json: 'conditionalRootNode']
 	// In a template literal type, the texts around its placeholders (types_of_type gives their
 	// types): one more than them.
 	texts []string
@@ -1052,19 +1051,6 @@ pub fn (mut c Client) types_at_nodes(snapshot int, project u64, path string, sou
 	}
 	return c.sent_type_refs_request(snapshot, project, 'veslint/typesAtNodes', binary_params(snapshot,
 		project, path, values))!
-}
-
-// true_type_of_conditional and false_type_of_conditional are the branches of a conditional type
-// (getTrueTypeFromConditionalType and getFalseTypeFromConditionalType), with the type arguments
-// of the type applied.
-pub fn (mut c Client) true_type_of_conditional(snapshot int, project u64, type_id int) !TypeResponse {
-	return c.type_request(snapshot, 'getTrueTypeOfConditionalType', object_params(snapshot,
-		project, type_id))!
-}
-
-pub fn (mut c Client) false_type_of_conditional(snapshot int, project u64, type_id int) !TypeResponse {
-	return c.type_request(snapshot, 'getFalseTypeOfConditionalType', object_params(snapshot,
-		project, type_id))!
 }
 
 // part_of_type gives one of the types a type is made of: `getObjectTypeOfType` and

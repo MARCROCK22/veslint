@@ -166,8 +166,9 @@ if (mode === 'match' || mode === 'show') {
 		let sel;
 		try {
 			sel = esquery.parse(source);
-		} catch {
-			out.push(`${i}\tparseerror\t-`);
+		} catch (err) {
+			// The message too, the one of a regular expression apart (tests/regexp_error_cases.json).
+			out.push(`${i}\tparseerror\t${err.location ? sha1(err.location.start.offset + err.message.toWellFormed()) : '-'}`);
 			return;
 		}
 		const text = files.map(f => matchList(f, sel)).join('');

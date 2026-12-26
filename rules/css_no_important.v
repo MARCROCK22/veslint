@@ -58,7 +58,7 @@ fn css_ni_flag(text string, from int) ?(int, int) {
 			continue
 		}
 		word := css_skip_spaces(text, start + 1)
-		if word + 9 <= text.len && text[word..word + 9].to_lower() == 'important' {
+		if word + 9 <= text.len && text[word..word + 9].to_lower_ascii() == 'important' {
 			return start, word + 9
 		}
 	}

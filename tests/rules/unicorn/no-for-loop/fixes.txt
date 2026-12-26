@@ -48,5 +48,8 @@ tests/rules/unicorn/no-for-loop/svelte/cases.svelte:3:5	unicorn/no-for-loop	no-f
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:12:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	269	331	const [i, item] of items.entries()) {	end	12	41
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:16:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	369	425	const element of own) {\n    console.log(element	end	16	39
 tests/rules/unicorn/no-for-loop/svelte/cases.svelte:22:26	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	485	537	const item of items) { shared([item	end	22	64
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:5:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	63	135	const element of list) {\n  console.log(element	end	5	50
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:8:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	145	247	const [index, element] of list.entries()) {	end	8	53
+tests/rules/unicorn/no-for-loop/vue-lines/cases.vue:13:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	286	389	const [index, element] of list.entries()) {\n  console.log(index);	end	13	53
 tests/rules/unicorn/no-for-loop/vue/cases.vue:3:3	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	68	128	const element of array) {\n    console.log(element	end	3	41
 tests/rules/unicorn/no-for-loop/vue/cases.vue:10:1	unicorn/no-for-loop	no-for-loop	Use a `for-of` loop instead of this `for` loop.	fix	231	291	const [i, item] of items.entries()) {	end	10	39

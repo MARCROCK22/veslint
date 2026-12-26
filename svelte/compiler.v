@@ -2,12 +2,21 @@ module svelte
 
 // A port of the Svelte 5.63.0 compiler's template parser (src/compiler/phases/1-parse: index.js,
 // state/{fragment,element,tag,text}.js, read/{expression,context,options,script,style}.js) as
-// svelte-eslint-parser calls it: `parse(template, {modern: true})`, not loose. JavaScript is
-// not parsed (see jsscan.v): expressions get their extent, kind and comments.
+// svelte-eslint-parser calls it: `parse(template, {modern: true})`, not loose, and as `compile` does
+// (parse_component): with the scripts read, and every node of their JavaScript and of the expressions'
+// kept. acorn/ reads the JavaScript.
+
+import acorn
+import estree
+import jsregexp
 
 struct CParser {
 	src string // the template, trimEnd()ed
 	ts  bool
+	// whole: the parse of `compile`.
+	whole bool
+	// retry: the parse that tells whether lang="ts" is missing.
+	retry bool
 mut:
 	index     int
 	ast       CAst
@@ -19,10 +28,10 @@ mut:
 	auto_reason string
 	auto_depth  int
 	has_auto    bool
-	js          JsScanner
+	// typescript: an expression has a node of TypeScript; type_cast: Flow's `(a: T)` (only with `retry`).
+	typescript bool
+	type_cast  bool
 }
-
-const regex_lang_needle = '<script'
 
 // compiler_ts is the compiler's TypeScript mode: the first `<script …lang=…>` start tag (HTML
 // comments skipped) has lang `ts` (regex_lang_attribute).
@@ -98,58 +107,80 @@ fn last_index_in(t string, needle string, lo int, hi int) ?int {
 
 // compile_parse parses the template code (the file with script and style contents blanked).
 fn compile_parse(template string) !CAst {
+	mut ast := CAst{}
+	compile_parse_into(mut ast, template, false)!
+	return ast
+}
+
+// parse_component parses a component as `compile` does. With an error, `ast` has what was read before
+// it: a <style> there, whose contents svelte_compiler parses, may have an earlier one.
+pub fn parse_component(mut ast CAst, source string) ! {
+	compile_parse_into(mut ast, source, true)!
+}
+
+fn compile_parse_into(mut ast CAst, template string, whole bool) ! {
 	ts := compiler_ts(template)
-	return compile_parse_as(template, ts) or {
-		if !ts && err is CompileError {
-			if err.code in ['js_parse_error', 'expected_token'] {
-				// `lang="ts"` is only suggested when the component parses with it.
-				if mut ast := compile_parse_as(template, true) {
-					if err.message.starts_with('Expected token (\n')
-						|| (err.pos < template.len && template[err.pos] == `?`) {
-						// The type parameters of a snippet are text in the AST and an optional parameter
-						// is an identifier: the suggestion needs other TypeScript syntax (Conv.restore
-						// tells).
-						ast.snippet_error = CompileError{
-							code:    err.code
-							message: err.message
-							pos:     err.pos
-						}
-						return ast
-					}
-					message := if err.code == 'js_parse_error' {
-						err.message.all_before('\n')
-					} else {
-						'Unexpected token'
-					}
-					return IError(typescript_hint(message, err.pos))
+	mut p := new_cparser(template, ts, whole, false)
+	p.ast.var_only = ast.var_only
+	defer {
+		ast = p.ast
+	}
+	p.read_fragments() or {
+		if !ts && err is CompileError && err.code in ['js_parse_error', 'expected_token'] {
+			// `lang="ts"` is only suggested when the component parses with it.
+			first := IError(CompileError{
+				code:    err.code
+				message: err.message
+				pos:     err.pos
+			})
+			mut with_ts := new_cparser(template, true, whole, true)
+			with_ts.parse() or { return first }
+			if with_ts.typescript && !with_ts.type_cast {
+				message := if err.code == 'js_parse_error' {
+					err.message.all_before('\n')
+				} else {
+					'Unexpected token'
 				}
+				if with_ts.ast.css >= 0 {
+					p.ast.ts_css = with_ts.ast.nodes[with_ts.ast.css].content_start
+					p.ast.without_ts = err
+				}
+				return compile_error('js_parse_error', '${message} (did you forget to add `lang="ts"`?)',
+					err.pos)
 			}
 		}
 		return err
 	}
+	p.finish()!
 }
 
-// typescript_hint is the error of a component whose template has TypeScript without `lang="ts"`.
-fn typescript_hint(message string, pos int) CompileError {
-	return new_compile_error('js_parse_error', '${message} (did you forget to add `lang="ts"`?)', pos)
-}
-
-fn compile_parse_as(template string, ts bool) !CAst {
-	trimmed := template[..js_trim_end_len(template)]
+fn new_cparser(template string, ts bool, whole bool, retry bool) CParser {
 	mut p := CParser{
-		src: trimmed
-		ts:  ts
-		js:  JsScanner{
-			src: trimmed
-		}
+		src:   template[..js_trim_end_len(template)]
+		ts:    ts
+		whole: whole
+		retry: retry
 	}
-	p.ast.ts = p.ts
+	p.ast.ts = ts
 	p.ast.fragment = p.ast.new_fragment()
 	p.stack << -1
 	p.fragments << p.ast.fragment
+	return p
+}
+
+fn (mut p CParser) parse() ! {
+	p.read_fragments()!
+	p.finish()!
+}
+
+fn (mut p CParser) read_fragments() ! {
 	for p.index < p.src.len {
 		p.fragment()!
 	}
+}
+
+// finish is what the compiler's parser does at the end of the template.
+fn (mut p CParser) finish() ! {
 	if p.stack.len > 1 {
 		cur := p.stack.last()
 		n := p.ast.nodes[cur]
@@ -170,7 +201,6 @@ fn compile_parse_as(template string, ts bool) !CAst {
 			break
 		}
 	}
-	return p.ast
 }
 
 fn (mut p CParser) fragment() ! {
@@ -340,29 +370,15 @@ fn (mut p CParser) read_identifier() !(string, int, int) {
 	return '', start, end
 }
 
-// is_id_start / is_id_part approximate acorn's isIdentifierStart/isIdentifierChar: ASCII
-// exactly, other code points as letters unless whitespace or punctuation (the corpus has none
-// of the differences).
+// is_id_start / is_id_part are acorn's isIdentifierStart/isIdentifierChar.
+@[inline]
 fn is_id_start(cp u32) bool {
-	if cp < 0x80 {
-		c := u8(cp)
-		return c.is_letter() || c == `$` || c == `_`
-	}
-	return !is_js_space(cp) && !is_unicode_punct(cp)
+	return acorn.is_identifier_start(int(cp))
 }
 
+@[inline]
 fn is_id_part(cp u32) bool {
-	if cp < 0x80 {
-		c := u8(cp)
-		return c.is_letter() || c.is_digit() || c == `$` || c == `_`
-	}
-	return cp == 0x200c || cp == 0x200d || (!is_js_space(cp) && !is_unicode_punct(cp))
-}
-
-fn is_unicode_punct(cp u32) bool {
-	return (cp >= 0x2010 && cp <= 0x2027) || (cp >= 0x2030 && cp <= 0x205e)
-		|| (cp >= 0x3000 && cp <= 0x3003) || cp == 0xa7 || cp == 0xab || cp == 0xbb
-		|| cp == 0xbf || cp == 0xd7 || cp == 0xf7
+	return acorn.is_identifier_char(int(cp))
 }
 
 fn (p &CParser) current() int {
@@ -549,401 +565,267 @@ fn validate_code(code i64, is_attr bool) u32 {
 // ---------------------------------------------------------------------------------------------
 // Expressions (read/expression.js, acorn.js).
 
-// read_expression reads an expression at the parser's index: its extent up to a closing
-// bracket at depth 0 (or a stop word), without the wrapping parentheses, with the comments
-// the compiler attaches to it. `kind_needed` makes it classify the expression.
-fn (mut p CParser) read_expression(stop_words []string) !int {
-	start := p.index
-	sc := p.js.scan_expression(start, stop_words, [])
-	return p.expr_from_scan(sc)
+// reader is an acorn parser of the template from `at` on. Without `whole`, it takes the place of the
+// nodes the one before made.
+fn (mut p CParser) reader(at int) &acorn.Parser {
+	if !p.whole {
+		p.ast.js.clear()
+	}
+	mut a := acorn.new_parser(p.src, at, p.ts, p.ast.js)
+	a.comments_before = p.ast.comments.len
+	return a
 }
 
-// read_first_expression is read_expression for a tag that checks its expression: it ends where another
-// operand follows, which is not the token the compiler expects then.
-fn (mut p CParser) read_first_expression() !int {
-	sc := p.js.scan_expression(p.index, [], [])
-	mut last := operand_end(p.src, sc.tokens, 0, sc.tokens.len - 1, false)
-	if !p.ts {
-		// `a!`, `a as T` and `a satisfies T` are no JavaScript.
-		for k in 0 .. last {
-			next := sc.tokens[k + 1]
-			if ends_operand(p.src, sc.tokens[k]) && depth_at(p.src, sc.tokens, k + 1) == 0
-				&& p.src[next.start..next.end] in ['!', 'as', 'satisfies'] {
-				last = k
-				break
-			}
+// take gives the template's tree the nodes and the comments of what acorn read.
+fn (mut p CParser) take(mut a acorn.Parser, node int) {
+	a.add_comments(node)
+	for c in a.comments {
+		p.ast.comments << CComment{
+			block: c.block
+			start: c.start
+			end:   c.end
+			value: acorn.comment_value(p.src, c)
 		}
 	}
-	if last >= sc.tokens.len - 1 {
-		return p.expr_from_scan(sc)
-	}
-	next := sc.tokens[last + 1]
-	return p.expr_from_scan(ExprScan{
-		tokens:   sc.tokens[..last + 1]
-		stop:     next.start
-		stop_tok: next
-		comments: sc.comments.filter(it.start < next.start)
-	})
+	p.ast.js = unsafe { a.nodes }
 }
 
 // js_error is what the compiler makes of an error of acorn: what runs to the end of the source
 // is an end of input, not a stray token.
-fn (p &CParser) js_error(message string, at int) IError {
-	if at >= p.src.len {
-		return compile_error('unexpected_eof', 'Unexpected end of input', p.src.len)
+fn (p &CParser) js_error(err IError) IError {
+	if err is acorn.SyntaxError {
+		if err.pos == p.src.len {
+			return compile_error('unexpected_eof', 'Unexpected end of input', p.src.len)
+		}
+		return compile_error('js_parse_error', err.message, err.pos)
 	}
-	return compile_error('js_parse_error', message, at)
+	return err
 }
 
-// check_scan gives the errors of acorn the scanner can tell.
-fn (p &CParser) check_scan(sc ExprScan) ! {
-	if sc.invalid {
-		return p.js_error(sc.message, sc.invalid_at)
-	}
-	if sc.open {
-		return p.js_error('Unexpected token', p.src.len)
+// look_for_typescript notes the TypeScript of an expression that is in the tree.
+fn (mut p CParser) look_for_typescript(a &acorn.Parser, node int) {
+	if p.retry {
+		typescript, type_cast := a.typescript(node)
+		p.typescript = p.typescript || typescript
+		p.type_cast = p.type_cast || type_cast
 	}
 }
 
-// needs_operand: a token after which an expression must go on.
-fn needs_operand(src string, t Tok) bool {
-	return t.kind == .punct && src[t.start..t.end] !in [')', ']', '}', '++', '--', '!', '>', '>>',
-		'>>>']
-}
-
-fn (mut p CParser) expr_from_scan(sc ExprScan) !int {
-	p.check_scan(sc)!
-	if sc.tokens.len == 0 || needs_operand(p.src, sc.tokens.last()) {
-		return p.js_error('Unexpected token', if sc.stop_tok.kind == .eof {
-			p.src.len
-		} else {
-			sc.stop
-		})
-	}
-	idx := p.expr_of_tokens(sc.tokens, sc.comments)
-	// The index after the expression, or after its last comment.
-	mut index := p.ast.exprs[idx].outer_end(sc)
-	if sc.comments.len > 0 && sc.comments.last().end > index {
-		index = sc.comments.last().end
-	}
-	for c in sc.comments {
-		p.ast.comments << c
-	}
-	p.index = index
-	return idx
-}
-
-// outer_end is the end of the last token of the scanned expression (with its parentheses).
-fn (e &CExpr) outer_end(sc ExprScan) int {
-	return sc.tokens.last().end
-}
-
-// expr_of_tokens builds the CExpr of a token list: parentheses that wrap all of it are
-// removed (remove_parens), the kind is classified, and the comments attached as
-// get_comment_handlers' add_comments does for the root.
-fn (mut p CParser) expr_of_tokens(tokens []Tok, comments []CComment) int {
-	src := p.src
-	mut lo := 0
-	mut hi := tokens.len - 1
-	mut layers := 0 // the wrapping parenthesized expressions
-	for hi > lo && tok_is(src, tokens[lo], '(') && tok_is(src, tokens[hi], ')')
-		&& matching_close(src, tokens, lo) == hi {
-		layers++
-		lo++
-		hi--
-	}
-	inner := tokens[lo..hi + 1]
+// expr_of is the CExpr of an expression or a pattern acorn read.
+fn (mut p CParser) expr_of(a &acorn.Parser, node int) CExpr {
+	typ := a.type_of(node)
 	mut e := CExpr{
-		start: inner[0].start
-		end:   inner.last().end
+		typ:      typ
+		node:     if p.whole { node } else { -1 }
+		start:    a.start_of(node)
+		end:      a.end_of(node)
+		leading:  a.nodes[node].leading.clone()
+		trailing: a.nodes[node].trailing.clone()
 	}
-	e.kind, e.name = classify_tokens(src, inner)
-	if e.kind == .sequence {
-		e.elems = p.sequence_elems(inner)
-	}
-	// Comments: the outermost node gets those before it, each parenthesized layer those before its
-	// own content, and remove_parens gives them all to the expression inside.
-	base := p.ast.comments.len
-	mut rest := []int{}
-	for k, c in comments {
-		if c.start < e.start {
-			e.leading << base + k
-		} else if c.start >= e.end {
-			rest << k
+	e.kind = match typ {
+		'Identifier' {
+			ExprKind.identifier
+		}
+		'SequenceExpression' {
+			ExprKind.sequence
+		}
+		'CallExpression' {
+			ExprKind.call
+		}
+		'ChainExpression' {
+			if a.type_of(a.get(node, .expression)) == 'CallExpression' {
+				ExprKind.chain_call
+			} else {
+				ExprKind.other
+			}
+		}
+		'ObjectPattern' {
+			ExprKind.object_pattern
+		}
+		'ArrayPattern' {
+			ExprKind.array_pattern
+		}
+		else {
+			ExprKind.other
 		}
 	}
-	// After it: each node, from the inside out, gets the next comment if only `,`, `)`, spaces and
-	// tabs come between, and the outermost one all the others.
-	mut end := e.end
-	for layer in 0 .. layers + 1 {
-		if layer > 0 {
-			end = tokens[hi + layer].end
+	match typ {
+		'Identifier' {
+			e.name = a.text(node, .name)
 		}
-		if rest.len > 0 && comments[rest[0]].start >= end
-			&& only_separators(src[end..comments[rest[0]].start]) {
-			e.trailing << base + rest[0]
-			rest.delete(0)
+		'Literal' {
+			e.name = a.text(node, .value)
 		}
+		'SequenceExpression' {
+			for item in a.list(node, .expressions) {
+				e.elems << p.ast.add_expr(p.expr_of(a, item))
+			}
+		}
+		else {}
 	}
-	if rest.len > 0 && comments[rest[0]].start >= end {
-		for k in rest {
-			e.trailing << base + k
-		}
-	}
-	return p.ast.add_expr(e)
+	return e
 }
 
-// only_separators is /^[,) \t]*$/.
-fn only_separators(text string) bool {
-	for c in text {
-		if c !in [`,`, `)`, ` `, `\t`] {
-			return false
-		}
+// read_expression is read/expression.js.
+fn (mut p CParser) read_expression() !int {
+	if e := p.read_simple_expression() {
+		return p.ast.add_expr(e)
 	}
-	return true
+	mut a := p.reader(p.index)
+	node := p.read_with_acorn(mut a, false)!
+	p.look_for_typescript(a, node)
+	return p.ast.add_expr(p.expr_of(a, node))
 }
 
-// sequence_elems splits a sequence at its depth-0 commas into CExprs.
-fn (mut p CParser) sequence_elems(tokens []Tok) []int {
+// read_with_acorn reads an expression (`each`: of an `{#each}` block), without its parentheses, and
+// moves past it and the comments after it.
+fn (mut p CParser) read_with_acorn(mut a acorn.Parser, each bool) !int {
+	node := a.parse_expression_at(each) or { return p.js_error(err) }
+	p.take(mut a, node)
+	p.index = a.end_of(node)
+	if p.ast.comments.len > 0 && p.ast.comments.last().end > p.index {
+		p.index = p.ast.comments.last().end
+	}
+	return a.remove_parens(node)
+}
+
+// read_simple_expression reads an identifier or a chain `a.b.c` followed by `}`, which most are,
+// without acorn.
+fn (mut p CParser) read_simple_expression() ?CExpr {
+	if p.whole {
+		return none
+	}
 	src := p.src
-	mut out := []int{}
-	mut depth := 0
-	mut from := 0
-	for k, t in tokens {
-		if t.kind == .punct && t.end - t.start == 1 {
-			ch := src[t.start]
-			if ch in [`(`, `[`, `{`] {
-				depth++
-			} else if ch in [`)`, `]`, `}`] {
-				depth--
-			} else if ch == `,` && depth == 0 {
-				if k > from {
-					out << p.expr_of_tokens(tokens[from..k], [])
-				}
-				from = k + 1
-			}
+	mut start := p.index
+	for start < src.len && src[start] in [` `, `\t`, `\n`, `\r`] {
+		start++
+	}
+	mut end := word_end(src, start)
+	if end < 0 || src[start..end] in reserved_words {
+		return none
+	}
+	mut member := false
+	for end < src.len && src[end] == `.` {
+		end = word_end(src, end + 1)
+		if end < 0 {
+			return none
 		}
+		member = true
 	}
-	if from < tokens.len {
-		out << p.expr_of_tokens(tokens[from..], [])
+	mut after := end
+	for after < src.len && src[after] in [` `, `\t`, `\n`, `\r`] {
+		after++
 	}
-	return out
+	if after >= src.len || src[after] != `}` {
+		return none
+	}
+	p.index = end
+	return CExpr{
+		kind:  if member { ExprKind.other } else { ExprKind.identifier }
+		typ:   if member { 'MemberExpression' } else { 'Identifier' }
+		start: start
+		end:   end
+		name:  if member { '' } else { src[start..end] }
+	}
 }
 
-// classify_tokens tells the kind of an expression from its tokens (no wrapping parentheses).
-fn classify_tokens(src string, tokens []Tok) (ExprKind, string) {
-	if tokens.len == 1 && tokens[0].kind == .ident {
-		word := src[tokens[0].start..tokens[0].end]
-		if word !in ['this', 'null', 'true', 'false', 'super', 'new', 'typeof', 'void', 'delete'] {
-			return .identifier, word
+// word_end is the end of the identifier at `start`, -1 when there is none.
+fn word_end(src string, start int) int {
+	cp, n := code_point_at(src, start)
+	if n == 0 || !is_id_start(cp) {
+		return -1
+	}
+	mut end := start + n
+	for end < src.len {
+		c, len := code_point_at(src, end)
+		if !is_id_part(c) {
+			break
 		}
-		return .other, ''
+		end += len
 	}
-	// Operators at depth 0 decide: a comma makes a sequence, an assignment or an arrow…
-	mut depth := 0
-	mut has_comma := false
-	mut has_assign := false
-	mut has_arrow := false
-	mut has_binary := false
-	mut has_as := false
-	for k, t in tokens {
-		if t.kind == .punct {
-			text := src[t.start..t.end]
-			if text in ['(', '[', '{'] {
-				depth++
-				continue
-			}
-			if text in [')', ']', '}'] {
-				depth--
-				continue
-			}
-			if depth != 0 {
-				continue
-			}
-			match text {
-				',' {
-					has_comma = true
-				}
-				'=>' {
-					has_arrow = true
-				}
-				'=', '+=', '-=', '*=', '/=', '%=', '**=', '<<=', '>>=', '>>>=', '&=', '|=', '^=',
-				'&&=', '||=', '??=' {
-					has_assign = true
-				}
-				'.', '?.', '!' {}
-				else {
-					if k > 0 {
-						has_binary = true
-					}
-				}
-			}
-		} else if t.kind == .ident && depth == 0 && k > 0 {
-			word := src[t.start..t.end]
-			if word in ['as', 'satisfies'] && ends_expression(src, tokens[k - 1]) {
-				has_as = true
-			}
-			if word in ['in', 'instanceof'] {
-				has_binary = true
-			}
-		}
-	}
-	if has_comma {
-		return .sequence, ''
-	}
-	if has_arrow {
-		return .arrow, ''
-	}
-	if has_assign {
-		return .assignment, ''
-	}
-	if has_as {
-		return .ts_as, ''
-	}
-	if has_binary {
-		return .other, ''
-	}
-	first := src[tokens[0].start..tokens[0].end]
-	if first in ['new', 'typeof', 'void', 'delete', 'await', 'yield', '!', '-', '+', '~', '++',
-		'--', '<', 'function', 'class', 'async'] {
-		return .other, ''
-	}
-	last := tokens.last()
-	if tok_is(src, last, ')') {
-		// A call when the `(` of the last group follows an expression (a callee).
-		mut d := 0
-		mut k := tokens.len - 1
-		for k >= 0 {
-			t := tokens[k]
-			if t.kind == .punct {
-				text := src[t.start..t.end]
-				if text in [')', ']', '}'] {
-					d++
-				} else if text in ['(', '[', '{'] {
-					d--
-					if d == 0 {
-						break
-					}
-				}
-			}
-			k--
-		}
-		if k > 0 {
-			before := tokens[k - 1]
-			// `?.(` or a callee that ends an expression (an identifier, `)`, `]`, `>` of type
-			// arguments).
-			if tok_is(src, before, '?.') {
-				return .chain_call, ''
-			}
-			if ends_expression(src, before) || tok_is(src, before, '>') || tok_is(src, before, '!') {
-				for kk in 0 .. k {
-					if tok_is(src, tokens[kk], '?.') {
-						return .chain_call, ''
-					}
-				}
-				return .call, ''
-			}
-		}
-		return .other, ''
-	}
-	if tokens.len >= 3 && tokens.last().kind in [.ident, .private_name]
-		&& (tok_is(src, tokens[tokens.len - 2], '.') || tok_is(src, tokens[tokens.len - 2], '?.')) {
-		return .member, ''
-	}
-	if tok_is(src, last, ']') && tokens.len > 1 && tokens[0].kind != .punct {
-		return .member, ''
-	}
-	return .other, ''
+	return end
 }
 
 // read_pattern is read/context.js: an identifier (with an optional type annotation) or a
 // `{…}`/`[…]` pattern.
 fn (mut p CParser) read_pattern() !int {
-	start := p.index
+	mut ex := CExpr{}
 	name, s, e := p.read_identifier()!
 	if name != '' {
-		mut ex := CExpr{
+		ex = CExpr{
 			kind:  .identifier
+			typ:   'Identifier'
 			start: s
 			end:   e
 			name:  name
+			names: [name]
 		}
-		p.read_type_annotation(mut ex)!
-		return p.ast.add_expr(ex)
+	} else {
+		if !p.match_('{') && !p.match_('[') {
+			return compile_error('expected_pattern', 'Expected identifier or destructure pattern',
+				p.index)
+		}
+		mut a := p.reader(p.index)
+		node := a.parse_pattern_at() or { return p.js_error(err) }
+		p.take(mut a, node)
+		p.look_for_typescript(a, node)
+		ex = p.expr_of(a, node)
+		mut ids := []int{}
+		a.binding_names(node, mut ids)
+		ex.names = ids.map(a.text(it, .name))
+		p.index = ex.end
 	}
-	if start >= p.src.len || (p.src[start] != `{` && p.src[start] != `[`) {
-		return compile_error('expected_pattern', 'Expected identifier or destructure pattern',
-			start)
-	}
-	end := p.pattern_end(start)!
-	p.index = end
-	mut ex := CExpr{
-		kind:  if p.src[start] == `{` { ExprKind.object_pattern } else { ExprKind.array_pattern }
-		start: start
-		end:   end
-	}
-	p.read_type_annotation(mut ex)!
-	if ex.ann_start >= 0 {
-		ex.end = ex.ann_end
+	start := p.index
+	p.allow_whitespace()
+	if p.ts && p.match_(':') {
+		mut a := p.reader(p.index)
+		node := a.parse_type_annotation_at() or { return p.js_error(err) }
+		p.take(mut a, node)
+		p.typescript = true
+		p.index = a.end_of(node)
+		ex.ann_start = start
+		ex.ann_end = p.index
+		if name == '' {
+			ex.end = p.index
+			if p.whole {
+				p.ast.js[ex.node].end = p.index
+			}
+		}
+	} else {
+		p.index = start
 	}
 	return p.ast.add_expr(ex)
 }
 
-// read_type_annotation reads `: Type` after a pattern, in TypeScript.
-fn (mut p CParser) read_type_annotation(mut ex CExpr) ! {
-	start := p.index
-	p.allow_whitespace()
-	if !p.ts || !p.match_(':') {
-		p.index = start
-		return
-	}
-	sc := p.js.scan_expression(p.index + 1, [], [])
-	end := type_end(p.src, sc.tokens, 0)
-	if end <= 0 {
-		p.check_scan(sc)!
-		return p.js_error('Unexpected token', if sc.tokens.len > 0 {
-			sc.tokens[0].start
-		} else {
-			sc.stop
-		})
-	}
-	p.index = sc.tokens[end - 1].end
-	for c in sc.comments {
-		if c.start < p.index {
-			p.ast.comments << c
+// declarator_end is get_declarator_end: the parser is past the parentheses around the value of a
+// `{@const}`, which ends at `init_end` without them, and past the comments after them, which are not
+// of the declarator.
+fn (p &CParser) declarator_end(init_end int) int {
+	comments := p.ast.comments
+	mut end := p.index
+	mut i := comments.len - 1
+	for end > init_end {
+		for i >= 0 && comments[i].end > end {
+			i--
 		}
+		if i >= 0 && comments[i].end == end && comments[i].start >= init_end {
+			end = comments[i].start
+			continue
+		}
+		before := init_end + js_trim_end_len(p.src[init_end..end])
+		if before == end {
+			break
+		}
+		end = before
 	}
-	ex.ann_start = start
-	ex.ann_end = p.index
+	return end
 }
 
-fn depth_at(src string, tokens []Tok, k int) int {
-	mut d := 0
-	for i in 0 .. k {
-		t := tokens[i]
-		if t.kind == .punct && t.end - t.start == 1 {
-			ch := src[t.start]
-			if ch in [`(`, `[`, `{`] {
-				d++
-			} else if ch in [`)`, `]`, `}`] {
-				d--
-			}
-		}
+// discard_comments forgets the comments from `index` on, when the parser goes back to read them again.
+fn (mut p CParser) discard_comments(index int) {
+	for p.ast.comments.len > 0 && p.ast.comments.last().start >= index {
+		p.ast.comments.pop()
 	}
-	return d
-}
-
-// pattern_end is the end of the destructuring pattern that starts at `start` (parse_pattern_at),
-// whose comments go to the document's.
-fn (mut p CParser) pattern_end(start int) !int {
-	sc := p.js.scan_expression(start + 1, [], [])
-	p.check_scan(sc)!
-	close := if p.src[start] == `{` { '}' } else { ']' }
-	if sc.stop_tok.kind == .eof || !tok_is(p.src, sc.stop_tok, close) {
-		return p.js_error('Unexpected token', sc.stop)
-	}
-	p.ast.comments << sc.comments
-	return sc.stop_tok.end
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -963,7 +845,7 @@ const void_element_names = ['area', 'base', 'br', 'col', 'command', 'embed', 'hr
 	'keygen', 'link', 'meta', 'param', 'source', 'track', 'wbr']
 
 fn is_void(name string) bool {
-	return name in void_element_names || name.to_lower() == '!doctype'
+	return name in void_element_names || jsregexp.lower_case(name) == '!doctype'
 }
 
 // closing_tag_omitted is html-tree-validation.js closing_tag_omitted.
@@ -1060,57 +942,20 @@ fn is_valid_element_name(name string) bool {
 	return true
 }
 
+const component_name_pattern = r'^(?:\p{Lu}[$\u200c\u200d\p{ID_Continue}.]*|\p{ID_Start}[$\u200c\u200d\p{ID_Continue}]*(?:\.[$\u200c\u200d\p{ID_Continue}]+)+)$'
+
 // is_valid_component_name is regex_valid_component_name: an upper-case letter then identifier
 // characters and dots, or identifier segments joined by dots (at least two).
 fn is_valid_component_name(name string) bool {
-	if name.len == 0 {
+	if name.bytes().any(it >= 0x80) {
+		regex := jsregexp.js_regex_new(component_name_pattern, 'u') or { return false }
+		return regex.test(estree.utf16_units(name)) or { false }
+	}
+	if name == '' || !name.bytes().all(it.is_alnum() || it in [`$`, `_`, `.`]) {
 		return false
 	}
-	cp, n := code_point_at(name, 0)
-	if is_upper_letter(cp) {
-		mut i := n
-		for i < name.len {
-			c, l := code_point_at(name, i)
-			if !(c == `.` || c == `$` || is_id_part(c)) {
-				return false
-			}
-			i += l
-		}
-		return true
-	}
-	if !is_id_start(cp) || cp == `$` {
-		return false
-	}
-	parts := name.split('.')
-	if parts.len < 2 {
-		return false
-	}
-	for k, part in parts {
-		if part == '' {
-			return false
-		}
-		mut i := 0
-		for i < part.len {
-			c, l := code_point_at(part, i)
-			if !(c == `$` || is_id_part(c)) {
-				return false
-			}
-			if k == 0 && i == 0 && !is_id_start(c) {
-				return false
-			}
-			i += l
-		}
-	}
-	return true
-}
-
-fn is_upper_letter(cp u32) bool {
-	if cp < 0x80 {
-		return cp >= `A` && cp <= `Z`
-	}
-	r := rune(cp)
-	s := r.str()
-	return s.to_lower() != s && s.to_upper() == s
+	return name[0].is_capital() || (name[0].is_letter() && name.contains('.')
+		&& !name.contains('..') && !name.ends_with('.'))
 }
 
 fn (p &CParser) parent_is_head() bool {
@@ -1603,7 +1448,7 @@ fn (mut p CParser) read_attribute() !int {
 		p.allow_whitespace()
 		if p.eat('@attach') {
 			p.require_whitespace()!
-			ex := p.read_expression([])!
+			ex := p.read_expression()!
 			p.allow_whitespace()
 			p.eat_required('}')!
 			return p.ast.add(CNode{
@@ -1614,7 +1459,7 @@ fn (mut p CParser) read_attribute() !int {
 			})
 		}
 		if p.eat('...') {
-			ex := p.read_expression([])!
+			ex := p.read_expression()!
 			p.allow_whitespace()
 			p.eat_required('}')!
 			return p.ast.add(CNode{
@@ -1633,6 +1478,7 @@ fn (mut p CParser) read_attribute() !int {
 		p.eat_required('}')!
 		ex := p.ast.add_expr(CExpr{
 			kind:  .identifier
+			typ:   'Identifier'
 			start: s
 			end:   e
 			name:  name
@@ -1854,7 +1700,7 @@ fn (mut p CParser) read_sequence(done fn (mut p CParser) bool, location string) 
 				})
 			}
 			p.allow_whitespace()
-			ex := p.read_expression([])!
+			ex := p.read_expression()!
 			p.allow_whitespace()
 			p.eat_required('}')!
 			chunks << p.ast.add(CNode{
@@ -1880,7 +1726,7 @@ fn (mut p CParser) read_lower_name() string {
 	return p.src[start..p.index]
 }
 
-// read_script is read/script.js (the content is blank: no JavaScript to parse).
+// read_script is read/script.js (without `whole` the content is blank: no JavaScript to parse).
 fn (mut p CParser) read_script(start int, attributes []int) !int {
 	script_start := p.index
 	// read_until(/<\/script\s*>/)
@@ -1909,6 +1755,20 @@ fn (mut p CParser) read_script(start int, attributes []int) !int {
 		return compile_error('element_unclosed', '`<script>` was left open', p.src.len)
 	}
 	p.index = close_end
+	mut program := -1
+	if p.whole {
+		mut a := acorn.new_parser(p.src[..close_start], script_start, p.ts, p.ast.js)
+		a.var_only = p.ast.var_only
+		a.comments_before = p.ast.comments.len
+		program = a.parse_program() or {
+			if err is acorn.SyntaxError {
+				return compile_error('js_parse_error', err.message, err.pos)
+			}
+			return err
+		}
+		p.take(mut a, program)
+		p.look_for_typescript(a, program)
+	}
 	mut module := false
 	for a in attributes {
 		an := p.ast.nodes[a]
@@ -1951,14 +1811,20 @@ fn (mut p CParser) read_script(start int, attributes []int) !int {
 		script_module: module
 		content_start: script_start
 		content_end:   close_start
+		program:       program
 	})
 }
 
-// read_style is read/style.js for a blank content: everything up to `</style`, then `\s*>`.
+// read_style is read/style.js for a blank content: everything up to `</style`, then `\s*>`. The content
+// a component has with `whole` is svelte_compiler's to parse (css_parse.v).
 fn (mut p CParser) read_style(start int, attributes []int) !int {
 	content_start := p.index
 	// The content is blank (svelte-eslint-parser blanks it); whitespace up to `</style`.
 	for p.index < p.src.len && !p.match_('</style') {
+		if p.whole {
+			p.index++
+			continue
+		}
 		ok, n := is_js_ws(p.src, p.index)
 		if !ok {
 			// Not blank (a <style> the splitter did not take): the CSS parser would read it;
@@ -2060,10 +1926,18 @@ fn (p &CParser) is_string_or_null(an CNode) bool {
 	if chunk.typ == .text {
 		return true
 	}
-	ex := p.ast.exprs[chunk.expression]
-	text := p.src[ex.start..ex.end]
-	return text == 'null' || (ex.kind == .other && text.len >= 2 && text[0] in [`'`, `"`]
-		&& text[text.len - 1] == text[0])
+	return p.literal_text(chunk.expression) == 'null' || p.is_string_literal(chunk.expression)
+}
+
+// literal_text is the text of a Literal, '' for any other expression.
+fn (p &CParser) literal_text(expression int) string {
+	ex := p.ast.exprs[expression]
+	return if ex.typ == 'Literal' { p.src[ex.start..ex.end] } else { '' }
+}
+
+fn (p &CParser) is_string_literal(expression int) bool {
+	text := p.literal_text(expression)
+	return text != '' && text[0] in [`'`, `"`]
 }
 
 // static_text is get_static_value for a text value.
@@ -2072,10 +1946,9 @@ fn (p &CParser) static_text(an CNode) ?string {
 		return p.ast.nodes[an.value[0]].data
 	}
 	if an.value_kind != .true_ && an.value.len == 1 {
-		ex := p.ast.exprs[p.ast.nodes[an.value[0]].expression]
-		text := p.src[ex.start..ex.end]
-		if text.len >= 2 && (text[0] == `'` || text[0] == `"`) && text[text.len - 1] == text[0] {
-			return text[1..text.len - 1]
+		expression := p.ast.nodes[an.value[0]].expression
+		if p.is_string_literal(expression) {
+			return p.ast.exprs[expression].name
 		}
 	}
 	return none
@@ -2087,8 +1960,7 @@ fn (p &CParser) boolean_value(an CNode) !bool {
 		return true
 	}
 	if an.value.len == 1 && p.ast.nodes[an.value[0]].typ == .expression_tag {
-		ex := p.ast.exprs[p.ast.nodes[an.value[0]].expression]
-		text := p.src[ex.start..ex.end]
+		text := p.literal_text(p.ast.nodes[an.value[0]].expression)
 		if text == 'true' {
 			return true
 		}
@@ -2125,7 +1997,7 @@ fn (mut p CParser) tag() ! {
 	if p.read_declaration(start)! {
 		return
 	}
-	ex := p.read_expression([])!
+	ex := p.read_expression()!
 	p.allow_whitespace()
 	p.eat_required('}')!
 	p.append(CNode{
@@ -2141,216 +2013,43 @@ const declaration_tag_invalid_type = 'Declaration tags must be `let` or `const` 
 // read_declaration reads `{let …}` / `{const …}` (and rejects var, interface, enum, type X = …).
 fn (mut p CParser) read_declaration(tag_start int) !bool {
 	start := p.index
-	src := p.src
 	for kw in ['var', 'interface', 'enum'] {
 		if p.match_word(kw) {
 			return compile_error('declaration_tag_invalid_type', declaration_tag_invalid_type,
 				start)
 		}
 	}
-	if p.match_word('type') {
-		// `type` is a name too: an alias when a name follows it on its line (parseStatement).
-		sc := p.js.scan_expression(start, [], [])
-		if sc.tokens.len < 2 || sc.tokens[1].kind != .ident
-			|| src[sc.tokens[1].start..sc.tokens[1].end] in ['as', 'satisfies', 'in', 'instanceof']
-			|| src[sc.tokens[0].end..sc.tokens[1].start].contains_any('\n\r') {
-			return false
-		}
-		if !p.ts {
-			return p.js_error('Unexpected token', sc.tokens[1].start)
-		}
-		mut k := 2
-		if tok_at(src, sc.tokens, k, '<') {
-			k = close_angle(src, sc.tokens, k)
-		}
-		p.check_scan(sc)!
-		if k < 0 || !tok_at(src, sc.tokens, k, '=') || type_end(src, sc.tokens, k + 1) < 0 {
-			return p.js_error('Unexpected token', if k >= 0 && k < sc.tokens.len {
-				sc.tokens[k].start
-			} else {
-				sc.stop
-			})
-		}
-		return compile_error('declaration_tag_invalid_type', declaration_tag_invalid_type, start)
-	}
-	if p.match_word('let') {
-		// `let` is a name when no pattern follows it (isLet), a reserved one in a module.
-		sc := p.js.scan_expression(start, [], [])
-		if sc.tokens.len < 2 || !(tok_is(src, sc.tokens[1], '{') || tok_is(src, sc.tokens[1], '[')
-			|| (sc.tokens[1].kind == .ident
-				&& src[sc.tokens[1].start..sc.tokens[1].end] !in ['in', 'instanceof'])) {
-			return p.js_error("The keyword 'let' is reserved", start)
-		}
-	}
-	kind := if p.match_word('let') {
-		'let'
-	} else if p.match_word('const') {
-		'const'
-	} else {
+	// `type` is a name too: the statement tells.
+	if !p.match_word('let') && !p.match_word('const') && !p.match_word('type') {
 		return false
 	}
-	// parse_statement_at: up to a `;` (which is part of the statement) or the tag's `}`.
-	sc := p.js.scan_expression(start, [], [])
-	mut last := sc.tokens.len - 1
-	for k, t in sc.tokens {
-		if tok_is(src, t, ';') && depth_at(src, sc.tokens, k) == 0 {
-			last = k
-			break
-		}
+	mut a := p.reader(start)
+	node := a.parse_statement_at() or { return p.js_error(err) }
+	typ := a.type_of(node)
+	if typ == 'ExpressionStatement' {
+		return false
 	}
-	last = operand_end(src, sc.tokens, 1, last, true)
-	if last == sc.tokens.len - 1 {
-		p.check_scan(sc)!
+	kind := a.text(node, .kind)
+	if typ != 'VariableDeclaration' || kind !in ['let', 'const'] {
+		return compile_error('declaration_tag_invalid_type', declaration_tag_invalid_type,
+			a.start_of(node))
 	}
-	if last == 0 || (!tok_is(src, sc.tokens[last], ';') && needs_operand(src, sc.tokens[last])) {
-		return p.js_error('Unexpected token', if sc.stop_tok.kind == .eof {
-			src.len
-		} else {
-			sc.stop
-		})
-	}
-	p.check_declarators(kind, sc, last)!
-	stmt_end := sc.tokens[last].end
-	for c in sc.comments {
-		if last + 1 >= sc.tokens.len || c.start < sc.tokens[last + 1].start {
-			p.ast.comments << c
-		}
-	}
-	p.index = stmt_end
+	p.take(mut a, node)
+	p.look_for_typescript(a, node)
+	end := a.end_of(node)
+	p.index = end
 	p.allow_whitespace()
 	p.eat_required('}')!
 	p.append(CNode{
-		typ:        .declaration_tag
-		start:      tag_start
-		end:        p.index
-		decl_kind:  kind
-		decl_start: start
-		decl_end:   stmt_end
+		typ:         .declaration_tag
+		start:       tag_start
+		end:         p.index
+		decl_kind:   kind
+		decl_start:  start
+		decl_end:    end
+		declaration: if p.whole { node } else { -1 }
 	})
 	return true
-}
-
-// operand_end is the first token from `from` that ends an operand another one follows, `last` when there
-// is none. With `lines`, only at a line break: there a statement ends (insertSemicolon).
-fn operand_end(src string, tokens []Tok, from int, last int, lines bool) int {
-	mut depth := 0
-	for k in 0 .. last {
-		t := tokens[k]
-		if t.kind == .punct {
-			if src[t.start] in [`(`, `[`, `{`] {
-				depth++
-			} else if src[t.start] in [`)`, `]`, `}`] {
-				depth--
-			}
-		}
-		if depth != 0 || k < from || !ends_operand(src, t) {
-			continue
-		}
-		next := tokens[k + 1]
-		if lines {
-			if starts_operand(src, next) && has_line_break(src[t.end..next.start]) {
-				return k
-			}
-		} else if next.kind != .punct && starts_operand(src, next)
-			&& src[next.start..next.end] !in ['as', 'satisfies'] {
-			return k
-		}
-	}
-	return last
-}
-
-fn ends_operand(src string, t Tok) bool {
-	text := src[t.start..t.end]
-	return match t.kind {
-		.punct {
-			text in [')', ']', '}']
-		}
-		.ident {
-			text !in js_operator_words && text !in ['function', 'class', 'async', 'implements',
-				'readonly', 'unique', 'infer', 'asserts', 'abstract', 'is']
-		}
-		else {
-			true
-		}
-	}
-}
-
-fn starts_operand(src string, t Tok) bool {
-	text := src[t.start..t.end]
-	return match t.kind {
-		.punct { text in ['++', '--', '!', '~', '@'] }
-		.ident { text !in ['in', 'instanceof', 'extends', 'implements', 'is'] }
-		.number, .str { true }
-		else { false }
-	}
-}
-
-// check_declarators: a `const` and a pattern need an initializer (parseVar). `last`: the last token of
-// the declaration.
-fn (mut p CParser) check_declarators(kind string, sc ExprScan, last int) ! {
-	src := p.src
-	mut k := 1
-	for k <= last {
-		pattern := tok_at(src, sc.tokens, k, '{') || tok_at(src, sc.tokens, k, '[')
-		if !pattern && sc.tokens[k].kind != .ident {
-			return
-		}
-		mut after := if pattern { matching_close(src, sc.tokens, k) + 1 } else { k + 1 }
-		if after == 0 {
-			return
-		}
-		if p.ts {
-			if tok_at(src, sc.tokens, after, '!') {
-				after++
-			}
-			if tok_at(src, sc.tokens, after, ':') {
-				after = type_end(src, sc.tokens, after + 1)
-				if after < 0 {
-					return
-				}
-			}
-		}
-		if after > last || tok_at(src, sc.tokens, after, ',') || tok_at(src, sc.tokens, after, ';') {
-			if pattern {
-				return p.js_error('Complex binding patterns require an initialization value',
-					sc.tokens[after - 1].end)
-			}
-			if kind == 'const' {
-				return p.js_error('Missing initializer in const declaration', sc.tokens[after - 1].end)
-			}
-		} else if !tok_at(src, sc.tokens, after, '=') {
-			return
-		}
-		k = p.next_declarator(sc.tokens, after, last)
-	}
-}
-
-// next_declarator is the token after the next `,` between declarators, `last + 1` when none.
-fn (p &CParser) next_declarator(tokens []Tok, from int, last int) int {
-	mut k := from
-	for k <= last {
-		t := tokens[k]
-		if t.kind == .punct {
-			ch := p.src[t.start]
-			if ch in [`(`, `[`, `{`] {
-				k = matching_close(p.src, tokens, k)
-				if k < 0 {
-					break
-				}
-			} else if tok_is(p.src, t, ',') {
-				return k + 1
-			} else if p.ts && ch == `<` {
-				// The type arguments of a call.
-				close := close_angle(p.src, tokens, k)
-				if close > 0 && tok_at(p.src, tokens, close, '(') {
-					k = close
-					continue
-				}
-			}
-		}
-		k++
-	}
-	return last + 1
 }
 
 // match_word is /word\b/y.
@@ -2366,7 +2065,7 @@ fn (mut p CParser) open() ! {
 	}
 	if p.eat('if') {
 		p.require_whitespace()!
-		test := p.read_expression([])!
+		test := p.read_expression()!
 		consequent := p.ast.new_fragment()
 		idx := p.append(CNode{
 			typ:        .if_block
@@ -2383,7 +2082,7 @@ fn (mut p CParser) open() ! {
 	}
 	if p.eat('each') {
 		p.require_whitespace()!
-		expression, context, index, has_index, key := p.read_each_head(start)!
+		expression, context, index, has_index, key := p.read_each_head()!
 		body := p.ast.new_fragment()
 		idx := p.append(CNode{
 			typ:        .each_block
@@ -2402,7 +2101,7 @@ fn (mut p CParser) open() ! {
 	}
 	if p.eat('await') {
 		p.require_whitespace()!
-		expression := p.read_expression(['then', 'catch'])!
+		expression := p.read_expression()!
 		p.allow_whitespace()
 		mut n := CNode{
 			typ:        .await_block
@@ -2443,7 +2142,7 @@ fn (mut p CParser) open() ! {
 	}
 	if p.eat('key') {
 		p.require_whitespace()!
-		expression := p.read_expression([])!
+		expression := p.read_expression()!
 		p.allow_whitespace()
 		p.eat_required('}')!
 		frag := p.ast.new_fragment()
@@ -2466,6 +2165,7 @@ fn (mut p CParser) open() ! {
 		}
 		id := p.ast.add_expr(CExpr{
 			kind:  .identifier
+			typ:   'Identifier'
 			start: s
 			end:   e
 			name:  name
@@ -2474,22 +2174,13 @@ fn (mut p CParser) open() ! {
 		mut type_params := ''
 		mut has_type_params := false
 		if p.ts && p.match_('<') {
-			tp_start := p.index
-			sc := p.js.scan_expression(tp_start, [], [])
-			close := close_angle(p.src, sc.tokens, 0)
-			if close < 0 {
-				p.check_scan(sc)!
-				return p.js_error('Unexpected token', sc.stop)
-			}
-			tp_end := sc.tokens[close - 1].end
-			for c in sc.comments {
-				if c.start < tp_end {
-					p.ast.comments << c
-				}
-			}
-			type_params = p.src[tp_start + 1..tp_end - 1]
+			mut a := p.reader(p.index)
+			node := a.parse_type_parameters_at() or { return p.js_error(err) }
+			p.take(mut a, node)
+			end := a.end_of(node)
+			type_params = p.src[p.index + 1..end - 1]
 			has_type_params = true
-			p.index = tp_end
+			p.index = end
 			p.allow_whitespace()
 		}
 		p.eat_required('(')!
@@ -2528,162 +2219,72 @@ fn (p &CParser) match_ws_curly() bool {
 	return k < p.src.len && p.src[k] == `}`
 }
 
-// snippet_params reads the parameters of a snippet after the `(` (parse_parameters_at): patterns
-// (with a type annotation, `?`), `… = default`, `...rest`.
+// snippet_params reads the parameters of a snippet after the `(`: patterns (with a type annotation, `?`),
+// `… = default`, `...rest`.
 fn (mut p CParser) snippet_params() ![]int {
-	src := p.src
-	sc := p.js.scan_expression(p.index, [], [])
-	p.check_scan(sc)!
-	if sc.stop_tok.kind == .eof || !tok_is(src, sc.stop_tok, ')') {
-		return p.js_error('Unexpected token', sc.stop)
-	}
-	tokens := sc.tokens
+	mut a := p.reader(p.index - 1)
+	node := a.parse_parameters_at() or { return p.js_error(err) }
+	p.take(mut a, node)
+	p.look_for_typescript(a, node)
 	mut out := []int{}
-	mut from := 0
-	for from < tokens.len {
-		// The pattern, its type, its default.
-		mut k := from
-		if tok_is(src, tokens[k], '...') {
-			k++
+	for param in a.list(node, .params) {
+		mut e := p.expr_of(a, param)
+		annotation := a.get(param, .type_annotation)
+		if annotation >= 0 {
+			e.ann_start = a.start_of(annotation)
+			e.ann_end = a.end_of(annotation)
 		}
-		if tok_at(src, tokens, k, '{') || tok_at(src, tokens, k, '[') {
-			k = matching_close(src, tokens, k)
-		}
-		k++
-		if p.ts && tok_at(src, tokens, k, '?') {
-			k++
-		}
-		if p.ts && tok_at(src, tokens, k, ':') {
-			end := type_end(src, tokens, k + 1)
-			if end < 0 {
-				return p.js_error('Unexpected token', if k + 1 < tokens.len {
-					tokens[k + 1].start
-				} else {
-					sc.stop
-				})
-			}
-			k = end
-		}
-		if tok_at(src, tokens, k, '=') {
-			base := k
-			for k < tokens.len && (!tok_is(src, tokens[k], ',')
-				|| depth_at(src, tokens[base..], k - base) != 0) {
-				k++
-			}
-		}
-		if k < tokens.len && !tok_is(src, tokens[k], ',') {
-			return p.js_error('Unexpected token', tokens[k].start)
-		}
-		out << p.snippet_param(tokens[from..k])
-		from = k + 1
+		out << p.ast.add_expr(e)
 	}
-	p.ast.comments << sc.comments
-	p.index = sc.stop_tok.end
+	p.index = a.end_of(node)
 	return out
 }
 
-fn (mut p CParser) snippet_param(tokens []Tok) int {
-	src := p.src
-	first := tokens[0]
-	mut e := CExpr{
-		start: first.start
-		end:   tokens.last().end
-	}
-	if tok_is(src, first, '...') {
-		e.kind = .other // RestElement
-		e.raw = 'RestElement'
-		return p.ast.add_expr(e)
-	}
-	// A depth-0 `=` makes an AssignmentPattern.
-	for k, t in tokens {
-		if tok_is(src, t, '=') && depth_at(src, tokens, k) == 0 {
-			e.kind = .assignment
-			e.raw = 'AssignmentPattern'
-			return p.ast.add_expr(e)
-		}
-	}
-	e.kind = if first.kind == .ident {
-		ExprKind.identifier
-	} else if tok_is(src, first, '{') {
-		ExprKind.object_pattern
-	} else {
-		ExprKind.array_pattern
-	}
-	if first.kind == .ident {
-		e.name = src[first.start..first.end]
-	}
-	// `name: Type` / `name?: Type`: the annotation (from the `:`).
-	for k, t in tokens {
-		if (tok_is(src, t, ':') || tok_is(src, t, '?')) && depth_at(src, tokens, k) == 0 && k > 0 {
-			mut colon := k
-			if tok_is(src, t, '?') && k + 1 < tokens.len && tok_is(src, tokens[k + 1], ':') {
-				colon = k + 1
-			}
-			if tok_is(src, tokens[colon], ':') {
-				e.ann_start = tokens[colon].start
-				e.ann_end = tokens.last().end
-			}
-			break
-		}
-	}
-	return p.ast.add_expr(e)
-}
-
 // read_each_head reads `expr as context, index (key)}` after `{#each `.
-fn (mut p CParser) read_each_head(block_start int) !(int, int, string, bool, int) {
-	start := p.index
-	sc := p.js.scan_expression(start, [], ['as'])
-	if sc.invalid {
-		p.expr_from_scan(sc)!
-		return error('unreachable')
-	}
-	// The expression: up to the first depth-0 `as` (the last one in TypeScript mode, where acorn
-	// reads `x as T` as an assertion the compiler takes back), else up to the first depth-0
-	// comma (a sequence the compiler reduces to its first expression).
-	mut cut := sc.tokens.len
-	mut has_as := false
-	if sc.keywords.len > 0 {
-		cut = if p.ts { sc.keywords.last() } else { sc.keywords[0] }
-		has_as = true
-	} else if sc.commas.len > 0 {
-		cut = sc.commas[0]
-	}
-	if cut == 0 {
-		return compile_error('js_parse_error', 'Unexpected token', if cut < sc.tokens.len {
-			sc.tokens[cut].start
-		} else {
-			sc.stop
-		})
-	}
-	expr_tokens := sc.tokens[..cut]
-	mut comments := []CComment{}
-	cut_end := if cut < sc.tokens.len { sc.tokens[cut].start } else { sc.stop }
-	for c in sc.comments {
-		if c.start < cut_end {
-			comments << c
+fn (mut p CParser) read_each_head() !(int, int, string, bool, int) {
+	mut expression := CExpr{}
+	if e := p.read_simple_expression() {
+		expression = e
+		p.allow_whitespace()
+	} else {
+		mut a := p.reader(p.index)
+		mut node := p.read_with_acorn(mut a, true)!
+		p.allow_whitespace()
+		// {#each} blocks must declare a context – {#each list as item}
+		if !p.match_('as') {
+			if a.type_of(node) == 'SequenceExpression' {
+				node = a.list(node, .expressions)[0]
+			}
+			// this could be a TypeScript assertion that was erroneously eaten.
+			without, type_start := a.take_back_assertion(node)
+			node = without
+			if type_start >= 0 {
+				// The parentheses may end after the expression.
+				p.index = type_start - 2
+				for p.src[p.index..p.index + 2] != 'as' {
+					p.index--
+				}
+				p.discard_comments(p.index)
+			}
 		}
+		p.look_for_typescript(a, node)
+		expression = p.expr_of(a, node)
 	}
-	expression := p.expr_of_tokens(expr_tokens, comments)
-	for c in comments {
-		p.ast.comments << c
-	}
-	p.index = expr_tokens.last().end
-	p.allow_whitespace()
 	mut context := -1
 	mut index := ''
 	mut has_index := false
 	mut key := -1
-	if has_as {
-		p.index = sc.tokens[cut].start
-		p.eat('as')
+	if p.eat('as') {
 		p.require_whitespace()!
 		context = p.read_pattern()!
+	} else {
+		// {#each Array.from({ length: 10 }), i} is read as a sequence expression.
+		p.index = expression.end
 	}
 	p.allow_whitespace()
 	if p.eat(',') {
 		p.allow_whitespace()
-		name, _, _ := p.read_identifier()!
-		index = name
+		index, _, _ = p.read_identifier()!
 		has_index = true
 		if index == '' {
 			return compile_error('expected_identifier', 'Expected an identifier', p.index)
@@ -2692,14 +2293,13 @@ fn (mut p CParser) read_each_head(block_start int) !(int, int, string, bool, int
 	}
 	if p.eat('(') {
 		p.allow_whitespace()
-		key = p.read_expression([])!
+		key = p.read_expression()!
 		p.allow_whitespace()
 		p.eat_required(')')!
 		p.allow_whitespace()
 	}
 	p.eat_required('}')!
-	_ = block_start
-	return expression, context, index, has_index, key
+	return p.ast.add_expr(expression), context, index, has_index, key
 }
 
 fn (mut p CParser) next() ! {
@@ -2725,7 +2325,7 @@ fn (mut p CParser) next() ! {
 		p.fragments << alt
 		if p.eat('if') {
 			p.require_whitespace()!
-			expression := p.read_expression([])!
+			expression := p.read_expression()!
 			p.allow_whitespace()
 			p.eat_required('}')!
 			mut elseif_start := start - 1
@@ -2858,7 +2458,7 @@ fn (mut p CParser) special() ! {
 	}
 	if p.eat('html') {
 		p.require_whitespace()!
-		expression := p.read_expression([])!
+		expression := p.read_expression()!
 		p.allow_whitespace()
 		p.eat_required('}')!
 		p.append(CNode{
@@ -2875,7 +2475,7 @@ fn (mut p CParser) special() ! {
 			p.allow_whitespace()
 			p.index++
 		} else {
-			expression := p.read_first_expression()!
+			expression := p.read_expression()!
 			ex := p.ast.exprs[expression]
 			identifiers = if ex.kind == .sequence { ex.elems } else { [expression] }
 			for id in identifiers {
@@ -2902,8 +2502,9 @@ fn (mut p CParser) special() ! {
 		p.eat_required('=')!
 		p.allow_whitespace()
 		expression_start := p.index
-		init := p.read_expression([])!
+		init := p.read_expression()!
 		ie := p.ast.exprs[init]
+		declarator_end := p.declarator_end(ie.end)
 		if ie.kind == .sequence && !p.src[expression_start..ie.start].contains('(') {
 			return compile_error('const_tag_invalid_expression', '{@const ...} must consist of a single variable declaration',
 				ie.start)
@@ -2911,19 +2512,20 @@ fn (mut p CParser) special() ! {
 		p.allow_whitespace()
 		p.eat_required('}')!
 		p.append(CNode{
-			typ:        .const_tag
-			start:      start
-			end:        p.index
-			decl_id:    id
-			decl_init:  init
-			decl_start: start + 2
-			decl_end:   p.index - 1
+			typ:            .const_tag
+			start:          start
+			end:            p.index
+			decl_id:        id
+			decl_init:      init
+			declarator_end: declarator_end
+			decl_start:     start + 2
+			decl_end:       p.index - 1
 		})
 		return
 	}
 	if p.eat('render') {
 		p.require_whitespace()!
-		expression := p.read_first_expression()!
+		expression := p.read_expression()!
 		ex := p.ast.exprs[expression]
 		if ex.kind != .call && ex.kind != .chain_call {
 			return compile_error('render_tag_invalid_expression', '`{@render ...}` tags can only contain call expressions',

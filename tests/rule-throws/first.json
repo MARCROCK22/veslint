@@ -1,0 +1,1 @@
+{"rules": {"@typescript-eslint/no-floating-promises": ["error", {"allowForKnownSafeCalls": ["/(/"]}], "camelcase": ["error", {"allow": ["^some", "*"]}], "no-restricted-exports": ["error", {"restrictedNamedExportsPattern": "("}]}}

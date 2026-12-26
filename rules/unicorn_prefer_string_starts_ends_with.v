@@ -46,7 +46,7 @@ fn (mut c Checker) upssew_slice_method(mut ctx UnCtx, call int, search int) ?str
 	mut length := f64(-1)
 	if value := c.un_static_value_if_no_side_effects(mut ctx, search) {
 		if value.value.kind == .string_ {
-			length = f64(value.value.units.len)
+			length = f64(js_string_length(value.value))
 		}
 	}
 	if arguments.len == 2 {

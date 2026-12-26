@@ -78,7 +78,7 @@ fn (mut c Checker) unfl_reference_entries(mut ctx UnCtx, node int, scope int, mu
 		return .unknown
 	}
 	annotation := match t.typ(definition) {
-		.ts_type_alias_declaration { t.node(definition, .type_annotation) or { -1 } }
+		.ts_type_alias_declaration { c.un_alias_annotation(t, definition) }
 		.ts_type_parameter { t.node(definition, .constraint) or { -1 } }
 		else { -1 }
 	}
@@ -631,6 +631,7 @@ fn (mut c Checker) unfl_problem(mut ctx UnCtx, node int) ?Finding {
 	finding := Finding{
 		stmt:       c.position_range(t.nodes[node].start, closing.end)
 		message_id: 'no-for-loop'
+		text_loc:   true
 	}
 
 	// The declaration of the element (`const element = array[index]`).

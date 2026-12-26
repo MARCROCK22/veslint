@@ -65,5 +65,5 @@ fn (mut c Checker) lint_unicorn_max_nested_calls(root C.vt_node, abs_path string
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return outer_first(findings)
 }

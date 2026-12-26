@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import time
 
 // Port of the `unicorn/text-encoding-identifier-case` rule of eslint-plugin-unicorn 81.0.2, with
@@ -19,7 +20,7 @@ fn uteic_options(options []json2.Any) !bool {
 
 // uteic_replacement ports getReplacement.
 fn uteic_replacement(encoding string, with_dash bool) ?string {
-	return match encoding.to_lower() {
+	return match jsregexp.lower_case(encoding) {
 		'utf-8', 'utf8' {
 			if with_dash { 'utf-8' } else { 'utf8' }
 		}
@@ -36,7 +37,7 @@ fn uteic_jsx_attribute(t &estree.EsTree, node int, element string, attributes []
 		return false
 	}
 	name := t.node(attribute, .name) or { return false }
-	if t.typ(name) != .jsx_identifier || (t.string_of(name, .name) or { '' }).to_lower() !in attributes {
+	if t.typ(name) != .jsx_identifier || jsregexp.lower_case(t.string_of(name, .name) or { '' }) !in attributes {
 		return false
 	}
 	opening := t.nodes[attribute].parent
@@ -46,7 +47,7 @@ fn uteic_jsx_attribute(t &estree.EsTree, node int, element string, attributes []
 	}
 	element_name := t.node(opening, .name) or { return false }
 	return t.typ(element_name) == .jsx_identifier
-		&& (t.string_of(element_name, .name) or { '' }).to_lower() == element
+		&& jsregexp.lower_case(t.string_of(element_name, .name) or { '' }) == element
 }
 
 // uteic_enforce_dash ports shouldEnforceDash.

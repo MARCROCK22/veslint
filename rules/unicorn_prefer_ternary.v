@@ -372,7 +372,7 @@ fn upt_is_let_bracket(text string) bool {
 	if !text.starts_with('let') {
 		return false
 	}
-	return text[3..].trim_left(' \t\n\r\v\f ﻿  ').starts_with('[')
+	return js_trim_start(text[3..]).starts_with('[')
 }
 
 // upt_fix ports the fix of getIfBranchesProblem: none where it aborts.

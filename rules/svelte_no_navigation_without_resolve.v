@@ -591,7 +591,7 @@ fn (mut c Checker) svnnwr_static_string(ctx &SvnnwrContext, node int) ?string {
 	if !value.found || value.value.kind != .string_ {
 		return none
 	}
-	return stv_units_string(value.value.units)
+	return js_string_text(value.value)
 }
 
 // svnnwr_has_rel_external is hasRelExternal of a start tag.
@@ -621,7 +621,7 @@ fn (mut c Checker) svnnwr_has_rel_external(ctx &SvnnwrContext, start_tag int) bo
 				}
 			}
 		}
-		return value.split_any(' \t\n\r\f\v ﻿').contains('external')
+		return vue_split_whitespace(value).contains('external')
 	}
 	return false
 }

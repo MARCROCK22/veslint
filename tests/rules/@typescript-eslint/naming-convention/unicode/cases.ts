@@ -86,3 +86,12 @@ class Properties {
   ßÉ = 1;
 }
 export { émile, Émile, ñandú, Ñandú, ßeta, ǅungla, ǆungla, Ǆungla, ωmega, Ωmega, 日本, ªx, ſtar, ıter, İstanbul, ŉame, ǰay, 𐐨deseret, 𐐀deseret, fooBar, fooBAR, éÉé, éÉÉ, aßB, aǅb, aΣb, aσΣσ, a1B, aʰB, a𐐀B, Éé, Élan, élan, Ωmega2, ωmega2, ǅClass, Ǆlass, ſClass, 日本語Class, İClass, ıClass, ÉlanVital, ÉLan, ÉÉ, ΩΣ, Ωσ, ǅé, snake_parameters, Members, Ünïcode, ünicode, ÜNICODE_X, ǅnicode, Properties };
+
+// Names with half of a surrogate pair.
+export class Halves {
+  '\ud83d_x' = 1;
+  '\ude00AB' = 1;
+  '\ud83d\ude00_x' = 1;
+  '\ud83d' = 1;
+  "a_\u{dc00}" = 1;
+}

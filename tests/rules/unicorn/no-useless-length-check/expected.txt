@@ -21,3 +21,4 @@ tests/rules/unicorn/no-useless-length-check/svelte/cases.svelte:10:13	unicorn/no
 tests/rules/unicorn/no-useless-length-check/svelte/cases.svelte:13:15	unicorn/no-useless-length-check	for-of	The non-empty check is useless as `for…of` does not iterate over an empty array.
 tests/rules/unicorn/no-useless-length-check/svelte/cases.svelte:19:36	unicorn/no-useless-length-check	for-of	The non-empty check is useless as `for…of` does not iterate over an empty array.
 tests/rules/unicorn/no-useless-length-check/svelte/cases.svelte:24:13	unicorn/no-useless-length-check	for-of	The non-empty check is useless as `for…of` does not iterate over an empty array.
+tests/rules/unicorn/no-useless-length-check/vue-lines/cases.vue:5:10	unicorn/no-useless-length-check	for-of	The non-empty check is useless as `for…of` does not iterate over an empty array.

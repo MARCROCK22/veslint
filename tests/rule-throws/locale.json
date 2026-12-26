@@ -1,0 +1,1 @@
+{"rules": {"react/jsx-sort-props": ["error", {"locale": "en-US-"}]}}

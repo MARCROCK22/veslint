@@ -159,8 +159,8 @@ fn pfen_comparator(options map[string]json2.Any, is_numeric_enum bool) PfCompara
 		else {
 			settings := pf_compare_settings(options)
 			PfComparator{
-				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) int {
-					return pf_compare_naturally(a.value, b.value, settings)
+				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) !int {
+					return pf_compare_naturally(a.value, b.value, settings)!
 				}
 			}
 		}

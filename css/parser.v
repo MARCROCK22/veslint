@@ -35,6 +35,7 @@ pub mut:
 
 struct Parser {
 	TokenStream
+	tailwind Tailwind // the parsers of a customSyntax
 mut:
 	errors []ParseError
 }
@@ -42,8 +43,14 @@ mut:
 // parse_style_sheet parses the text of a file as CSSLanguage.parse: with `tolerant` the errors css-tree
 // recovers from are left out.
 pub fn parse_style_sheet(source string, tolerant bool) ParseResult {
+	return parse_tailwind_style_sheet(source, tolerant, Tailwind.zero())
+}
+
+// parse_tailwind_style_sheet does it with the parsers of a customSyntax.
+pub fn parse_tailwind_style_sheet(source string, tolerant bool, tailwind Tailwind) ParseResult {
 	mut p := Parser{
 		TokenStream: new_token_stream(source)
+		tailwind:    tailwind
 	}
 	mut result := ParseResult{}
 	p.unbalanced_blocks()

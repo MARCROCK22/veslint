@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import time
 import treesitter { node_start, position_of }
 
@@ -109,7 +110,7 @@ fn (c &Checker) sy_dd_check_description(object SyNode, what string, fallback tre
 		return
 	}
 	value := sy_string_literal_value(description) or { return }
-	length := value.runes().len
+	length := jsregexp.runes_of_string(value).len
 	if value != '' && length <= sy_dd_max_description {
 		return
 	}

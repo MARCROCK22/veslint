@@ -126,7 +126,7 @@ fn (mut c Checker) upaf_cases(root C.vt_node, t &estree.EsTree, node int, functi
 		functions) {
 		for name in functions {
 			if un_node_matches_name_or_path(t, callee, name) {
-				cases << UpafCase{'${name.trim_space()}()', arguments[0], false}
+				cases << UpafCase{'${js_trim(name)}()', arguments[0], false}
 				break
 			}
 		}

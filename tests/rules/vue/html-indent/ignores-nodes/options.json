@@ -1,0 +1,1 @@
+[2, {"ignores": ["VElement[name='pre'] > *", "VAttribute[directive=true][key.name.name='on'] *", "velement", "VElement:has(VForExpression) > VExpressionContainer", "VElement > VStartTag:has(VLiteral[value='skip'])", "VDocumentFragment > VElement > VElement[name='main'] > VEndTag"]}]

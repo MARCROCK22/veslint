@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 import offsets
 import vue
 
@@ -151,20 +152,7 @@ fn vcd_parse(value string, line bool) ?VcdParsed {
 }
 
 fn utf16_to_string(units []u16) string {
-	mut runes := []rune{cap: units.len}
-	mut i := 0
-	for i < units.len {
-		u := units[i]
-		if u >= 0xd800 && u < 0xdc00 && i + 1 < units.len && units[i + 1] >= 0xdc00
-			&& units[i + 1] < 0xe000 {
-			runes << rune(0x10000 + ((u32(u) - 0xd800) << 10) + (u32(units[i + 1]) - 0xdc00))
-			i += 2
-			continue
-		}
-		runes << rune(u)
-		i++
-	}
-	return runes.string()
+	return jsregexp.string_of_units(units)
 }
 
 // vcd_key is locToKey.
@@ -406,17 +394,34 @@ fn (c &Checker) vue_finding_positions(findings []Finding) []offsets.DisplayPos {
 // vue_comment_directive_postprocess is the processor's postprocess on the findings of the file
 // (sorted, after the script's own directive comments): the findings in a disabled area go, and with
 // reportUnusedDisableDirectives the reports of the disable directives that suppressed nothing come
-// in, at their places.
-fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting RuleSetting) ![]Finding {
+// in, at their places. `places` and `added` are the order of the rules (rule_place).
+fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting RuleSetting, places map[string]int, added []string) ![]Finding {
 	if !c.is_vue() {
 		return findings
 	}
 	report_unused := vcd_options(setting.options)!
 	events := c.vcd_events(report_unused)
 	positions := c.vue_finding_positions(findings)
-	// The problems by (line, column), stable: the rule reports first (in its Program listener), so
-	// at one position its events come before the other rules' findings.
+	// The problems by (line, column), stable: the rule reports in its Program listener, so at one
+	// position its events come before the findings of the other rules, but for those of the rules the
+	// configuration has before it that report there too.
+	own_place := rule_place(vue_comment_directive, places, added)
+	mut first := []bool{cap: findings.len}
+	for f in findings {
+		phase := rule_phases[f.rule] or { 1 }
+		before := phase == 0 && rule_place(f.rule, places, added) < own_place
+		first << before
+	}
 	mut items := []VcdItem{cap: events.len + findings.len}
+	for k, p in positions {
+		if first[k] {
+			items << VcdItem{
+				line:    p.line
+				column:  p.col
+				finding: k
+			}
+		}
+	}
 	for k, e in events {
 		items << VcdItem{
 			line:   e.line
@@ -425,10 +430,12 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 		}
 	}
 	for k, p in positions {
-		items << VcdItem{
-			line:    p.line
-			column:  p.col
-			finding: k
+		if !first[k] {
+			items << VcdItem{
+				line:    p.line
+				column:  p.col
+				finding: k
+			}
 		}
 	}
 	vcd_stable_sort(mut items)

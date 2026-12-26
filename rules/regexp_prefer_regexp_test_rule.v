@@ -54,7 +54,7 @@ fn (mut c Checker) lint_regexp_prefer_regexp_test(root C.vt_node, abs_path strin
 		evaluated := c.rx_static_value(root, t, argument)
 		mut is_regexp := evaluated.found && evaluated.value.kind == .regexp_
 		if is_regexp {
-			if evaluated.value.regexp.flags.contains('g') {
+			if js_regexp(evaluated.value).flags.contains('g') {
 				continue
 			}
 		} else {

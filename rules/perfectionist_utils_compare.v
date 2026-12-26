@@ -4,6 +4,7 @@ import collation
 import json2
 import jsregexp
 import math
+import sync
 
 // The comparisons of eslint-plugin-perfectionist 5.14.0 (utils/compare/): the comparator of each
 // sort type (`alphabetical`, `natural`, `line-length`, `custom`, `subgroup-order`, `unsorted`),
@@ -11,15 +12,15 @@ import math
 // `compare`, which the `natural` type uses.
 //
 // localeCompare (of the `alphabetical` type, and of natural-orderby for the parts of a string that
-// are not numbers when they are not ASCII) is Node's ICU collation for its default locale:
-// collation.compare. The `locales` option is not read: a locale that collates like the root one
-// (`en-US`, the default, `en`, `en-GB`…) gives the same order; others are a known limit.
+// are not numbers when they are not ASCII) is Node's Intl.Collator of the `locales` option
+// (collation/). With locales that are not language tags it throws, and so do the comparisons here: the
+// first two nodes they compare stop the lint.
 
 // PfComparator is a comparator built from options (ComparatorByOptionsComputer); `unsorted` is
 // unsortedComparator, which computeComparators drops.
 struct PfComparator {
 	unsorted bool
-	cmp      fn (a &PfSortingNode, b &PfSortingNode) int = unsafe { nil }
+	cmp      fn (a &PfSortingNode, b &PfSortingNode) !int = unsafe { nil }
 }
 
 // PfComparatorComputer ports ComparatorByOptionsComputer: the comparator of the options.
@@ -60,38 +61,38 @@ fn pf_string_comparator(options map[string]json2.Any, by_value bool) PfComparato
 			}
 			list := groups.as_array()
 			return PfComparator{
-				cmp: fn [list, settings] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [list, settings] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_subgroup_order_compare(a, b, list, settings.order)
 				}
 			}
 		}
 		'alphabetical' {
 			return PfComparator{
-				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_alphabetically(pf_node_value(a, by_value), pf_node_value(b,
-						by_value), settings)
+						by_value), settings)!
 				}
 			}
 		}
 		'line-length' {
 			return PfComparator{
-				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_ordered_value(a.size - b.size, settings.order)
 				}
 			}
 		}
 		'natural' {
 			return PfComparator{
-				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_naturally(pf_node_value(a, by_value), pf_node_value(b,
-						by_value), settings)
+						by_value), settings)!
 				}
 			}
 		}
 		'custom' {
-			alphabet := pf_alphabet_index(settings.alphabet)
+			alphabet := pf_alphabet(settings.alphabet)
 			return PfComparator{
-				cmp: fn [settings, by_value, alphabet] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value, alphabet] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_by_custom_sort(pf_node_value(a, by_value), pf_node_value(b,
 						by_value), settings, alphabet)
 				}
@@ -116,14 +117,42 @@ struct PfCompareSettings {
 	ignore_case        bool
 	special_characters string
 	alphabet           string
+	// Of the `locales`. natural-orderby reads '' as no locale.
+	collator         &collation.Collator
+	natural_collator &collation.Collator
+}
+
+// pf_collator is the collator of the `locales` option: a text or a list of them.
+fn pf_collator(locales json2.Any) &collation.Collator {
+	list := match locales {
+		string { [locales] }
+		[]json2.Any { pf_string_list(locales) }
+		else { []string{} }
+	}
+	return collation.new_collator(list)
+}
+
+// pf_locales_throw is what localeCompare throws with a locale that is not a language tag.
+fn pf_locales_throw(collator &collation.Collator) IError {
+	return IError(NodeThrow{
+		message: collator.range_error
+	})
 }
 
 fn pf_compare_settings(options map[string]json2.Any) PfCompareSettings {
+	locales := options['locales'] or { json2.Any([]json2.Any{}) }
+	collator := pf_collator(locales)
 	return PfCompareSettings{
 		order:              pf_opt_string(options, 'order')
 		ignore_case:        pf_opt_truthy(options, 'ignoreCase')
 		special_characters: pf_opt_string(options, 'specialCharacters')
 		alphabet:           pf_opt_string(options, 'alphabet')
+		collator:           collator
+		natural_collator:   if locales is string && locales == '' {
+			pf_collator([]json2.Any{})
+		} else {
+			collator
+		}
 	}
 }
 
@@ -199,7 +228,7 @@ fn pf_subgroup_containing(node &PfSortingNode, groups []json2.Any) ?(int, []stri
 }
 
 // pf_format_string ports buildStringFormatter: lower case with ignoreCase, the special characters
-// removed or trimmed, and no white space.
+// removed or trimmed, and no white space (a lone surrogate stays: the string is WTF-8).
 fn pf_format_string(value string, ignore_case bool, special_characters string) string {
 	mut units := utf16_units(value)
 	if ignore_case {
@@ -215,8 +244,7 @@ fn pf_format_string(value string, ignore_case bool, special_characters string) s
 		}
 		else {}
 	}
-	units = pf_remove_js_spaces(units)
-	return stv_units_string(units)
+	return stv_key_string(pf_remove_js_spaces(units))
 }
 
 const pf_re_special_characters = jsregexp.js_regex_new('[^a-z\\u{C0}-\\u{24F}\\u{1E00}-\\u{1EFF}]+',
@@ -284,39 +312,73 @@ fn pf_remove_match(_ []u16) []u16 {
 }
 
 // pf_compare_alphabetically ports compareAlphabetically.
-fn pf_compare_alphabetically(a string, b string, settings PfCompareSettings) int {
-	result := collation.compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
+fn pf_compare_alphabetically(a string, b string, settings PfCompareSettings) !int {
+	if settings.collator.range_error != '' {
+		return pf_locales_throw(settings.collator)
+	}
+	result := settings.collator.compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
 		pf_format_string(b, settings.ignore_case, settings.special_characters))
 	return pf_ordered_value(result, settings.order)
 }
 
 // pf_compare_naturally ports compareNaturally.
-fn pf_compare_naturally(a string, b string, settings PfCompareSettings) int {
+fn pf_compare_naturally(a string, b string, settings PfCompareSettings) !int {
 	result := pf_natural_compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
-		pf_format_string(b, settings.ignore_case, settings.special_characters))
+		pf_format_string(b, settings.ignore_case, settings.special_characters), settings.natural_collator)!
 	return pf_ordered_value(result, settings.order)
 }
 
-// pf_alphabet_index is the index of each character of a custom alphabet (`[...alphabet]`, by code
-// point; a character given twice has its last index).
-fn pf_alphabet_index(alphabet string) map[u32]int {
-	mut out := map[u32]int{}
-	for i, c in jsregexp.utf16_code_points(utf16_units(alphabet)) {
-		out[c] = i
+// PfAlphabet is a custom alphabet: the index of each UTF-16 unit that is a character of it by itself
+// (`[...alphabet]`, by code point; one given twice has its last index), max_int for the others. A
+// surrogate is one when it has no pair in the alphabet; a character of two units never is, since
+// the comparison reads `value[i]`.
+struct PfAlphabet {
+	index []int
+}
+
+// PfAlphabets keeps the alphabets of the run, as compareByCustomSort does.
+struct PfAlphabets {
+mut:
+	mutex     &sync.Mutex = sync.new_mutex()
+	alphabets map[string]&PfAlphabet
+}
+
+const pf_alphabets = &PfAlphabets{}
+
+fn pf_alphabet(alphabet string) &PfAlphabet {
+	unsafe {
+		mut cache := pf_alphabets
+		cache.mutex.lock()
+		defer {
+			cache.mutex.unlock()
+		}
+		if known := cache.alphabets[alphabet] {
+			return known
+		}
+		mut index := []int{len: 0x10000, init: max_int}
+		for i, c in jsregexp.utf16_code_points(utf16_units(alphabet)) {
+			if c < 0x10000 {
+				index[c] = i
+			}
+		}
+		out := &PfAlphabet{
+			index: index
+		}
+		cache.alphabets[alphabet] = out
+		return out
 	}
-	return out
 }
 
 // pf_compare_by_custom_sort ports compareByCustomSort: character by character (UTF-16 unit, as
 // `value[i]` reads them), by their index in the alphabet (after every one of them when it has
 // none), then by length.
-fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alphabet map[u32]int) int {
+fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alphabet &PfAlphabet) int {
 	a_value := utf16_units(pf_format_string(a, settings.ignore_case, settings.special_characters))
 	b_value := utf16_units(pf_format_string(b, settings.ignore_case, settings.special_characters))
 	min_length := math.min(a_value.len, b_value.len)
 	for i in 0 .. min_length {
-		index_of_a := pf_alphabet_unit_index(alphabet, a_value[i])
-		index_of_b := pf_alphabet_unit_index(alphabet, b_value[i])
+		index_of_a := alphabet.index[a_value[i]]
+		index_of_b := alphabet.index[b_value[i]]
 		if index_of_a != index_of_b {
 			return pf_ordered_value(pf_sign(index_of_a > index_of_b), settings.order)
 		}
@@ -325,15 +387,6 @@ fn pf_compare_by_custom_sort(a string, b string, settings PfCompareSettings, alp
 		return 0
 	}
 	return pf_ordered_value(pf_sign(a_value.len > b_value.len), settings.order)
-}
-
-// pf_alphabet_unit_index: the index of a UTF-16 unit in the alphabet, or Infinity (max_int); a
-// surrogate is never a character of the alphabet.
-fn pf_alphabet_unit_index(alphabet map[u32]int, unit u16) int {
-	if unit >= 0xd800 && unit <= 0xdfff {
-		return max_int
-	}
-	return alphabet[u32(unit)] or { max_int }
 }
 
 // natural-orderby 5.0.0 (dist/index.js): `compare({ locale })(a, b)` for two strings.
@@ -359,9 +412,9 @@ struct PfNaturalValue {
 	value         string
 }
 
-// pf_natural_compare ports baseCompare (ascending) for two strings.
-fn pf_natural_compare(a string, b string) int {
-	return pf_natural_compare_values(pf_natural_mapped(a), pf_natural_mapped(b))
+// pf_natural_compare ports baseCompare (ascending) for two strings, with the collator of the locale.
+fn pf_natural_compare(a string, b string, collator &collation.Collator) !int {
+	return pf_natural_compare_values(pf_natural_mapped(a), pf_natural_mapped(b), collator)!
 }
 
 // pf_natural_mapped ports getMappedValueRecord for a string.
@@ -405,50 +458,13 @@ fn pf_natural_numberify(value string) ?f64 {
 	return pf_natural_parse_date(value)
 }
 
-// pf_natural_parse_date ports parseDate: Date.parse of a text RE_DATE matches. Of Date.parse,
-// only the ISO dates `YYYY-MM-DD` (UTC, as V8 reads them) are ported; any other text is NaN here
-// (V8's legacy parser reads more of them).
+// pf_natural_parse_date ports parseDate: Date.parse of a text RE_DATE matches.
 fn pf_natural_parse_date(value string) ?f64 {
 	if !(pf_re_date.test(utf16_units(value)) or { false }) {
 		return none
 	}
-	if value.len == 10 && value[4] == `-` && value[7] == `-` {
-		digits := value[0..4] + value[5..7] + value[8..10]
-		if digits.bytes().all(it.is_digit()) {
-			year := value[0..4].int()
-			month := value[5..7].int()
-			day := value[8..10].int()
-			if month >= 1 && month <= 12 && day >= 1 && day <= pf_days_in_month(year, month) {
-				return f64(pf_days_from_civil(year, month, day)) * 86400000.0
-			}
-		}
-	}
-	return none
-}
-
-fn pf_days_in_month(year int, month int) int {
-	return match month {
-		2 {
-			if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 { 29 } else { 28 }
-		}
-		4, 6, 9, 11 {
-			30
-		}
-		else {
-			31
-		}
-	}
-}
-
-// pf_days_from_civil: the days from 1970-01-01 to the date (proleptic Gregorian).
-fn pf_days_from_civil(year int, month int, day int) i64 {
-	y := i64(if month <= 2 { year - 1 } else { year })
-	era := (if y >= 0 { y } else { y - 399 }) / 400
-	yoe := y - era * 400
-	m := i64(month)
-	doy := (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + i64(day) - 1
-	doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
-	return era * 146097 + doe - 719468
+	time := js_parse_date(utf16_units(value))
+	return if math.is_nan(time) { none } else { time }
 }
 
 // pf_natural_chunk_maps ports createChunkMaps.
@@ -487,7 +503,7 @@ fn pf_natural_chunks(value string) []string {
 fn pf_natural_alpha_chunk(chunk string) string {
 	mut runes := []rune{}
 	mut in_space := false
-	for r in chunk.runes() {
+	for r in jsregexp.runes_of_string(chunk) {
 		if is_js_space(r) {
 			if !in_space {
 				runes << ` `
@@ -498,7 +514,7 @@ fn pf_natural_alpha_chunk(chunk string) string {
 		in_space = false
 		runes << r
 	}
-	return js_trim(runes.string())
+	return js_trim(jsregexp.string_of_runes(runes))
 }
 
 // pf_natural_numeric_chunk ports normalizeNumericChunk.
@@ -515,7 +531,7 @@ fn pf_natural_numeric_chunk(chunk string, index int, chunks []string) ?f64 {
 }
 
 // pf_natural_compare_values ports compareValues for two strings.
-fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue) int {
+fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue, collator &collation.Collator) !int {
 	if a.value == b.value {
 		return 0
 	}
@@ -524,7 +540,7 @@ fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue) int {
 			return pf_compare_numbers(na, nb)
 		}
 	}
-	return pf_natural_compare_chunks(a.chunks, b.chunks)
+	return pf_natural_compare_chunks(a.chunks, b.chunks, collator)!
 }
 
 fn pf_compare_numbers(a f64, b f64) int {
@@ -546,7 +562,7 @@ fn pf_utf16_compare(a string, b string) int {
 }
 
 // pf_natural_compare_chunks ports compareChunks.
-fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChunk) int {
+fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChunk, collator &collation.Collator) !int {
 	size := math.min(chunks_a.len, chunks_b.len)
 	for i in 0 .. size {
 		chunk_a := chunks_a[i]
@@ -571,7 +587,10 @@ fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChun
 			// RE_UNICODE_CHARACTERS: a character past U+0080 makes it localeCompare.
 			both := chunk_a.normalized + chunk_b.normalized
 			if utf16_units(both).any(it > 0x80) {
-				return collation.compare(chunk_a.normalized, chunk_b.normalized)
+				if collator.range_error != '' {
+					return pf_locales_throw(collator)
+				}
+				return collator.compare(chunk_a.normalized, chunk_b.normalized)
 			}
 			return pf_utf16_compare(chunk_a.normalized, chunk_b.normalized)
 		}

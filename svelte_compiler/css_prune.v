@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import jsregexp
+
 // 2-analyze/css/css-prune.js: marks the selectors that may apply to an element as used.
 
 const node_probably_exists = 0
@@ -433,8 +435,8 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 			}
 			'PseudoElementSelector' {}
 			'AttributeSelector' {
-				ename := t.name(element).to_lower()
-				aname := name0.to_lower()
+				ename := jsregexp.lower_case(t.name(element))
+				aname := jsregexp.lower_case(name0)
 				whitelisted := (ename == 'details' || ename == 'dialog') && aname == 'open'
 				flags := t.text(selector, .flags)
 				has_value := t.has(selector, .value)
@@ -456,7 +458,7 @@ fn (mut z Analyzer) relative_selector_might_apply_to_node(rel RelView, rule int,
 				}
 			}
 			'TypeSelector' {
-				if t.name(element).to_lower() != name.to_lower() && name != '*'
+				if jsregexp.lower_case(t.name(element)) != jsregexp.lower_case(name) && name != '*'
 					&& t.typ(element) != 'SvelteElement' {
 					return false
 				}
@@ -521,8 +523,8 @@ fn (z &Analyzer) get_parent_rules(rule int) []int {
 }
 
 fn test_attribute(operator string, expected string, ci bool, value string) bool {
-	e := if ci { expected.to_lower() } else { expected }
-	v := if ci { value.to_lower() } else { value }
+	e := if ci { jsregexp.lower_case(expected) } else { expected }
+	v := if ci { jsregexp.lower_case(value) } else { value }
 	return match operator {
 		'=' { v == e }
 		'~=' { split_single_whitespace(v).contains(e) }
@@ -570,7 +572,7 @@ fn is_ws_end(s string) bool {
 
 fn (mut z Analyzer) attribute_matches(node int, name string, expected string, has_expected bool, operator string, ci bool) bool {
 	t := z.t
-	name_lower := name.to_lower()
+	name_lower := jsregexp.lower_case(name)
 	for a in t.list(node, .attributes) {
 		at := t.typ(a)
 		if at == 'SpreadAttribute' {
@@ -594,7 +596,7 @@ fn (mut z Analyzer) attribute_matches(node int, name string, expected string, ha
 		if at != 'Attribute' {
 			continue
 		}
-		if t.name(a).to_lower() != name_lower {
+		if jsregexp.lower_case(t.name(a)) != name_lower {
 			continue
 		}
 		if t.attr_is_true(a) {
@@ -991,7 +993,7 @@ fn (z &Analyzer) get_possible_element_siblings(node int, backward bool, adjacent
 			if nt == 'RegularElement' {
 				mut has_slot := false
 				for a in t.list(n, .attributes) {
-					if t.typ(a) == 'Attribute' && t.name(a).to_lower() == 'slot' {
+					if t.typ(a) == 'Attribute' && jsregexp.lower_case(t.name(a)) == 'slot' {
 						has_slot = true
 					}
 				}

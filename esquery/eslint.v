@@ -13,8 +13,11 @@ pub:
 	source  string // the listener name, `:exit` included
 	is_exit bool
 	root    Selector
-	// node_types are the types a matched node may have, in lower case; none: any type.
-	node_types       ?[]string
+	// node_types are the types a matched node may have, in lower case (as written when `exact`); none:
+	// any type.
+	node_types ?[]string
+	// exact: the selector is only tried on the nodes whose type is written as in it (parse_vue).
+	exact            bool
 	attribute_count  int
 	identifier_count int
 }
@@ -40,17 +43,38 @@ pub fn parse_eslint(source string) !EslintSelector {
 			return err
 		}
 	}
+	return analyzed(source, root, false)!
+}
+
+// parse_vue ports the parse of vue-eslint-parser's NodeEventGenerator (src/external/
+// node-event-generator.ts), which runs the listeners of the template of a .vue file. It is an old one
+// of ESLint: it writes the whole name in the error, and looks up the types of a selector as they are
+// written.
+pub fn parse_vue(source string) !EslintSelector {
+	root := parse(source.trim_string_right(':exit')) or {
+		if err is SelectorError && err.offset >= 0 {
+			return error('Syntax error in selector "${source}" at position ${err.offset}: ${err.msg()}')
+		}
+		return err
+	}
+	return analyzed(source, root, true)!
+}
+
+fn analyzed(source string, root Selector, exact bool) !EslintSelector {
 	if root.kind == .empty {
 		// esquery.parse gives undefined, which analyzeParsedSelector cannot read.
 		return error("Cannot read properties of undefined (reading 'type')")
 	}
-	mut a := Analysis{}
+	mut a := Analysis{
+		exact: exact
+	}
 	types := a.analyze(root)
 	return EslintSelector{
 		source:           source
 		is_exit:          source.ends_with(':exit')
 		root:             root
 		node_types:       types
+		exact:            exact
 		attribute_count:  a.attributes
 		identifier_count: a.identifiers
 	}
@@ -69,6 +93,7 @@ pub fn (a &EslintSelector) compare(b &EslintSelector) int {
 }
 
 struct Analysis {
+	exact bool
 mut:
 	attributes  int
 	identifiers int
@@ -79,7 +104,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	match sel.kind {
 		.identifier {
 			a.identifiers++
-			return [js_lower(sel.value)]
+			return [if a.exact { sel.value } else { js_lower(sel.value) }]
 		}
 		.not {
 			for s in sel.selectors {
@@ -141,7 +166,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 			return a.analyze(sel.selectors[1])
 		}
 		.class {
-			if sel.name == 'function' {
+			if sel.name == 'function' && !a.exact {
 				return ['functiondeclaration', 'functionexpression', 'arrowfunctionexpression']
 			}
 			return none
@@ -152,12 +177,10 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	}
 }
 
-// may_match: ESLint tries the selector on a node of that type (in lower case).
-fn (s &EslintSelector) may_match(typ string) bool {
-	if types := s.node_types {
-		return typ in types
-	}
-	return true
+// may_match: ESLint tries the selector on a node of that type.
+pub fn (s &EslintSelector) may_match(typ string) bool {
+	types := s.node_types or { return true }
+	return if s.exact { typ in types } else { js_lower(typ) in types }
 }
 
 // Match is a listener call: the selector (its index in the list given to run) on the node, when
@@ -180,7 +203,7 @@ pub fn run(t &estree.EsTree, sources []string) ![]Match {
 }
 
 // parse_listeners are the selectors of the listeners, and the index in `sources` each is reported as.
-fn parse_listeners(sources []string) !([]EslintSelector, []int) {
+fn parse_listeners(sources []string, parse_name fn (string) !EslintSelector) !([]EslintSelector, []int) {
 	mut parsed := []EslintSelector{}
 	mut indexes := []int{}
 	for i, source in sources {
@@ -189,7 +212,7 @@ fn parse_listeners(sources []string) !([]EslintSelector, []int) {
 			indexes[k] = i
 			continue
 		}
-		parsed << parse_eslint(source)!
+		parsed << parse_name(source)!
 		indexes << i
 	}
 	return parsed, indexes
@@ -198,7 +221,13 @@ fn parse_listeners(sources []string) !([]EslintSelector, []int) {
 // run_steps is run with a traversal of the caller's: the nodes of a file whose AST has more than ESTree
 // nodes (EsTree.foreign).
 pub fn run_steps(t &estree.EsTree, steps []estree.Step, sources []string) ![]Match {
-	parsed, indexes := parse_listeners(sources)!
+	parsed, indexes := parse_listeners(sources, parse_eslint)!
+	return run_listeners(t, steps, parsed, indexes)
+}
+
+// run_vue_steps is run_steps for the listeners vue-eslint-parser calls (parse_vue).
+pub fn run_vue_steps(t &estree.EsTree, steps []estree.Step, sources []string) ![]Match {
+	parsed, indexes := parse_listeners(sources, parse_vue)!
 	return run_listeners(t, steps, parsed, indexes)
 }
 
@@ -219,11 +248,18 @@ fn run_listeners(t &estree.EsTree, steps []estree.Step, selectors []EslintSelect
 		if step.leave {
 			ancestry.delete(0)
 		}
-		typ := js_lower(t.type_name(node))
+		typ := t.type_name(node)
+		lower := js_lower(typ)
 		for k in order {
 			s := &selectors[k]
-			if s.is_exit != step.leave || !s.may_match(typ) {
+			if s.is_exit != step.leave {
 				continue
+			}
+			if types := s.node_types {
+				tried := if s.exact { typ } else { lower }
+				if tried !in types {
+					continue
+				}
 			}
 			if matches(t, node, s.root, ancestry)! {
 				out << Match{

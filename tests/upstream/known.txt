@@ -79,8 +79,8 @@ veslint	no-extra-boolean-cast/v19	typescript-eslint's lib declares `Boolean`, wh
 eslint	no-extra-boolean-cast/v19	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
 veslint	no-implicit-coercion/i10	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove: veslint fixes instead of suggesting
 eslint	no-implicit-coercion/i10	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove: ESLint fixes instead of suggesting
-eslint	prefer-exponentiation-operator/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-exponentiation-operator/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-exponentiation-operator/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-exponentiation-operator/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 # TypeScript rejects octal literals and escapes, decimals with leading zeros and `\8`/`\9`
 # escapes: typescript-eslint's parser fails on these cases, and veslint's (TypeScript's) too.
 eslint	no-loss-of-precision/r0/v31	typescript-eslint's parser: Decimals with leading zeros are not allowed.
@@ -449,30 +449,31 @@ eslint	no-implicit-globals/v43	typescript-eslint's scope manager has no function
 veslint	no-implicit-globals/v43	typescript-eslint's scope manager has no function scope for a CommonJS script
 eslint	no-implicit-globals/v44	typescript-eslint's scope manager has no function scope for a CommonJS script
 veslint	no-implicit-globals/v44	typescript-eslint's scope manager has no function scope for a CommonJS script
-# C10: a global of the lib that `off` leaves out (RegExp, String): ESLint leaves the reference
-# unresolved, veslint resolves it to the lib's variable.
-eslint	no-useless-backreference/v13	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-useless-backreference/v13	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	no-useless-backreference/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-useless-backreference/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v54	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v54	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v55	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v55	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v63	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v63	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v64	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v64	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+# C10: a global that `off` takes out and TypeScript's lib declares (RegExp, String): the scope manager of
+# typescript-eslint's parser resolves the reference to the variable of the lib all the same, and so does
+# veslint (the cases are written for espree). ESLint and veslint report the same.
+eslint	no-useless-backreference/v13	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-useless-backreference/v13	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-useless-backreference/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-useless-backreference/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v54	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v54	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v55	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v55	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v63	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v63	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v64	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v64	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-useless-backreference/v0	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-backreference/v0	typescript-eslint's parser: Octal escape sequences are not allowed.
 eslint	no-useless-backreference/v28	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-backreference/v28	typescript-eslint's parser: Octal escape sequences are not allowed.
 eslint	no-useless-escape/v17	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-escape/v17	typescript-eslint's parser: Octal escape sequences are not allowed.
-eslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-misleading-character-class/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-misleading-character-class/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-misleading-character-class/i113	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-misleading-character-class/i113	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-misleading-character-class/i116	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-misleading-character-class/i116	TypeScript does not allow octal escapes in strings: veslint gives the string no value
 eslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
@@ -794,12 +795,6 @@ eslint	sort-array-includes/i143	disables rule-to-test/sort-array-includes, the n
 veslint	sort-array-includes/i143	disables rule-to-test/sort-array-includes, the name the tester gives the rule
 eslint	sort-array-includes/i145	disables rule-to-test/sort-array-includes, the name the tester gives the rule
 veslint	sort-array-includes/i145	disables rule-to-test/sort-array-includes, the name the tester gives the rule
-# perfectionist: `locales` other than en-US and the locales that collate like it (the root collation
-# of collation/) are not ported: zh-CN puts the Han characters before the Latin letters.
-veslint	sort-array-includes/v21	locales: zh-CN, which veslint does not collate
-veslint	sort-array-includes/v47	locales: zh-CN, which veslint does not collate
-# perfectionist: an alphabet with lone surrogates (Alphabet.generateRecommendedAlphabet), which
-# veslint's JSON reader (json2) refuses in the configuration.
 # perfectionist/sort-sets: as for sort-array-includes.
 eslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
 veslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
@@ -815,8 +810,6 @@ eslint	sort-sets/i139	disables rule-to-test/sort-sets, the name the tester gives
 veslint	sort-sets/i139	disables rule-to-test/sort-sets, the name the tester gives the rule
 eslint	sort-sets/i141	disables rule-to-test/sort-sets, the name the tester gives the rule
 veslint	sort-sets/i141	disables rule-to-test/sort-sets, the name the tester gives the rule
-veslint	sort-sets/v19	locales: zh-CN, which veslint does not collate
-veslint	sort-sets/v40	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-maps: as for sort-array-includes.
 eslint	sort-maps/i115	disables rule-to-test/sort-maps, the name the tester gives the rule
 veslint	sort-maps/i115	disables rule-to-test/sort-maps, the name the tester gives the rule
@@ -832,8 +825,6 @@ eslint	sort-maps/i121	disables rule-to-test/sort-maps, the name the tester gives
 veslint	sort-maps/i121	disables rule-to-test/sort-maps, the name the tester gives the rule
 eslint	sort-maps/i123	disables rule-to-test/sort-maps, the name the tester gives the rule
 veslint	sort-maps/i123	disables rule-to-test/sort-maps, the name the tester gives the rule
-veslint	sort-maps/v17	locales: zh-CN, which veslint does not collate
-veslint	sort-maps/v42	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-union-types: as for sort-array-includes.
 eslint	sort-union-types/i149	disables rule-to-test/sort-union-types, the name the tester gives the rule
 veslint	sort-union-types/i149	disables rule-to-test/sort-union-types, the name the tester gives the rule
@@ -849,8 +840,6 @@ eslint	sort-union-types/i154	disables rule-to-test/sort-union-types, the name th
 veslint	sort-union-types/i154	disables rule-to-test/sort-union-types, the name the tester gives the rule
 eslint	sort-union-types/i156	disables rule-to-test/sort-union-types, the name the tester gives the rule
 veslint	sort-union-types/i156	disables rule-to-test/sort-union-types, the name the tester gives the rule
-veslint	sort-union-types/v12	locales: zh-CN, which veslint does not collate
-veslint	sort-union-types/v33	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-intersection-types: as for sort-array-includes.
 eslint	sort-intersection-types/i145	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
 veslint	sort-intersection-types/i145	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
@@ -866,8 +855,6 @@ eslint	sort-intersection-types/i150	disables rule-to-test/sort-intersection-type
 veslint	sort-intersection-types/i150	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
 eslint	sort-intersection-types/i152	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
 veslint	sort-intersection-types/i152	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
-veslint	sort-intersection-types/v12	locales: zh-CN, which veslint does not collate
-veslint	sort-intersection-types/v40	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-heritage-clauses: as for sort-array-includes.
 eslint	sort-heritage-clauses/i76	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
 veslint	sort-heritage-clauses/i76	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
@@ -893,8 +880,6 @@ eslint	sort-heritage-clauses/i86	disables rule-to-test/sort-heritage-clauses, th
 veslint	sort-heritage-clauses/i86	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
 eslint	sort-heritage-clauses/i88	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
 veslint	sort-heritage-clauses/i88	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
-veslint	sort-heritage-clauses/v5	locales: zh-CN, which veslint does not collate
-veslint	sort-heritage-clauses/v28	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-import-attributes: as for sort-array-includes.
 eslint	sort-import-attributes/i44	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
 veslint	sort-import-attributes/i44	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
@@ -918,8 +903,6 @@ veslint	sort-export-attributes/i47	disables rule-to-test/sort-export-attributes,
 eslint	sort-export-attributes/i49	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
 veslint	sort-export-attributes/i49	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
 # perfectionist/sort-switch-case: as for sort-array-includes.
-veslint	sort-switch-case/v15	locales: zh-CN, which veslint does not collate
-veslint	sort-switch-case/v34	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-named-imports: as for sort-array-includes.
 eslint	sort-named-imports/r0/i135	disables rule-to-test/sort-named-imports, the name the tester gives the rule
 veslint	sort-named-imports/r0/i135	disables rule-to-test/sort-named-imports, the name the tester gives the rule
@@ -935,8 +918,6 @@ eslint	sort-named-imports/r0/i140	disables rule-to-test/sort-named-imports, the 
 veslint	sort-named-imports/r0/i140	disables rule-to-test/sort-named-imports, the name the tester gives the rule
 eslint	sort-named-imports/r0/i142	disables rule-to-test/sort-named-imports, the name the tester gives the rule
 veslint	sort-named-imports/r0/i142	disables rule-to-test/sort-named-imports, the name the tester gives the rule
-veslint	sort-named-imports/r0/v16	locales: zh-CN, which veslint does not collate
-veslint	sort-named-imports/r0/v41	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-named-exports: as for sort-array-includes.
 eslint	sort-named-exports/r0/i121	disables rule-to-test/sort-named-exports, the name the tester gives the rule
 veslint	sort-named-exports/r0/i121	disables rule-to-test/sort-named-exports, the name the tester gives the rule
@@ -952,8 +933,6 @@ eslint	sort-named-exports/r0/i128	disables rule-to-test/sort-named-exports, the 
 veslint	sort-named-exports/r0/i128	disables rule-to-test/sort-named-exports, the name the tester gives the rule
 eslint	sort-named-exports/r0/i130	disables rule-to-test/sort-named-exports, the name the tester gives the rule
 veslint	sort-named-exports/r0/i130	disables rule-to-test/sort-named-exports, the name the tester gives the rule
-veslint	sort-named-exports/r0/v12	locales: zh-CN, which veslint does not collate
-veslint	sort-named-exports/r0/v33	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-exports: as for sort-array-includes.
 eslint	sort-exports/r0/i130	disables rule-to-test/sort-exports, the name the tester gives the rule
 veslint	sort-exports/r0/i130	disables rule-to-test/sort-exports, the name the tester gives the rule
@@ -969,8 +948,6 @@ eslint	sort-exports/r0/i135	disables rule-to-test/sort-exports, the name the tes
 veslint	sort-exports/r0/i135	disables rule-to-test/sort-exports, the name the tester gives the rule
 eslint	sort-exports/r0/i137	disables rule-to-test/sort-exports, the name the tester gives the rule
 veslint	sort-exports/r0/i137	disables rule-to-test/sort-exports, the name the tester gives the rule
-veslint	sort-exports/r0/v10	locales: zh-CN, which veslint does not collate
-veslint	sort-exports/r0/v30	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-classes (P2): as for sort-array-includes; r2 marks a class element as unknown with a
 # parser of the test (parserOptions.elementToMarkAsUnknown), which neither tool has.
 eslint	sort-classes/r1/i346	disables rule-to-test/sort-classes, the name the tester gives the rule
@@ -991,8 +968,6 @@ eslint	sort-classes/r2/v0	a parser of the test marks a class element as unknown
 veslint	sort-classes/r2/v0	a parser of the test marks a class element as unknown
 eslint	sort-classes/r2/i0	a parser of the test marks a class element as unknown
 veslint	sort-classes/r2/i0	a parser of the test marks a class element as unknown
-veslint	sort-classes/r1/v148	locales: zh-CN, which veslint does not collate
-veslint	sort-classes/r1/v226	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-imports (P2): as for sort-array-includes; v138 and v142 mock the tsconfig the rule reads
 # (vi.spyOn of readClosestTsConfigByPath) and i257 has `settings` the test does not give the rule.
 eslint	sort-imports/r0/i264	disables rule-to-test/sort-imports, the name the tester gives the rule
@@ -1030,8 +1005,6 @@ eslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the 
 veslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the tester gives the rule
 eslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
 veslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
-veslint	sort-interfaces/v22	locales: zh-CN, which veslint does not collate
-veslint	sort-interfaces/v56	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-object-types: as for sort-array-includes.
 eslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
 veslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
@@ -1047,8 +1020,6 @@ eslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name 
 veslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name the tester gives the rule
 eslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
 veslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
-veslint	sort-object-types/v18	locales: zh-CN, which veslint does not collate
-veslint	sort-object-types/v76	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-enums: as for sort-array-includes.
 eslint	sort-enums/i160	disables rule-to-test/sort-enums, the name the tester gives the rule
 veslint	sort-enums/i160	disables rule-to-test/sort-enums, the name the tester gives the rule
@@ -1064,8 +1035,6 @@ eslint	sort-enums/i165	disables rule-to-test/sort-enums, the name the tester giv
 veslint	sort-enums/i165	disables rule-to-test/sort-enums, the name the tester gives the rule
 eslint	sort-enums/i167	disables rule-to-test/sort-enums, the name the tester gives the rule
 veslint	sort-enums/i167	disables rule-to-test/sort-enums, the name the tester gives the rule
-veslint	sort-enums/v16	locales: zh-CN, which veslint does not collate
-veslint	sort-enums/v39	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-variable-declarations: as for sort-array-includes.
 eslint	sort-variable-declarations/i161	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
 veslint	sort-variable-declarations/i161	disables rule-to-test/sort-variable-declarations, the name the tester gives the rule
@@ -1089,8 +1058,6 @@ eslint	sort-variable-declarations/v108	typescript-eslint's parser: Did you mean 
 veslint	sort-variable-declarations/v108	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
 eslint	sort-variable-declarations/v155	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
 veslint	sort-variable-declarations/v155	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
-veslint	sort-variable-declarations/v82	locales: zh-CN, which veslint does not collate
-veslint	sort-variable-declarations/v131	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-arrays: as for sort-array-includes.
 eslint	sort-arrays/i142	disables rule-to-test/sort-arrays, the name the tester gives the rule
 veslint	sort-arrays/i142	disables rule-to-test/sort-arrays, the name the tester gives the rule
@@ -1098,8 +1065,6 @@ eslint	sort-arrays/i143	disables rule-to-test/sort-arrays, the name the tester g
 veslint	sort-arrays/i143	disables rule-to-test/sort-arrays, the name the tester gives the rule
 eslint	sort-arrays/i145	disables rule-to-test/sort-arrays, the name the tester gives the rule
 veslint	sort-arrays/i145	disables rule-to-test/sort-arrays, the name the tester gives the rule
-veslint	sort-arrays/v18	locales: zh-CN, which veslint does not collate
-veslint	sort-arrays/v44	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-decorators: as for sort-array-includes.
 eslint	sort-decorators/i66	disables rule-to-test/sort-decorators, the name the tester gives the rule
 veslint	sort-decorators/i66	disables rule-to-test/sort-decorators, the name the tester gives the rule
@@ -1115,13 +1080,9 @@ eslint	sort-decorators/i72	disables rule-to-test/sort-decorators, the name the t
 veslint	sort-decorators/i72	disables rule-to-test/sort-decorators, the name the tester gives the rule
 eslint	sort-decorators/i74	disables rule-to-test/sort-decorators, the name the tester gives the rule
 veslint	sort-decorators/i74	disables rule-to-test/sort-decorators, the name the tester gives the rule
-veslint	sort-decorators/v17	locales: zh-CN, which veslint does not collate
-veslint	sort-decorators/v30	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-constructor-parameters: as for sort-array-includes.
 eslint	sort-constructor-parameters/i166	disables rule-to-test/sort-constructor-parameters, the name the tester gives the rule
 veslint	sort-constructor-parameters/i166	disables rule-to-test/sort-constructor-parameters, the name the tester gives the rule
-veslint	sort-constructor-parameters/v22	locales: zh-CN, which veslint does not collate
-veslint	sort-constructor-parameters/v64	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-jsx-props: as for sort-array-includes.
 eslint	sort-jsx-props/i138	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
 veslint	sort-jsx-props/i138	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
@@ -1137,13 +1098,11 @@ eslint	sort-jsx-props/i143	disables rule-to-test/sort-jsx-props, the name the te
 veslint	sort-jsx-props/i143	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
 eslint	sort-jsx-props/i145	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
 veslint	sort-jsx-props/i145	disables rule-to-test/sort-jsx-props, the name the tester gives the rule
-veslint	sort-jsx-props/v9	locales: zh-CN, which veslint does not collate
-veslint	sort-jsx-props/v25	locales: zh-CN, which veslint does not collate
 # perfectionist/sort-objects: as for sort-array-includes.
 eslint	sort-objects/r0/v68	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
-veslint	sort-objects/r0/v68	locales: zh-CN, which veslint does not collate
+veslint	sort-objects/r0/v68	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
 eslint	sort-objects/r0/v141	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
-veslint	sort-objects/r0/v141	locales: zh-CN, which veslint does not collate
+veslint	sort-objects/r0/v141	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
 eslint	sort-objects/r0/i283	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
 veslint	sort-objects/r0/i283	disables rule-to-test/sort-objects, the name the tester gives the rule
 eslint	sort-objects/r0/i284	typescript-eslint's parser: Did you mean to use a ':'? An '=' can only follow a property name…
@@ -1209,15 +1168,7 @@ eslint	sort-modules/r1/i344	disables rule-to-test/sort-modules, the name the tes
 veslint	sort-modules/r1/i344	disables rule-to-test/sort-modules, the name the tester gives the rule
 eslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the tester gives the rule
 veslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the tester gives the rule
-veslint	sort-modules/r1/v147	locales: zh-CN, which veslint does not collate
-veslint	sort-modules/r1/v189	locales: zh-CN, which veslint does not collate
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
-# vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
-# its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector
-# that names vue-eslint-parser's V* nodes (`VElement > VExpressionContainer CallExpression`) matches
-# nothing, as veslint has no selector engine for the template's own nodes yet (listed with the
-# rule's prefix: no-restricted-syntax/i1 is also a case of ESLint core's rule).
-veslint	vue/no-restricted-syntax/i1	selectors on vue-eslint-parser's V* nodes are not matched
 # vue/no-restricted-call-after-await resolves a relative `module` from context.cwd and the imports
 # from the file's directory: the test lints <cwd>/test.vue from the root of eslint-plugin-vue's clone
 # (and `<cwd>/dist/index.js` is that package's `main`), the harness lints the case from the fixtures'
@@ -1227,17 +1178,19 @@ veslint	vue/no-restricted-call-after-await/i6	a relative `module` needs the file
 veslint	vue/no-restricted-call-after-await/i7	a relative `module` needs the file in the current directory
 veslint	vue/no-restricted-call-after-await/i8	an absolute `module` resolved through the clone's package.json
 # svelte/no-unused-svelte-ignore: eslint-plugin-svelte transforms a <style lang="…"> before it
-# compiles (postcss with the package's postcss.config.cjs, sass, less, stylus); veslint ports none
-# of them and strips the style (as eslint-plugin-svelte does when it cannot transform it), so the
-# CSS code of the svelte-ignore before it counts as used.
-veslint	svelte/no-unused-svelte-ignore/i16	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
-veslint	svelte/no-unused-svelte-ignore/i17	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
+# compiles (postcss with the package's postcss.config.cjs, sass, less, stylus). veslint compiles a
+# lang="postcss" when the configuration has no plugins (tests/svelte-lint/postcss); a plugin of PostCSS,
+# as the package's postcss-nested, and the other three are programs in JavaScript that it does not run. It strips
+# those styles (as eslint-plugin-svelte does when it cannot transform one), so the CSS code of the
+# svelte-ignore before it counts as used.
+veslint	svelte/no-unused-svelte-ignore/i16	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i17	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
 veslint	svelte/no-unused-svelte-ignore/i18	<style lang="scss">: sass is not ported
 veslint	svelte/no-unused-svelte-ignore/i19	<style lang="sass">: sass is not ported
 veslint	svelte/no-unused-svelte-ignore/i20	<style lang="less">: less is not ported
 veslint	svelte/no-unused-svelte-ignore/i21	<style lang="stylus">: stylus is not ported
-veslint	svelte/no-unused-svelte-ignore/i25	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
-veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i25	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
 # regexp/no-missing-g-flag with strictTypes: false on an undeclared `s`: with espree (the test) the
 # type tracker infers nothing and maybeString holds; with typescript-eslint's parser it has its
 # esTreeNodeToTSNodeMap (usedTS), maybeString is isString, and `s` is `any`: not reported.
@@ -1340,9 +1293,10 @@ eslint	indent._js_/i384	TypeScript reads `with` after a line break in an export 
 veslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-# @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
-# typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
+# @stylistic/indent: an `await` with a line break after it in a template literal of a script, where
+# TypeScript's parser leaves the end of the template for a second statement.
 eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
+veslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 # @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
 # TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
 eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)

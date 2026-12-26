@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import time
 
 // Port of the `vue/no-useless-mustaches` rule of eslint-plugin-vue 10.14.0 (options
@@ -253,7 +254,7 @@ fn vnum_has_unsafe_reference(text string) bool {
 			incomplete = true
 		}
 	}
-	lower := text.to_lower()
+	lower := jsregexp.lower_case(text)
 	mut backslash := false
 	for k := 0; k < lower.len; k++ {
 		if lower[k] != `&` {

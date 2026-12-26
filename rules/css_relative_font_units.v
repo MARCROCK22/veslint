@@ -1,6 +1,7 @@
 module rules
 
 import css { Node, Operand }
+import jsregexp
 
 // Port of the `relative-font-units` rule of @eslint/css 2.0.1.
 
@@ -19,7 +20,7 @@ fn (mut f CssFile) relative_font_units() ! {
 			|| node.first.children.len == 0 {
 			continue
 		}
-		property := node.name.to_lower()
+		property := jsregexp.lower_case(node.name)
 		mut size := node.first.children[0]
 		if property == 'font' {
 			if f.lexer.match_property('font', Operand{ node: node.first })!.error != .no_error {
@@ -53,8 +54,8 @@ fn (mut f CssFile) relative_font_units() ! {
 
 fn css_rfu_disallowed(size &Node, allowed []string) bool {
 	return match size.kind {
-		.dimension { size.extra.to_lower() !in allowed }
-		.identifier { size.name.to_lower() in css_rfu_keywords }
+		.dimension { jsregexp.lower_case(size.extra) !in allowed }
+		.identifier { jsregexp.lower_case(size.name) in css_rfu_keywords }
 		.percentage { '%' !in allowed }
 		else { false }
 	}

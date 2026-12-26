@@ -40,7 +40,7 @@ fn (c &Checker) nsa_report(node C.vt_node, mut findings []Finding) {
 		stmt:       position_of(node)
 		message_id: 'selfAssignment'
 		data:       {
-			'name': c.text(node).fields().join('')
+			'name': vue_split_whitespace(c.text(node)).join('')
 		}
 	}
 }

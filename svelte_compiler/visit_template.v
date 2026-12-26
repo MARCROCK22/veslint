@@ -1,5 +1,7 @@
 module svelte_compiler
 
+import svelte
+
 // The visitors of template nodes (2-analyze/visitors/*.js and visitors/shared/{attribute,
 // component,element,special-element}.js).
 
@@ -447,7 +449,7 @@ fn (mut z Analyzer) v_snippet(node int, st State) ! {
 	if t.typ(parent) in ['Component', 'SvelteComponent', 'SvelteSelf'] {
 		for n in t.list(t.get(parent, .fragment), .nodes) {
 			nt := t.typ(n)
-			if nt != 'SnippetBlock' && (nt != 'Text' || t.text(n, .data).trim_space() != '')
+			if nt != 'SnippetBlock' && (nt != 'Text' || svelte.js_trim(t.text(n, .data)) != '')
 				&& nt != 'Comment' {
 				return z.error_at(node, e_snippet_conflict())
 			}
@@ -1382,7 +1384,7 @@ fn (mut z Analyzer) validate_element(node int, st State) ! {
 				for n in t.list(t.get(parent, .body), .nodes) {
 					nt := t.typ(n)
 					if nt !in ['Comment', 'ConstTag', 'DeclarationTag']
-						&& (nt != 'Text' || t.text(n, .data).trim_space() != '') {
+						&& (nt != 'Text' || svelte.js_trim(t.text(n, .data)) != '') {
 						count++
 					}
 				}

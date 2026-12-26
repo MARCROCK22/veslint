@@ -21,7 +21,7 @@ struct CssNdiImport {
 fn (mut f CssFile) no_duplicate_imports() {
 	mut imports := []CssNdiImport{}
 	for i, step in f.steps {
-		if step.leaves || step.node.kind != .atrule || step.node.name.to_lower() != 'import' {
+		if step.leaves || step.node.kind != .atrule || step.node.name.to_lower_ascii() != 'import' {
 			continue
 		}
 		current := f.ndi_import(step.node)

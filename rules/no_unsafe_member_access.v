@@ -102,7 +102,7 @@ fn (mut c Checker) lint_no_unsafe_member_access(root C.vt_node, abs_path string,
 	for a in accesses {
 		c.check_await_access(a, mut findings)!
 	}
-	findings.sort_with_compare(compare_findings)
+	findings = outer_first(findings)
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += members.len + accesses.len
 	return findings

@@ -3,6 +3,7 @@ module rules
 import css { Node }
 import estree
 import json2
+import jsregexp
 import treesitter { Ident }
 import time
 
@@ -10,8 +11,7 @@ import time
 // (the default) or `always`, with its fix and suggestion: the JavaScript listeners (`new URL()`,
 // `URL.canParse()`, `URL.parse()` and the attributes of native JSX elements) and the CSS ones; its HTML
 // and Markdown listeners do not apply to TypeScript. Whether `./` can be added or removed runs the
-// URL Standard (rules/whatwg_url.v); a URL with a domain that needs UTS #46 (non-ASCII, or a
-// label that starts with `xn--`), which that file does not port, is taken as unsafe.
+// URL Standard (rules/whatwg_url.v).
 
 const rus_messages = {
 	'never':  'Remove the `./` prefix from the relative URL.'
@@ -39,13 +39,13 @@ fn rus_options(options []json2.Any) !string {
 
 // rus_is_safe_to_add_dot_slash ports isSafeToAddDotSlash: for every base.
 fn rus_is_safe_to_add_dot_slash(url string, bases []string) bool {
-	return bases.all(wu_is_safe_to_add_dot_slash(url, it) or { false })
+	return bases.all(wu_is_safe_to_add_dot_slash(url, it))
 }
 
 // rus_is_safe_to_remove_dot_slash ports isSafeToRemoveDotSlash.
 fn rus_is_safe_to_remove_dot_slash(url string, bases []string) bool {
 	rest := if url.len >= 2 { url[2..] } else { '' }
-	return bases.all(wu_is_safe_to_add_dot_slash(rest, it) or { false })
+	return bases.all(wu_is_safe_to_add_dot_slash(rest, it))
 }
 
 // rus_is_dot_relative tells whether a URL matches /^\.\.?(?:[#/?\\]|$)/u.
@@ -113,7 +113,10 @@ fn (c &Checker) rus_html_attribute_problems(ctx RusContext, name string, raw str
 			if finding := c.rus_url_problem(ctx, c.position_range(at, at + candidate.value.len),
 				candidate.value, at, rus_test_url_bases)
 			{
-				out << finding
+				out << Finding{
+					...finding
+					text_loc: true
+				}
 			}
 		}
 		return out
@@ -135,7 +138,10 @@ fn (c &Checker) rus_html_attribute_problems(ctx RusContext, name string, raw str
 	if finding := c.rus_url_problem(ctx, c.position_range(at, at + value.len), url, at,
 		rus_test_url_bases)
 	{
-		out << finding
+		out << Finding{
+			...finding
+			text_loc: true
+		}
 	}
 	return out
 }
@@ -296,7 +302,7 @@ fn (c &Checker) rus_jsx_attribute(ctx RusContext, t &estree.EsTree, node int) []
 	if html_decode_attribute(raw) != t.get(value, .value) as string {
 		return []
 	}
-	return c.rus_html_attribute_problems(ctx, attribute.to_lower(), raw, t.nodes[value].start + 1)
+	return c.rus_html_attribute_problems(ctx, jsregexp.lower_case(attribute), raw, t.nodes[value].start + 1)
 }
 
 // rus_is_native_tag tells whether the name of an element matches /^[a-z][\dA-Za-z]*$/u.
@@ -355,7 +361,7 @@ fn (mut c Checker) rus_url_call(root C.vt_node, ctx RusContext, t &estree.EsTree
 	base := c.unb_static_value_if_no_side_effects(root, t, args[1])
 	bases := if b := base {
 		if b.value.kind == .string_ {
-			[stv_units_string(b.value.units)]
+			[js_string_text(b.value)]
 		} else {
 			rus_test_url_bases
 		}

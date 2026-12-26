@@ -1,3 +1,1260 @@
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.0.kind="generic"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:25	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="generic"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression[params.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression[rawParams.0="T extends string"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression[rawParams.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression[rawParams="T extends string,U = T"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter[parent.type="VGenericExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression > .params' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:34	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:44	vue/no-restricted-syntax	restrictedSyntax	Using 'TSStringKeyword' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:44	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:52	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:52	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter + TSTypeParameter' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:52	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter[parent.type="VGenericExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VGenericExpression > .params' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:52	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:56	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameter > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:56	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeReference' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:1:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="script"] > VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:5:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:5:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeReference' is not allowed.
+tests/rules/vue/no-restricted-syntax/generic/cases.vue:5:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'Program' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using '[parent=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(CallExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VAttribute[directive=true] VIdentifier[name="slot"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VForExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type="VDocumentFragment"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type!='VElement']:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'Program:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:1:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(CallExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VAttribute[directive=true] VIdentifier[name="slot"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VForExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.column=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-last-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag:has(VOnExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.column=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false][key.name="id"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:11	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:11	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute ~ VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false][value.value=/a b/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:24	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:24	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:24	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:24	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:24	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral[parent.key.name="class"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name='bind'][key.argument.name='key']' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:37	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:37	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:37	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.parent.type="VAttribute"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:42	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.modifiers.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:45	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:46	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:46	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:46	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .modifiers' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:57	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:57	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .modifiers' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:57	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:57	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-last-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > VExpressionContainer > VOnExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression[body.length>1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression[loc.start.line=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > ExpressionStatement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > .body' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:66	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:68	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:68	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:68	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > ExpressionStatement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > ExpressionStatement ~ ExpressionStatement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > .body' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:72	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:2:77	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:3:23	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:3:23	vue/no-restricted-syntax	restrictedSyntax	Using ':matches(VText, VLiteral)[value=/x/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VText + VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilterSequenceExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilterSequenceExpression[filters.1.callee.name="low"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:13	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilterSequenceExpression > .filters' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VFilter"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter > .callee' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter > Identifier[name="up"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:19	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:22	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:22	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:22	vue/no-restricted-syntax	restrictedSyntax	Using 'Literal[value=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter > .arguments' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilterSequenceExpression > .filters' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter[arguments.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilterSequenceExpression > VFilter:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VFilter"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VFilter > .callee' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:27	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:33	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:33	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:4:33	vue/no-restricted-syntax	restrictedSyntax	Using 'VText[value=/more/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VForExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="p"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey[argument=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:14	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression[left.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:16	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:16	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:16	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:16	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression > .left' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:16	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression > .left' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression > .left:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:22	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:32	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:32	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:32	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:32	vue/no-restricted-syntax	restrictedSyntax	Using 'VForExpression > .right' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:32	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name='bind'][key.argument.name='key']' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:39	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:43	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:44	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:49	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:49	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:49	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:49	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.modifiers.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey[argument.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:53	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:58	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:58	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:58	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:58	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:58	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:59	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .modifiers' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:65	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-last-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:70	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:70	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:70	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:70	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:70	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.parent.type="VAttribute"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:71	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:74	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:77	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:84	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:84	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:84	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:84	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:88	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:88	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:5:88	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=5]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VAttribute[directive=true] VIdentifier[name="slot"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[rawName="my-comp"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression > .params' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression Property' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:29	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression Property' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression AssignmentPattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:32	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:36	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:36	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:36	vue/no-restricted-syntax	restrictedSyntax	Using 'Literal[value=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.modifiers.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey[argument=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:49	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:49	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .modifiers' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:49	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:49	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:49	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.modifiers:nth-last-child(1)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:54	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:54	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:54	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:54	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.parent.type="VAttribute"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:55	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:62	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.parent.type="VAttribute"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:63	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:6:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(VAttribute[directive=true] VIdentifier[name="slot"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-last-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.parent.name="div"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VSlotScopeExpression > .params' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:27	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not(:has(VAttribute))' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-last-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[endTag=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.selfClosing=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not(:has(VAttribute))' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using '*[name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[type="VElement"][name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:42	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:44	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:44	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:44	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:48	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:52	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag[parent.name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:56	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:56	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:56	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:67	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:7:67	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:8:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:8:5	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:8:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:8:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:8:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="p"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey[argument=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using 'TSAsExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:14	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:19	vue/no-restricted-syntax	restrictedSyntax	Using 'TSStringKeyword' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:19	vue/no-restricted-syntax	restrictedSyntax	Using 'TSAsExpression > TSStringKeyword' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:27	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:31	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:31	vue/no-restricted-syntax	restrictedSyntax	Using ':function' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:31	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:32	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:32	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:32	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:45	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:47	vue/no-restricted-syntax	restrictedSyntax	Using ':declaration' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:47	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:53	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:53	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:53	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:55	vue/no-restricted-syntax	restrictedSyntax	Using 'ClassDeclaration :has(Identifier[name="b"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:57	vue/no-restricted-syntax	restrictedSyntax	Using 'AccessorProperty' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:57	vue/no-restricted-syntax	restrictedSyntax	Using 'ClassDeclaration :has(Identifier[name="b"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:66	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:66	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:66	vue/no-restricted-syntax	restrictedSyntax	Using 'AccessorProperty > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:66	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using 'AccessorProperty > *' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using 'ClassDeclaration :has(Identifier[name="b"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using '*[name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:70	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:78	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:78	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:78	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:79	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:79	vue/no-restricted-syntax	restrictedSyntax	Using ':function' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:79	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:79	vue/no-restricted-syntax	restrictedSyntax	Using 'MethodDefinition > FunctionExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:83	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:83	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:83	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:92	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:92	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:92	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:99	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:101	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:108	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:108	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:108	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:117	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:117	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:117	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:122	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:122	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:122	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:126	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:9:126	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="p"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[value=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey[argument=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using 'TSNonNullExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:18	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using 'TSAsExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using 'TSAsExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:19	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:35	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeReference' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:35	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:35	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:35	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:38	vue/no-restricted-syntax	restrictedSyntax	Using 'TSTypeParameterInstantiation' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:39	vue/no-restricted-syntax	restrictedSyntax	Using 'TSStringKeyword' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:48	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:51	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:51	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:51	vue/no-restricted-syntax	restrictedSyntax	Using '*[name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:51	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:55	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:55	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:55	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:10:59	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[namespace=/svg/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement ~ VElement[name="svg"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:18	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:18	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[endTag=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[namespace=/svg/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.parent.name="div"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.selfClosing=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:36	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:38	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:38	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:38	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:44	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:44	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:44	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:50	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:11:50	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not(:has(VAttribute))' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[namespace="http://www.w3.org/1998/Math/MathML"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not(:has(VAttribute))' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[namespace="http://www.w3.org/1998/Math/MathML"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.parent.name="div"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:11	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:15	vue/no-restricted-syntax	restrictedSyntax	Using ':matches(VText, VLiteral)[value=/x/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:16	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:16	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:16	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:21	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:12:28	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(CallExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > VElement > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement VElement VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-last-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[endTag=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag:has(VOnExpression)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral[value="x"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:18	vue/no-restricted-syntax	restrictedSyntax	Using ':matches(VText, VLiteral)[value=/x/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:22	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:23	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:23	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:23	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:29	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:29	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:29	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:30	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:30	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:30	vue/no-restricted-syntax	restrictedSyntax	Using 'ArrayExpression[elements.1=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:30	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:31	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:31	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:31	vue/no-restricted-syntax	restrictedSyntax	Using 'ArrayExpression > Literal' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:31	vue/no-restricted-syntax	restrictedSyntax	Using 'Literal[value=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:36	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:36	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:36	vue/no-restricted-syntax	restrictedSyntax	Using 'ArrayExpression > Literal' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:47	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:47	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:47	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > VExpressionContainer > VOnExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > ExpressionStatement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VOnExpression > .body' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement CallExpression[callee.name="$emit"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:48	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:54	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:54	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:54	vue/no-restricted-syntax	restrictedSyntax	Using 'Literal[raw="'x'"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:59	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:59	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:59	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:68	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:69	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:69	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:69	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:74	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:75	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:75	vue/no-restricted-syntax	restrictedSyntax	Using ':function' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:75	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:75	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:75	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:87	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':statement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:89	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:94	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:94	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:94	vue/no-restricted-syntax	restrictedSyntax	Using '*[name="b"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:94	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute + VAttribute[directive=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true][key.name.name="on"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > .name' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:101	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:102	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:102	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier[parent.type="VDirectiveKey"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:102	vue/no-restricted-syntax	restrictedSyntax	Using 'VDirectiveKey > VIdentifier.argument' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:108	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:108	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:108	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:109	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:109	vue/no-restricted-syntax	restrictedSyntax	Using ':function' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:109	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:109	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:109	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:115	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:115	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:115	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:115	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:115	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:120	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:13:120	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:3	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:3	vue/no-restricted-syntax	restrictedSyntax	Using '[loc.start.column=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:14:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:1	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:15:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type="VDocumentFragment"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[startTag.attributes.length>=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VElement:nth-child(3)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type!='VElement']:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[value=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute ~ VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > VAttribute:nth-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:20	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:20	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:17:25	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:1	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:19:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> VExpressionContainer)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type="VDocumentFragment"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type!='VElement']:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[value=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:21:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VText + VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="style"] VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > Identifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier[parent.type="VExpressionContainer"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:20	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:26	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:35	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:35	vue/no-restricted-syntax	restrictedSyntax	Using 'VText + VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:35	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="style"] VExpressionContainer' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:35	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > :expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer > .expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[name="style"] MemberExpression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:43	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:48	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:48	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:48	vue/no-restricted-syntax	restrictedSyntax	Using 'Identifier:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:51	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:22:51	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:1	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:23:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VElement' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement.children' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:nth-last-child(2)' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[children.0.type="VText"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[constructor.name="Object"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type="VDocumentFragment"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[range.0>400]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[toString]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:not([name="div"]):not([name="p"])' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VELEMENT > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement .startTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[style!=true] > VStartTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[parent.type!='VElement']:exit' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:first-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute:last-child' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VStartTag > .attributes' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VIdentifier' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .key' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:12	vue/no-restricted-syntax	restrictedSyntax	Using ':expression' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:12	vue/no-restricted-syntax	restrictedSyntax	Using ':pattern' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VLiteral' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute > .value' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:25:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:1	vue/no-restricted-syntax	restrictedSyntax	Using '!VElement > VEndTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement > .endTag' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement + VText' is not allowed.
+tests/rules/vue/no-restricted-syntax/nodes/cases.vue:27:8	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment > .children' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[comments.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.0!="SyntaxError: x"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.0!=/^SyntaxError: dup/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.0.index>100]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.0.message]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.0.name="SyntaxError"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.1.code]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.2.code]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.length=4]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[errors.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[tokens.0.type="HTMLTagOpen"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[tokens.0.value="template"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[tokens.1.loc.start.column=9]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[tokens.1.range.0=9]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VDocumentFragment[tokens.length>20]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> [variables])' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[comments.0.type="HTMLComment"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[comments.0.value=/note/]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:1:1	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[tokens]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:3	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> [variables])' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references="[object Object],[object Object]"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:11	vue/no-restricted-syntax	restrictedSyntax	Using '.references.id' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:15	vue/no-restricted-syntax	restrictedSyntax	Using '.references.id' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=undefined]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:2:19	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement:has(> [variables])' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.0.id.name="item"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.0.kind="v-for"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.0.references.0.id.parent.type="CallExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.0.references.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.1.references.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length=2]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:15	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:29	vue/no-restricted-syntax	restrictedSyntax	Using '.references.id' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.id.parent.type="VForExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.kind="v-for"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:41	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:52	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.id.name="item"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.id.parent.type="VForExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.kind="v-for"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:72	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:75	vue/no-restricted-syntax	restrictedSyntax	Using '.references.id' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.id.parent.type="VForExpression"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.kind="v-for"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:3:97	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VElement[variables.length>0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=undefined]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=0]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.id.name="row"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable.kind="scope"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isTypeReference=false]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=true]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.mode="r"]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.variable=null]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:4:40	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=1]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:6:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.0.isValueReference=undefined]' is not allowed.
+tests/rules/vue/no-restricted-syntax/objects/cases.vue:6:13	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[references.length=0]' is not allowed.
 tests/rules/vue/no-restricted-syntax/options-attributes/cases.vue:2:40	vue/no-restricted-syntax	restrictedSyntax	Third argument of interpolate must be true
 tests/rules/vue/no-restricted-syntax/options-attributes/cases.vue:4:18	vue/no-restricted-syntax	restrictedSyntax	Using 'CallExpression[callee.name='$gettext'] TemplateLiteral' is not allowed.
 tests/rules/vue/no-restricted-syntax/options-calls/cases.vue:2:9	vue/no-restricted-syntax	restrictedSyntax	Using 'CallExpression' is not allowed.

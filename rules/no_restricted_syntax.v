@@ -1,6 +1,7 @@
 module rules
 
 import esquery
+import estree
 import json2
 import time
 
@@ -86,7 +87,14 @@ fn (mut c Checker) lint_no_restricted_syntax(root C.vt_node, abs_path string, mu
 		stats.eval_ms += ms(sw.elapsed())
 		return findings
 	}
-	t := c.es_tree(root, abs_path) or { return findings }
+	mut t := c.es_tree(root, abs_path) or { return findings }
+	if c.is_vue() && vue_selectors_name(opts.selectors, ['templateBody']) {
+		tree := c.vue_selector_tree(t, opts.selectors)
+		t = &estree.EsTree{
+			...tree.t
+			root: t.root
+		}
+	}
 	// A selector given twice is one listener, with the message of the last one.
 	for m in esquery.run(t, opts.selectors)! {
 		stats.checked++

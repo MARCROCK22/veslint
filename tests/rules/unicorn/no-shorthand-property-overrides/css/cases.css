@@ -20,3 +20,5 @@ r { --margin-top: 1px; --margin: 0; all: unset; margin-top: 1px; all: unset; }
 s { margin-top: 1px; margin-left: 1px; margin: 0; margin: 1px; }
 t { margin-top: 1px; margin: var(--a); margin-top: 1px }
 @supports (margin: 0) { u { flex-grow: 1; flex: 1; gap: 1px; row-gap: 1px; gap: 1px; } }
+v { margin-top: 1px !ie; margin: 0; margin-left: 1px; margin: 0 !ie; }
+w { margin-top: 1px !ie; margin: 0 !ie; margin-left: 1px !important; margin: 0 !ie; }
